@@ -18,7 +18,9 @@
     "event": "AI systems become the primary determinant of human events globally",
     "pool": [
       "headline"
-    ]
+    ],
+    "low": 0.00037,
+    "high": 0.0112
   },
   {
     "id": "airo-disempowerment-2030",
@@ -39,7 +41,9 @@
     "event": "AI systems become the primary determinant of human events globally",
     "pool": [
       "headline"
-    ]
+    ],
+    "low": 0.00378,
+    "high": 0.041
   },
   {
     "id": "airo-disempowerment-2050",
@@ -60,7 +64,9 @@
     "event": "AI systems become the primary determinant of human events globally",
     "pool": [
       "headline"
-    ]
+    ],
+    "low": 0.0832,
+    "high": 0.194
   },
   {
     "id": "airo-disempowerment-2100",
@@ -81,7 +87,9 @@
     "event": "AI systems become the primary determinant of human events globally",
     "pool": [
       "headline"
-    ]
+    ],
+    "low": 0.194,
+    "high": 0.296
   },
   {
     "id": "airo-extinction-2028",
@@ -99,7 +107,9 @@
     "trust": "context",
     "note": "Median of frontier AI models with web search, run by the Forecasting Research Institute and refreshed about weekly.",
     "by": 2028,
-    "event": "AI causes human extinction"
+    "event": "AI causes human extinction",
+    "low": 0.00001,
+    "high": 0.00136
   },
   {
     "id": "airo-extinction-2030",
@@ -117,7 +127,9 @@
     "trust": "context",
     "note": "Median of frontier AI models with web search, run by the Forecasting Research Institute and refreshed about weekly.",
     "by": 2030,
-    "event": "AI causes human extinction"
+    "event": "AI causes human extinction",
+    "low": 0.0002,
+    "high": 0.0059
   },
   {
     "id": "airo-extinction-2050",
@@ -135,7 +147,9 @@
     "trust": "context",
     "note": "Median of frontier AI models with web search, run by the Forecasting Research Institute and refreshed about weekly.",
     "by": 2050,
-    "event": "AI causes human extinction"
+    "event": "AI causes human extinction",
+    "low": 0.01036,
+    "high": 0.0308
   },
   {
     "id": "airo-extinction-2100",
@@ -153,7 +167,9 @@
     "trust": "context",
     "note": "Median of frontier AI models with web search, run by the Forecasting Research Institute and refreshed about weekly.",
     "by": 2100,
-    "event": "AI causes human extinction"
+    "event": "AI causes human extinction",
+    "low": 0.0265,
+    "high": 0.0456
   },
   {
     "id": "airo-catastrophe-2028",
@@ -171,7 +187,9 @@
     "trust": "context",
     "note": "Median of frontier AI models with web search, run by the Forecasting Research Institute and refreshed about weekly.",
     "by": 2028,
-    "event": "AI is the proximate cause of a catastrophe that kills at least 10% of people"
+    "event": "AI is the proximate cause of a catastrophe that kills at least 10% of people",
+    "low": 0.00055,
+    "high": 0.00419
   },
   {
     "id": "airo-catastrophe-2030",
@@ -189,7 +207,9 @@
     "trust": "context",
     "note": "Median of frontier AI models with web search, run by the Forecasting Research Institute and refreshed about weekly.",
     "by": 2030,
-    "event": "AI is the proximate cause of a catastrophe that kills at least 10% of people"
+    "event": "AI is the proximate cause of a catastrophe that kills at least 10% of people",
+    "low": 0.00382,
+    "high": 0.0173
   },
   {
     "id": "airo-catastrophe-2050",
@@ -207,7 +227,9 @@
     "trust": "context",
     "note": "Median of frontier AI models with web search, run by the Forecasting Research Institute and refreshed about weekly.",
     "by": 2050,
-    "event": "AI is the proximate cause of a catastrophe that kills at least 10% of people"
+    "event": "AI is the proximate cause of a catastrophe that kills at least 10% of people",
+    "low": 0.0398,
+    "high": 0.0906
   },
   {
     "id": "airo-catastrophe-2100",
@@ -225,7 +247,9 @@
     "trust": "context",
     "note": "Median of frontier AI models with web search, run by the Forecasting Research Institute and refreshed about weekly.",
     "by": 2100,
-    "event": "AI is the proximate cause of a catastrophe that kills at least 10% of people"
+    "event": "AI is the proximate cause of a catastrophe that kills at least 10% of people",
+    "low": 0.0776,
+    "high": 0.14
   },
   {
     "id": "leap-2030",

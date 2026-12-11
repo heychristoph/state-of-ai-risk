@@ -103,6 +103,9 @@ export interface OutsideForecast {
   /** Where it counts as an independent vote: row keys, or "headline". Elsewhere it is context. */
   pool?: string[];
   event?: string;
+  /** The source's own spread around its value, where it publishes one. */
+  low?: number;
+  high?: number;
 }
 
 export interface Reading {

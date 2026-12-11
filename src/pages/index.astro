@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import Lane from '../components/Lane.astro';
 import LaneScale from '../components/LaneScale.astro';
 import Trace from '../components/Trace.astro';
-import { load, voteDetail } from '../lib/model';
+import { load, voteDetail, voteSpread } from '../lib/model';
 import { GROUPS, longDate, oneIn, pct, shortDate } from '../lib/format';
 import { likeText, nearest } from '../lib/compare';
 import { site } from '../lib/site';
@@ -49,14 +49,14 @@ const LOGO: Record<string, { src: string; alt: string; w: number; h: number }> =
     <div class="wrap">
       <ul class="rows votes">
         {votes.map((v) => {
-          const d = voteDetail(m, v), logo = LOGO[v.who] ?? (v.who.startsWith('XPT') || v.who.startsWith('LEAP') || v.who.startsWith('AIRO') ? FRI : null);
+          const d = voteDetail(m, v), sp = v.ours ? { low: t.p5, high: t.p95 } : voteSpread(m, v), logo = LOGO[v.who] ?? (v.who.startsWith('XPT') || v.who.startsWith('LEAP') || v.who.startsWith('AIRO') ? FRI : null);
           return v.ours ? (
             <li>
               <details class="fold">
                 <summary class="row ours">
-                  <div class="src"><h3>Our step model</h3><span class="by">based on <img src="/logos/ero.png" alt="Existential Risk Observatory" width="125" height="30" /></span></div>
-                  <Lane stat={{ mean: v.value, p5: v.value, p95: v.value }} mine />
-                  <div class="num"><b>{pct(v.value)}</b></div>
+                  <div><div class="src"><h3>Our step model</h3><span class="by">based on <img src="/logos/ero.png" alt="Existential Risk Observatory" width="125" height="30" /></span></div><p>AI causes an existential catastrophe</p></div>
+                  <Lane stat={{ mean: v.value, p5: sp!.low, p95: sp!.high }} mine />
+                  <div class="num"><b>{pct(v.value)}</b><span>{pct(sp!.low)} to {pct(sp!.high)}</span></div>
                 </summary>
                 <ul class="rows sub">
                   {m.families.map((f) => {
@@ -77,9 +77,9 @@ const LOGO: Record<string, { src: string; alt: string; w: number; h: number }> =
           ) : (
             <li>
               <a class="row" href={d!.url}>
-                <div class="src">{logo && <img src={logo.src} alt={logo.alt} width={logo.w} height={logo.h} />}{!logo?.alt && <h3>{v.who}</h3>}</div>
-                <Lane stat={{ mean: v.value, p5: v.value, p95: v.value }} />
-                <div class="num"><b>{pct(v.value)}</b></div>
+                <div><div class="src">{logo && <img src={logo.src} alt={logo.alt} width={logo.w} height={logo.h} />}{!logo?.alt && <h3>{v.who}</h3>}</div><p>{d!.event}</p></div>
+                <Lane stat={{ mean: v.value, p5: sp?.low ?? v.value, p95: sp?.high ?? v.value }} />
+                <div class="num"><b>{pct(v.value)}</b>{sp && <span>{pct(sp.low)} to {pct(sp.high)}</span>}</div>
               </a>
             </li>
           );

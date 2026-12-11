@@ -4,7 +4,7 @@ import { createHash } from 'node:crypto';
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { moveTo, run, sensitivity, type Range, type Result, type Row, type Sensitivity } from '../engine/model';
-import { decimalYear, pool, readCurves, sourceVote, type Curve, type Pooled, type Vote } from '../engine/pool';
+import { decimalYear, pool, readCurves, sourceVote, windowChance, type Curve, type Pooled, type Vote } from '../engine/pool';
 import { current, ifNo, type Applied } from '../engine/update';
 import type { Comparison } from './compare';
 import type { Driver, Entry, Family, OutsideForecast, Question, Reading, Step } from '../engine/types';
@@ -148,4 +148,13 @@ export function voteDetail(m: Model, v: Vote) {
   const fs = v.from.map((id) => m.forecasts.find((f) => f.id === id)!).filter(Boolean);
   const f = fs[0];
   return f ? { url: f.url, event: f.event ?? f.title, read: fs.map((x) => x.read).sort().at(-1)!, n: f.n, years: fs.map((x) => x.by).filter(Boolean).sort() as number[] } : null;
+}
+
+/** A source's own spread on the headline, read over the window like its value. Null where it publishes none. */
+export function voteSpread(m: Model, v: Vote): { low: number; high: number } | null {
+  const fs = v.from.map((id) => m.forecasts.find((f) => f.id === id)!).filter((f) => f && f.by && f.low !== undefined && f.high !== undefined);
+  if (fs.length < 2) return null;
+  const date = m.history.at(-1)!.date, now = decimalYear(date), made = decimalYear(fs.map((f) => f.read).sort()[0]);
+  const read = (k: 'low' | 'high') => windowChance({ who: v.who, made, points: fs.map((f) => ({ t: f.by! + 1, p: f[k]! })), from: [] }, now, now + m.meta.windowYears);
+  return { low: read('low'), high: read('high') };
 }

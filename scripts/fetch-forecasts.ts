@@ -22,7 +22,7 @@ async function get(url: string, tries = 3): Promise<string> {
 }
 const n0 = (n: number) => n.toLocaleString('en-US');
 
-interface Got { value: number; n?: string; url?: string; title?: string; closed?: boolean }
+interface Got { value: number; n?: string; url?: string; title?: string; closed?: boolean; low?: number; high?: number }
 
 async function manifold(ref: string): Promise<Got> {
   const m = JSON.parse(await get(`https://api.manifold.markets/v0/slug/${ref}`));
@@ -51,7 +51,9 @@ async function kalshi(ref: string): Promise<Got> {
 // AIRO: the dashboard page carries its data. The timeline block holds, for each question and
 // horizon, the ensemble median at every run date. The latest run with a value is the current
 // forecast, and the whole series is kept in data/airo-history.json for the weekly trace.
-interface AiroQuestion { id: string; median: Record<string, (number | null)[]> }
+interface AiroQuestion { id: string; median: Record<string, (number | null)[]>; series?: { label: string; ps: Record<string, (number | null)[]> }[] }
+// Per question and horizon, each model's own figures at every run date: the spread between models.
+const airoModels: Record<string, Record<string, (number | null)[][]>> = {};
 export interface AiroHistory { dates: string[]; questions: Record<string, Record<string, (number | null)[]>> }
 const AIRO_QUESTIONS = ['disempowerment', 'extinction:ai', 'catastrophe:ai'];
 let airoData: AiroHistory | undefined;
@@ -65,6 +67,7 @@ async function airoHistory(): Promise<AiroHistory> {
   for (const id of AIRO_QUESTIONS) {
     const q = t.questions.find((x) => x.id === id);
     if (!q) throw new Error(`AIRO: no question ${id}`);
+    airoModels[id] = Object.fromEntries(Object.keys(q.median).map((h) => [h, (q.series ?? []).map((s) => s.ps[h] ?? [])]));
     questions[id] = Object.fromEntries(Object.entries(q.median).map(([h, vs]) => [h, vs.map((v) => (v === null ? null : Number((v / 100).toPrecision(4))))]));
   }
   return (airoData = { dates: t.snapshots.map((x) => x.date), questions });
@@ -76,7 +79,9 @@ async function airo(ref: string): Promise<Got & { read: string }> {
   if (!vs) throw new Error(`AIRO: no ${ref}`);
   const at = vs.findLastIndex((v) => v !== null);
   if (at < 0) throw new Error(`AIRO: ${ref} has no value`);
-  return { value: vs[at]!, n: '4 frontier AI models', read: hist.dates[at] };
+  const each = (airoModels[q]?.[h] ?? []).map((ps) => ps[at]).filter((v): v is number => v !== null && v !== undefined).map((v) => Number((v / 100).toPrecision(4)));
+  const spread = each.length > 1 ? { low: Math.min(...each), high: Math.max(...each) } : {};
+  return { value: vs[at]!, n: `${each.length || 4} frontier AI models`, read: hist.dates[at], ...spread };
 }
 
 const file = 'data/forecasts.json';
@@ -93,6 +98,7 @@ for (const f of forecasts) {
     f.value = value;
     if (got.n) f.n = got.n;
     if (got.url) f.url = got.url;
+    if (got.low !== undefined && got.high !== undefined) { f.low = got.low; f.high = got.high; } else { delete f.low; delete f.high; }
     f.read = 'read' in got ? (got as { read: string }).read : day;
     if (got.closed) problems.push(`${f.id}: closed or resolved on the platform, review it`);
   } catch (e) {

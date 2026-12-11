@@ -62,7 +62,7 @@ else {
     if (i % every === 0) xt.push(d);
   }
 }
-const sizes = [{ cls: 'wide', W: 720, H: 360, L: 40, R: 170, T: 14, B: 30, skip: 1 }, { cls: 'narrow', W: 400, H: 330, L: 42, R: 50, T: 14, B: 30, skip: 2 }];
+const sizes = [{ cls: 'wide', W: 720, H: 360, L: 40, R: 170, T: 14, B: 30, skip: 1 }, { cls: 'narrow', W: 400, H: 330, L: 42, R: 14, T: 14, B: 30, skip: 2 }];
 const firstReal = pts.findIndex((p) => !p.rebuilt);
 const realFrom = firstReal < 0 ? now.date : pts[firstReal].date;
 const draw = ({ W, H, L, R, T, B }: (typeof sizes)[number]) => {
@@ -96,9 +96,11 @@ const split = (ps: { date: string; v: number }[]) => ({ old: ps.filter((p) => p.
           {p.cur.length > 1 && <path d={line(p.cur)} fill="none" stroke-width="1.25" />}
           <circle cx={x(s.pts[0].date)} cy={y(s.pts[0].v)} r="2.5" />
           <path class="hit" d={line(s.pts)} fill="none" stroke="transparent" stroke-width="14" />
-          {z.cls === 'wide'
-            ? <text class="t-ink" x={nx + 12} y={y(last.v) + 4}>{pct(last.v)} {short(s.who)}</text>
-            : <text class="t-ink" x={nx - 4} y={y(last.v) - 8} text-anchor="end">{pct(last.v)} {short(s.who)}</text>}
+          {(() => {
+            const label = `${pct(last.v)} ${short(s.who)}`, tw = label.length * 7.9 + 16;
+            const tx = z.cls === 'wide' ? nx + 8 : Math.max(nx - tw, 2), ty = z.cls === 'wide' ? y(last.v) - 12 : y(last.v) - 30;
+            return <g class="tip"><rect x={tx} y={ty} width={tw} height="24" fill="var(--ink)" /><text x={tx + 8} y={ty + 16}>{label}</text></g>;
+          })()}
         </g>
       );
     })}
@@ -117,7 +119,7 @@ const split = (ps: { date: string; v: number }[]) => ({ old: ps.filter((p) => p.
       );
     })}
     <circle class="pen-dot" cx={nx} cy={y(now.v)} r="5.5" fill="var(--pen)" stroke="var(--chart)" stroke-width="2" />
-    <text class="t-pen main" x={nx + 10} y={y(now.v) + 4}>{pct(now.v)}{z.cls === 'wide' && ' Combined'}</text>
+    {z.cls === 'wide' && <text class="t-pen main" x={nx + 10} y={y(now.v) + 4}>Combined</text>}
   </svg>
     );
   })}

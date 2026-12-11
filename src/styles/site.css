@@ -22,7 +22,7 @@
   --measure: 66ch;
 }
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scrollbar-color: var(--grid-strong) var(--paper); }
+html { -webkit-text-size-adjust: 100%; background: var(--paper); scroll-padding-top: 76px; scrollbar-color: var(--grid-strong) var(--paper); }
 body {
   margin: 0; background: var(--paper); color: var(--ink);
   font: 400 17px/1.55 var(--sans); font-stretch: 100%;
@@ -46,6 +46,7 @@ button, input { font: inherit; color: inherit; }
 .pen { color: var(--pen); }
 
 /* header */
+.top { position: sticky; top: 0; z-index: 25; background: var(--paper); }
 .top .wrap { display: flex; align-items: center; justify-content: space-between; gap: var(--s3) var(--s5); min-height: 68px; flex-wrap: wrap; padding-top: var(--s3); padding-bottom: var(--s3); }
 .brand { display: inline-flex; align-items: center; gap: 12px; color: var(--ink); text-decoration: none; font: 750 18px/1 var(--sans); font-stretch: 118%; letter-spacing: -0.01em; }
 .brand svg { width: 46px; height: 22px; flex: none; }
@@ -84,12 +85,11 @@ button, input { font: inherit; color: inherit; }
 .plot .src path:not(.hit) { stroke: var(--ink-3); }
 .plot .src circle { fill: var(--ink-3); }
 .plot .mk { outline: none; cursor: pointer; }
-.plot .mk .tip { opacity: 0; pointer-events: none; }
-.plot .mk .tip text { fill: var(--paper); }
 .plot .mk:hover .tip, .plot .mk:focus .tip { opacity: 1; }
-.plot .src text { opacity: 0; pointer-events: none; paint-order: stroke; stroke: var(--chart); stroke-width: 4px; }
+.plot .tip { opacity: 0; pointer-events: none; }
+.plot .tip text { fill: var(--paper); }
 .plot .src:hover path:not(.hit), .plot .src:focus path:not(.hit) { stroke: var(--ink); stroke-width: 2; }
-.plot .src:hover text, .plot .src:focus text { opacity: 1; }
+.plot .src:hover .tip, .plot .src:focus .tip { opacity: 1; }
 .plot svg:has(.src:hover) .main, .plot svg:has(.src:focus) .main { opacity: 0; }
 .moves { list-style: none; margin: var(--s3) 0 0; padding: 0; font: 400 12px/1.5 var(--mono); color: var(--ink-2); display: grid; gap: 6px; max-width: 420px; }
 .moves li { display: grid; grid-template-columns: 20px 52px minmax(0, 1fr) auto; gap: var(--s2); align-items: baseline; }
