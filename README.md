@@ -13,7 +13,7 @@ docs/concept.md          what this is and why
 docs/step-sheet.md       the first full pass over all 35 rows, with the roll-up
 docs/reference/          the reference calculation for the ranges
 src/                     the Astro site
-worker/                  the Cloudflare Worker (analytics endpoint) and the .com redirect
+worker/                  the Cloudflare Worker (analytics endpoint)
 .github/workflows/       CI and the manual deploys
 brand/                   logo masters
 ```
