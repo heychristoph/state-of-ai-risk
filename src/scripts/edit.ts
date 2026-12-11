@@ -18,7 +18,7 @@ const KEY = 'stateofairisk:mine';
 /** key -> the visitor's best guess, only for steps they changed. */
 const mine = new Map<string, number>();
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
-const bar = $('yours'), total = $('yours-total'), reset = $<HTMLButtonElement>('reset'), copy = $<HTMLButtonElement>('copy'), propose = $<HTMLAnchorElement>('propose');
+const bar = $('yours'), total = $('yours-total'), reset = $<HTMLButtonElement>('reset'), copy = $<HTMLButtonElement>('copy');
 const figure = document.querySelector<HTMLElement>('[data-fam-figure]')!;
 
 const accept = (key: string, p: number) => {
@@ -63,11 +63,6 @@ function render() {
     const s = el.querySelector<HTMLInputElement>('[data-slider]')!, n = el.querySelector<HTMLInputElement>('[data-number]')!;
     if (document.activeElement !== s) s.value = String(toSlider(p));
     if (document.activeElement !== n) n.value = field(p);
-  }
-  if (changed) {
-    const lines = [...mine].map(([k, p]) => `- ${data.names[k]}: ${pct(base.get(k)!.range.best)} to ${pct(p)}`);
-    const body = `Proposed changes:\n\n${lines.join('\n')}\n\nStep model with these changes: ${pct(res!.total.mean)} (published ${pct(data.published.total.mean)}).\n\nLink: ${link()}\n\nEvidence for each change (a dated source that bears on that step):\n\n`;
-    propose.href = `${data.repo}/issues/new?title=${encodeURIComponent('Proposed change to ' + mine.size + ' step' + (mine.size === 1 ? '' : 's'))}&body=${encodeURIComponent(body)}`;
   }
 }
 
@@ -117,6 +112,5 @@ copy.addEventListener('click', async () => {
   setTimeout(() => (copy.textContent = 'Copy link'), 2000);
   track('link_copy');
 });
-propose.addEventListener('click', () => track('propose_click', { value: mine.size }));
 load();
 render();

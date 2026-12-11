@@ -31,7 +31,6 @@ const data = {
       <div class="acts">
         <button type="button" class="btn" id="reset" disabled>Reset</button>
         <button type="button" class="btn" id="copy" disabled>Copy link</button>
-        <a class="btn solid" id="propose" href={`${repo}/issues/new`} hidden>Propose these changes</a>
       </div>
     </div>
   </div>
@@ -80,7 +79,7 @@ const data = {
   /** key -> the visitor's best guess, only for links they changed. */
   const mine = new Map<string, number>();
   const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
-  const out = $('mine'), hint = $('hint'), reset = $<HTMLButtonElement>('reset'), copy = $<HTMLButtonElement>('copy'), propose = $<HTMLAnchorElement>('propose');
+  const out = $('mine'), hint = $('hint'), reset = $<HTMLButtonElement>('reset'), copy = $<HTMLButtonElement>('copy');
 
   const KEY = 'stateofairisk:mine';
   const store = () => { try { localStorage.setItem(KEY, JSON.stringify(Object.fromEntries(mine))); } catch { /* private mode */ } };
@@ -113,7 +112,6 @@ const data = {
       ? `${likeText(nearest(data.comparisons, res.total.mean, '10 years'))}. 90% range ${pct(res.total.p5)} to ${pct(res.total.p95)}. ${mine.size} step${mine.size === 1 ? '' : 's'} changed.`
       : `${likeText(nearest(data.comparisons, data.published.total.mean, '10 years'))}. No changes yet.`;
     reset.disabled = copy.disabled = !changed;
-    propose.hidden = !changed;
     for (const el of document.querySelectorAll<HTMLElement>('[data-family]')) {
       const id = el.dataset.family!;
       const span = el.querySelector<HTMLElement>('[data-fam-mine]')!;
@@ -127,11 +125,6 @@ const data = {
       const s = el.querySelector<HTMLInputElement>('[data-slider]')!, n = el.querySelector<HTMLInputElement>('[data-number]')!;
       if (document.activeElement !== s) s.value = String(toSlider(p));
       if (document.activeElement !== n) n.value = field(p);
-    }
-    if (changed) {
-      const lines = [...mine].map(([k, p]) => `- ${data.names[k]}: ${pct(base.get(k)!.range.best)} to ${pct(p)}`);
-      const body = `Proposed changes:\n\n${lines.join('\n')}\n\nHeadline with these changes: ${pct(res!.total.mean)} (published ${pct(data.published.total.mean)}).\n\nLink: ${location.href}\n\nEvidence for each change (a dated source that bears on that step):\n\n`;
-      propose.href = `${data.repo}/issues/new?title=${encodeURIComponent('Proposed change to ' + mine.size + ' step' + (mine.size === 1 ? '' : 's'))}&body=${encodeURIComponent(body)}`;
     }
   }
 
@@ -182,7 +175,6 @@ const data = {
     setTimeout(() => (copy.textContent = 'Copy link'), 2000);
     track('link_copy');
   });
-  propose.addEventListener('click', () => track('propose_click', { value: mine.size }));
   window.addEventListener('hashchange', () => {
     readHash();
     render();
