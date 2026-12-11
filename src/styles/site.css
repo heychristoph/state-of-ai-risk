@@ -46,9 +46,6 @@ button, input { font: inherit; color: inherit; }
 .pen { color: var(--pen); }
 
 /* header */
-.draft { background: var(--ink); color: var(--paper); font: 400 12px/1.5 var(--mono); }
-.draft .wrap { padding-top: var(--s2); padding-bottom: var(--s2); }
-.draft a { color: var(--paper); text-decoration-color: var(--grid-strong); }
 .top .wrap { display: flex; align-items: center; justify-content: space-between; gap: var(--s3) var(--s5); min-height: 68px; flex-wrap: wrap; padding-top: var(--s3); padding-bottom: var(--s3); }
 .brand { display: inline-flex; align-items: center; gap: 12px; color: var(--ink); text-decoration: none; font: 750 18px/1 var(--sans); font-stretch: 118%; letter-spacing: -0.01em; }
 .brand svg { width: 46px; height: 22px; flex: none; }
@@ -81,6 +78,13 @@ button, input { font: inherit; color: inherit; }
 .plot .t-ink { fill: var(--ink); font-weight: 600; }
 .plot .t-pen { fill: var(--pen); font-weight: 600; }
 .plot .t-mark { fill: var(--paper); font-weight: 600; font-size: 11px; }
+.plot .src { outline: none; cursor: default; }
+.plot .src path:not(.hit) { stroke: var(--ink-3); }
+.plot .src circle { fill: var(--ink-3); }
+.plot .src text { opacity: 0; pointer-events: none; paint-order: stroke; stroke: var(--chart); stroke-width: 4px; }
+.plot .src:hover path:not(.hit), .plot .src:focus path:not(.hit) { stroke: var(--ink); stroke-width: 2; }
+.plot .src:hover text, .plot .src:focus text { opacity: 1; }
+.plot svg:has(.src:hover) .main, .plot svg:has(.src:focus) .main { opacity: 0; }
 .moves { list-style: none; margin: var(--s3) 0 0; padding: 0; font: 400 12px/1.5 var(--mono); color: var(--ink-2); display: grid; gap: 6px; max-width: 420px; }
 .moves li { display: grid; grid-template-columns: 20px 52px minmax(0, 1fr) auto; gap: var(--s2); align-items: baseline; }
 .moves b { display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: var(--pen); color: var(--paper); font-size: 11px; }
@@ -97,10 +101,10 @@ button, input { font: inherit; color: inherit; }
 .credit { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3) var(--s5); }
 .credit .k { font: 400 12px/1.4 var(--mono); color: var(--ink-3); }
 .credit ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3) var(--s5); }
-.credit a { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; opacity: 0.82; }
+.credit a { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; }
 .credit a:hover { opacity: 1; }
 .credit img { display: block; mix-blend-mode: multiply; }
-.credit .word { font: 650 16px/1.1 var(--sans); font-stretch: 105%; letter-spacing: -0.005em; white-space: nowrap; }
+.credit .word { font: 650 19px/1.1 var(--sans); font-stretch: 105%; letter-spacing: -0.005em; white-space: nowrap; }
 .credits .note { flex-basis: 100%; }
 
 /* sections */

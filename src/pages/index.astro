@@ -44,33 +44,6 @@ const years = `${m.meta.windowYears} years`;
   </div>
   <Sources />
 
-  <section id="sources">
-    <div class="wrap">
-      <div class="sec-head">
-        <h2>Average of {c.votes.length} sources</h2>
-      </div>
-      <ul class="rows votes">
-        {votes.map((v) => {
-          const d = voteDetail(m, v);
-          return (
-            <li>
-              <a class:list={['row', { ours: v.ours }]} href={v.ours ? '#families' : '/forecasts'}>
-                <div>
-                  <h3>{v.who}</h3>
-                  {!v.ours && d!.n && <p>{d!.n}</p>}
-                </div>
-                <Lane stat={{ mean: v.value, p5: v.value, p95: v.value }} mine={v.ours} />
-                <div class="num"><b>{pct(v.value)}</b></div>
-              </a>
-            </li>
-          );
-        })}
-      </ul>
-      <LaneScale />
-      <p class="more"><a href="/forecasts">What each one measures</a></p>
-    </div>
-  </section>
-
   <section id="families">
     <div class="wrap">
       <div class="sec-head">
@@ -101,65 +74,4 @@ const years = `${m.meta.windowYears} years`;
     </div>
   </section>
 
-  <section>
-    <div class="wrap">
-      <div class="sec-head">
-        <h2>Steps that matter most</h2>
-      </div>
-      <ol class="ranked">
-        {top.map((s) => {
-          const r = rowOf(s.key), f = famOf(r.family);
-          return (
-            <li>
-              <span class="what"><a href={`/families/${f.id}#${r.id}`}>{r.name}</a><span class="where">{f.name}</span></span>
-              <span class="move"><b>{pct(r.range.best)}</b>, model {pct(s.atLow)} to {pct(s.atHigh)}</span>
-            </li>
-          );
-        })}
-      </ol>
-      <p class="more"><a href="/model">Set your own numbers</a></p>
-    </div>
-  </section>
-
-  {recent.length > 0 && (
-    <section>
-      <div class="wrap">
-        <div class="sec-head">
-          <h2>What moved it</h2>
-        </div>
-        <ol class="ranked">
-          {recent.map((e) => {
-            const r = rowOf(e.step), f = famOf(r.family);
-            return (
-              <li>
-                <span class="what"><a href={e.url}>{e.title}</a><span class="where">{shortDate(e.date, true)}. {r.name}</span></span>
-                <span class="move">{e.kind === 'resolution' ? `resolved ${e.outcome}` : e.kind === 'revision' ? 'revised' : `${e.direction}, ${e.strength}`}</span>
-              </li>
-            );
-          })}
-        </ol>
-        <p class="more"><a href="/evidence">The full log</a></p>
-      </div>
-    </section>
-  )}
-
-  <section>
-    <div class="wrap">
-      <div class="sec-head">
-        <h2>Questions for 2027</h2>
-      </div>
-      <ol class="ranked">
-        {open.map(({ r }) => {
-          const f = famOf(r.family), q = r.question!;
-          return (
-            <li>
-              <span class="what"><a href={`/families/${f.id}#${r.id}`}>{q.text}</a><span class="where">{f.name}</span></span>
-              <span class="move"><b>{pct(q.chance)}</b> yes</span>
-            </li>
-          );
-        })}
-      </ol>
-      <p class="more"><a href="/questions">All {m.rows.filter((r) => r.question && !r.question.ref).length} questions</a></p>
-    </div>
-  </section>
 </Base>
