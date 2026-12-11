@@ -1,52 +1,229 @@
 [
   {
-    "id": "airo-2030",
-    "source": "panel",
-    "who": "AIRO, four frontier AI models",
-    "title": "AI-caused catastrophe by 2030",
-    "url": "https://forecastingresearch.substack.com/p/automating-catastrophic-risk-forecasts",
-    "value": 0.0047,
-    "n": "4 models",
-    "read": "2026-09-10",
+    "id": "airo-disempowerment-2028",
+    "source": "airo",
+    "who": "AIRO, frontier AI models",
+    "title": "AI systems become the primary determinant of human events globally by 2028",
+    "url": "https://airo.forecastingresearch.org/",
+    "ref": "disempowerment:2028",
+    "value": 0.00708,
+    "n": "4 frontier AI models",
+    "read": "2026-11-27",
+    "maps": [
+      "headline"
+    ],
+    "trust": "fair",
+    "note": "Median of frontier AI models with web search, run by the Forecasting Research Institute and refreshed about weekly.",
+    "by": 2028,
+    "event": "AI systems become the primary determinant of human events globally",
+    "pool": [
+      "headline"
+    ]
+  },
+  {
+    "id": "airo-disempowerment-2030",
+    "source": "airo",
+    "who": "AIRO, frontier AI models",
+    "title": "AI systems become the primary determinant of human events globally by 2030",
+    "url": "https://airo.forecastingresearch.org/",
+    "ref": "disempowerment:2030",
+    "value": 0.02784,
+    "n": "4 frontier AI models",
+    "read": "2026-11-27",
+    "maps": [
+      "headline"
+    ],
+    "trust": "fair",
+    "note": "Median of frontier AI models with web search, run by the Forecasting Research Institute and refreshed about weekly.",
+    "by": 2030,
+    "event": "AI systems become the primary determinant of human events globally",
+    "pool": [
+      "headline"
+    ]
+  },
+  {
+    "id": "airo-disempowerment-2050",
+    "source": "airo",
+    "who": "AIRO, frontier AI models",
+    "title": "AI systems become the primary determinant of human events globally by 2050",
+    "url": "https://airo.forecastingresearch.org/",
+    "ref": "disempowerment:2050",
+    "value": 0.1653,
+    "n": "4 frontier AI models",
+    "read": "2026-11-27",
+    "maps": [
+      "headline"
+    ],
+    "trust": "fair",
+    "note": "Median of frontier AI models with web search, run by the Forecasting Research Institute and refreshed about weekly.",
+    "by": 2050,
+    "event": "AI systems become the primary determinant of human events globally",
+    "pool": [
+      "headline"
+    ]
+  },
+  {
+    "id": "airo-disempowerment-2100",
+    "source": "airo",
+    "who": "AIRO, frontier AI models",
+    "title": "AI systems become the primary determinant of human events globally by 2100",
+    "url": "https://airo.forecastingresearch.org/",
+    "ref": "disempowerment:2100",
+    "value": 0.2694,
+    "n": "4 frontier AI models",
+    "read": "2026-11-27",
+    "maps": [
+      "headline"
+    ],
+    "trust": "fair",
+    "note": "Median of frontier AI models with web search, run by the Forecasting Research Institute and refreshed about weekly.",
+    "by": 2100,
+    "event": "AI systems become the primary determinant of human events globally",
+    "pool": [
+      "headline"
+    ]
+  },
+  {
+    "id": "airo-extinction-2028",
+    "source": "airo",
+    "who": "AIRO, frontier AI models",
+    "title": "AI causes human extinction by 2028",
+    "url": "https://airo.forecastingresearch.org/",
+    "ref": "extinction:ai:2028",
+    "value": 0.00031,
+    "n": "4 frontier AI models",
+    "read": "2026-11-27",
     "maps": [
       "headline"
     ],
     "trust": "context",
-    "note": "AI forecasters with web search, median of four models.",
+    "note": "Median of frontier AI models with web search, run by the Forecasting Research Institute and refreshed about weekly.",
+    "by": 2028,
+    "event": "AI causes human extinction"
+  },
+  {
+    "id": "airo-extinction-2030",
+    "source": "airo",
+    "who": "AIRO, frontier AI models",
+    "title": "AI causes human extinction by 2030",
+    "url": "https://airo.forecastingresearch.org/",
+    "ref": "extinction:ai:2030",
+    "value": 0.00181,
+    "n": "4 frontier AI models",
+    "read": "2026-11-27",
+    "maps": [
+      "headline"
+    ],
+    "trust": "context",
+    "note": "Median of frontier AI models with web search, run by the Forecasting Research Institute and refreshed about weekly.",
+    "by": 2030,
+    "event": "AI causes human extinction"
+  },
+  {
+    "id": "airo-extinction-2050",
+    "source": "airo",
+    "who": "AIRO, frontier AI models",
+    "title": "AI causes human extinction by 2050",
+    "url": "https://airo.forecastingresearch.org/",
+    "ref": "extinction:ai:2050",
+    "value": 0.0237,
+    "n": "4 frontier AI models",
+    "read": "2026-11-27",
+    "maps": [
+      "headline"
+    ],
+    "trust": "context",
+    "note": "Median of frontier AI models with web search, run by the Forecasting Research Institute and refreshed about weekly.",
+    "by": 2050,
+    "event": "AI causes human extinction"
+  },
+  {
+    "id": "airo-extinction-2100",
+    "source": "airo",
+    "who": "AIRO, frontier AI models",
+    "title": "AI causes human extinction by 2100",
+    "url": "https://airo.forecastingresearch.org/",
+    "ref": "extinction:ai:2100",
+    "value": 0.04128,
+    "n": "4 frontier AI models",
+    "read": "2026-11-27",
+    "maps": [
+      "headline"
+    ],
+    "trust": "context",
+    "note": "Median of frontier AI models with web search, run by the Forecasting Research Institute and refreshed about weekly.",
+    "by": 2100,
+    "event": "AI causes human extinction"
+  },
+  {
+    "id": "airo-catastrophe-2028",
+    "source": "airo",
+    "who": "AIRO, frontier AI models",
+    "title": "AI is the proximate cause of a catastrophe that kills at least 10% of people by 2028",
+    "url": "https://airo.forecastingresearch.org/",
+    "ref": "catastrophe:ai:2028",
+    "value": 0.00206,
+    "n": "4 frontier AI models",
+    "read": "2026-12-11",
+    "maps": [
+      "headline"
+    ],
+    "trust": "context",
+    "note": "Median of frontier AI models with web search, run by the Forecasting Research Institute and refreshed about weekly.",
+    "by": 2028,
+    "event": "AI is the proximate cause of a catastrophe that kills at least 10% of people"
+  },
+  {
+    "id": "airo-catastrophe-2030",
+    "source": "airo",
+    "who": "AIRO, frontier AI models",
+    "title": "AI is the proximate cause of a catastrophe that kills at least 10% of people by 2030",
+    "url": "https://airo.forecastingresearch.org/",
+    "ref": "catastrophe:ai:2030",
+    "value": 0.00971,
+    "n": "4 frontier AI models",
+    "read": "2026-12-11",
+    "maps": [
+      "headline"
+    ],
+    "trust": "context",
+    "note": "Median of frontier AI models with web search, run by the Forecasting Research Institute and refreshed about weekly.",
     "by": 2030,
     "event": "AI is the proximate cause of a catastrophe that kills at least 10% of people"
   },
   {
-    "id": "airo-2050",
-    "source": "panel",
-    "who": "AIRO, four frontier AI models",
-    "title": "AI-caused catastrophe by 2050",
-    "url": "https://forecastingresearch.substack.com/p/automating-catastrophic-risk-forecasts",
-    "value": 0.06,
-    "n": "4 models",
-    "read": "2026-09-10",
+    "id": "airo-catastrophe-2050",
+    "source": "airo",
+    "who": "AIRO, frontier AI models",
+    "title": "AI is the proximate cause of a catastrophe that kills at least 10% of people by 2050",
+    "url": "https://airo.forecastingresearch.org/",
+    "ref": "catastrophe:ai:2050",
+    "value": 0.06562,
+    "n": "4 frontier AI models",
+    "read": "2026-12-11",
     "maps": [
       "headline"
     ],
     "trust": "context",
-    "note": "AI forecasters with web search, median of four models.",
+    "note": "Median of frontier AI models with web search, run by the Forecasting Research Institute and refreshed about weekly.",
     "by": 2050,
     "event": "AI is the proximate cause of a catastrophe that kills at least 10% of people"
   },
   {
-    "id": "airo-2100",
-    "source": "panel",
-    "who": "AIRO, four frontier AI models",
-    "title": "AI-caused catastrophe by 2100",
-    "url": "https://forecastingresearch.substack.com/p/automating-catastrophic-risk-forecasts",
-    "value": 0.123,
-    "n": "4 models",
-    "read": "2026-09-10",
+    "id": "airo-catastrophe-2100",
+    "source": "airo",
+    "who": "AIRO, frontier AI models",
+    "title": "AI is the proximate cause of a catastrophe that kills at least 10% of people by 2100",
+    "url": "https://airo.forecastingresearch.org/",
+    "ref": "catastrophe:ai:2100",
+    "value": 0.1035,
+    "n": "4 frontier AI models",
+    "read": "2026-12-11",
     "maps": [
       "headline"
     ],
     "trust": "context",
-    "note": "AI forecasters with web search, median of four models.",
+    "note": "Median of frontier AI models with web search, run by the Forecasting Research Institute and refreshed about weekly.",
     "by": 2100,
     "event": "AI is the proximate cause of a catastrophe that kills at least 10% of people"
   },
@@ -57,15 +234,18 @@
     "title": "AI-caused catastrophe by 2030",
     "url": "https://forecastingresearch.substack.com/p/automating-catastrophic-risk-forecasts",
     "value": 0.003,
-    "n": "",
+    "n": "339 experts",
     "read": "2026-06-15",
     "maps": [
       "headline"
     ],
-    "trust": "context",
-    "note": "Structured expert panel. Question wording similar to AIRO; the 10% threshold is not confirmed.",
+    "trust": "fair",
+    "note": "Longitudinal Expert AI Panel, Forecasting Research Institute. Wave of May and June 2026.",
     "by": 2030,
-    "event": "AI-caused global catastrophe"
+    "event": "AI-caused global catastrophe",
+    "pool": [
+      "headline"
+    ]
   },
   {
     "id": "leap-2050",
@@ -74,15 +254,18 @@
     "title": "AI-caused catastrophe by 2050",
     "url": "https://forecastingresearch.substack.com/p/automating-catastrophic-risk-forecasts",
     "value": 0.02,
-    "n": "",
+    "n": "339 experts",
     "read": "2026-06-15",
     "maps": [
       "headline"
     ],
-    "trust": "context",
-    "note": "Structured expert panel. Question wording similar to AIRO; the 10% threshold is not confirmed.",
+    "trust": "fair",
+    "note": "Longitudinal Expert AI Panel, Forecasting Research Institute. Wave of May and June 2026.",
     "by": 2050,
-    "event": "AI-caused global catastrophe"
+    "event": "AI-caused global catastrophe",
+    "pool": [
+      "headline"
+    ]
   },
   {
     "id": "leap-2100",
@@ -91,15 +274,18 @@
     "title": "AI-caused catastrophe by 2100",
     "url": "https://forecastingresearch.substack.com/p/automating-catastrophic-risk-forecasts",
     "value": 0.05,
-    "n": "",
+    "n": "339 experts",
     "read": "2026-06-15",
     "maps": [
       "headline"
     ],
-    "trust": "context",
-    "note": "Structured expert panel. Question wording similar to AIRO; the 10% threshold is not confirmed.",
+    "trust": "fair",
+    "note": "Longitudinal Expert AI Panel, Forecasting Research Institute. Wave of May and June 2026.",
     "by": 2100,
-    "event": "AI-caused global catastrophe"
+    "event": "AI-caused global catastrophe",
+    "pool": [
+      "headline"
+    ]
   },
   {
     "id": "xpt-experts-2030",
@@ -113,10 +299,13 @@
     "maps": [
       "headline"
     ],
-    "trust": "context",
-    "note": "Made in 2022, before current models.",
+    "trust": "fair",
+    "note": "Existential Risk Persuasion Tournament, Forecasting Research Institute. Made in 2022, before current models.",
     "by": 2030,
-    "event": "AI-caused catastrophe that kills at least 10% of people"
+    "event": "AI-caused catastrophe that kills at least 10% of people",
+    "pool": [
+      "headline"
+    ]
   },
   {
     "id": "xpt-experts-2050",
@@ -130,10 +319,13 @@
     "maps": [
       "headline"
     ],
-    "trust": "context",
-    "note": "Made in 2022, before current models.",
+    "trust": "fair",
+    "note": "Existential Risk Persuasion Tournament, Forecasting Research Institute. Made in 2022, before current models.",
     "by": 2050,
-    "event": "AI-caused catastrophe that kills at least 10% of people"
+    "event": "AI-caused catastrophe that kills at least 10% of people",
+    "pool": [
+      "headline"
+    ]
   },
   {
     "id": "xpt-experts-2100",
@@ -147,10 +339,13 @@
     "maps": [
       "headline"
     ],
-    "trust": "context",
-    "note": "Made in 2022, before current models.",
+    "trust": "fair",
+    "note": "Existential Risk Persuasion Tournament, Forecasting Research Institute. Made in 2022, before current models.",
     "by": 2100,
-    "event": "AI-caused catastrophe that kills at least 10% of people"
+    "event": "AI-caused catastrophe that kills at least 10% of people",
+    "pool": [
+      "headline"
+    ]
   },
   {
     "id": "xpt-supers-2030",
@@ -164,10 +359,13 @@
     "maps": [
       "headline"
     ],
-    "trust": "context",
-    "note": "Made in 2022, before current models.",
+    "trust": "fair",
+    "note": "Existential Risk Persuasion Tournament, Forecasting Research Institute. Made in 2022, before current models.",
     "by": 2030,
-    "event": "AI-caused catastrophe that kills at least 10% of people"
+    "event": "AI-caused catastrophe that kills at least 10% of people",
+    "pool": [
+      "headline"
+    ]
   },
   {
     "id": "xpt-supers-2050",
@@ -181,10 +379,13 @@
     "maps": [
       "headline"
     ],
-    "trust": "context",
-    "note": "Made in 2022, before current models.",
+    "trust": "fair",
+    "note": "Existential Risk Persuasion Tournament, Forecasting Research Institute. Made in 2022, before current models.",
     "by": 2050,
-    "event": "AI-caused catastrophe that kills at least 10% of people"
+    "event": "AI-caused catastrophe that kills at least 10% of people",
+    "pool": [
+      "headline"
+    ]
   },
   {
     "id": "xpt-supers-2100",
@@ -198,10 +399,13 @@
     "maps": [
       "headline"
     ],
-    "trust": "context",
-    "note": "Made in 2022, before current models.",
+    "trust": "fair",
+    "note": "Existential Risk Persuasion Tournament, Forecasting Research Institute. Made in 2022, before current models.",
     "by": 2100,
-    "event": "AI-caused catastrophe that kills at least 10% of people"
+    "event": "AI-caused catastrophe that kills at least 10% of people",
+    "pool": [
+      "headline"
+    ]
   },
   {
     "id": "xpt-experts-extinction-2100",
@@ -260,14 +464,19 @@
     "title": "Will AI wipe out humanity before the year 2030?",
     "url": "https://manifold.markets/MartinRandall/will-ai-wipe-out-humanity-before-th-d8733b2114a8",
     "ref": "will-ai-wipe-out-humanity-before-th-d8733b2114a8",
-    "value": 0.07,
+    "value": 0.06986,
     "n": "1,133 traders",
-    "read": "2026-12-10",
+    "read": "2026-12-11",
     "maps": [
       "headline"
     ],
     "trust": "not-a-level",
-    "note": "Nobody can collect on a yes, and a no locks money up for years, so the price sits above what traders believe. Useful only for its movement."
+    "note": "Nobody can collect on a yes, so the price sits above what traders believe.",
+    "by": 2029,
+    "pool": [
+      "headline"
+    ],
+    "event": "AI wipes out humanity"
   },
   {
     "id": "manifold-extinct-2040",
@@ -276,14 +485,19 @@
     "title": "Will AI wipe out humanity before the year 2040?",
     "url": "https://manifold.markets/Tripping/will-ai-wipe-out-humanity-before-th-6d1e8126d974",
     "ref": "will-ai-wipe-out-humanity-before-th-6d1e8126d974",
-    "value": 0.08,
+    "value": 0.07888,
     "n": "481 traders",
     "read": "2026-12-11",
     "maps": [
       "headline"
     ],
     "trust": "not-a-level",
-    "note": "Same problem as the 2030 market."
+    "note": "Nobody can collect on a yes, so the price sits above what traders believe.",
+    "by": 2039,
+    "pool": [
+      "headline"
+    ],
+    "event": "AI wipes out humanity"
   },
   {
     "id": "manifold-100k-2029",
@@ -292,7 +506,7 @@
     "title": "Does an AI disaster kill at least 100,000 people before 2029?",
     "url": "https://manifold.markets/ScroogeMcDuck/does-an-ai-accident-kill-at-least-1-16699bd37e14",
     "ref": "does-an-ai-accident-kill-at-least-1-16699bd37e14",
-    "value": 0.21,
+    "value": 0.2124,
     "n": "31 traders",
     "read": "2026-12-11",
     "maps": [
@@ -309,7 +523,7 @@
     "title": "Does an AI disaster kill at least 1,000,000 people before 2029?",
     "url": "https://manifold.markets/ScroogeMcDuck/does-an-ai-accident-kill-at-least-1-9bfa31c52c0f",
     "ref": "does-an-ai-accident-kill-at-least-1-9bfa31c52c0f",
-    "value": 0.12,
+    "value": 0.1222,
     "n": "6 traders",
     "read": "2026-12-11",
     "maps": [
@@ -327,7 +541,7 @@
     "url": "https://www.metaculus.com/questions/7814/",
     "ref": "7814",
     "value": 0.9,
-    "n": "158 forecasters",
+    "n": "50 forecasters",
     "read": "2026-12-11",
     "maps": [
       "unilateral-takeover.C1",
@@ -344,7 +558,7 @@
     "url": "https://www.metaculus.com/questions/2513/ai-catastrophe-to-cause-near-extinction/",
     "ref": "2513",
     "value": 0.25,
-    "n": "348 forecasters",
+    "n": "337 forecasters",
     "read": "2026-12-11",
     "maps": [
       "headline"
@@ -360,12 +574,167 @@
     "url": "https://www.metaculus.com/questions/1495/gc-to-be-caused-by-ai-if-it-occurs/",
     "ref": "1495",
     "value": 0.43,
-    "n": "484 forecasters",
+    "n": "428 forecasters",
     "read": "2026-12-11",
     "maps": [
       "headline"
     ],
     "trust": "context",
     "note": "Conditional on a catastrophe happening."
+  },
+  {
+    "id": "manifold-extinct-2060",
+    "source": "manifold",
+    "who": "Manifold",
+    "title": "Will AI wipe out humanity before the year 2060?",
+    "url": "https://manifold.markets/JamesBills/will-ai-wipe-out-humanity-before-th-6e8e547afa66",
+    "ref": "will-ai-wipe-out-humanity-before-th-6e8e547afa66",
+    "value": 0.1161,
+    "n": "211 traders",
+    "read": "2026-12-11",
+    "maps": [
+      "headline"
+    ],
+    "trust": "not-a-level",
+    "note": "Nobody can collect on a yes, so the price sits above what traders believe.",
+    "by": 2059,
+    "pool": [
+      "headline"
+    ],
+    "event": "AI wipes out humanity"
+  },
+  {
+    "id": "manifold-extinct-2100",
+    "source": "manifold",
+    "who": "Manifold",
+    "title": "Will AI wipe out humanity before the year 2100",
+    "url": "https://manifold.markets/jdilla/will-ai-wipe-out-humanity-before-th",
+    "ref": "will-ai-wipe-out-humanity-before-th",
+    "value": 0.1398,
+    "n": "818 traders",
+    "read": "2026-12-11",
+    "maps": [
+      "headline"
+    ],
+    "trust": "not-a-level",
+    "note": "Nobody can collect on a yes, so the price sits above what traders believe.",
+    "by": 2099,
+    "pool": [
+      "headline"
+    ],
+    "event": "AI wipes out humanity"
+  },
+  {
+    "id": "metaculus-27035",
+    "source": "metaculus",
+    "who": "Metaculus",
+    "title": "Will AI cause the human population to fall below 5,000 before 2100?",
+    "url": "https://www.metaculus.com/questions/27035/",
+    "ref": "27035",
+    "value": 0.028,
+    "n": "85 forecasters",
+    "read": "2026-12-11",
+    "maps": [
+      "headline"
+    ],
+    "trust": "fair",
+    "note": "The closest single Metaculus question to this site's event. Extinction only, so it leaves out loss of control without mass death.",
+    "by": 2099,
+    "pool": [
+      "headline"
+    ],
+    "event": "AI causes the human population to fall below 5,000"
+  },
+  {
+    "id": "metaculus-1585",
+    "source": "metaculus",
+    "who": "Metaculus",
+    "title": "If a nuclear catastrophe occurs, will it reduce the human population by 95% or more?",
+    "url": "https://www.metaculus.com/questions/1585/",
+    "ref": "1585",
+    "value": 0.05,
+    "n": "195 forecasters",
+    "read": "2026-12-11",
+    "maps": [
+      "automated-warfare.C2"
+    ],
+    "trust": "fair",
+    "note": "Asks the same thing as the row for today's arsenals.",
+    "pool": [
+      "automated-warfare.C2"
+    ]
+  },
+  {
+    "id": "metaculus-8396",
+    "source": "metaculus",
+    "who": "Metaculus",
+    "title": "If there is a nuclear conflict with more than 1,000 detonations, will humanity be extinct within 50 years?",
+    "url": "https://www.metaculus.com/questions/8396/",
+    "ref": "8396",
+    "value": 0.04,
+    "n": "55 forecasters",
+    "read": "2026-12-11",
+    "maps": [
+      "automated-warfare.C2"
+    ],
+    "trust": "fair",
+    "note": "Extinction only, a narrower outcome than the row.",
+    "pool": [
+      "automated-warfare.C2"
+    ]
+  },
+  {
+    "id": "metaculus-2514",
+    "source": "metaculus",
+    "who": "Metaculus",
+    "title": "If a global biological catastrophe occurs, will it reduce the human population by 95% or more?",
+    "url": "https://www.metaculus.com/questions/2514/",
+    "ref": "2514",
+    "value": 0.07,
+    "n": "162 forecasters",
+    "read": "2026-12-11",
+    "maps": [
+      "catastrophic-invention.C3"
+    ],
+    "trust": "fair",
+    "note": "Covers engineered biology, one of the technologies the row has in mind.",
+    "pool": [
+      "catastrophic-invention.C3"
+    ]
+  },
+  {
+    "id": "metaculus-7795",
+    "source": "metaculus",
+    "who": "Metaculus",
+    "title": "If a nanotechnology catastrophe occurs, will it reduce the human population by 95% or more?",
+    "url": "https://www.metaculus.com/questions/7795/",
+    "ref": "7795",
+    "value": 0.5,
+    "n": "84 forecasters",
+    "read": "2026-12-11",
+    "maps": [
+      "catastrophic-invention.C3"
+    ],
+    "trust": "fair",
+    "note": "Covers molecular manufacturing, the other technology the row names.",
+    "pool": [
+      "catastrophic-invention.C3"
+    ]
+  },
+  {
+    "id": "metaculus-1493",
+    "source": "metaculus",
+    "who": "Metaculus",
+    "title": "By 2100, will the human population decrease by at least 10% during any period of 5 years?",
+    "url": "https://www.metaculus.com/questions/1493/",
+    "ref": "1493",
+    "value": 0.4,
+    "n": "386 forecasters",
+    "read": "2026-12-11",
+    "maps": [
+      "headline"
+    ],
+    "trust": "context",
+    "note": "Any cause. Context for the panels' event."
   }
 ]

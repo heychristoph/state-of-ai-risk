@@ -6,6 +6,7 @@ import { load } from '../../lib/model';
 import { GROUPS, STATUS, longDate, pct } from '../../lib/format';
 import { STRENGTH } from '../../engine/update';
 import { review } from '../../lib/site';
+import { likeText, nearest } from '../../lib/compare';
 
 export function getStaticPaths() {
   return load().families.map((f) => ({ params: { id: f.id } }));
@@ -19,6 +20,7 @@ const prev = m.families[i - 1], next = m.families[i + 1];
 const famName = (key: string) => m.families.find((x) => x.id === key.split('.')[0])!.name;
 const forecastsFor = (key: string) => m.forecasts.filter((o) => o.maps.includes(key));
 const driverOf = (id?: string) => m.drivers.find((d) => d.id === id);
+const like = (p: number, span?: string) => likeText(nearest(m.comparisons, p, span));
 const product = f.steps.map((r) => pct(r.range.best)).join(' × ');
 ---
 <Base title={f.name} description={`${f.summary} Chance within ${m.meta.windowYears} years: ${pct(s.mean)}, 90% range ${pct(s.p5)} to ${pct(s.p95)}.`} current="/families" family={f.id}>
@@ -28,18 +30,18 @@ const product = f.steps.map((r) => pct(r.range.best)).join(' × ');
       <div>
         <h1>{f.name}</h1>
         <p class="dek">{f.summary}</p>
-        <p class="note" style="margin-top:var(--s4)">{f.scenarios} of the 95 scenarios in the <a href={review.url}>review</a> belong to this family. How often a scenario is written about says nothing about how likely it is.</p>
+        <p class="note" style="margin-top:var(--s4)">{f.scenarios} of the 95 scenarios in the <a href={review.url}>review</a>.</p>
       </div>
       <div class="result">
         <p class="figure">{pct(s.mean)}</p>
         <div style="margin-top:var(--s3)"><Lane stat={s} /></div>
-        <p class="note">Chance this family runs to its end within {m.meta.windowYears} years. 90% range {pct(s.p5)} to {pct(s.p95)}.</p>
+        <p class="note">Chance within {m.meta.windowYears} years. 90% range {pct(s.p5)} to {pct(s.p95)}. {like(s.mean, '10 years')}.</p>
       </div>
     </div>
 
     <section style="padding-top:var(--s7)">
       <h2>The chain</h2>
-      <p class="dek">Each link's chance assumes every link above it already holds.</p>
+      <p class="dek">Each step's chance assumes every step above it already holds.</p>
       <div class="chain">
         {f.steps.map((r) => {
           const q = r.question, outside = forecastsFor(r.source), d = driverOf(m.rows.find((x) => x.key === r.source)?.driver);
@@ -61,20 +63,20 @@ const product = f.steps.map((r) => pct(r.range.best)).join(' × ');
                       <dt>Question, resolves by {longDate(q.resolves)}</dt>
                       <dd class="ask">
                         {q.text}
-                        <span class="ifs">Our chance of yes <b>{pct(q.chance)}</b>. If yes, this link goes to <b>{pct(q.ifYes)}</b>. If no, to <b>{pct(r.ifNo!)}</b>.{q.ref && <> Shared with {famName(q.ref)}.</>}</span>
+                        <span class="ifs">Our chance of yes <b>{pct(q.chance)}</b>. If yes, our estimate goes to <b>{pct(q.ifYes)}</b>. If no, to <b>{pct(r.ifNo!)}</b>.{q.ref && <> Shared with {famName(q.ref)}.</>}</span>
                       </dd>
                     </>
                   )}
-                  {!q && !r.sameAs && <><dt>Question</dt><dd>Nothing about this link resolves within 12 months. Watched, not scored.</dd></>}
+                  {!q && !r.sameAs && <><dt>Question</dt><dd>Nothing about this step resolves within 12 months.</dd></>}
                   {d && <><dt>Moves together with</dt><dd>{d.name}. {d.text}</dd></>}
                   {outside.length > 0 && (
                     <>
-                      <dt>Other forecasts that bear on it</dt>
-                      {outside.map((o) => <dd><a href={o.url}>{o.title}</a>: {o.value === null ? 'not read yet' : pct(o.value)} ({o.who}{o.n && `, ${o.n}`}). {o.note}</dd>)}
+                      <dt>Independent forecasts</dt>
+                      {outside.map((o) => <dd><a href={o.url}>{o.title}</a>: {o.value === null ? 'not read yet' : pct(o.value)} ({o.who}{o.n && `, ${o.n}`}). {o.pool?.includes(r.source) ? 'Counted.' : 'Context only.'} {o.note}</dd>)}
                     </>
                   )}
                   <dt>What has moved it</dt>
-                  {r.trail.length === 0 ? <dd>Nothing yet. This is the baseline set on {longDate(m.meta.firstReading)}.</dd> : (
+                  {r.trail.length === 0 ? <dd>Nothing yet.</dd> : (
                     <dd>
                       <ul class="trail">
                         {r.trail.map((a) => (
@@ -90,8 +92,12 @@ const product = f.steps.map((r) => pct(r.range.best)).join(' × ');
               </div>
               <div class="est">
                 <p class="best">{pct(r.range.best)}</p>
-                <p class="unit">best guess, range {pct(r.range.low)} to {pct(r.range.high)}</p>
+                <p class="unit">range {pct(r.range.low)} to {pct(r.range.high)}</p>
                 <Strip range={r.range} />
+                <p class="basis">{r.votes.length > 1
+                  ? <>Average of {r.votes.map((v, i) => <>{i > 0 && (i === r.votes.length - 1 ? ' and ' : ', ')}{v.ours ? 'our judgment' : v.who} {pct(v.value)}</>)}.</>
+                  : <>Our judgment only. No independent forecast of this step exists.</>}</p>
+                <p class="like">{like(r.range.best)}</p>
               </div>
             </article>
           );
@@ -100,12 +106,12 @@ const product = f.steps.map((r) => pct(r.range.best)).join(' × ');
           <p class="label">{f.end ? f.end.id : 'End'}</p>
           <div>
             <h3 class="q">End state</h3>
-            <p class="sub">{f.end ? f.end.text : `${f.steps.at(-1)!.text} The last link above is the end state and carries its own chance.`}</p>
+            <p class="sub">{f.end ? f.end.text : `${f.steps.at(-1)!.text} The last step above is the end state and carries its own chance.`}</p>
           </div>
         </div>
       </div>
-      <p class="formula eq">{product} = {pct(m.result.point.families[f.id])} with best guesses alone.<br />Drawing every link across its range instead gives a mean of {pct(s.mean)}.</p>
-      <p class="note" style="margin-top:var(--s3)">Step wording is paraphrased from the review. <a href="/model">Change these numbers</a> to see what they do to the headline.</p>
+      <p class="formula eq">{product} = {pct(m.result.point.families[f.id])} with best guesses alone.<br />Drawing every step across its range gives a mean of {pct(s.mean)}.</p>
+      <p class="note" style="margin-top:var(--s3)">Step wording is paraphrased from the review. <a href="/model">Change these numbers</a>.</p>
       <nav class="pager" aria-label="Families">
         <span>{prev && <a href={`/families/${prev.id}`}>Previous: {prev.name}</a>}</span>
         <span>{next && <a href={`/families/${next.id}`}>Next: {next.name}</a>}</span>

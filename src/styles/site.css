@@ -137,6 +137,14 @@ a.row:hover h3, a.row:hover h4 { text-decoration: underline; text-decoration-thi
 .scale .ticks span:first-child { transform: none; }
 .scale .ticks span:last-child { transform: translateX(-100%); }
 
+/* votes: the sources behind the headline */
+.votes { margin-top: var(--s5); }
+.votes .row.ours h3 { color: var(--pen-2); }
+.votes .row.ours .num b { color: var(--pen-2); }
+.like { font: 400 12px/1.5 var(--mono); color: var(--ink-2); margin-top: var(--s2); }
+.like:empty { display: none; }
+.basis { font: 400 12px/1.5 var(--mono); color: var(--ink-2); margin-top: var(--s4); }
+
 /* ranked lists: sensitivity, questions */
 .ranked { list-style: none; margin: var(--s4) 0 0; padding: 0; border-top: 1px solid var(--ink); counter-reset: r; }
 .ranked li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--s2) var(--s5); padding: var(--s3) 0; border-bottom: 1px solid var(--grid-strong); align-items: baseline; }

@@ -13,21 +13,22 @@ const data = {
   published: { total: t, families: m.result.families },
   names: Object.fromEntries(m.rows.map((r) => [r.key, `${m.families.find((f) => f.id === r.family)!.name}, ${r.id}: ${r.name}`])),
   repo,
+  comparisons: m.comparisons,
 };
 ---
 <Base title="Your numbers" description="Change any probability in the model and see what it does to the headline. Your numbers stay in your browser and in the link you share." current="/model">
   <section style="padding-top:var(--s7)">
     <div class="wrap">
       <h1>Your numbers</h1>
-      <p class="dek">Disagree with a link? Change it. The headline is recomputed the same way ours is, here in your browser.</p>
-      <p class="note" style="margin-top:var(--s3)">Each number is the chance that the link holds within {m.meta.windowYears} years, given every link above it in the same family. Your range keeps our width and moves with your best guess. Your numbers are kept in the page address, nowhere else.</p>
+      <p class="dek">Disagree with a step? Change it and watch the step model move.</p>
+      <p class="note" style="margin-top:var(--s3)">Each number is the chance the step holds within {m.meta.windowYears} years, given every step above it. Your numbers stay in the page address.</p>
     </div>
   </section>
   <div class="bench" style="margin-top:var(--s5)">
     <div class="wrap">
-      <div><div class="k">Published</div><div class="v pub">{pct(t.mean)}</div></div>
+      <div><div class="k">Our step model</div><div class="v pub">{pct(t.mean)}</div></div>
       <div><div class="k">Yours</div><div class="v mine" id="mine" aria-live="polite">{pct(t.mean)}</div></div>
-      <p class="note hint" id="hint">No changes yet. Yours equals the published reading.</p>
+      <p class="note hint" id="hint">No changes yet.</p>
       <div class="acts">
         <button type="button" class="btn" id="reset" disabled>Reset</button>
         <button type="button" class="btn" id="copy" disabled>Copy link</button>
@@ -45,7 +46,7 @@ const data = {
         {f.steps.map((r) => r.sameAs ? (
           <div class="erow same">
             <span class="id">{r.id}</span>
-            <span class="nm">{r.name}<span>Same link as {m.families.find((x) => x.id === r.sameAs!.split('.')[0])!.name} {r.sameAs.split('.')[1]}. Change it there.</span></span>
+            <span class="nm">{r.name}<span>Same step as {m.families.find((x) => x.id === r.sameAs!.split('.')[0])!.name} {r.sameAs.split('.')[1]}. Change it there.</span></span>
           </div>
         ) : (
           <div class="erow" data-row={r.key}>
@@ -57,7 +58,7 @@ const data = {
         ))}
       </div>
     ))}
-    <p class="note" style="margin-top:var(--s6)">The browser uses 10,000 draws and the published reading 40,000, so a figure can differ in its last digit. <a href="/method">How the model works</a></p>
+    <p class="note" style="margin-top:var(--s6)">This page changes our step model, one of {m.combined.votes.length} votes in the <a href="/#sources">headline</a>. The browser uses 10,000 draws, so a last digit can differ. <a href="/method">Method</a></p>
   </div>
   <script type="application/json" id="model-data" set:html={JSON.stringify(data)} />
 </Base>
@@ -65,8 +66,9 @@ const data = {
 <script>
   import { run, moveTo, logit, expit, pct, type Row, type Stat } from '../engine/model';
   import { track } from '../lib/analytics';
+  import { likeText, nearest, type Comparison } from '../lib/compare';
 
-  type Data = { rows: Row[]; published: { total: Stat; families: Record<string, Stat> }; names: Record<string, string>; repo: string };
+  type Data = { rows: Row[]; published: { total: Stat; families: Record<string, Stat> }; names: Record<string, string>; repo: string; comparisons: Comparison[] };
   const data = JSON.parse(document.getElementById('model-data')!.textContent!) as Data;
   const base = new Map(data.rows.map((r) => [r.key, r]));
   const LO = logit(0.001), HI = logit(0.999);
@@ -101,8 +103,8 @@ const data = {
     const res = changed ? run(rows, { draws: 10_000 }) : undefined;
     out.textContent = pct(res ? res.total.mean : data.published.total.mean);
     hint.textContent = res
-      ? `Your 90% range: ${pct(res.total.p5)} to ${pct(res.total.p95)}. ${mine.size} link${mine.size === 1 ? '' : 's'} changed.`
-      : 'No changes yet. Yours equals the published reading.';
+      ? `${likeText(nearest(data.comparisons, res.total.mean, '10 years'))}. 90% range ${pct(res.total.p5)} to ${pct(res.total.p95)}. ${mine.size} step${mine.size === 1 ? '' : 's'} changed.`
+      : `${likeText(nearest(data.comparisons, data.published.total.mean, '10 years'))}. No changes yet.`;
     reset.disabled = copy.disabled = !changed;
     propose.hidden = !changed;
     for (const el of document.querySelectorAll<HTMLElement>('[data-family]')) {
@@ -121,8 +123,8 @@ const data = {
     }
     if (changed) {
       const lines = [...mine].map(([k, p]) => `- ${data.names[k]}: ${pct(base.get(k)!.range.best)} to ${pct(p)}`);
-      const body = `Proposed changes:\n\n${lines.join('\n')}\n\nHeadline with these changes: ${pct(res!.total.mean)} (published ${pct(data.published.total.mean)}).\n\nLink: ${location.href}\n\nEvidence for each change (a dated source that bears on that link):\n\n`;
-      propose.href = `${data.repo}/issues/new?title=${encodeURIComponent('Proposed change to ' + mine.size + ' link' + (mine.size === 1 ? '' : 's'))}&body=${encodeURIComponent(body)}`;
+      const body = `Proposed changes:\n\n${lines.join('\n')}\n\nHeadline with these changes: ${pct(res!.total.mean)} (published ${pct(data.published.total.mean)}).\n\nLink: ${location.href}\n\nEvidence for each change (a dated source that bears on that step):\n\n`;
+      propose.href = `${data.repo}/issues/new?title=${encodeURIComponent('Proposed change to ' + mine.size + ' step' + (mine.size === 1 ? '' : 's'))}&body=${encodeURIComponent(body)}`;
     }
   }
 

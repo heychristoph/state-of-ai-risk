@@ -28,9 +28,9 @@ const entry = z.object({
   to: range.optional(), reason: z.string().optional(), by: z.string().min(2), status: z.enum(['applied', 'proposed', 'rejected']), reviewedBy: z.string().optional(),
 }).strict();
 const forecast = z.object({
-  id: z.string(), source: z.enum(['manifold', 'metaculus', 'kalshi', 'panel']), who: z.string(), title: z.string(), url: z.string().url(), ref: z.string().optional(),
+  id: z.string(), source: z.enum(['manifold', 'metaculus', 'kalshi', 'airo', 'panel']), who: z.string(), title: z.string(), url: z.string().url(), ref: z.string().optional(),
   value: z.number().gte(0).lte(1).nullable(), n: z.string(), read: day, maps: z.array(z.string()).min(1), trust: z.enum(['fair', 'thin', 'not-a-level', 'context']), note: z.string(),
-  by: z.number().int().optional(), event: z.string().optional(),
+  by: z.number().int().optional(), event: z.string().optional(), pool: z.array(z.string()).min(1).optional(),
 }).strict();
 
 const parse = <T>(schema: z.ZodType<T>, v: unknown, where: string): T | undefined => {
@@ -124,6 +124,11 @@ for (const f of read<OutsideForecast[]>('data/forecasts.json')) {
   parse(forecast, f, `forecasts ${f.id}`);
   for (const m of f.maps) if (m !== 'headline' && !keys.has(m)) fail(`forecasts ${f.id}: maps to unknown row ${m}`);
   if (f.source !== 'panel' && !f.ref) fail(`forecasts ${f.id}: no platform ref for the importer`);
+  for (const p of f.pool ?? []) {
+    if (!f.maps.includes(p)) fail(`forecasts ${f.id}: pooled into ${p} but not mapped to it`);
+    if (p === 'headline' && !f.by) fail(`forecasts ${f.id}: a headline vote needs the year it runs to`);
+    if (f.value === null) fail(`forecasts ${f.id}: a pooled forecast needs a value`);
+  }
 }
 
 // History: the latest reading must come from the inputs as they stand.

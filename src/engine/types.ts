@@ -84,7 +84,7 @@ export interface Driver { id: string; name: string; text: string }
 
 export interface OutsideForecast {
   id: string;
-  source: 'manifold' | 'metaculus' | 'kalshi' | 'panel';
+  source: 'manifold' | 'metaculus' | 'kalshi' | 'airo' | 'panel';
   who: string;
   title: string;
   url: string;
@@ -98,8 +98,10 @@ export interface OutsideForecast {
   maps: string[];
   trust: 'fair' | 'thin' | 'not-a-level' | 'context';
   note: string;
-  /** Panels: the year the forecast runs to. */
+  /** The last year the forecast covers: "by 2050" and "before 2051" are both 2050. */
   by?: number;
+  /** Where it counts as an independent vote: row keys, or "headline". Elsewhere it is context. */
+  pool?: string[];
   event?: string;
 }
 
@@ -116,4 +118,8 @@ export interface Reading {
   families: Record<string, { mean: number; p5: number; p95: number }>;
   /** Short hash of every input the reading was computed from. */
   inputs: string;
+  /** The published headline: independent forecasters and the step model, pooled. */
+  combined?: { value: number; low: number; high: number; votes: { who: string; value: number; ours?: boolean }[] };
+  /** True for readings rebuilt after the fact. */
+  reconstructed?: boolean;
 }

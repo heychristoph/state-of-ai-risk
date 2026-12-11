@@ -11,15 +11,15 @@ const done = qs.filter((r) => r.resolved);
 const score = done.length ? done.reduce((s, r) => s + brier(r.question!.chance, r.resolved!), 0) / done.length : null;
 const unscored = m.rows.filter((r) => !r.sameAs && !r.question);
 ---
-<Base title="Questions" description="One question per link, each resolving within 12 months, with our probability and what a yes or a no does to the link, fixed in advance." current="/questions">
+<Base title="Questions" description="One question per step, each resolving within 12 months, with our probability and what a yes or a no does to the step, fixed in advance." current="/questions">
   <section style="padding-top:var(--s7)">
     <div class="wrap">
       <h1>Questions</h1>
-      <p class="dek">A 10-year number cannot be checked for 10 years. So each link carries a question that resolves by the end of 2027, and we are scored on those.</p>
+      <p class="dek">A 10-year number cannot be checked for 10 years. Each step has a question that resolves by the end of 2027, and we are scored on those.</p>
       <div class="split">
         <div>
           <h3>Registered in advance</h3>
-          <p>For every question we fixed two things on {longDate(m.meta.firstReading)}: our chance that the answer is yes, and where the link goes if it is. Where it goes on a no follows from those two, so that today's value is the average of both outcomes. Nothing here can be adjusted after the answer is known.</p>
+          <p>Fixed on {longDate(m.meta.firstReading)}: our chance of yes, and where our estimate of the step goes on a yes. The value on a no follows from those two.</p>
         </div>
         <div>
           <h3>Score so far</h3>
@@ -30,7 +30,7 @@ const unscored = m.rows.filter((r) => !r.sameAs && !r.question);
       </div>
       <div class="tablewrap">
         <table>
-          <thead><tr><th>Question</th><th>Link</th><th class="n">Chance of yes</th><th class="n">Link now</th><th class="n">If yes</th><th class="n">If no</th><th>Status</th></tr></thead>
+          <thead><tr><th>Question</th><th>Step</th><th class="n">Chance of yes</th><th class="n">Ours now</th><th class="n">If yes</th><th class="n">If no</th><th>Status</th></tr></thead>
           <tbody>
             {qs.map((r) => {
               const f = famOf(r.family), q = r.question!, also = sharedWith(r.key);
@@ -39,7 +39,7 @@ const unscored = m.rows.filter((r) => !r.sameAs && !r.question);
                   <td>{q.text}</td>
                   <td><a href={`/families/${f.id}#${r.id}`}>{f.short} {r.id}</a>{also.map((a) => <span class="note">also <a href={`/families/${a.family}#${a.id}`}>{famOf(a.family).short} {a.id}</a></span>)}</td>
                   <td class="n">{pct(q.chance)}</td>
-                  <td class="n">{pct(r.range.best)}</td>
+                  <td class="n">{pct(r.ours.best)}</td>
                   <td class="n">{pct(q.ifYes)}</td>
                   <td class="n">{pct(r.ifNo!)}</td>
                   <td>{r.resolved ? `Resolved ${r.resolved}` : `Open until ${longDate(q.resolves)}`}</td>
@@ -50,7 +50,7 @@ const unscored = m.rows.filter((r) => !r.sameAs && !r.question);
         </table>
       </div>
       <p class="note" style="margin-top:var(--s4)">
-        {unscored.length} links have no question, because nothing about them resolves within 12 months: {unscored.map((r) => `${famOf(r.family).short} ${r.id}`).join(', ')}. They are watched, not scored.
+        No question, because nothing resolves within 12 months: {unscored.map((r) => `${famOf(r.family).short} ${r.id}`).join(', ')}.
       </p>
     </div>
   </section>

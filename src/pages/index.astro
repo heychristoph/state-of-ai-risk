@@ -4,73 +4,85 @@ import Lane from '../components/Lane.astro';
 import LaneScale from '../components/LaneScale.astro';
 import Trace from '../components/Trace.astro';
 import Sources from '../components/Sources.astro';
-import { load } from '../lib/model';
-import { GROUPS, longDate, oneIn, pct } from '../lib/format';
-import { site, review } from '../lib/site';
+import { load, voteDetail } from '../lib/model';
+import { GROUPS, longDate, oneIn, pct, shortDate } from '../lib/format';
+import { likeText, nearest } from '../lib/compare';
+import { site } from '../lib/site';
 
 const m = load();
 const t = m.result.total;
+const c = m.combined;
 const now = m.history.at(-1)!;
 const rowOf = (key: string) => m.rows.find((r) => r.key === key)!;
 const famOf = (id: string) => m.families.find((f) => f.id === id)!;
-const top = m.sensitivity.slice(0, 6);
+const top = m.sensitivity.slice(0, 5);
 const recent = m.log.filter((e) => e.status === 'applied').slice(-5).reverse();
 // The open questions whose answer would move their row the most, in log-odds terms.
+const lo = (p: number) => Math.log(p / (1 - p));
 const open = m.rows
   .filter((r) => r.question && !r.question.ref && !r.resolved)
-  .map((r) => ({ r, pull: Math.abs(Math.log(r.question!.ifYes / (1 - r.question!.ifYes)) - Math.log(r.range.best / (1 - r.range.best))) * r.question!.chance }))
+  .map((r) => ({ r, pull: Math.abs(lo(r.question!.ifYes) - lo(r.ours.best)) * r.question!.chance }))
   .sort((a, b) => b.pull - a.pull)
   .slice(0, 5);
-const [whole, frac] = (t.mean * 100).toPrecision(2).split('.');
+const [whole, frac] = (c.value * 100).toPrecision(2).split('.');
+const outside = c.votes.filter((v) => !v.ours);
+const votes = [...c.votes].sort((a, b) => b.value - a.value);
+const like = (p: number, span?: string) => likeText(nearest(m.comparisons, p, span));
+const years = `${m.meta.windowYears} years`;
 ---
-<Base title={site.name} description={`${pct(t.mean)}: the chance that AI causes an existential catastrophe within ${m.meta.windowYears} years, with a 90% range of ${pct(t.p5)} to ${pct(t.p95)}. Built from a probability on every step of the eight known ways it could happen.`} current="/">
+<Base title={site.name} description={`${pct(c.value)}: the chance that AI causes an existential catastrophe within ${years}. The average of ${outside.length} independent forecaster groups and a step-by-step model of the eight known ways it could happen.`} current="/">
   <div class="paper">
     <div class="wrap reading">
       <div>
-        <h1>Chance that AI causes an existential catastrophe within {m.meta.windowYears} years</h1>
+        <h1>Chance that AI causes an existential catastrophe within {years}</h1>
         <p class="value">{whole}{frac && <>.{frac}</>}<small>%</small></p>
-        <p class="band">90% range {pct(t.p5)} to {pct(t.p95)}</p>
-        <p class="meta">About {oneIn(t.mean)}. Reading for {longDate(now.date)}. {m.rows.length} steps across {m.families.length} scenario families.</p>
+        <p class="band">About {oneIn(c.value)}. Sources range from {pct(c.low)} to {pct(c.high)}.</p>
+        <p class="meta">{like(c.value, '10 years')}. Reading for {longDate(now.date)}.</p>
       </div>
       <Trace history={m.history} />
     </div>
   </div>
   <Sources />
 
-  <section>
+  <section id="sources">
     <div class="wrap">
       <div class="sec-head">
-        <h2>What the number means</h2>
+        <h2>Where the number comes from</h2>
+        <p class="dek">{outside.length} independent forecaster groups and our own step model. One vote each, averaged.</p>
       </div>
-      <div class="split">
-        <div>
-          <p class="dek">An existential catastrophe is one humanity does not come back from: people permanently lose control of the future, or do not survive.</p>
-          <p style="margin-top:var(--s4)">
-            A published review of 95 scenarios found eight ways AI could cause one. Each is a chain: premises that must hold, then steps that must happen in order.
-            This site puts a probability on every link, multiplies each chain, and reports the chance that at least one chain runs to its end within {m.meta.windowYears} years.
-          </p>
-          <p>The window rolls forward with the date. The number moves when evidence moves a link, and for no other reason. Every move is <a href="/evidence">logged with its source</a>.</p>
-        </div>
-        <div>
-          <h3>Why a range</h3>
-          <p>Nobody knows these probabilities. Each link has a low and a high as well as a best guess, and the range above is what those add up to. The mean, {pct(t.mean)}, is the figure to act on. Multiplying only the best guesses gives {pct(m.result.point.total)}.</p>
-          <h3>How to check it</h3>
-          <p>Every link names the evidence that bears on it and a <a href="/questions">question that resolves within 12 months</a>. Disagree with a number? <a href="/model">Change it and see what happens</a>.</p>
-        </div>
-      </div>
+      <ul class="rows votes">
+        {votes.map((v) => {
+          const d = voteDetail(m, v);
+          return (
+            <li>
+              <a class:list={['row', { ours: v.ours }]} href={v.ours ? '#families' : '/forecasts'}>
+                <div>
+                  <h3>{v.who}</h3>
+                  {v.ours
+                    ? <p>Our own judgment on {m.rows.length} steps across {m.families.length} scenario families. One vote of {c.votes.length}.</p>
+                    : <p>{d!.event}. {d!.n && `${d!.n}, `}{shortDate(d!.read, true)}.</p>}
+                </div>
+                <Lane stat={{ mean: v.value, p5: v.value, p95: v.value }} mine={v.ours} />
+                <div class="num"><b>{pct(v.value)}</b></div>
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+      <LaneScale />
+      <p class="note" style="margin-top:var(--s4)">Each source's own figures, read at the {m.meta.windowYears}-year mark. They do not all forecast the same event. <a href="/forecasts">What each one measures</a> and <a href="/method#pool">how they are averaged</a>.</p>
     </div>
   </section>
 
   <section id="families">
     <div class="wrap">
       <div class="sec-head">
-        <h2>Eight ways it could happen</h2>
-        <p class="dek">The families and their steps come from the <a href={review.url}>systematic review</a> by the {review.authors}. The probabilities are ours.</p>
+        <h2>Our step model: eight ways it could happen</h2>
+        <p class="dek">An existential catastrophe is one humanity does not come back from. A published review found eight routes. We put a chance on every step. Together: {pct(t.mean)}, 90% range {pct(t.p5)} to {pct(t.p95)}.</p>
       </div>
       {GROUPS.map((g) => (
         <div class="group">
           <h3>{g.name}</h3>
-          <p class="note">{g.text}</p>
           <ul class="rows">
             {m.families.filter((f) => f.group === g.id).map((f) => {
               const s = m.result.families[f.id];
@@ -91,7 +103,7 @@ const [whole, frac] = (t.mean * 100).toPrecision(2).split('.');
         </div>
       ))}
       <LaneScale />
-      <p class="note" style="margin-top:var(--s4)">Log scale. Dot: the mean. Block: the middle half. Line: the 90% range. Families overlap, so their chances do not add up exactly to the headline.</p>
+      <p class="note" style="margin-top:var(--s4)">Log scale. Dot: mean. Block: middle half. Line: 90% range.</p>
     </div>
   </section>
 
@@ -99,7 +111,7 @@ const [whole, frac] = (t.mean * 100).toPrecision(2).split('.');
     <div class="wrap">
       <div class="sec-head">
         <h2>Where the weight sits</h2>
-        <p class="dek">A few links decide most of the number. These are the ones where being wrong matters most.</p>
+        <p class="dek">The steps where being wrong matters most.</p>
       </div>
       <ol class="ranked">
         {top.map((s) => {
@@ -107,7 +119,7 @@ const [whole, frac] = (t.mean * 100).toPrecision(2).split('.');
           return (
             <li>
               <span class="what"><a href={`/families/${f.id}#${r.id}`}>{r.name}</a><span class="where">{f.name}, {r.id}. Now {pct(r.range.best)}, range {pct(r.range.low)} to {pct(r.range.high)}.</span></span>
-              <span class="move">headline <b>{pct(s.atLow)}</b> at its low, <b>{pct(s.atHigh)}</b> at its high</span>
+              <span class="move">step model <b>{pct(s.atLow)}</b> at its low, <b>{pct(s.atHigh)}</b> at its high</span>
             </li>
           );
         })}
@@ -116,14 +128,12 @@ const [whole, frac] = (t.mean * 100).toPrecision(2).split('.');
     </div>
   </section>
 
-  <section>
-    <div class="wrap">
-      <div class="sec-head">
-        <h2>What moved it</h2>
-      </div>
-      {recent.length === 0 ? (
-        <p class="empty"><b>Nothing yet.</b> The first reading was taken on {longDate(m.meta.firstReading)}. From here, each dated piece of evidence that moves a link appears on this page and in <a href="/evidence">the log</a>, with its source and the size of the move.</p>
-      ) : (
+  {recent.length > 0 && (
+    <section>
+      <div class="wrap">
+        <div class="sec-head">
+          <h2>What moved it</h2>
+        </div>
         <ol class="ranked">
           {recent.map((e) => {
             const r = rowOf(e.step), f = famOf(r.family);
@@ -135,15 +145,16 @@ const [whole, frac] = (t.mean * 100).toPrecision(2).split('.');
             );
           })}
         </ol>
-      )}
-    </div>
-  </section>
+        <p class="more"><a href="/evidence">The full log</a></p>
+      </div>
+    </section>
+  )}
 
   <section>
     <div class="wrap">
       <div class="sec-head">
         <h2>What would move it next</h2>
-        <p class="dek">Each question resolves by the end of 2027. What a yes or a no does to its link was fixed before the answer is known.</p>
+        <p class="dek">Questions that resolve by the end of 2027. The effect of each answer is fixed in advance.</p>
       </div>
       <ol class="ranked">
         {open.map(({ r }) => {
@@ -151,7 +162,7 @@ const [whole, frac] = (t.mean * 100).toPrecision(2).split('.');
           return (
             <li>
               <span class="what"><a href={`/families/${f.id}#${r.id}`}>{q.text}</a><span class="where">{f.name}, {r.id}. Our chance of yes: {pct(q.chance)}.</span></span>
-              <span class="move">yes <b>{pct(q.ifYes)}</b>, no <b>{pct(r.ifNo!)}</b>, now {pct(r.range.best)}</span>
+              <span class="move">yes <b>{pct(q.ifYes)}</b>, no <b>{pct(r.ifNo!)}</b>, now {pct(r.ours.best)}</span>
             </li>
           );
         })}

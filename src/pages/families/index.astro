@@ -8,16 +8,15 @@ import { review } from '../../lib/site';
 const m = load();
 const count = (s: string) => m.rows.filter((r) => !r.sameAs && r.status === s).length;
 ---
-<Base title="The eight families" description="The eight ways AI could cause an existential catastrophe, each as a chain of premises and steps with a probability on every link." current="/families">
+<Base title="The eight families" description="The eight ways AI could cause an existential catastrophe, each as a chain of premises and steps with a probability on every step." current="/families">
   <section style="padding-top:var(--s7)">
     <div class="wrap">
       <h1>The eight families</h1>
-      <p class="dek">Every scenario in the <a href={review.url}>review</a> falls into one of eight families. Each family is a chain. All of its links have to hold for it to end in catastrophe.</p>
-      <p class="note" style="margin-top:var(--s4)">State of the links today: {count('observed')} observed, {count('early-signs')} with early signs, {count('not-seen')} not seen.</p>
+      <p class="dek">Every scenario in the <a href={review.url}>review</a> falls into one of eight families. Each is a chain, and every step has to hold.</p>
+      <p class="note" style="margin-top:var(--s4)">Steps today: {count('observed')} observed, {count('early-signs')} with early signs, {count('not-seen')} not seen.</p>
       {GROUPS.map((g) => (
         <div class="group">
           <h2 style="font-size:22px">{g.name}</h2>
-          <p class="note">{g.text}</p>
           <ul class="rows">
             {m.families.filter((f) => f.group === g.id).map((f) => {
               const s = m.result.families[f.id];
@@ -39,7 +38,7 @@ const count = (s: string) => m.rows.filter((r) => !r.sameAs && r.status === s).l
         </div>
       ))}
       <LaneScale />
-      <p class="note" style="margin-top:var(--s4)">Chance that the family runs to its end state within {m.meta.windowYears} years. Log scale. Dot: the mean. Line: the 90% range.</p>
+      <p class="note" style="margin-top:var(--s4)">Chance within {m.meta.windowYears} years. Log scale. Dot: mean. Line: 90% range.</p>
     </div>
   </section>
 </Base>

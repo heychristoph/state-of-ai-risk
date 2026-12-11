@@ -10,6 +10,7 @@
     "dev": "astro dev",
     "check": "tsx scripts/check.ts",
     "compute": "tsx scripts/compute.ts",
+    "forecasts": "tsx scripts/fetch-forecasts.ts",
     "build": "astro build",
     "preview": "astro preview",
     "typecheck": "tsc --noEmit && tsc -p worker",

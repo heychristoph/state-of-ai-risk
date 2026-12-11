@@ -13,6 +13,7 @@ const nav = [
   { path: '/families', label: 'Families' },
   { path: '/model', label: 'Your numbers' },
   { path: '/questions', label: 'Questions' },
+  { path: '/forecasts', label: 'Forecasts' },
   { path: '/evidence', label: 'Evidence' },
   { path: '/method', label: 'Method' },
 ];
@@ -55,12 +56,11 @@ const latest = history.at(-1);
     <footer>
       <div class="wrap">
         <p>
-          {latest && <>Reading for {longDate(latest.date)}. </>}Every figure is an estimate with a stated range, and most rest on judgment. The scenario families come from a published
-          review, used under CC BY 4.0. The probabilities are ours.
+          {latest && <>Reading for {longDate(latest.date)}. </>}Estimates, not facts. Scenario families from a published review, CC BY 4.0.
         </p>
         <nav aria-label="Footer">
           <a href="/about">About</a>
-          <a href="/forecasts">Other forecasts</a>
+          <a href="/forecasts">Forecasts</a>
           <a href="/data.json">Data</a>
           <a href={repo}>GitHub</a>
           <a href="/privacy">Privacy</a>
