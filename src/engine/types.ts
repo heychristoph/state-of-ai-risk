@@ -84,7 +84,7 @@ export interface Driver { id: string; name: string; text: string }
 
 export interface OutsideForecast {
   id: string;
-  source: 'manifold' | 'metaculus' | 'kalshi' | 'airo' | 'panel';
+  source: 'manifold' | 'metaculus' | 'kalshi' | 'airo' | 'panel' | 'bot';
   who: string;
   title: string;
   url: string;

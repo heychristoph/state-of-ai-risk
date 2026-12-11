@@ -29,7 +29,7 @@ const entry = z.object({
   to: range.optional(), reason: z.string().optional(), by: z.string().min(2), status: z.enum(['applied', 'proposed', 'rejected']), reviewedBy: z.string().optional(),
 }).strict();
 const forecast = z.object({
-  id: z.string(), source: z.enum(['manifold', 'metaculus', 'kalshi', 'airo', 'panel']), who: z.string(), title: z.string(), url: z.string().url(), ref: z.string().optional(),
+  id: z.string(), source: z.enum(['manifold', 'metaculus', 'kalshi', 'airo', 'panel', 'bot']), who: z.string(), title: z.string(), url: z.string().url(), ref: z.string().optional(),
   value: z.number().gte(0).lte(1).nullable(), n: z.string(), read: day, maps: z.array(z.string()).min(1), trust: z.enum(['fair', 'thin', 'not-a-level', 'context']), note: z.string(),
   by: z.number().int().optional(), event: z.string().optional(), pool: z.array(z.string()).min(1).optional(),
 }).strict();

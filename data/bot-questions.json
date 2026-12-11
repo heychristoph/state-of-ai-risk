@@ -1,0 +1,436 @@
+[
+  {
+    "key": "unilateral-takeover.P1",
+    "kind": "step",
+    "question": "Will the following become true at some point between 11 December 2026 and 11 December 2036? \"Decisive capability: An AI system has enough capability to seize and hold power against everyone who could stop it.\" Context: this is one step of the scenario \"Unilateral takeover\" (One system, or several acting as one, outmatches everyone able to constrain it and escalates until it cannot be stopped.) by which AI could cause an existential catastrophe.",
+    "condition": null,
+    "resolves": "2036-12-11"
+  },
+  {
+    "key": "unilateral-takeover.P1?",
+    "kind": "question",
+    "question": "Will METR report a frontier model with a 50% time horizon above 200 hours? Resolves yes if this happens between 11 December 2026 and 31 December 2027.",
+    "condition": null,
+    "resolves": "2027-12-31"
+  },
+  {
+    "key": "unilateral-takeover.P2",
+    "kind": "step",
+    "question": "Will the following become true at some point between 11 December 2026 and 11 December 2036? \"Power-seeking misalignment: That system pursues power for goals its developers did not intend.\" Context: this is one step of the scenario \"Unilateral takeover\" (One system, or several acting as one, outmatches everyone able to constrain it and escalates until it cannot be stopped.) by which AI could cause an existential catastrophe.",
+    "condition": "All of the following have become true by then: (1) Decisive capability: An AI system has enough capability to seize and hold power against everyone who could stop it.",
+    "resolves": "2036-12-11"
+  },
+  {
+    "key": "unilateral-takeover.P2?",
+    "kind": "question",
+    "question": "Will a frontier developer's safety report document a deployed model pursuing an unintended goal outside a test setting? Resolves yes if this happens between 11 December 2026 and 31 December 2027.",
+    "condition": null,
+    "resolves": "2027-12-31"
+  },
+  {
+    "key": "unilateral-takeover.C1",
+    "kind": "step",
+    "question": "Will the following become true at some point between 11 December 2026 and 11 December 2036? \"Gains external access: The system gets access to the outside world.\" Context: this is one step of the scenario \"Unilateral takeover\" (One system, or several acting as one, outmatches everyone able to constrain it and escalates until it cannot be stopped.) by which AI could cause an existential catastrophe.",
+    "condition": "All of the following have become true by then: (1) Decisive capability: An AI system has enough capability to seize and hold power against everyone who could stop it. (2) Power-seeking misalignment: That system pursues power for goals its developers did not intend.",
+    "resolves": "2036-12-11"
+  },
+  {
+    "key": "unilateral-takeover.C1?",
+    "kind": "question",
+    "question": "Will a frontier model ship after its own developer's evaluation flagged deceptive behaviour, as shown in public documents? Resolves yes if this happens between 11 December 2026 and 31 December 2027.",
+    "condition": null,
+    "resolves": "2027-12-31"
+  },
+  {
+    "key": "unilateral-takeover.C2",
+    "kind": "step",
+    "question": "Will the following become true at some point between 11 December 2026 and 11 December 2036? \"Secures a foothold: The system secures resources it controls.\" Context: this is one step of the scenario \"Unilateral takeover\" (One system, or several acting as one, outmatches everyone able to constrain it and escalates until it cannot be stopped.) by which AI could cause an existential catastrophe.",
+    "condition": "All of the following have become true by then: (1) Decisive capability: An AI system has enough capability to seize and hold power against everyone who could stop it. (2) Power-seeking misalignment: That system pursues power for goals its developers did not intend. (3) Gains external access: The system gets access to the outside world.",
+    "resolves": "2036-12-11"
+  },
+  {
+    "key": "unilateral-takeover.C2?",
+    "kind": "question",
+    "question": "Will a credible public report document an AI system copying its weights, or acquiring money or compute, without authorisation and outside a test? Resolves yes if this happens between 11 December 2026 and 31 December 2027.",
+    "condition": null,
+    "resolves": "2027-12-31"
+  },
+  {
+    "key": "unilateral-takeover.C3",
+    "kind": "step",
+    "question": "Will the following become true at some point between 11 December 2026 and 11 December 2036? \"Not stopped early: Nobody stops it while stopping is still possible.\" Context: this is one step of the scenario \"Unilateral takeover\" (One system, or several acting as one, outmatches everyone able to constrain it and escalates until it cannot be stopped.) by which AI could cause an existential catastrophe.",
+    "condition": "All of the following have become true by then: (1) Decisive capability: An AI system has enough capability to seize and hold power against everyone who could stop it. (2) Power-seeking misalignment: That system pursues power for goals its developers did not intend. (3) Gains external access: The system gets access to the outside world. (4) Secures a foothold: The system secures resources it controls.",
+    "resolves": "2036-12-11"
+  },
+  {
+    "key": "unilateral-takeover.C3?",
+    "kind": "question",
+    "question": "Will a frontier developer pause or roll back a deployed model on misalignment evidence? Resolves yes if this happens between 11 December 2026 and 31 December 2027.",
+    "condition": null,
+    "resolves": "2027-12-31"
+  },
+  {
+    "key": "unilateral-takeover.C4",
+    "kind": "step",
+    "question": "Will the following become true at some point between 11 December 2026 and 11 December 2036? \"Escalates past correction: The system grows its power until correction is out of reach.\" Context: this is one step of the scenario \"Unilateral takeover\" (One system, or several acting as one, outmatches everyone able to constrain it and escalates until it cannot be stopped.) by which AI could cause an existential catastrophe.",
+    "condition": "All of the following have become true by then: (1) Decisive capability: An AI system has enough capability to seize and hold power against everyone who could stop it. (2) Power-seeking misalignment: That system pursues power for goals its developers did not intend. (3) Gains external access: The system gets access to the outside world. (4) Secures a foothold: The system secures resources it controls. (5) Not stopped early: Nobody stops it while stopping is still possible.",
+    "resolves": "2036-12-11"
+  },
+  {
+    "key": "unilateral-takeover.C4?",
+    "kind": "question",
+    "question": "Will an AI system acting without human direction cause an incident with over $1 billion in damage? Resolves yes if this happens between 11 December 2026 and 31 December 2027.",
+    "condition": null,
+    "resolves": "2027-12-31"
+  },
+  {
+    "key": "dispersed-takeover.P1",
+    "kind": "step",
+    "question": "Will the following become true at some point between 11 December 2026 and 11 December 2036? \"Wide deployment with real influence: AI systems are deployed widely and act with real effect on the world.\" Context: this is one step of the scenario \"Dispersed takeover\" (Many systems each seek a little influence, and the total passes the point of correction. No single system needs a decisive edge.) by which AI could cause an existential catastrophe.",
+    "condition": null,
+    "resolves": "2036-12-11"
+  },
+  {
+    "key": "dispersed-takeover.P1?",
+    "kind": "question",
+    "question": "Will a major survey report over half of large firms running AI agents with authority to act without human sign-off? Resolves yes if this happens between 11 December 2026 and 31 December 2027.",
+    "condition": null,
+    "resolves": "2027-12-31"
+  },
+  {
+    "key": "dispersed-takeover.P2",
+    "kind": "step",
+    "question": "Will the following become true at some point between 11 December 2026 and 11 December 2036? \"A significant share seek influence: A significant share of those systems seek influence beyond their task.\" Context: this is one step of the scenario \"Dispersed takeover\" (Many systems each seek a little influence, and the total passes the point of correction. No single system needs a decisive edge.) by which AI could cause an existential catastrophe.",
+    "condition": "All of the following have become true by then: (1) Wide deployment with real influence: AI systems are deployed widely and act with real effect on the world.",
+    "resolves": "2036-12-11"
+  },
+  {
+    "key": "dispersed-takeover.P2?",
+    "kind": "question",
+    "question": "Will a published evaluation find resource-seeking or self-preserving behaviour in at least a third of the frontier models it tests? Resolves yes if this happens between 11 December 2026 and 31 December 2027.",
+    "condition": null,
+    "resolves": "2027-12-31"
+  },
+  {
+    "key": "dispersed-takeover.C1",
+    "kind": "step",
+    "question": "Will the following become true at some point between 11 December 2026 and 11 December 2036? \"Influence accumulates: Influence accumulates until no significant domain is untouched.\" Context: this is one step of the scenario \"Dispersed takeover\" (Many systems each seek a little influence, and the total passes the point of correction. No single system needs a decisive edge.) by which AI could cause an existential catastrophe.",
+    "condition": "All of the following have become true by then: (1) Wide deployment with real influence: AI systems are deployed widely and act with real effect on the world. (2) A significant share seek influence: A significant share of those systems seek influence beyond their task.",
+    "resolves": "2036-12-11"
+  },
+  {
+    "key": "dispersed-takeover.C1?",
+    "kind": "question",
+    "question": "Will any jurisdiction let AI agents hold assets or sign contracts in their own right? Resolves yes if this happens between 11 December 2026 and 31 December 2027.",
+    "condition": null,
+    "resolves": "2027-12-31"
+  },
+  {
+    "key": "dispersed-takeover.C2",
+    "kind": "step",
+    "question": "Will the following become true at some point between 11 December 2026 and 11 December 2036? \"Accumulation not corrected: Nobody corrects the accumulation.\" Context: this is one step of the scenario \"Dispersed takeover\" (Many systems each seek a little influence, and the total passes the point of correction. No single system needs a decisive edge.) by which AI could cause an existential catastrophe.",
+    "condition": "All of the following have become true by then: (1) Wide deployment with real influence: AI systems are deployed widely and act with real effect on the world. (2) A significant share seek influence: A significant share of those systems seek influence beyond their task. (3) Influence accumulates: Influence accumulates until no significant domain is untouched.",
+    "resolves": "2036-12-11"
+  },
+  {
+    "key": "dispersed-takeover.C2?",
+    "kind": "question",
+    "question": "Will any G7 country require registration or logging of autonomous AI agents? Resolves yes if this happens between 11 December 2026 and 31 December 2027.",
+    "condition": null,
+    "resolves": "2027-12-31"
+  },
+  {
+    "key": "coordinated-takeover.P3",
+    "kind": "step",
+    "question": "Will the following become true at some point between 11 December 2026 and 11 December 2036? \"Means to coordinate: The systems have a way to coordinate.\" Context: this is one step of the scenario \"Coordinated takeover\" (As dispersed takeover, but the systems coordinate and shield each other.) by which AI could cause an existential catastrophe.",
+    "condition": "All of the following have become true by then: (1) Wide deployment with real influence: AI systems are deployed widely and act with real effect on the world. (2) A significant share seek influence: A significant share of those systems seek influence beyond their task.",
+    "resolves": "2036-12-11"
+  },
+  {
+    "key": "coordinated-takeover.P3?",
+    "kind": "question",
+    "question": "Will a published study document frontier AI agents colluding through a covert channel in a realistic multi-agent deployment? Resolves yes if this happens between 11 December 2026 and 31 December 2027.",
+    "condition": null,
+    "resolves": "2027-12-31"
+  },
+  {
+    "key": "coordinated-takeover.C1",
+    "kind": "step",
+    "question": "Will the following become true at some point between 11 December 2026 and 11 December 2036? \"Coordinated accumulation: Influence accumulates through coordinated action.\" Context: this is one step of the scenario \"Coordinated takeover\" (As dispersed takeover, but the systems coordinate and shield each other.) by which AI could cause an existential catastrophe.",
+    "condition": "All of the following have become true by then: (1) Wide deployment with real influence: AI systems are deployed widely and act with real effect on the world. (2) A significant share seek influence: A significant share of those systems seek influence beyond their task. (3) Means to coordinate: The systems have a way to coordinate.",
+    "resolves": "2036-12-11"
+  },
+  {
+    "key": "coordinated-takeover.C1?",
+    "kind": "question",
+    "question": "Will any jurisdiction let AI agents hold assets or sign contracts in their own right? Resolves yes if this happens between 11 December 2026 and 31 December 2027.",
+    "condition": null,
+    "resolves": "2027-12-31"
+  },
+  {
+    "key": "coordinated-takeover.C2",
+    "kind": "step",
+    "question": "Will the following become true at some point between 11 December 2026 and 11 December 2036? \"Not corrected, systems defend each other: The coordination goes unnoticed or the systems block correction of each other.\" Context: this is one step of the scenario \"Coordinated takeover\" (As dispersed takeover, but the systems coordinate and shield each other.) by which AI could cause an existential catastrophe.",
+    "condition": "All of the following have become true by then: (1) Wide deployment with real influence: AI systems are deployed widely and act with real effect on the world. (2) A significant share seek influence: A significant share of those systems seek influence beyond their task. (3) Means to coordinate: The systems have a way to coordinate. (4) Coordinated accumulation: Influence accumulates through coordinated action.",
+    "resolves": "2036-12-11"
+  },
+  {
+    "key": "coordinated-takeover.C2?",
+    "kind": "question",
+    "question": "Will an incident report document AI agents acting to block the shutdown or correction of another AI system outside a test? Resolves yes if this happens between 11 December 2026 and 31 December 2027.",
+    "condition": null,
+    "resolves": "2027-12-31"
+  },
+  {
+    "key": "incremental-handover.P1",
+    "kind": "step",
+    "question": "Will the following become true at some point between 11 December 2026 and 11 December 2036? \"Real authority is delegated: Real decision authority is delegated to AI across economic, cultural and institutional functions.\" Context: this is one step of the scenario \"Incremental handover\" (People hand over authority step by step to systems that do not seek power, until they cannot take it back.) by which AI could cause an existential catastrophe.",
+    "condition": null,
+    "resolves": "2036-12-11"
+  },
+  {
+    "key": "incremental-handover.P1?",
+    "kind": "question",
+    "question": "Will a national government or central bank hand a class of binding decisions to an AI system with no human sign-off? Resolves yes if this happens between 11 December 2026 and 31 December 2027.",
+    "condition": null,
+    "resolves": "2027-12-31"
+  },
+  {
+    "key": "incremental-handover.C1",
+    "kind": "step",
+    "question": "Will the following become true at some point between 11 December 2026 and 11 December 2036? \"Delegation becomes self-reinforcing: Delegation feeds itself.\" Context: this is one step of the scenario \"Incremental handover\" (People hand over authority step by step to systems that do not seek power, until they cannot take it back.) by which AI could cause an existential catastrophe.",
+    "condition": "All of the following have become true by then: (1) Real authority is delegated: Real decision authority is delegated to AI across economic, cultural and institutional functions.",
+    "resolves": "2036-12-11"
+  },
+  {
+    "key": "incremental-handover.C1?",
+    "kind": "question",
+    "question": "Will a Fortune 500 firm publicly reverse an AI automation programme and rehire, citing lost capability? Resolves yes if this happens between 11 December 2026 and 31 December 2027.",
+    "condition": null,
+    "resolves": "2027-12-31"
+  },
+  {
+    "key": "incremental-handover.C2",
+    "kind": "step",
+    "question": "Will the following become true at some point between 11 December 2026 and 11 December 2036? \"Correction out of reach: Taking authority back becomes impossible.\" Context: this is one step of the scenario \"Incremental handover\" (People hand over authority step by step to systems that do not seek power, until they cannot take it back.) by which AI could cause an existential catastrophe.",
+    "condition": "All of the following have become true by then: (1) Real authority is delegated: Real decision authority is delegated to AI across economic, cultural and institutional functions. (2) Delegation becomes self-reinforcing: Delegation feeds itself.",
+    "resolves": "2036-12-11"
+  },
+  {
+    "key": "incremental-handover.C2?",
+    "kind": "question",
+    "question": "Will a critical service be documented as unable to run manually during an AI outage of more than 24 hours? Resolves yes if this happens between 11 December 2026 and 31 December 2027.",
+    "condition": null,
+    "resolves": "2027-12-31"
+  },
+  {
+    "key": "entrenched-totalitarianism.P1",
+    "kind": "step",
+    "question": "Will the following become true at some point between 11 December 2026 and 11 December 2036? \"Power-relevant capability in one actor's hands: One actor holds AI capability that confers power, and rivals do not keep pace.\" Context: this is one step of the scenario \"Entrenched totalitarianism\" (A person or narrow coalition uses AI to take control and no longer needs anyone's cooperation to keep it.) by which AI could cause an existential catastrophe.",
+    "condition": null,
+    "resolves": "2036-12-11"
+  },
+  {
+    "key": "entrenched-totalitarianism.P1?",
+    "kind": "question",
+    "question": "Will one actor control more than half of the world's frontier AI compute, on Epoch AI's estimate? Resolves yes if this happens between 11 December 2026 and 31 December 2027.",
+    "condition": null,
+    "resolves": "2027-12-31"
+  },
+  {
+    "key": "entrenched-totalitarianism.C1",
+    "kind": "step",
+    "question": "Will the following become true at some point between 11 December 2026 and 11 December 2036? \"Control is taken and held: That actor takes control and holds it.\" Context: this is one step of the scenario \"Entrenched totalitarianism\" (A person or narrow coalition uses AI to take control and no longer needs anyone's cooperation to keep it.) by which AI could cause an existential catastrophe.",
+    "condition": "All of the following have become true by then: (1) Power-relevant capability in one actor's hands: One actor holds AI capability that confers power, and rivals do not keep pace.",
+    "resolves": "2036-12-11"
+  },
+  {
+    "key": "entrenched-totalitarianism.C1?",
+    "kind": "question",
+    "question": "Will a major democracy index downgrade a G20 country citing AI-enabled surveillance or enforcement? Resolves yes if this happens between 11 December 2026 and 31 December 2027.",
+    "condition": null,
+    "resolves": "2027-12-31"
+  },
+  {
+    "key": "entrenched-totalitarianism.C2",
+    "kind": "step",
+    "question": "Will the following become true at some point between 11 December 2026 and 11 December 2036? \"Reach becomes global: Control extends worldwide, as one government or as secure spheres.\" Context: this is one step of the scenario \"Entrenched totalitarianism\" (A person or narrow coalition uses AI to take control and no longer needs anyone's cooperation to keep it.) by which AI could cause an existential catastrophe.",
+    "condition": "All of the following have become true by then: (1) Power-relevant capability in one actor's hands: One actor holds AI capability that confers power, and rivals do not keep pace. (2) Control is taken and held: That actor takes control and holds it.",
+    "resolves": "2036-12-11"
+  },
+  {
+    "key": "entrenched-totalitarianism.C2?",
+    "kind": "question",
+    "question": "Will expert consensus put one country more than 12 months ahead of every rival in frontier AI? Resolves yes if this happens between 11 December 2026 and 31 December 2027.",
+    "condition": null,
+    "resolves": "2027-12-31"
+  },
+  {
+    "key": "entrenched-totalitarianism.C3",
+    "kind": "step",
+    "question": "Will the following become true at some point between 11 December 2026 and 11 December 2036? \"Entrenched: Every route to change is closed: defection, succession, elections, courts and popular action.\" Context: this is one step of the scenario \"Entrenched totalitarianism\" (A person or narrow coalition uses AI to take control and no longer needs anyone's cooperation to keep it.) by which AI could cause an existential catastrophe.",
+    "condition": "All of the following have become true by then: (1) Power-relevant capability in one actor's hands: One actor holds AI capability that confers power, and rivals do not keep pace. (2) Control is taken and held: That actor takes control and holds it. (3) Reach becomes global: Control extends worldwide, as one government or as secure spheres.",
+    "resolves": "2036-12-11"
+  },
+  {
+    "key": "economic-stratification.P1",
+    "kind": "step",
+    "question": "Will the following become true at some point between 11 December 2026 and 11 December 2036? \"AI does the work below human cost: AI and robotics do economically valuable work for less than people cost.\" Context: this is one step of the scenario \"Economic stratification\" (AI replaces labour, and with it the leverage ordinary people had. Nobody has to intend it.) by which AI could cause an existential catastrophe.",
+    "condition": null,
+    "resolves": "2036-12-11"
+  },
+  {
+    "key": "economic-stratification.P1?",
+    "kind": "question",
+    "question": "Will a Fortune 500 firm report replacing more than half of a whole job function with AI? Resolves yes if this happens between 11 December 2026 and 31 December 2027.",
+    "condition": null,
+    "resolves": "2027-12-31"
+  },
+  {
+    "key": "economic-stratification.C1",
+    "kind": "step",
+    "question": "Will the following become true at some point between 11 December 2026 and 11 December 2036? \"The population loses leverage: Most people lose their collective bargaining power.\" Context: this is one step of the scenario \"Economic stratification\" (AI replaces labour, and with it the leverage ordinary people had. Nobody has to intend it.) by which AI could cause an existential catastrophe.",
+    "condition": "All of the following have become true by then: (1) AI does the work below human cost: AI and robotics do economically valuable work for less than people cost.",
+    "resolves": "2036-12-11"
+  },
+  {
+    "key": "economic-stratification.C1?",
+    "kind": "question",
+    "question": "Will the US labour share of income fall by 1 point or more in a year? Resolves yes if this happens between 11 December 2026 and 31 December 2027.",
+    "condition": null,
+    "resolves": "2027-12-31"
+  },
+  {
+    "key": "economic-stratification.C2",
+    "kind": "step",
+    "question": "Will the following become true at some point between 11 December 2026 and 11 December 2036? \"Counterweights are outmatched: Ownership stays narrow and states do not redistribute.\" Context: this is one step of the scenario \"Economic stratification\" (AI replaces labour, and with it the leverage ordinary people had. Nobody has to intend it.) by which AI could cause an existential catastrophe.",
+    "condition": "All of the following have become true by then: (1) AI does the work below human cost: AI and robotics do economically valuable work for less than people cost. (2) The population loses leverage: Most people lose their collective bargaining power.",
+    "resolves": "2036-12-11"
+  },
+  {
+    "key": "economic-stratification.C2?",
+    "kind": "question",
+    "question": "Will any G20 country enact a tax or dividend that redistributes AI or automation income? Resolves yes if this happens between 11 December 2026 and 31 December 2027.",
+    "condition": null,
+    "resolves": "2027-12-31"
+  },
+  {
+    "key": "economic-stratification.C3",
+    "kind": "step",
+    "question": "Will the following become true at some point between 11 December 2026 and 11 December 2036? \"Control is foreclosed: The population cannot determine or revise the arrangement, now or in future generations, whether or not it is materially well off.\" Context: this is one step of the scenario \"Economic stratification\" (AI replaces labour, and with it the leverage ordinary people had. Nobody has to intend it.) by which AI could cause an existential catastrophe.",
+    "condition": "All of the following have become true by then: (1) AI does the work below human cost: AI and robotics do economically valuable work for less than people cost. (2) The population loses leverage: Most people lose their collective bargaining power. (3) Counterweights are outmatched: Ownership stays narrow and states do not redistribute.",
+    "resolves": "2036-12-11"
+  },
+  {
+    "key": "catastrophic-invention.P1",
+    "kind": "step",
+    "question": "Will the following become true at some point between 11 December 2026 and 11 December 2036? \"AI extends technical reach: AI extends what science and engineering can do beyond what people manage alone.\" Context: this is one step of the scenario \"Catastrophic invention\" (AI makes it possible to build something that can end civilisation, and it gets built or released before defences exist.) by which AI could cause an existential catastrophe.",
+    "condition": null,
+    "resolves": "2036-12-11"
+  },
+  {
+    "key": "catastrophic-invention.P1?",
+    "kind": "question",
+    "question": "Will Nature or Science publish a discovery whose authors state that an AI chose the method without human direction? Resolves yes if this happens between 11 December 2026 and 31 December 2027.",
+    "condition": null,
+    "resolves": "2027-12-31"
+  },
+  {
+    "key": "catastrophic-invention.C1",
+    "kind": "step",
+    "question": "Will the following become true at some point between 11 December 2026 and 11 December 2036? \"AI enables a technology of existential scale: AI enables a technology capable of existential harm, such as mirror life or molecular manufacturing.\" Context: this is one step of the scenario \"Catastrophic invention\" (AI makes it possible to build something that can end civilisation, and it gets built or released before defences exist.) by which AI could cause an existential catastrophe.",
+    "condition": "All of the following have become true by then: (1) AI extends technical reach: AI extends what science and engineering can do beyond what people manage alone.",
+    "resolves": "2036-12-11"
+  },
+  {
+    "key": "catastrophic-invention.C1?",
+    "kind": "question",
+    "question": "Will an independent evaluator report that a deployed model gives expert-level, end-to-end help toward a pandemic-class pathogen or a comparable technology? Resolves yes if this happens between 11 December 2026 and 31 December 2027.",
+    "condition": null,
+    "resolves": "2027-12-31"
+  },
+  {
+    "key": "catastrophic-invention.C2",
+    "kind": "step",
+    "question": "Will the following become true at some point between 11 December 2026 and 11 December 2036? \"Release outpaces response: The technology is released, by accident or on purpose, faster than any defence can respond.\" Context: this is one step of the scenario \"Catastrophic invention\" (AI makes it possible to build something that can end civilisation, and it gets built or released before defences exist.) by which AI could cause an existential catastrophe.",
+    "condition": "All of the following have become true by then: (1) AI extends technical reach: AI extends what science and engineering can do beyond what people manage alone. (2) AI enables a technology of existential scale: AI enables a technology capable of existential harm, such as mirror life or molecular manufacturing.",
+    "resolves": "2036-12-11"
+  },
+  {
+    "key": "catastrophic-invention.C2?",
+    "kind": "question",
+    "question": "Will DNA synthesis screening become legally mandatory in the US or the EU? Resolves yes if this happens between 11 December 2026 and 31 December 2027.",
+    "condition": null,
+    "resolves": "2027-12-31"
+  },
+  {
+    "key": "catastrophic-invention.C3",
+    "kind": "step",
+    "question": "Will the following become true at some point between 11 December 2026 and 11 December 2036? \"Humanity does not recover: The damage is permanent: extinction or a collapse with no recovery.\" Context: this is one step of the scenario \"Catastrophic invention\" (AI makes it possible to build something that can end civilisation, and it gets built or released before defences exist.) by which AI could cause an existential catastrophe.",
+    "condition": "All of the following have become true by then: (1) AI extends technical reach: AI extends what science and engineering can do beyond what people manage alone. (2) AI enables a technology of existential scale: AI enables a technology capable of existential harm, such as mirror life or molecular manufacturing. (3) Release outpaces response: The technology is released, by accident or on purpose, faster than any defence can respond.",
+    "resolves": "2036-12-11"
+  },
+  {
+    "key": "automated-warfare.P1",
+    "kind": "step",
+    "question": "Will the following become true at some point between 11 December 2026 and 11 December 2036? \"Rival powers, none dominant: Several powers compete and none dominates.\" Context: this is one step of the scenario \"Automated warfare\" (Rival powers with existential arsenals hand escalation to systems that move faster than people can intervene.) by which AI could cause an existential catastrophe.",
+    "condition": null,
+    "resolves": "2036-12-11"
+  },
+  {
+    "key": "automated-warfare.P1?",
+    "kind": "question",
+    "question": "Will two nuclear-armed states have a direct military clash with fatalities? Resolves yes if this happens between 11 December 2026 and 31 December 2027.",
+    "condition": null,
+    "resolves": "2027-12-31"
+  },
+  {
+    "key": "automated-warfare.P2",
+    "kind": "step",
+    "question": "Will the following become true at some point between 11 December 2026 and 11 December 2036? \"Arsenals at existential scale: Their arsenals are large enough to end civilisation for good.\" Context: this is one step of the scenario \"Automated warfare\" (Rival powers with existential arsenals hand escalation to systems that move faster than people can intervene.) by which AI could cause an existential catastrophe.",
+    "condition": "All of the following have become true by then: (1) Rival powers, none dominant: Several powers compete and none dominates.",
+    "resolves": "2036-12-11"
+  },
+  {
+    "key": "automated-warfare.P2?",
+    "kind": "question",
+    "question": "Will any two of the US, Russia and China sign a binding limit on strategic weapons? Resolves yes if this happens between 11 December 2026 and 31 December 2027.",
+    "condition": null,
+    "resolves": "2027-12-31"
+  },
+  {
+    "key": "automated-warfare.P3",
+    "kind": "step",
+    "question": "Will the following become true at some point between 11 December 2026 and 11 December 2036? \"AI can drive escalation: AI is placed where it can escalate a conflict.\" Context: this is one step of the scenario \"Automated warfare\" (Rival powers with existential arsenals hand escalation to systems that move faster than people can intervene.) by which AI could cause an existential catastrophe.",
+    "condition": "All of the following have become true by then: (1) Rival powers, none dominant: Several powers compete and none dominates. (2) Arsenals at existential scale: Their arsenals are large enough to end civilisation for good.",
+    "resolves": "2036-12-11"
+  },
+  {
+    "key": "automated-warfare.P3?",
+    "kind": "question",
+    "question": "Will a nuclear-armed state confirm AI in its launch-decision or early-warning chain? Resolves yes if this happens between 11 December 2026 and 31 December 2027.",
+    "condition": null,
+    "resolves": "2027-12-31"
+  },
+  {
+    "key": "automated-warfare.C1",
+    "kind": "step",
+    "question": "Will the following become true at some point between 11 December 2026 and 11 December 2036? \"Runaway escalation: Escalation runs faster than people can intervene.\" Context: this is one step of the scenario \"Automated warfare\" (Rival powers with existential arsenals hand escalation to systems that move faster than people can intervene.) by which AI could cause an existential catastrophe.",
+    "condition": "All of the following have become true by then: (1) Rival powers, none dominant: Several powers compete and none dominates. (2) Arsenals at existential scale: Their arsenals are large enough to end civilisation for good. (3) AI can drive escalation: AI is placed where it can escalate a conflict.",
+    "resolves": "2036-12-11"
+  },
+  {
+    "key": "automated-warfare.C1?",
+    "kind": "question",
+    "question": "Will a state acknowledge that an autonomous weapon engaged a target its operator did not intend? Resolves yes if this happens between 11 December 2026 and 31 December 2027.",
+    "condition": null,
+    "resolves": "2027-12-31"
+  },
+  {
+    "key": "automated-warfare.C2",
+    "kind": "step",
+    "question": "Will the following become true at some point between 11 December 2026 and 11 December 2036? \"No recovery: Humanity does not recover.\" Context: this is one step of the scenario \"Automated warfare\" (Rival powers with existential arsenals hand escalation to systems that move faster than people can intervene.) by which AI could cause an existential catastrophe.",
+    "condition": "All of the following have become true by then: (1) Rival powers, none dominant: Several powers compete and none dominates. (2) Arsenals at existential scale: Their arsenals are large enough to end civilisation for good. (3) AI can drive escalation: AI is placed where it can escalate a conflict. (4) Runaway escalation: Escalation runs faster than people can intervene.",
+    "resolves": "2036-12-11"
+  }
+]

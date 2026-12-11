@@ -107,3 +107,15 @@ If nothing moved and nothing waits, one line.
   only after adding backfill evidence or changing a baseline.
 - Changing a baseline or a range's width is a person's decision, logged as a `revision`.
 - Nothing outward: no posting questions to markets, no contacting anyone, no domain changes.
+
+## AI forecasters on every step
+
+Outside AI forecasters are asked our steps as written, so every step can have independent votes.
+
+- `npm run bot-questions` writes each step and each 12-month question as a self-contained question,
+  `data/bot-questions.json`. A step's earlier steps are its condition.
+- `python3 scripts/ask-futuresearch.py [steps|questions|all] [--limit N]` asks FutureSearch and stores
+  each answer in `data/forecasts.json` as source `bot`. A step answer is pooled into that step as one
+  vote. Needs `FUTURESEARCH_API_KEY` and `pip install futuresearch`. It skips what is already answered,
+  so it is not part of the daily run. Re-ask by deleting the entries, at most monthly.
+- Then `npm run compute`, `npm run check`, build as above.

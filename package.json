@@ -18,7 +18,8 @@
     "preview": "astro preview",
     "typecheck": "tsc --noEmit && tsc -p worker",
     "deploy": "npm run build && wrangler deploy",
-    "og": "node scripts/og.mjs"
+    "og": "node scripts/og.mjs",
+    "bot-questions": "tsx scripts/bot-questions.ts"
   },
   "dependencies": {
     "@fontsource-variable/archivo": "^5.3.1",

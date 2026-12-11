@@ -85,7 +85,7 @@ const day = today();
 const problems: string[] = [];
 let changed = 0;
 for (const f of forecasts) {
-  if (!f.ref || f.source === 'panel') continue;
+  if (!f.ref || f.source === 'panel' || f.source === 'bot') continue;
   try {
     const got = f.source === 'manifold' ? await manifold(f.ref) : f.source === 'metaculus' ? await metaculus(f.ref) : f.source === 'kalshi' ? await kalshi(f.ref) : await airo(f.ref);
     const value = Number(got.value.toPrecision(4));
