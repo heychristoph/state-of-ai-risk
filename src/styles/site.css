@@ -89,7 +89,9 @@ button, input { font: inherit; color: inherit; }
 .plot .tip { opacity: 0; pointer-events: none; }
 .plot .tip text { fill: var(--paper); }
 .plot .src:hover path:not(.hit), .plot .src:focus path:not(.hit) { stroke: var(--ink); stroke-width: 2; }
-.plot .src:hover .tip, .plot .src:focus .tip { opacity: 1; }
+.plot .src:hover .tip, .plot .src:focus .tip, .plot .avg:hover .tip, .plot .avg:focus .tip { opacity: 1; }
+.plot .avg { outline: none; cursor: default; }
+.plot svg:has(.avg:hover) .main, .plot svg:has(.avg:focus) .main { opacity: 0; }
 .plot svg:has(.src:hover) .main, .plot svg:has(.src:focus) .main { opacity: 0; }
 .moves { list-style: none; margin: var(--s3) 0 0; padding: 0; font: 400 12px/1.5 var(--mono); color: var(--ink-2); display: grid; gap: 6px; max-width: 420px; }
 .moves li { display: grid; grid-template-columns: 20px 52px minmax(0, 1fr) auto; gap: var(--s2); align-items: baseline; }
