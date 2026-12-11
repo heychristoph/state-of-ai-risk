@@ -108,7 +108,7 @@
     "note": "Median of frontier AI models with web search, run by the Forecasting Research Institute and refreshed about weekly.",
     "by": 2028,
     "event": "AI causes human extinction",
-    "low": 0.00001,
+    "low": 1e-05,
     "high": 0.00136
   },
   {
@@ -324,7 +324,7 @@
       "headline"
     ],
     "trust": "fair",
-    "note": "Existential Risk Persuasion Tournament, Forecasting Research Institute. Made in 2022, before current models.",
+    "note": "Existential Risk Persuasion Tournament, Forecasting Research Institute, 2022. Median of domain experts.",
     "by": 2030,
     "event": "AI-caused catastrophe that kills at least 10% of people",
     "pool": [
@@ -344,7 +344,7 @@
       "headline"
     ],
     "trust": "fair",
-    "note": "Existential Risk Persuasion Tournament, Forecasting Research Institute. Made in 2022, before current models.",
+    "note": "Existential Risk Persuasion Tournament, Forecasting Research Institute, 2022. Median of domain experts.",
     "by": 2050,
     "event": "AI-caused catastrophe that kills at least 10% of people",
     "pool": [
@@ -364,7 +364,7 @@
       "headline"
     ],
     "trust": "fair",
-    "note": "Existential Risk Persuasion Tournament, Forecasting Research Institute. Made in 2022, before current models.",
+    "note": "Existential Risk Persuasion Tournament, Forecasting Research Institute, 2022. Median of domain experts.",
     "by": 2100,
     "event": "AI-caused catastrophe that kills at least 10% of people",
     "pool": [
@@ -384,7 +384,7 @@
       "headline"
     ],
     "trust": "fair",
-    "note": "Existential Risk Persuasion Tournament, Forecasting Research Institute. Made in 2022, before current models.",
+    "note": "Existential Risk Persuasion Tournament, Forecasting Research Institute, 2022. Median of superforecasters.",
     "by": 2030,
     "event": "AI-caused catastrophe that kills at least 10% of people",
     "pool": [
@@ -404,7 +404,7 @@
       "headline"
     ],
     "trust": "fair",
-    "note": "Existential Risk Persuasion Tournament, Forecasting Research Institute. Made in 2022, before current models.",
+    "note": "Existential Risk Persuasion Tournament, Forecasting Research Institute, 2022. Median of superforecasters.",
     "by": 2050,
     "event": "AI-caused catastrophe that kills at least 10% of people",
     "pool": [
@@ -424,7 +424,7 @@
       "headline"
     ],
     "trust": "fair",
-    "note": "Existential Risk Persuasion Tournament, Forecasting Research Institute. Made in 2022, before current models.",
+    "note": "Existential Risk Persuasion Tournament, Forecasting Research Institute, 2022. Median of superforecasters.",
     "by": 2100,
     "event": "AI-caused catastrophe that kills at least 10% of people",
     "pool": [
@@ -495,7 +495,7 @@
       "headline"
     ],
     "trust": "not-a-level",
-    "note": "Nobody can collect on a yes, so the price sits above what traders believe.",
+    "note": "Play-money prediction market. One market per horizon.",
     "by": 2029,
     "pool": [
       "headline"
@@ -516,7 +516,7 @@
       "headline"
     ],
     "trust": "not-a-level",
-    "note": "Nobody can collect on a yes, so the price sits above what traders believe.",
+    "note": "Play-money prediction market. One market per horizon.",
     "by": 2039,
     "pool": [
       "headline"
@@ -620,7 +620,7 @@
       "headline"
     ],
     "trust": "not-a-level",
-    "note": "Nobody can collect on a yes, so the price sits above what traders believe.",
+    "note": "Play-money prediction market. One market per horizon.",
     "by": 2059,
     "pool": [
       "headline"
@@ -641,7 +641,7 @@
       "headline"
     ],
     "trust": "not-a-level",
-    "note": "Nobody can collect on a yes, so the price sits above what traders believe.",
+    "note": "Play-money prediction market. One market per horizon.",
     "by": 2099,
     "pool": [
       "headline"
@@ -662,7 +662,7 @@
       "headline"
     ],
     "trust": "fair",
-    "note": "The closest single Metaculus question to this site's event. Extinction only, so it leaves out loss of control without mass death.",
+    "note": "Community prediction of Metaculus forecasters on one question.",
     "by": 2099,
     "pool": [
       "headline"
