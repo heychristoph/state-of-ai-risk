@@ -134,18 +134,6 @@ const split = (ps: { date: string; v: number }[]) => ({ old: ps.filter((p) => p.
       return <g class="tip"><rect x={tx} y={ty} width={tw} height="24" fill="var(--pen)" /><text x={tx + 8} y={ty + 16}>{label}</text></g>;
     })()}
     </g>
-    {marks.map((m) => {
-      const mx = x(m.date), my = y(pts[m.at].v);
-      const label = `${shortDate(m.date)}: ${short(m.who)} ${m.joined ? 'added' : m.part > 0 ? 'rose' : 'fell'}, ${m.pp > 0 ? '+' : '−'}${Math.abs(m.pp * 100).toPrecision(1)} pts`;
-      const tw = label.length * 7.9 + 16, tx = Math.min(Math.max(mx - tw / 2, 2), W - tw - 2), ty = my + 14;
-      return (
-        <g class="mk" tabindex="0">
-          <circle cx={mx} cy={my} r="14" fill="transparent" />
-          <circle cx={mx} cy={my} r="5" fill="var(--chart)" stroke="var(--pen)" stroke-width="2.5" />
-          <g class="tip"><rect x={tx} y={ty} width={tw} height="24" fill="var(--ink)" /><text x={tx + 8} y={ty + 16}>{label}</text></g>
-        </g>
-      );
-    })}
     <circle class="pen-dot" cx={nx} cy={y(now.v)} r="5.5" fill="var(--pen)" stroke="var(--chart)" stroke-width="2" />
     {z.cls === 'wide' && <text class="t-pen main" x={nx + 10} y={y(now.v) + 4}>Combined</text>}
   </svg>
