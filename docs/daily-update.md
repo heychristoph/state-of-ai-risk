@@ -119,3 +119,7 @@ Outside AI forecasters are asked our steps as written, so every step can have in
   vote. Needs `FUTURESEARCH_API_KEY` and `pip install futuresearch`. It skips what is already answered,
   so it is not part of the daily run. Re-ask by deleting the entries, at most monthly.
 - Then `npm run compute`, `npm run check`, build as above.
+- `python3 scripts/ask-bots.py [steps|questions|all] [--limit N] [--dry]` does the same with Lightning Rod
+  (`LIGHTNINGROD_API_KEY`) and with frontier models through Cloudflare AI Gateway
+  (`CLOUDFLARE_AI_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`), each prompted with the Metaculus template bot's
+  prompt. One vote per forecaster. Check `BOT_MODELS` against the gateway's model catalog first.

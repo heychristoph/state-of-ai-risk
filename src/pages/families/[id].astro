@@ -72,7 +72,9 @@ const product = f.steps.map((r) => pct(r.range.best)).join(' × ');
                   {outside.length > 0 && (
                     <>
                       <dt>Independent forecasts</dt>
-                      {outside.map((o) => <dd><a href={o.url}>{o.title}</a>: {o.value === null ? 'not read yet' : pct(o.value)} ({o.who}{o.n && `, ${o.n}`}). {o.pool?.includes(r.source) ? 'Counted.' : 'Context only.'} {o.note}</dd>)}
+                      {outside.map((o) => o.source === 'bot'
+                        ? <dd><a href={o.url}>{o.who}</a>: {pct(o.value!)}. {o.pool?.includes(r.source) ? 'Counted.' : `${o.note}`}</dd>
+                        : <dd><a href={o.url}>{o.title}</a>: {o.value === null ? 'not read yet' : pct(o.value)} ({o.who}{o.n && `, ${o.n}`}). {o.pool?.includes(r.source) ? 'Counted.' : 'Context only.'} {o.note}</dd>)}
                     </>
                   )}
                   {r.trail.length > 0 && (

@@ -14,7 +14,8 @@ const lines = [...new Set(head.map((f) => `${f.who}|${f.event ?? f.title}`))].ma
   const vote = pooled ? c.votes.find((v) => v.who === who) : undefined;
   return { who, event, own, pooled, vote, url: own[0].url, read: own.map((f) => f.read).sort().at(-1)!, n: own[0].n, note: own[0].note };
 }).sort((a, b) => Number(b.pooled) - Number(a.pooled) || (b.vote?.value ?? 0) - (a.vote?.value ?? 0));
-const rest = m.forecasts.filter((f) => !(f.maps.includes('headline') && f.by));
+const rest = m.forecasts.filter((f) => !(f.maps.includes('headline') && f.by) && f.source !== 'bot');
+const bots = [...new Set(m.forecasts.filter((f) => f.source === 'bot' && f.pool).map((f) => f.who))];
 const rowOf = (key: string) => m.rows.find((r) => r.key === key);
 const famOf = (id: string) => m.families.find((f) => f.id === id)!;
 const steps = m.rows.filter((r) => !r.sameAs);
@@ -88,6 +89,23 @@ const ours = c.votes.find((v) => v.ours)!;
       </details>
 
       <h2 style="margin-top:var(--s7)">Steps: {covered} of {steps.length} have an outside forecast</h2>
+      {bots.length > 0 && (
+        <div class="tablewrap">
+          <table class="stack">
+            <thead><tr><th>Step</th><th class="n">Ours</th>{bots.map((b) => <th class="n">{b}</th>)}<th class="n">Average</th></tr></thead>
+            <tbody>
+              {steps.map((r) => (
+                <tr>
+                  <td><a href={`/families/${r.family}#${r.id}`}>{famOf(r.family).short} {r.id}: {r.name}</a></td>
+                  <td class="n" data-l="Ours" style="font-weight:400">{pct(r.ours.best)}</td>
+                  {bots.map((b) => { const v = r.votes.find((x) => x.who === b); return <td class="n" data-l={b} style="font-weight:400">{v ? pct(v.value) : ''}</td>; })}
+                  <td class="n" data-l="Average">{pct(r.range.best)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
       <div class="tablewrap">
         <table class="stack">
           <thead><tr><th>Question</th><th class="n">Value</th><th>Step</th><th>Use</th></tr></thead>
