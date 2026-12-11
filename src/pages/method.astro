@@ -1,0 +1,53 @@
+---
+import Prose from '../layouts/Prose.astro';
+import { load } from '../lib/model';
+import { pct } from '../lib/format';
+import { DRAWS, RHO } from '../engine/model';
+import { repo, review } from '../lib/site';
+const m = load();
+const t = m.result.total;
+const links = m.rows.filter((r) => !r.sameAs).length;
+---
+<Prose title="Method" description="How the number is built: the event, the eight families, a probability on every link, and the rules for changing them." current="/method" dek="How the number is built, and where it is weak.">
+  <h2>The event</h2>
+  <p>An existential catastrophe: humanity permanently loses control of its future, or does not survive. The number is the chance that AI causes one within {m.meta.windowYears} years of today. The window rolls forward, so the number changes only when evidence does.</p>
+
+  <h2>The map</h2>
+  <p>The eight families and their steps come from <a href={review.url}>{review.title}</a> by the {review.authors} ({review.year}), used under <a href={review.licenceUrl}>{review.licence}</a>. It screened 3,184 documents and found 95 scenarios. It gives no probabilities. Step wording here is paraphrased, the probabilities are ours, and the authors have not reviewed or endorsed this site.</p>
+
+  <h2>The links</h2>
+  <p>Each family is a chain of {''}links: premises, then steps. Every link has a best guess, a low and a high for the chance that it holds within the window, given every link above it. Low to high is meant as a 90% range. There are {links} links.</p>
+
+  <h2>From links to one number</h2>
+  <ul>
+    <li>A family's chance is the product of its links.</li>
+    <li>The headline is the chance that at least one family completes.</li>
+    <li>Every link is drawn from its range, {DRAWS.toLocaleString('en-US')} times, and the chains are multiplied each time. The headline is the mean of those draws, {pct(t.mean)}. Its 90% range is {pct(t.p5)} to {pct(t.p95)}.</li>
+    <li>Links that depend on the same thing are drawn together, with a correlation of {RHO}: {m.drivers.map((d) => d.name.toLowerCase()).join('; ')}.</li>
+    <li>A link that appears in two families is one link with one value.</li>
+  </ul>
+  <p>Multiplying best guesses alone gives {pct(m.result.point.total)}. The mean is higher because the ranges lean upward. The mean is the right figure for a decision, since it is the probability once uncertainty about the inputs is counted.</p>
+
+  <h2>Changing a link</h2>
+  <p>Only a logged entry changes a link: dated evidence, a resolved question, or a revision by a person with a reason. Step sizes are fixed in advance. The rules and every entry are on the <a href="/evidence">evidence page</a>.</p>
+
+  <h2>Keeping score</h2>
+  <p>The headline cannot be scored. So each link has a <a href="/questions">question that resolves within 12 months</a>, with our probability and its effect on the link registered in advance. That record is the only test of whether these numbers deserve trust.</p>
+
+  <h2 id="draft">Draft</h2>
+  <p>Every probability on this site was set by one AI model in a first pass, without research on each link, and no person has reviewed them. They show how the method works and where the weight sits. They are not yet estimates to act on. That changes when each link has had a research run by more than one model and a challenge by people.</p>
+
+  <h2>Where this is weak</h2>
+  <ul>
+    <li><strong>Judgment, not measurement.</strong> The ranges say how unsure the inputs are. They are not statistical confidence intervals.</li>
+    <li><strong>Chains mislead.</strong> Long chains multiply to small numbers whatever the truth. Wide ranges pull the mean back up. Neither effect is evidence.</li>
+    <li><strong>The ranges are too narrow.</strong> They leave out a wrong chain, a missing family, and the gap between one model and a panel.</li>
+    <li><strong>The map is a map of what was written.</strong> 56 of the 95 scenarios are takeovers. That shows where authors looked, not what is likely.</li>
+    <li><strong>No allowance</strong> for pathways nobody has described.</li>
+    <li><strong>An AI is forecasting AI risk.</strong> It may understate it. Every change is logged with a source so people can audit and overrule.</li>
+    <li><strong>Harm only.</strong> The site does not weigh benefits of AI against this risk.</li>
+  </ul>
+
+  <h2>Check it yourself</h2>
+  <p>All inputs and code are <a href={repo}>public</a>, and everything on the site is in <a href="/data.json">one data file</a>. <a href="/model">Set your own numbers</a>, or open an issue with a dated source.</p>
+</Prose>

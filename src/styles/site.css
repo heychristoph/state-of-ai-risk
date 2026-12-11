@@ -289,7 +289,7 @@ html:has(dialog.consent[open]) { overflow: hidden; }
   .erow { grid-template-columns: 36px minmax(0, 1fr) 108px; gap: var(--s2) var(--s3); }
   .erow input[type='range'] { grid-column: 2 / -1; grid-row: 2; }
   .ranked li { grid-template-columns: 1fr; }
-  .ranked .move { text-align: left; }
+  .ranked .move { text-align: left; white-space: normal; }
 }
 @media (max-width: 560px) {
   .paper > .wrap { padding-top: 40px; padding-bottom: 44px; }

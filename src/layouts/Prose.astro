@@ -1,0 +1,14 @@
+---
+import Base from './Base.astro';
+import { longDate } from '../lib/format';
+interface Props { title: string; description: string; current?: string; updated?: string; dek?: string }
+const { title, description, current, updated, dek } = Astro.props;
+---
+<Base title={title} description={description} current={current}>
+  <div class="wrap prose">
+    <h1>{title}</h1>
+    {dek && <p class="dek">{dek}</p>}
+    {updated && <p class="note updated">Last changed {longDate(updated)}.</p>}
+    <slot />
+  </div>
+</Base>

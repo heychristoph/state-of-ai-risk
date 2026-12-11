@@ -72,7 +72,7 @@
         "low": 0.002,
         "high": 0.1
       },
-      "why": "Irreversible within 10 years is a high bar: the people who ran things by hand are still alive. This row has the least evidence and moves the headline most.",
+      "why": "Irreversible within 10 years is a high bar: the people who ran things by hand are still alive. This link has the least evidence and moves the headline most.",
       "question": {
         "text": "Will a critical service be documented as unable to run manually during an AI outage of more than 24 hours?",
         "resolves": "2027-12-31",

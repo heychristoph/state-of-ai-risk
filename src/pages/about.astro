@@ -1,0 +1,21 @@
+---
+import Prose from '../layouts/Prose.astro';
+import { publisher, repo, review } from '../lib/site';
+---
+<Prose title="About" description="Who publishes State of AI Risk, why, and whose work it builds on." dek="One number for AI's existential risk, with all of its working shown.">
+  <h2>Why</h2>
+  <p>Decision makers hear that AI could end badly and have no figure to track. Reviews map the ways it could happen without numbers. Forecasts give numbers without a map. This site joins the two and keeps the result current.</p>
+
+  <h2>Built on</h2>
+  <ul>
+    <li><strong>The map:</strong> <a href={review.url}>{review.title}</a>, by the {review.authors}. They have not reviewed or endorsed this site.</li>
+    <li><strong>The forecasting method:</strong> AI forecasters with web search, after the Forecasting Research Institute's <a href="https://forecastingresearch.substack.com/p/automating-catastrophic-risk-forecasts">AIRO</a> and <a href="https://futuresearch.ai/iterating-on-a-forecaster">FutureSearch</a>.</li>
+    <li><strong>The openness:</strong> every input sourced, ranged and editable, after <a href="https://charityevals.org">charityevals</a>.</li>
+  </ul>
+
+  <h2>Who</h2>
+  <p>Published by <a href={publisher.url}>{publisher.name}</a>, {publisher.city}. Independent, with no funding from AI developers.</p>
+
+  <h2>Contact</h2>
+  <p>Corrections and challenges: <a href={`${repo}/issues`}>open an issue</a> or write to <a href={`mailto:${publisher.email}`}>{publisher.email}</a>.</p>
+</Prose>

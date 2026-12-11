@@ -1,0 +1,74 @@
+---
+import Base from '../layouts/Base.astro';
+import { load } from '../lib/model';
+import { longDate, pct } from '../lib/format';
+import { DAILY_CAP, STRENGTH } from '../engine/update';
+const m = load();
+const famOf = (id: string) => m.families.find((f) => f.id === id)!;
+const rowOf = (key: string) => m.rows.find((r) => r.key === key)!;
+const applied = m.log.filter((e) => e.status === 'applied').reverse();
+const proposed = m.log.filter((e) => e.status === 'proposed').reverse();
+const move = (key: string, id: string) => rowOf(key).trail.find((a) => a.entry.id === id);
+const mult = (d: number) => Math.exp(d).toFixed(2);
+---
+<Base title="Evidence" description="Every change to every probability, with its source, its size and who made it. The log is the full account of how the number got to where it is." current="/evidence">
+  <section style="padding-top:var(--s7)">
+    <div class="wrap">
+      <h1>Evidence</h1>
+      <p class="dek">Every move of every link, with its source. A link's value today is its starting value plus the entries here, and nothing else.</p>
+
+      {applied.length === 0 ? (
+        <p class="empty"><b>The log is empty.</b> All {m.rows.filter((r) => !r.sameAs).length} links stand at the baseline set on {longDate(m.meta.firstReading)}. The first entry appears when a dated source bears on one of them.</p>
+      ) : (
+        <ol class="log">
+          {applied.map((e) => {
+            const r = rowOf(e.step), f = famOf(r.family), a = move(e.step, e.id);
+            return (
+              <li id={e.id}>
+                <p class="when">{longDate(e.date)}<br />{f.short} {r.id}</p>
+                <div>
+                  <h3><a href={e.url}>{e.title}</a></h3>
+                  <p>{e.publisher}, {longDate(e.published)}. {e.summary}</p>
+                  <p class="note">Bears on <a href={`/families/${f.id}#${r.id}`}>{r.name}</a>. Logged by {e.by}{e.reviewedBy && `, reviewed by ${e.reviewedBy}`}.</p>
+                </div>
+                <p class="delta">
+                  {a && <>{pct(a.before.best)} to <b>{pct(a.after.best)}</b><br /></>}
+                  {e.kind === 'evidence' ? `${e.strength}, ${e.direction}` : e.kind === 'resolution' ? `resolved ${e.outcome}` : 'revised by a person'}
+                </p>
+              </li>
+            );
+          })}
+        </ol>
+      )}
+
+      {proposed.length > 0 && (
+        <>
+          <h2 style="margin-top:var(--s7)">Waiting for review</h2>
+          <p class="dek">Found by the daily search and not applied. A person has to confirm these before they move anything.</p>
+          <ol class="log">
+            {proposed.map((e) => {
+              const r = rowOf(e.step), f = famOf(r.family);
+              return (
+                <li>
+                  <p class="when">{longDate(e.date)}<br />{f.short} {r.id}</p>
+                  <div><h3><a href={e.url}>{e.title}</a></h3><p>{e.publisher}, {longDate(e.published)}. {e.summary}</p></div>
+                  <p class="delta">{e.kind === 'evidence' ? `${e.strength}, ${e.direction}` : e.kind === 'resolution' ? `would resolve ${e.outcome}` : 'revision'}</p>
+                </li>
+              );
+            })}
+          </ol>
+        </>
+      )}
+
+      <h2 style="margin-top:var(--s7)">The rules</h2>
+      <dl class="vocab">
+        <div><dt>What counts</dt><dd>A dated, public source that bears on one link: an incident, an evaluation, a safety report, a law, a deployment, an official statistic. Commentary about old evidence does not count. News that is merely alarming or reassuring moves nothing.</dd></div>
+        <div><dt>How far a link moves</dt><dd>By a fixed amount set by how strong the evidence is, the same for every link: weak multiplies the odds by {mult(STRENGTH.weak)}, moderate by {mult(STRENGTH.moderate)}, strong by {mult(STRENGTH.strong)}. Down divides instead.</dd></div>
+        <div><dt>Limits</dt><dd>One source moves a link once. A link moves at most {mult(DAILY_CAP)} times its odds in a day on evidence. The range moves with the best guess and keeps its width.</dd></div>
+        <div><dt>Who decides</dt><dd>An AI model with web search looks for evidence every day and may apply weak and moderate items itself. Strong items and question outcomes wait for a person. Only a person can change a range's width, and has to give a reason.</dd></div>
+        <div><dt>Questions</dt><dd>When a link's <a href="/questions">question</a> resolves, the link moves to the value registered for that outcome in advance.</dd></div>
+        <div><dt>Never</dt><dd>A link is never changed to move the headline, or to match another forecaster. Entries are never edited or removed. A mistake is corrected by a new entry.</dd></div>
+      </dl>
+    </div>
+  </section>
+</Base>

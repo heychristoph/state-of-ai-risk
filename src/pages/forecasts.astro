@@ -1,0 +1,82 @@
+---
+import Base from '../layouts/Base.astro';
+import { load } from '../lib/model';
+import { longDate, pct } from '../lib/format';
+const m = load();
+const t = m.result.total;
+const year = Number(m.history.at(-1)!.date.slice(0, 4)) + m.meta.windowYears;
+const panels = m.forecasts.filter((f) => f.source === 'panel');
+const whos = [...new Set(panels.map((p) => `${p.who}|${p.event}`))].map((k) => {
+  const [who, event] = k.split('|');
+  const own = panels.filter((p) => p.who === who && p.event === event);
+  const at = (by: number) => own.find((p) => p.by === by)?.value ?? null;
+  const a = at(2030), b = at(2050);
+  // A straight line between the 2030 and 2050 figures, read at the end of our window.
+  const line = a !== null && b !== null ? a + ((b - a) * (year - 2030)) / 20 : null;
+  return { who, event, url: own[0].url, read: own[0].read, note: own[0].note, v: [at(2030), at(2050), at(2100)], line };
+});
+const markets = m.forecasts.filter((f) => f.source !== 'panel');
+const rowOf = (key: string) => m.rows.find((r) => r.key === key);
+const famOf = (id: string) => m.families.find((f) => f.id === id)!;
+const deaths = ['unilateral-takeover', 'dispersed-takeover', 'coordinated-takeover', 'catastrophic-invention', 'automated-warfare'];
+const comparable = deaths.reduce((s, id) => s + m.result.families[id].mean, 0);
+const TRUST = { fair: 'Fair', thin: 'Thin', 'not-a-level': 'Movement only', context: 'Context' };
+const steps = m.rows.filter((r) => !r.sameAs).length;
+const covered = new Set(markets.flatMap((f) => f.maps).filter((k) => k !== 'headline')).size;
+---
+<Base title="Other forecasts" description="What expert panels, superforecasters, AI forecasters and prediction markets say about AI catastrophe, set beside this site's number." current="/forecasts">
+  <section style="padding-top:var(--s7)">
+    <div class="wrap">
+      <h1>Other forecasts</h1>
+      <p class="dek">What panels and markets say. They are a check on our number, never an input to it.</p>
+
+      <h2 style="margin-top:var(--s7)">Panels</h2>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th>Who</th><th>Event</th><th class="n">By 2030</th><th class="n">By 2050</th><th class="n">By 2100</th><th class="n">Straight line to {year}</th></tr></thead>
+          <tbody>
+            <tr class="ours"><td>This site<span class="note">{longDate(m.history.at(-1)!.date)}</span></td><td>AI causes an existential catastrophe, through any of the eight families</td><td class="n"></td><td class="n"></td><td class="n"></td><td class="n">{pct(t.mean)}</td></tr>
+            {whos.map((w) => (
+              <tr>
+                <td><a href={w.url}>{w.who}</a><span class="note">{longDate(w.read)}</span></td>
+                <td>{w.event}<span class="note">{w.note}</span></td>
+                {w.v.map((v) => <td class="n">{v === null ? '' : pct(v)}</td>)}
+                <td class="n">{w.line === null ? '' : pct(w.line)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <div class="split">
+        <div>
+          <h3>They measure a different event</h3>
+          <p>The panels count deaths: an AI-caused catastrophe that kills at least a tenth of humanity. This site counts permanent loss of control. Three of the eight families, handover, totalitarianism and stratification, need no mass death at all, so no panel covers them.</p>
+          <p>The five families that would also count as the panels' event have a combined chance of about {pct(comparable)} here. That sits inside the experts' range and far above the superforecasters, for an outcome that is harder to reach than theirs. Either our takeover links are too high, or the panels' definition hides part of the risk. We cannot yet tell which.</p>
+        </div>
+        <div>
+          <h3>How to read the last column</h3>
+          <p>No panel forecasts to {year}. The last column draws a straight line between each panel's 2030 and 2050 figures. Risk is likely to rise over time, so a straight line probably overstates the early years.</p>
+        </div>
+      </div>
+
+      <h2 style="margin-top:var(--s7)">Markets and forecasting platforms</h2>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th>Question</th><th class="n">Value</th><th>Bears on</th><th>Weight it deserves</th></tr></thead>
+          <tbody>
+            {markets.map((f) => (
+              <tr>
+                <td><a href={f.url}>{f.title}</a><span class="note">{f.who}{f.n && `, ${f.n}`}. Read {longDate(f.read)}.</span></td>
+                <td class="n">{f.value === null ? '' : pct(f.value)}</td>
+                <td>{f.maps.map((k) => { const r = rowOf(k); return r ? <a href={`/families/${r.family}#${r.id}`} style="display:block">{famOf(r.family).short} {r.id}</a> : <span>Headline</span>; })}</td>
+                <td>{TRUST[f.trust]}<span class="note">{f.note}</span></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p style="margin-top:var(--s5)">Outside forecasts exist for {covered} of our {steps} links, and none has a deep market behind it. They cluster at the two ends: small incidents soon, extinction far out. The links in between have nothing, which is why this site registers <a href="/questions">its own questions</a>.</p>
+      <p>Markets on human extinction cannot set a level. Nobody can collect on a yes, so the price says little about what traders believe. Only their movement is informative.</p>
+    </div>
+  </section>
+</Base>

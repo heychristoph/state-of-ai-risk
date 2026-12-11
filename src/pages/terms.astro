@@ -1,0 +1,27 @@
+---
+import Prose from '../layouts/Prose.astro';
+import { publisher, repo, review } from '../lib/site';
+---
+<Prose title="Terms of use" description="The terms for using State of AI Risk and reusing its data." updated="2026-12-11">
+  <h2>Estimates, not advice</h2>
+  <p>The site gives estimates for research and discussion. They are uncertain, rest largely on judgment, are produced with AI models, and can be wrong. Nothing here is professional advice. Check the sources and decide for yourself.</p>
+
+  <h2>Corrections</h2>
+  <p>If something is wrong, write to <a href={`mailto:${publisher.email}`}>{publisher.email}</a> or <a href={`${repo}/issues`}>open an issue</a>. Errors are fixed by a new entry in the log, so the correction stays visible.</p>
+
+  <h2>No endorsement</h2>
+  <p>The scenario families come from <a href={review.url}>{review.title}</a> by the {review.authors}. They, and the forecasters and organisations cited, have not reviewed or endorsed this site. Names and trademarks belong to their owners.</p>
+
+  <h2>Reuse</h2>
+  <ul>
+    <li>Our data, probabilities and text: <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>. Reuse them for anything, crediting "State of AI Risk" with a link.</li>
+    <li>The family and step structure: credit the review as well, under its own <a href={review.licenceUrl}>{review.licence}</a> licence.</li>
+    <li>Code: <a href={`${repo}/blob/main/LICENSE`}>MIT licence</a>.</li>
+  </ul>
+
+  <h2>Availability and liability</h2>
+  <p>The site is provided as it is, without warranty, and may change or go offline. To the extent the law allows, we are not liable for losses from using it or relying on its estimates. Nothing here limits liability that cannot be limited under Dutch law.</p>
+
+  <h2>Law</h2>
+  <p>Dutch law governs these terms. Questions: <a href={`mailto:${publisher.email}`}>{publisher.email}</a>.</p>
+</Prose>
