@@ -1,0 +1,27 @@
+# Checks every push: types and the site build.
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx tsc -p worker
+      - run: npm run build
+      - name: Dry-run the Worker bundle
+        run: npx wrangler deploy --dry-run

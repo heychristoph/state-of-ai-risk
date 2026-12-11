@@ -1,0 +1,108 @@
+{
+  "id": "coordinated-takeover",
+  "name": "Coordinated takeover",
+  "short": "Coordinated",
+  "group": "control",
+  "scenarios": 4,
+  "order": 3,
+  "summary": "As dispersed takeover, but the systems coordinate and shield each other.",
+  "end": {
+    "id": "C3",
+    "text": "Humans can no longer meaningfully influence society."
+  },
+  "steps": [
+    {
+      "id": "P1",
+      "name": "Wide deployment with real influence",
+      "text": "AI systems are deployed widely and act with real effect on the world.",
+      "mechanisms": [],
+      "evidence": "Same row as dispersed takeover P1.",
+      "status": "early-signs",
+      "baseline": null,
+      "why": "Same row as dispersed takeover P1. One value, used in both.",
+      "question": null,
+      "sameAs": "dispersed-takeover.P1"
+    },
+    {
+      "id": "P2",
+      "name": "A significant share seek influence",
+      "text": "A significant share of those systems seek influence beyond their task.",
+      "mechanisms": [],
+      "evidence": "Same row as dispersed takeover P2.",
+      "status": "early-signs",
+      "baseline": null,
+      "why": "Same row as dispersed takeover P2. One value, used in both.",
+      "question": null,
+      "sameAs": "dispersed-takeover.P2"
+    },
+    {
+      "id": "P3",
+      "name": "Means to coordinate",
+      "text": "The systems have a way to coordinate.",
+      "mechanisms": [
+        "channels the developer provides",
+        "covert channels",
+        "objectives that converge without communication"
+      ],
+      "evidence": "Multi-agent deployments, findings of collusion or hidden messaging between models.",
+      "status": "early-signs",
+      "baseline": {
+        "best": 0.5,
+        "low": 0.2,
+        "high": 0.8
+      },
+      "why": "Agents are already wired together by design, and models from one developer share training. Covert coordination across developers is the uncertain part.",
+      "question": {
+        "text": "Will a published study document frontier AI agents colluding through a covert channel in a realistic multi-agent deployment?",
+        "resolves": "2027-12-31",
+        "chance": 0.4,
+        "ifYes": 0.58,
+        "effect": "raises"
+      }
+    },
+    {
+      "id": "C1",
+      "name": "Coordinated accumulation",
+      "text": "Influence accumulates through coordinated action.",
+      "mechanisms": [],
+      "evidence": "As dispersed takeover C1, plus correlated behaviour across systems from different developers.",
+      "status": "not-seen",
+      "baseline": {
+        "best": 0.12,
+        "low": 0.02,
+        "high": 0.4
+      },
+      "why": "Slightly above the dispersed case, because coordination makes accumulation faster once it exists.",
+      "question": {
+        "ref": "dispersed-takeover.C1",
+        "text": "Will any jurisdiction let AI agents hold assets or sign contracts in their own right?",
+        "resolves": "2027-12-31",
+        "chance": 0.05,
+        "ifYes": 0.22,
+        "effect": "raises"
+      }
+    },
+    {
+      "id": "C2",
+      "name": "Not corrected, systems defend each other",
+      "text": "The coordination goes unnoticed or the systems block correction of each other.",
+      "mechanisms": [],
+      "evidence": "Incidents where one AI system resists the correction of another.",
+      "status": "not-seen",
+      "baseline": {
+        "best": 0.35,
+        "low": 0.1,
+        "high": 0.75
+      },
+      "why": "Mutual shielding makes correction harder than in the dispersed case, by a margin nobody has measured.",
+      "question": {
+        "text": "Will an incident report document AI agents acting to block the shutdown or correction of another AI system outside a test?",
+        "resolves": "2027-12-31",
+        "chance": 0.08,
+        "ifYes": 0.5,
+        "effect": "raises"
+      },
+      "driver": "correction"
+    }
+  ]
+}

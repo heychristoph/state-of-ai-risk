@@ -1,0 +1,213 @@
+[
+  {
+    "id": "airo-2030",
+    "group": "AI model ensemble",
+    "who": "AIRO, four frontier AI models",
+    "title": "AI-caused catastrophe killing at least 10% of people by 2030",
+    "url": "https://forecastingresearch.substack.com/p/automating-catastrophic-risk-forecasts",
+    "value": 0.0047,
+    "read": "2026-09-10",
+    "n": "4 models",
+    "comparable": {
+      "deaths": 830000000,
+      "year": 2030
+    },
+    "weight": 1,
+    "weightWhy": "Same method family as this site, recent, comparable to expert panels."
+  },
+  {
+    "id": "leap-2030",
+    "group": "Expert panel",
+    "who": "LEAP expert panel",
+    "title": "AI-caused catastrophe killing at least 10% of people by 2030",
+    "url": "https://forecastingresearch.substack.com/p/automating-catastrophic-risk-forecasts",
+    "value": 0.003,
+    "read": "2026-06-15",
+    "n": "",
+    "comparable": {
+      "deaths": 830000000,
+      "year": 2030
+    },
+    "weight": 1,
+    "weightWhy": "Recent structured expert elicitation."
+  },
+  {
+    "id": "xpt-experts-2030",
+    "group": "Expert panel",
+    "who": "XPT domain experts",
+    "title": "AI-caused catastrophe killing at least 10% of people by 2030",
+    "url": "https://forum.effectivealtruism.org/posts/K2xQrrXn5ZSgtntuT/what-do-xpt-forecasts-tell-us-about-ai-risk-1",
+    "value": 0.0035,
+    "read": "2022-10-31",
+    "n": "30",
+    "comparable": {
+      "deaths": 830000000,
+      "year": 2030
+    },
+    "weight": 0.5,
+    "weightWhy": "Made in 2022, before current models. Half weight."
+  },
+  {
+    "id": "xpt-supers-2030",
+    "group": "Superforecasters",
+    "who": "XPT superforecasters",
+    "title": "AI-caused catastrophe killing at least 10% of people by 2030",
+    "url": "https://forum.effectivealtruism.org/posts/K2xQrrXn5ZSgtntuT/what-do-xpt-forecasts-tell-us-about-ai-risk-1",
+    "value": 0.0001,
+    "read": "2022-10-31",
+    "n": "88",
+    "comparable": {
+      "deaths": 830000000,
+      "year": 2030
+    },
+    "weight": 0.5,
+    "weightWhy": "Made in 2022, before current models. Half weight."
+  },
+  {
+    "id": "manifold-1m-2029",
+    "group": "Prediction market",
+    "who": "Manifold",
+    "title": "Does an AI disaster kill at least 1,000,000 people before 2029?",
+    "url": "https://manifold.markets/ScroogeMcDuck/does-an-ai-accident-kill-at-least-1-9bfa31c52c0f",
+    "manifold": "does-an-ai-accident-kill-at-least-1-9bfa31c52c0f",
+    "value": 0.12,
+    "read": "2026-12-11",
+    "n": "6 traders",
+    "comparable": {
+      "deaths": 1000000,
+      "year": 2028
+    },
+    "weight": 0.05,
+    "weightWhy": "Same threshold as the headline, but six traders and play money."
+  },
+  {
+    "id": "manifold-1pct-2030",
+    "group": "Prediction market",
+    "who": "Manifold",
+    "title": "Will a misaligned AI kill 1% of the world population within any 12 month period before 2030?",
+    "url": "https://manifold.markets/Akzzz123/will-ai-kill-1-of-the-world-populat",
+    "manifold": "will-ai-kill-1-of-the-world-populat",
+    "value": 0.07,
+    "read": "2026-12-11",
+    "n": "12 traders",
+    "comparable": {
+      "deaths": 83000000,
+      "year": 2029
+    },
+    "weight": 0.05,
+    "weightWhy": "Twelve traders and play money."
+  },
+  {
+    "id": "manifold-extinct-2030",
+    "group": "Prediction market",
+    "who": "Manifold",
+    "title": "Will AI wipe out humanity before the year 2030?",
+    "url": "https://manifold.markets/MartinRandall/will-ai-wipe-out-humanity-before-th-d8733b2114a8",
+    "manifold": "will-ai-wipe-out-humanity-before-th-d8733b2114a8",
+    "value": 0.07,
+    "read": "2026-12-10",
+    "n": "1,133 traders",
+    "comparable": {
+      "deaths": 7900000000,
+      "year": 2029
+    },
+    "weight": 0.1,
+    "weightWhy": "Many traders, but nobody can collect on a YES and a NO locks money up for years, so the price sits well above what traders believe."
+  },
+  {
+    "id": "manifold-extinct-2040",
+    "group": "Prediction market",
+    "who": "Manifold",
+    "title": "Will AI wipe out humanity before the year 2040?",
+    "url": "https://manifold.markets/Tripping/will-ai-wipe-out-humanity-before-th-6d1e8126d974",
+    "manifold": "will-ai-wipe-out-humanity-before-th-6d1e8126d974",
+    "value": 0.08,
+    "read": "2026-12-11",
+    "n": "481 traders",
+    "comparable": {
+      "deaths": 7900000000,
+      "year": 2039
+    },
+    "weight": 0.1,
+    "weightWhy": "Same problem as the 2030 extinction market."
+  },
+  {
+    "id": "manifold-100k-2029",
+    "group": "Prediction market",
+    "who": "Manifold",
+    "title": "Does an AI disaster kill at least 100,000 people before 2029?",
+    "url": "https://manifold.markets/ScroogeMcDuck/does-an-ai-accident-kill-at-least-1-16699bd37e14",
+    "manifold": "does-an-ai-accident-kill-at-least-1-16699bd37e14",
+    "value": 0.21,
+    "read": "2026-12-11",
+    "n": "31 traders",
+    "comparable": null,
+    "weight": 0,
+    "weightWhy": "Threshold is below 1 million deaths, which the model does not compute."
+  },
+  {
+    "id": "metaculus-7814",
+    "group": "Forecasting platform",
+    "who": "Metaculus",
+    "title": "AI malfunction causes at least 100 deaths or $1 billion in damage before 2032",
+    "url": "https://www.metaculus.com/questions/7814/",
+    "value": 0.9,
+    "read": "2026-12-11",
+    "n": "158 forecasters",
+    "comparable": null,
+    "weight": 0,
+    "weightWhy": "Threshold is far below 1 million deaths. Shown for context."
+  },
+  {
+    "id": "metaculus-1495",
+    "group": "Forecasting platform",
+    "who": "Metaculus",
+    "title": "If a global catastrophe occurs by 2100, will it be due to an AI failure mode?",
+    "url": "https://www.metaculus.com/questions/1495/gc-to-be-caused-by-ai-if-it-occurs/",
+    "value": 0.43,
+    "read": "2026-12-11",
+    "n": "484 forecasters",
+    "comparable": null,
+    "weight": 0,
+    "weightWhy": "Conditional on a catastrophe and runs to 2100, past the model's horizon."
+  },
+  {
+    "id": "metaculus-2513",
+    "group": "Forecasting platform",
+    "who": "Metaculus",
+    "title": "If an AI catastrophe occurs, will it reduce the human population by 95% or more?",
+    "url": "https://www.metaculus.com/questions/2513/ai-catastrophe-to-cause-near-extinction/",
+    "value": 0.25,
+    "read": "2026-12-11",
+    "n": "348 forecasters",
+    "comparable": null,
+    "weight": 0,
+    "weightWhy": "Conditional on a catastrophe. Used to check the severity inputs, not the headline."
+  },
+  {
+    "id": "airo-2050",
+    "group": "AI model ensemble",
+    "who": "AIRO, four frontier AI models",
+    "title": "AI-caused catastrophe killing at least 10% of people by 2050",
+    "url": "https://forecastingresearch.substack.com/p/automating-catastrophic-risk-forecasts",
+    "value": 0.06,
+    "read": "2026-09-10",
+    "n": "4 models",
+    "comparable": null,
+    "weight": 0,
+    "weightWhy": "Past the model's horizon of 2040."
+  },
+  {
+    "id": "leap-2050",
+    "group": "Expert panel",
+    "who": "LEAP expert panel",
+    "title": "AI-caused catastrophe killing at least 10% of people by 2050",
+    "url": "https://forecastingresearch.substack.com/p/automating-catastrophic-risk-forecasts",
+    "value": 0.02,
+    "read": "2026-06-15",
+    "n": "",
+    "comparable": null,
+    "weight": 0,
+    "weightWhy": "Past the model's horizon of 2040."
+  }
+]

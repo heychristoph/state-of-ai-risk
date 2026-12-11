@@ -1,0 +1,14 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  // stateofairisk.com and www.stateofairisk.com redirect to stateofairisk.org (worker/redirect.ts).
+  // Attached as custom domains, so Cloudflare creates the DNS records itself. Deployed by hand:
+  // Actions > Deploy redirect > Run workflow, once the .com zone is in the account.
+  "name": "state-of-ai-risk-redirect",
+  "main": "worker/redirect.ts",
+  "compatibility_date": "2026-11-01",
+  "workers_dev": false,
+  "routes": [
+    { "pattern": "stateofairisk.com", "custom_domain": true },
+    { "pattern": "www.stateofairisk.com", "custom_domain": true }
+  ]
+}

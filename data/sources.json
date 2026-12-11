@@ -1,0 +1,90 @@
+{
+  "airo": {
+    "title": "Forecasting Research Institute, AIRO: Automated AI Risk Outlook (Sept 2026)",
+    "url": "https://forecastingresearch.substack.com/p/automating-catastrophic-risk-forecasts"
+  },
+  "xpt": {
+    "title": "Existential Risk Persuasion Tournament, AI risk forecasts",
+    "url": "https://forum.effectivealtruism.org/posts/K2xQrrXn5ZSgtntuT/what-do-xpt-forecasts-tell-us-about-ai-risk-1"
+  },
+  "metr": {
+    "title": "METR, Q4 2026 capability update (20 Nov 2026)",
+    "url": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/"
+  },
+  "metr-th": {
+    "title": "METR, Task-completion time horizons of frontier AI models",
+    "url": "https://metr.org/time-horizons/"
+  },
+  "metr-risk": {
+    "title": "METR, Frontier Risk Report (May 2026)",
+    "url": "https://metr.org/blog/2026-05-19-frontier-risk-report/"
+  },
+  "ero": {
+    "title": "Existential Risk Observatory, Existential Risk Scenarios from AI: A Systematic Review (Nov 2026)",
+    "url": "https://existentialriskobservatory.org/papers_and_reports/Existential_Risk_Scenarios_from_AI_A_Systematic_Review.pdf"
+  },
+  "iasr": {
+    "title": "International AI Safety Report 2026",
+    "url": "https://internationalaisafetyreport.org"
+  },
+  "mit": {
+    "title": "MIT AI Risk Repository",
+    "url": "https://airisk.mit.edu"
+  },
+  "aisi": {
+    "title": "UK AI Security Institute, Frontier AI Trends Report",
+    "url": "https://www.aisi.gov.uk"
+  },
+  "who-tb": {
+    "title": "WHO, Tuberculosis fact sheet",
+    "url": "https://www.who.int/news-room/fact-sheets/detail/tuberculosis"
+  },
+  "who-road": {
+    "title": "WHO, Road traffic injuries fact sheet",
+    "url": "https://www.who.int/news-room/fact-sheets/detail/road-traffic-injuries"
+  },
+  "who-ncd": {
+    "title": "WHO, Noncommunicable diseases fact sheet",
+    "url": "https://www.who.int/news-room/fact-sheets/detail/noncommunicable-diseases"
+  },
+  "aiindex": {
+    "title": "Stanford HAI, AI Index Report 2026: Economy",
+    "url": "https://hai.stanford.edu/ai-index/2026-ai-index-report/economy"
+  },
+  "owid-nuclear": {
+    "title": "Our World in Data, Nuclear weapons",
+    "url": "https://ourworldindata.org/nuclear-weapons"
+  },
+  "owid-pandemics": {
+    "title": "Our World in Data, Pandemics",
+    "url": "https://ourworldindata.org/pandemics"
+  },
+  "charityevals": {
+    "title": "charityevals, State of AI risk (idea)",
+    "url": "https://charityevals.org/state-of-ai-risk-report"
+  },
+  "futuresearch": {
+    "title": "FutureSearch, Iterating on a forecaster",
+    "url": "https://futuresearch.ai/iterating-on-a-forecaster"
+  },
+  "btf": {
+    "title": "Epoch AI, Bench to the Future 3",
+    "url": "https://epoch.ai/benchmarks/btf-3"
+  },
+  "tailwind": {
+    "title": "Coefficient Giving, Tailwind: State of AI risk",
+    "url": "https://coefficientgiving.org/tailwind/initiatives/#state-of-ai-risk"
+  },
+  "who-cancer": {
+    "title": "WHO, Cancer fact sheet",
+    "url": "https://www.who.int/news-room/fact-sheets/detail/cancer"
+  },
+  "wb-poverty": {
+    "title": "World Bank, Poverty overview",
+    "url": "https://www.worldbank.org/en/topic/poverty/overview"
+  },
+  "owid-life": {
+    "title": "Our World in Data, Life expectancy",
+    "url": "https://ourworldindata.org/life-expectancy"
+  }
+}

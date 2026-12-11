@@ -1,0 +1,104 @@
+{
+  "id": "entrenched-totalitarianism",
+  "name": "Entrenched totalitarianism",
+  "short": "Totalitarianism",
+  "group": "power",
+  "scenarios": 10,
+  "order": 5,
+  "summary": "A person or narrow coalition uses AI to take control and no longer needs anyone's cooperation to keep it.",
+  "end": null,
+  "steps": [
+    {
+      "id": "P1",
+      "name": "Power-relevant capability in one actor's hands",
+      "text": "One actor holds AI capability that confers power, and rivals do not keep pace.",
+      "mechanisms": [
+        "surveillance",
+        "enforcement",
+        "persuasion",
+        "administration",
+        "cyber operations",
+        "weapons",
+        "planning"
+      ],
+      "evidence": "Concentration of frontier compute and models, lead of the first actor over the second.",
+      "status": "early-signs",
+      "baseline": {
+        "best": 0.15,
+        "low": 0.03,
+        "high": 0.4
+      },
+      "why": "The frontier has stayed contested among several labs and two countries. A lasting single lead would be a break from the last five years.",
+      "question": {
+        "text": "Will one actor control more than half of the world's frontier AI compute, on Epoch AI's estimate?",
+        "resolves": "2027-12-31",
+        "chance": 0.05,
+        "ifYes": 0.3,
+        "effect": "raises"
+      },
+      "driver": "capability"
+    },
+    {
+      "id": "C1",
+      "name": "Control is taken and held",
+      "text": "That actor takes control and holds it.",
+      "mechanisms": [
+        "direct control",
+        "loyal systems replace soldiers and officials",
+        "exclusive capabilities"
+      ],
+      "evidence": "AI in policing and the military chain of command, democracy index downgrades that cite AI.",
+      "status": "early-signs",
+      "baseline": {
+        "best": 0.2,
+        "low": 0.05,
+        "high": 0.5
+      },
+      "why": "Holding such a lead does not mean using it to seize control. Most actors who could would still face internal checks.",
+      "question": {
+        "text": "Will a major democracy index downgrade a G20 country citing AI-enabled surveillance or enforcement?",
+        "resolves": "2027-12-31",
+        "chance": 0.15,
+        "ifYes": 0.26,
+        "effect": "raises"
+      }
+    },
+    {
+      "id": "C2",
+      "name": "Reach becomes global",
+      "text": "Control extends worldwide, as one government or as secure spheres.",
+      "mechanisms": [],
+      "evidence": "Whether any state holds a lasting lead no rival can close.",
+      "status": "not-seen",
+      "baseline": {
+        "best": 0.1,
+        "low": 0.02,
+        "high": 0.35
+      },
+      "why": "Nuclear-armed rivals do not submit because a neighbour has better software. Global reach is the step history gives least support for.",
+      "question": {
+        "text": "Will expert consensus put one country more than 12 months ahead of every rival in frontier AI?",
+        "resolves": "2027-12-31",
+        "chance": 0.1,
+        "ifYes": 0.2,
+        "effect": "raises"
+      }
+    },
+    {
+      "id": "C3",
+      "name": "Entrenched",
+      "text": "Every route to change is closed: defection, succession, elections, courts and popular action.",
+      "mechanisms": [],
+      "evidence": "Suspended elections or courts under an AI-enabled government.",
+      "status": "not-seen",
+      "baseline": {
+        "best": 0.5,
+        "low": 0.2,
+        "high": 0.8
+      },
+      "why": "If control is already global and no longer needs human cooperation, the usual ways regimes end are gone. Even odds reflects that nobody knows.",
+      "question": null,
+      "endState": true
+    }
+  ]
+}

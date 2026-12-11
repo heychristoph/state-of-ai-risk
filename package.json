@@ -1,0 +1,32 @@
+{
+  "name": "state-of-ai-risk",
+  "version": "0.2.0",
+  "description": "A probability on every step of the known ways AI could cause an existential catastrophe, rolled into one number and updated as evidence arrives.",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "dev": "astro dev",
+    "check": "tsx scripts/check.ts",
+    "compute": "tsx scripts/compute.ts",
+    "build": "astro build",
+    "preview": "astro preview",
+    "typecheck": "tsc --noEmit && tsc -p worker",
+    "deploy": "npm run build && wrangler deploy"
+  },
+  "dependencies": {
+    "@fontsource-variable/archivo": "^5.3.1",
+    "@fontsource-variable/martian-mono": "^5.3.1",
+    "astro": "^7.5.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261209.1",
+    "@types/node": "^26.6.12",
+    "playwright-core": "^1.66.0",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "wrangler": "^4.173.1"
+  }
+}

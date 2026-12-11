@@ -1,0 +1,22 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  // A static site: Cloudflare serves the Astro build directly. The Worker only runs for /api/*
+  // (the analytics endpoint, worker/index.ts).
+  "name": "state-of-ai-risk",
+  "main": "worker/index.ts",
+  // No account_id: wrangler uses the one account the deploy token covers.
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
+  // Visitor analytics (POST /api/event). The dataset is created on first write and keeps data for
+  // three months.
+  "analytics_engine_datasets": [{ "binding": "EVENTS", "dataset": "stateofairisk_events" }],
+  "limits": { "cpu_ms": 50 },
+  // Preview address only, until the domains are attached. Then add:
+  // "routes": [{ "pattern": "stateofairisk.org", "custom_domain": true }, { "pattern": "www.stateofairisk.org", "custom_domain": true }]
+  "workers_dev": true
+}

@@ -1,0 +1,117 @@
+{
+  "id": "automated-warfare",
+  "name": "Automated warfare",
+  "short": "Warfare",
+  "group": "destruction",
+  "scenarios": 3,
+  "order": 8,
+  "summary": "Rival powers with existential arsenals hand escalation to systems that move faster than people can intervene.",
+  "end": null,
+  "steps": [
+    {
+      "id": "P1",
+      "name": "Rival powers, none dominant",
+      "text": "Several powers compete and none dominates.",
+      "mechanisms": [],
+      "evidence": "Great-power relations, who holds frontier military AI.",
+      "status": "observed",
+      "baseline": {
+        "best": 0.7,
+        "low": 0.5,
+        "high": 0.9
+      },
+      "why": "True today. Below certainty because it has to still hold when the other premises come true.",
+      "question": {
+        "text": "Will two nuclear-armed states have a direct military clash with fatalities?",
+        "resolves": "2027-12-31",
+        "chance": 0.3,
+        "ifYes": 0.74,
+        "effect": "raises"
+      }
+    },
+    {
+      "id": "P2",
+      "name": "Arsenals at existential scale",
+      "text": "Their arsenals are large enough to end civilisation for good.",
+      "mechanisms": [],
+      "evidence": "Warhead counts, new weapon classes, mass production of autonomous weapons.",
+      "status": "early-signs",
+      "baseline": {
+        "best": 0.25,
+        "low": 0.08,
+        "high": 0.6
+      },
+      "why": "Today's arsenals could kill billions but are not clearly existential by the review's definition. This needs growth or a new class of weapon.",
+      "question": {
+        "text": "Will any two of the US, Russia and China sign a binding limit on strategic weapons?",
+        "resolves": "2027-12-31",
+        "chance": 0.05,
+        "ifYes": 0.15,
+        "effect": "lowers"
+      }
+    },
+    {
+      "id": "P3",
+      "name": "AI can drive escalation",
+      "text": "AI is placed where it can escalate a conflict.",
+      "mechanisms": [
+        "speed",
+        "autonomy",
+        "delegated command"
+      ],
+      "evidence": "AI in command, control and early warning; doctrine on autonomous weapons.",
+      "status": "early-signs",
+      "baseline": {
+        "best": 0.4,
+        "low": 0.15,
+        "high": 0.75
+      },
+      "why": "Militaries are adopting AI for speed. Nuclear powers have so far said people stay in the launch decision.",
+      "question": {
+        "text": "Will a nuclear-armed state confirm AI in its launch-decision or early-warning chain?",
+        "resolves": "2027-12-31",
+        "chance": 0.1,
+        "ifYes": 0.55,
+        "effect": "raises"
+      },
+      "driver": "capability"
+    },
+    {
+      "id": "C1",
+      "name": "Runaway escalation",
+      "text": "Escalation runs faster than people can intervene.",
+      "mechanisms": [],
+      "evidence": "Near misses, unintended engagements, exercise results.",
+      "status": "not-seen",
+      "baseline": {
+        "best": 0.03,
+        "low": 0.005,
+        "high": 0.15
+      },
+      "why": "Seventy years of near misses ended with a person declining to act. The step asks for that person to be absent or too slow.",
+      "question": {
+        "text": "Will a state acknowledge that an autonomous weapon engaged a target its operator did not intend?",
+        "resolves": "2027-12-31",
+        "chance": 0.12,
+        "ifYes": 0.045,
+        "effect": "raises"
+      }
+    },
+    {
+      "id": "C2",
+      "name": "No recovery",
+      "text": "Humanity does not recover.",
+      "mechanisms": [],
+      "evidence": "Nothing observable in advance. Judgment from nuclear winter and recovery research.",
+      "status": "not-seen",
+      "baseline": {
+        "best": 0.1,
+        "low": 0.02,
+        "high": 0.3
+      },
+      "why": "Studies of full nuclear exchange mostly find survivors and eventual recovery. Larger arsenals would change that.",
+      "question": null,
+      "endState": true
+    }
+  ]
+}
