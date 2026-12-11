@@ -84,8 +84,8 @@ const mult = (d: number) => Math.exp(d).toFixed(2);
         <div><dt>How far a step moves</dt><dd>A fixed amount, the same for every step: weak multiplies the odds by {mult(STRENGTH.weak)}, moderate by {mult(STRENGTH.moderate)}, strong by {mult(STRENGTH.strong)}. Down divides instead.</dd></div>
         <div><dt>Limits</dt><dd>One source moves a step once. At most {mult(DAILY_CAP)} times its odds in a day.</dd></div>
         <div><dt>Who decides</dt><dd>An AI model searches every day and may apply weak and moderate items. Strong items and question outcomes wait for a person. Only a person changes a range's width, with a reason.</dd></div>
-        <div><dt>Questions</dt><dd>When a step's <a href="/questions">question</a> resolves, our estimate moves to the value registered in advance.</dd></div>
-        <div><dt>Independent forecasts</dt><dd>Outside forecasts never change our estimate. They are averaged with it, in the open, on the <a href="/forecasts">forecasts page</a>.</dd></div>
+        <div><dt>Questions</dt><dd>When a step's question resolves, our estimate moves to the value registered in advance.</dd></div>
+        <div><dt>Independent forecasts</dt><dd>Outside forecasts never change our estimate. They are averaged with it, in the open.</dd></div>
         <div><dt>Never</dt><dd>Entries are never edited or removed. A mistake is corrected by a new entry.</dd></div>
       </dl>
       </details>

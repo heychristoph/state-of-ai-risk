@@ -23,7 +23,7 @@ const rebuilt = m.history.filter((h) => h.reconstructed).length;
     <li>Sources forecast to 2030, 2050 and 2100. Their figures are joined by straight lines in cumulative risk and read at the end of our window.</li>
     <li>Market and platform figures are re-read every day.</li>
   </ul>
-  <p>The sources, their own figures and the limits of this are on the <a href="/forecasts">forecasts page</a>.</p>
+  <p>Each source and what it forecasts is on the <a href="/#sources">main page</a>.</p>
 
   <h2>Our step model</h2>
   <p>The eight families and their steps come from <a href={review.url}>{review.title}</a> by the {review.authors} ({review.year}), used under <a href={review.licenceUrl}>{review.licence}</a>.</p>
@@ -39,7 +39,7 @@ const rebuilt = m.history.filter((h) => h.reconstructed).length;
   <p>Our guess for a step changes only through a logged entry: dated evidence, a resolved question, or a revision by a person with a reason. Step sizes are fixed in advance. Rules and entries are on the <a href="/evidence">evidence page</a>.</p>
 
   <h2>Keeping score</h2>
-  <p>The headline cannot be scored. Each step has a <a href="/questions">question that resolves within 12 months</a>, with our probability registered in advance.</p>
+  <p>The headline cannot be scored. Each step has a question that resolves within 12 months, shown with the step, with our probability registered in advance.</p>
 
   {rebuilt > 0 && (
     <>
@@ -58,5 +58,5 @@ const rebuilt = m.history.filter((h) => h.reconstructed).length;
   </ul>
 
   <h2>Check it yourself</h2>
-  <p>Inputs and code are <a href={repo}>public</a>. Everything is in <a href="/data.json">one data file</a>. <a href="/model">Set your own numbers</a>, or open an issue with a dated source.</p>
+  <p>Inputs and code are <a href={repo}>public</a>. Everything is in <a href="/data.json">one data file</a>. Change any step on its family page, or open an issue with a dated source.</p>
 </Prose>

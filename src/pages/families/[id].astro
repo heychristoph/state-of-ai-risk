@@ -5,7 +5,7 @@ import Strip from '../../components/Strip.astro';
 import { load } from '../../lib/model';
 import { GROUPS, STATUS, longDate, pct } from '../../lib/format';
 import { STRENGTH } from '../../engine/update';
-import { review } from '../../lib/site';
+import { repo } from '../../lib/site';
 import { likeText, nearest } from '../../lib/compare';
 
 export function getStaticPaths() {
@@ -22,17 +22,24 @@ const forecastsFor = (key: string) => m.forecasts.filter((o) => o.maps.includes(
 const driverOf = (id?: string) => m.drivers.find((d) => d.id === id);
 const like = (p: number, span?: string) => likeText(nearest(m.comparisons, p, span));
 const product = f.steps.map((r) => pct(r.range.best)).join(' × ');
+const data = {
+  rows: m.engineRows,
+  published: { total: m.result.total, families: m.result.families },
+  names: Object.fromEntries(m.rows.map((r) => [r.key, `${m.families.find((x) => x.id === r.family)!.name}, ${r.id}: ${r.name}`])),
+  repo,
+  family: f.id,
+};
 ---
-<Base title={f.name} description={`${f.summary} Chance within ${m.meta.windowYears} years: ${pct(s.mean)}, 90% range ${pct(s.p5)} to ${pct(s.p95)}.`} current="/families" family={f.id}>
+<Base title={f.name} description={`${f.summary} Chance within ${m.meta.windowYears} years: ${pct(s.mean)}, 90% range ${pct(s.p5)} to ${pct(s.p95)}.`} current="/" family={f.id}>
   <div class="wrap">
-    <p class="crumb"><a href="/families">Families</a> / {group.name}</p>
+    <p class="crumb"><a href="/#sources">Our step model</a> / {group.name}</p>
     <div class="phead">
       <div>
         <h1>{f.name}</h1>
         <p class="dek">{f.summary}</p>
       </div>
       <div class="result">
-        <p class="figure">{pct(s.mean)}</p>
+        <p class="figure" data-fam-figure>{pct(s.mean)}</p>
         <div style="margin-top:var(--s3)"><Lane stat={s} /></div>
         <p class="note">{pct(s.p5)} to {pct(s.p95)}. {like(s.mean, '10 years')}.</p>
       </div>
@@ -40,6 +47,14 @@ const product = f.steps.map((r) => pct(r.range.best)).join(' × ');
 
     <section style="padding-top:var(--s7)">
       <h2>Steps, each given the ones above</h2>
+      <div class="yours" id="yours" hidden>
+        <span>With your numbers, our step model gives <b id="yours-total" aria-live="polite"></b></span>
+        <span class="acts">
+          <button type="button" class="btn" id="reset">Reset</button>
+          <button type="button" class="btn" id="copy">Copy link</button>
+          <a class="btn" id="propose" href={`${repo}/issues/new`}>Propose</a>
+        </span>
+      </div>
       <div class="chain">
         {f.steps.map((r) => {
           const q = r.question, outside = forecastsFor(r.source), d = driverOf(m.rows.find((x) => x.key === r.source)?.driver);
@@ -93,9 +108,9 @@ const product = f.steps.map((r) => pct(r.range.best)).join(' × ');
                 </dl>
                 </details>
               </div>
-              <div class="est">
-                <p class="best">{pct(r.range.best)}</p>
-                <p class="unit">range {pct(r.range.low)} to {pct(r.range.high)}</p>
+              <div class="est" data-row={r.source}>
+                <label class="best"><input type="number" min="0.1" max="99.9" step="any" inputmode="decimal" aria-label={`${r.name}, percent`} value={Number((r.range.best * 100).toPrecision(3))} data-number />%</label>
+                <input type="range" min="0" max="1000" step="1" aria-label={`${r.name}, slider`} data-slider />
                 <Strip range={r.range} />
                 <p class="basis">{r.votes.length > 1
                   ? <>Average: {r.votes.map((v, i) => <>{i > 0 && ', '}{v.ours ? 'ours' : v.who} {pct(v.value)}</>)}</>
@@ -112,11 +127,16 @@ const product = f.steps.map((r) => pct(r.range.best)).join(' × ');
           </div>
         </div>
       </div>
-      <p class="formula eq">{product} = {pct(m.result.point.families[f.id])}. Across the ranges: {pct(s.mean)}. <a href="/model">Change these numbers</a></p>
+      <p class="formula eq">{product} = {pct(m.result.point.families[f.id])}. Across the ranges: {pct(s.mean)}.</p>
       <nav class="pager" aria-label="Families">
         <span>{prev && <a href={`/families/${prev.id}`}>Previous: {prev.name}</a>}</span>
         <span>{next && <a href={`/families/${next.id}`}>Next: {next.name}</a>}</span>
       </nav>
     </section>
   </div>
+  <script type="application/json" id="model-data" set:html={JSON.stringify(data)} />
 </Base>
+
+<script>
+  import '../../scripts/edit';
+</script>

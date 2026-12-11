@@ -82,8 +82,15 @@ const data = {
   const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
   const out = $('mine'), hint = $('hint'), reset = $<HTMLButtonElement>('reset'), copy = $<HTMLButtonElement>('copy'), propose = $<HTMLAnchorElement>('propose');
 
+  const KEY = 'stateofairisk:mine';
+  const store = () => { try { localStorage.setItem(KEY, JSON.stringify(Object.fromEntries(mine))); } catch { /* private mode */ } };
   function readHash() {
     mine.clear();
+    // Without numbers in the address, pick up what was changed on the family pages.
+    if (!location.hash) {
+      try { for (const [k, p] of Object.entries(JSON.parse(localStorage.getItem(KEY) ?? '{}') as Record<string, number>)) { const b = base.get(k); if (b && !b.sameAs && p > 0 && p < 1 && Math.abs(p - b.range.best) > 1e-9) mine.set(k, clampP(p)); } } catch { /* nothing stored */ }
+      return;
+    }
     for (const part of location.hash.slice(1).split('&')) {
       const [k, v] = part.split('=');
       const key = decodeURIComponent(k ?? ''), p = Number(v) / 100;
@@ -94,6 +101,7 @@ const data = {
   function writeHash() {
     const h = [...mine].map(([k, p]) => `${encodeURIComponent(k)}=${field(p)}`).join('&');
     history.replaceState(null, '', h ? `#${h}` : location.pathname);
+    store();
   }
 
   function render() {

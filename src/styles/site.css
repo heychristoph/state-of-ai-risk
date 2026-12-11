@@ -388,3 +388,16 @@ details[open] > summary { margin-bottom: var(--s3); }
 .explain .btn { margin-top: var(--s2); color: var(--ink); }
 .explain .btn:hover { color: var(--paper); }
 .rows.sub + .explain { padding-top: var(--s3); margin-left: var(--s5); }
+
+/* a step's number, editable in place */
+.est label.best { display: flex; align-items: baseline; gap: 2px; }
+.est .best input { width: 3.1ch; min-width: 0; flex: 0 1 auto; field-sizing: content; border: 0; border-bottom: 2px solid var(--grid-strong); background: none; padding: 0; margin: 0; color: inherit; font: inherit; font-stretch: inherit; border-radius: 0; -moz-appearance: textfield; appearance: textfield; }
+.est .best input::-webkit-outer-spin-button, .est .best input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.est .best input:focus-visible { outline: none; border-bottom-color: var(--ink); }
+.est input[type='range'] { width: 100%; accent-color: var(--pen); margin: var(--s2) 0 var(--s2); }
+.est.changed .best, .figure.mine { color: var(--pen-2) !important; }
+.est.changed input[type='range'] { accent-color: var(--pen-2); }
+.yours { display: flex; flex-wrap: wrap; gap: var(--s3) var(--s5); align-items: center; justify-content: space-between; margin-top: var(--s4); padding: var(--s3) var(--s4); background: var(--chart); border: 1px solid var(--grid-strong); font-size: 16px; }
+.yours[hidden] { display: none; }
+.yours b { color: var(--pen-2); font-size: 20px; }
+.yours .acts { display: flex; gap: var(--s2); flex-wrap: wrap; }
