@@ -60,6 +60,25 @@ const mult = (d: number) => Math.exp(d).toFixed(2);
         </>
       )}
 
+      <h2 style="margin-top:var(--s7)" id="before">Before the first reading</h2>
+      <p class="dek">Evidence from 2026, graded with hindsight. Today's estimates already include it. It is used only to <a href="/method#past">rebuild the past trace</a>.</p>
+      <ol class="log">
+        {[...m.backfill].reverse().map((e) => {
+          const r = rowOf(e.step), f = famOf(r.family);
+          return (
+            <li id={e.id}>
+              <p class="when">{longDate(e.published)}<br />{f.short} {r.id}</p>
+              <div>
+                <h3><a href={e.url}>{e.title}</a></h3>
+                <p>{e.publisher}. {e.summary}</p>
+                <p class="note">Bears on <a href={`/families/${f.id}#${r.id}`}>{r.name}</a>.</p>
+              </div>
+              <p class="delta">{e.strength}, {e.direction}</p>
+            </li>
+          );
+        })}
+      </ol>
+
       <h2 style="margin-top:var(--s7)">The rules</h2>
       <dl class="vocab">
         <div><dt>What counts</dt><dd>A dated, public source that bears on one step: an incident, an evaluation, a safety report, a law, a deployment, an official statistic. Commentary does not count.</dd></div>

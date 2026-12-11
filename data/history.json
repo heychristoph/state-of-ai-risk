@@ -1,5 +1,4179 @@
 [
   {
+    "date": "2026-01-02",
+    "mean": 0.02455928907469557,
+    "p5": 0.00507667,
+    "p25": 0.010792,
+    "p50": 0.0181694,
+    "p75": 0.0306872,
+    "p95": 0.065702,
+    "point": 0.01311,
+    "families": {
+      "unilateral-takeover": {
+        "mean": 0.00253641,
+        "p5": 0.0000522562,
+        "p95": 0.0101542
+      },
+      "dispersed-takeover": {
+        "mean": 0.00510799,
+        "p5": 0.000187913,
+        "p95": 0.0195366
+      },
+      "coordinated-takeover": {
+        "mean": 0.00263486,
+        "p5": 0.0000683367,
+        "p95": 0.0103589
+      },
+      "incremental-handover": {
+        "mean": 0.00833096,
+        "p5": 0.000385325,
+        "p95": 0.0311431
+      },
+      "entrenched-totalitarianism": {
+        "mean": 0.00253174,
+        "p5": 0.0000846877,
+        "p95": 0.00952745
+      },
+      "economic-stratification": {
+        "mean": 0.00190788,
+        "p5": 0.0000795485,
+        "p95": 0.00710728
+      },
+      "catastrophic-invention": {
+        "mean": 0.00149715,
+        "p5": 0.0000477301,
+        "p95": 0.00573007
+      },
+      "automated-warfare": {
+        "mean": 0.000331005,
+        "p5": 0.0000075876,
+        "p95": 0.00131798
+      }
+    },
+    "inputs": "6b322e3bde38",
+    "combined": {
+      "value": 0.00942391,
+      "low": 0.00165883,
+      "high": 0.0655444,
+      "votes": [
+        {
+          "who": "This site's step model",
+          "value": 0.0245593,
+          "ours": true
+        },
+        {
+          "who": "XPT domain experts",
+          "value": 0.013999
+        },
+        {
+          "who": "XPT superforecasters",
+          "value": 0.00186711
+        },
+        {
+          "who": "Manifold",
+          "value": 0.0655444
+        },
+        {
+          "who": "Metaculus",
+          "value": 0.00165883
+        }
+      ]
+    },
+    "reconstructed": true
+  },
+  {
+    "date": "2026-01-09",
+    "mean": 0.02455928907469557,
+    "p5": 0.00507667,
+    "p25": 0.010792,
+    "p50": 0.0181694,
+    "p75": 0.0306872,
+    "p95": 0.065702,
+    "point": 0.01311,
+    "families": {
+      "unilateral-takeover": {
+        "mean": 0.00253641,
+        "p5": 0.0000522562,
+        "p95": 0.0101542
+      },
+      "dispersed-takeover": {
+        "mean": 0.00510799,
+        "p5": 0.000187913,
+        "p95": 0.0195366
+      },
+      "coordinated-takeover": {
+        "mean": 0.00263486,
+        "p5": 0.0000683367,
+        "p95": 0.0103589
+      },
+      "incremental-handover": {
+        "mean": 0.00833096,
+        "p5": 0.000385325,
+        "p95": 0.0311431
+      },
+      "entrenched-totalitarianism": {
+        "mean": 0.00253174,
+        "p5": 0.0000846877,
+        "p95": 0.00952745
+      },
+      "economic-stratification": {
+        "mean": 0.00190788,
+        "p5": 0.0000795485,
+        "p95": 0.00710728
+      },
+      "catastrophic-invention": {
+        "mean": 0.00149715,
+        "p5": 0.0000477301,
+        "p95": 0.00573007
+      },
+      "automated-warfare": {
+        "mean": 0.000331005,
+        "p5": 0.0000075876,
+        "p95": 0.00131798
+      }
+    },
+    "inputs": "207977b2c677",
+    "combined": {
+      "value": 0.00936782,
+      "low": 0.00165396,
+      "high": 0.0635254,
+      "votes": [
+        {
+          "who": "This site's step model",
+          "value": 0.0245593,
+          "ours": true
+        },
+        {
+          "who": "XPT domain experts",
+          "value": 0.0140361
+        },
+        {
+          "who": "XPT superforecasters",
+          "value": 0.00187379
+        },
+        {
+          "who": "Manifold",
+          "value": 0.0635254
+        },
+        {
+          "who": "Metaculus",
+          "value": 0.00165396
+        }
+      ]
+    },
+    "reconstructed": true
+  },
+  {
+    "date": "2026-01-16",
+    "mean": 0.02455928907469557,
+    "p5": 0.00507667,
+    "p25": 0.010792,
+    "p50": 0.0181694,
+    "p75": 0.0306872,
+    "p95": 0.065702,
+    "point": 0.01311,
+    "families": {
+      "unilateral-takeover": {
+        "mean": 0.00253641,
+        "p5": 0.0000522562,
+        "p95": 0.0101542
+      },
+      "dispersed-takeover": {
+        "mean": 0.00510799,
+        "p5": 0.000187913,
+        "p95": 0.0195366
+      },
+      "coordinated-takeover": {
+        "mean": 0.00263486,
+        "p5": 0.0000683367,
+        "p95": 0.0103589
+      },
+      "incremental-handover": {
+        "mean": 0.00833096,
+        "p5": 0.000385325,
+        "p95": 0.0311431
+      },
+      "entrenched-totalitarianism": {
+        "mean": 0.00253174,
+        "p5": 0.0000846877,
+        "p95": 0.00952745
+      },
+      "economic-stratification": {
+        "mean": 0.00190788,
+        "p5": 0.0000795485,
+        "p95": 0.00710728
+      },
+      "catastrophic-invention": {
+        "mean": 0.00149715,
+        "p5": 0.0000477301,
+        "p95": 0.00573007
+      },
+      "automated-warfare": {
+        "mean": 0.000331005,
+        "p5": 0.0000075876,
+        "p95": 0.00131798
+      }
+    },
+    "inputs": "f441312c4cd7",
+    "combined": {
+      "value": 0.00938703,
+      "low": 0.00165923,
+      "high": 0.0635798,
+      "votes": [
+        {
+          "who": "This site's step model",
+          "value": 0.0245593,
+          "ours": true
+        },
+        {
+          "who": "XPT domain experts",
+          "value": 0.0140732
+        },
+        {
+          "who": "XPT superforecasters",
+          "value": 0.00188047
+        },
+        {
+          "who": "Manifold",
+          "value": 0.0635798
+        },
+        {
+          "who": "Metaculus",
+          "value": 0.00165923
+        }
+      ]
+    },
+    "reconstructed": true
+  },
+  {
+    "date": "2026-01-23",
+    "mean": 0.02455928907469557,
+    "p5": 0.00507667,
+    "p25": 0.010792,
+    "p50": 0.0181694,
+    "p75": 0.0306872,
+    "p95": 0.065702,
+    "point": 0.01311,
+    "families": {
+      "unilateral-takeover": {
+        "mean": 0.00253641,
+        "p5": 0.0000522562,
+        "p95": 0.0101542
+      },
+      "dispersed-takeover": {
+        "mean": 0.00510799,
+        "p5": 0.000187913,
+        "p95": 0.0195366
+      },
+      "coordinated-takeover": {
+        "mean": 0.00263486,
+        "p5": 0.0000683367,
+        "p95": 0.0103589
+      },
+      "incremental-handover": {
+        "mean": 0.00833096,
+        "p5": 0.000385325,
+        "p95": 0.0311431
+      },
+      "entrenched-totalitarianism": {
+        "mean": 0.00253174,
+        "p5": 0.0000846877,
+        "p95": 0.00952745
+      },
+      "economic-stratification": {
+        "mean": 0.00190788,
+        "p5": 0.0000795485,
+        "p95": 0.00710728
+      },
+      "catastrophic-invention": {
+        "mean": 0.00149715,
+        "p5": 0.0000477301,
+        "p95": 0.00573007
+      },
+      "automated-warfare": {
+        "mean": 0.000331005,
+        "p5": 0.0000075876,
+        "p95": 0.00131798
+      }
+    },
+    "inputs": "e239f02b5792",
+    "combined": {
+      "value": 0.00935684,
+      "low": 0.00165343,
+      "high": 0.0624595,
+      "votes": [
+        {
+          "who": "This site's step model",
+          "value": 0.0245593,
+          "ours": true
+        },
+        {
+          "who": "XPT domain experts",
+          "value": 0.0141102
+        },
+        {
+          "who": "XPT superforecasters",
+          "value": 0.00188715
+        },
+        {
+          "who": "Manifold",
+          "value": 0.0624595
+        },
+        {
+          "who": "Metaculus",
+          "value": 0.00165343
+        }
+      ]
+    },
+    "reconstructed": true
+  },
+  {
+    "date": "2026-01-30",
+    "mean": 0.024533654456699704,
+    "p5": 0.00505981,
+    "p25": 0.0107774,
+    "p50": 0.0181372,
+    "p75": 0.0306585,
+    "p95": 0.0656851,
+    "point": 0.0130951,
+    "families": {
+      "unilateral-takeover": {
+        "mean": 0.00253641,
+        "p5": 0.0000522562,
+        "p95": 0.0101542
+      },
+      "dispersed-takeover": {
+        "mean": 0.00510799,
+        "p5": 0.000187913,
+        "p95": 0.0195366
+      },
+      "coordinated-takeover": {
+        "mean": 0.00263486,
+        "p5": 0.0000683367,
+        "p95": 0.0103589
+      },
+      "incremental-handover": {
+        "mean": 0.00833096,
+        "p5": 0.000385325,
+        "p95": 0.0311431
+      },
+      "entrenched-totalitarianism": {
+        "mean": 0.00253174,
+        "p5": 0.0000846877,
+        "p95": 0.00952745
+      },
+      "economic-stratification": {
+        "mean": 0.00190788,
+        "p5": 0.0000795485,
+        "p95": 0.00710728
+      },
+      "catastrophic-invention": {
+        "mean": 0.00147089,
+        "p5": 0.0000465505,
+        "p95": 0.005636
+      },
+      "automated-warfare": {
+        "mean": 0.000331005,
+        "p5": 0.0000075876,
+        "p95": 0.00131798
+      }
+    },
+    "inputs": "87ca4e9a3319",
+    "combined": {
+      "value": 0.00937276,
+      "low": 0.00165742,
+      "high": 0.0625196,
+      "votes": [
+        {
+          "who": "This site's step model",
+          "value": 0.0245337,
+          "ours": true
+        },
+        {
+          "who": "XPT domain experts",
+          "value": 0.0141473
+        },
+        {
+          "who": "XPT superforecasters",
+          "value": 0.00189384
+        },
+        {
+          "who": "Manifold",
+          "value": 0.0625196
+        },
+        {
+          "who": "Metaculus",
+          "value": 0.00165742
+        }
+      ]
+    },
+    "reconstructed": true
+  },
+  {
+    "date": "2026-02-06",
+    "mean": 0.024533654456699704,
+    "p5": 0.00505981,
+    "p25": 0.0107774,
+    "p50": 0.0181372,
+    "p75": 0.0306585,
+    "p95": 0.0656851,
+    "point": 0.0130951,
+    "families": {
+      "unilateral-takeover": {
+        "mean": 0.00253641,
+        "p5": 0.0000522562,
+        "p95": 0.0101542
+      },
+      "dispersed-takeover": {
+        "mean": 0.00510799,
+        "p5": 0.000187913,
+        "p95": 0.0195366
+      },
+      "coordinated-takeover": {
+        "mean": 0.00263486,
+        "p5": 0.0000683367,
+        "p95": 0.0103589
+      },
+      "incremental-handover": {
+        "mean": 0.00833096,
+        "p5": 0.000385325,
+        "p95": 0.0311431
+      },
+      "entrenched-totalitarianism": {
+        "mean": 0.00253174,
+        "p5": 0.0000846877,
+        "p95": 0.00952745
+      },
+      "economic-stratification": {
+        "mean": 0.00190788,
+        "p5": 0.0000795485,
+        "p95": 0.00710728
+      },
+      "catastrophic-invention": {
+        "mean": 0.00147089,
+        "p5": 0.0000465505,
+        "p95": 0.005636
+      },
+      "automated-warfare": {
+        "mean": 0.000331005,
+        "p5": 0.0000075876,
+        "p95": 0.00131798
+      }
+    },
+    "inputs": "3c182160ecd5",
+    "combined": {
+      "value": 0.00939288,
+      "low": 0.00166191,
+      "high": 0.0626333,
+      "votes": [
+        {
+          "who": "This site's step model",
+          "value": 0.0245337,
+          "ours": true
+        },
+        {
+          "who": "XPT domain experts",
+          "value": 0.0141843
+        },
+        {
+          "who": "XPT superforecasters",
+          "value": 0.00190052
+        },
+        {
+          "who": "Manifold",
+          "value": 0.0626333
+        },
+        {
+          "who": "Metaculus",
+          "value": 0.00166191
+        }
+      ]
+    },
+    "reconstructed": true
+  },
+  {
+    "date": "2026-02-13",
+    "mean": 0.024533654456699704,
+    "p5": 0.00505981,
+    "p25": 0.0107774,
+    "p50": 0.0181372,
+    "p75": 0.0306585,
+    "p95": 0.0656851,
+    "point": 0.0130951,
+    "families": {
+      "unilateral-takeover": {
+        "mean": 0.00253641,
+        "p5": 0.0000522562,
+        "p95": 0.0101542
+      },
+      "dispersed-takeover": {
+        "mean": 0.00510799,
+        "p5": 0.000187913,
+        "p95": 0.0195366
+      },
+      "coordinated-takeover": {
+        "mean": 0.00263486,
+        "p5": 0.0000683367,
+        "p95": 0.0103589
+      },
+      "incremental-handover": {
+        "mean": 0.00833096,
+        "p5": 0.000385325,
+        "p95": 0.0311431
+      },
+      "entrenched-totalitarianism": {
+        "mean": 0.00253174,
+        "p5": 0.0000846877,
+        "p95": 0.00952745
+      },
+      "economic-stratification": {
+        "mean": 0.00190788,
+        "p5": 0.0000795485,
+        "p95": 0.00710728
+      },
+      "catastrophic-invention": {
+        "mean": 0.00147089,
+        "p5": 0.0000465505,
+        "p95": 0.005636
+      },
+      "automated-warfare": {
+        "mean": 0.000331005,
+        "p5": 0.0000075876,
+        "p95": 0.00131798
+      }
+    },
+    "inputs": "626daaec9556",
+    "combined": {
+      "value": 0.00963009,
+      "low": 0.00172872,
+      "high": 0.067514,
+      "votes": [
+        {
+          "who": "This site's step model",
+          "value": 0.0245337,
+          "ours": true
+        },
+        {
+          "who": "XPT domain experts",
+          "value": 0.0142214
+        },
+        {
+          "who": "XPT superforecasters",
+          "value": 0.0019072
+        },
+        {
+          "who": "Manifold",
+          "value": 0.067514
+        },
+        {
+          "who": "Metaculus",
+          "value": 0.00172872
+        }
+      ]
+    },
+    "reconstructed": true
+  },
+  {
+    "date": "2026-02-20",
+    "mean": 0.024533654456699704,
+    "p5": 0.00505981,
+    "p25": 0.0107774,
+    "p50": 0.0181372,
+    "p75": 0.0306585,
+    "p95": 0.0656851,
+    "point": 0.0130951,
+    "families": {
+      "unilateral-takeover": {
+        "mean": 0.00253641,
+        "p5": 0.0000522562,
+        "p95": 0.0101542
+      },
+      "dispersed-takeover": {
+        "mean": 0.00510799,
+        "p5": 0.000187913,
+        "p95": 0.0195366
+      },
+      "coordinated-takeover": {
+        "mean": 0.00263486,
+        "p5": 0.0000683367,
+        "p95": 0.0103589
+      },
+      "incremental-handover": {
+        "mean": 0.00833096,
+        "p5": 0.000385325,
+        "p95": 0.0311431
+      },
+      "entrenched-totalitarianism": {
+        "mean": 0.00253174,
+        "p5": 0.0000846877,
+        "p95": 0.00952745
+      },
+      "economic-stratification": {
+        "mean": 0.00190788,
+        "p5": 0.0000795485,
+        "p95": 0.00710728
+      },
+      "catastrophic-invention": {
+        "mean": 0.00147089,
+        "p5": 0.0000465505,
+        "p95": 0.005636
+      },
+      "automated-warfare": {
+        "mean": 0.000331005,
+        "p5": 0.0000075876,
+        "p95": 0.00131798
+      }
+    },
+    "inputs": "e8e67919d16e",
+    "combined": {
+      "value": 0.00964381,
+      "low": 0.00173186,
+      "high": 0.0674652,
+      "votes": [
+        {
+          "who": "This site's step model",
+          "value": 0.0245337,
+          "ours": true
+        },
+        {
+          "who": "XPT domain experts",
+          "value": 0.0142585
+        },
+        {
+          "who": "XPT superforecasters",
+          "value": 0.00191388
+        },
+        {
+          "who": "Manifold",
+          "value": 0.0674652
+        },
+        {
+          "who": "Metaculus",
+          "value": 0.00173186
+        }
+      ]
+    },
+    "reconstructed": true
+  },
+  {
+    "date": "2026-02-27",
+    "mean": 0.024533654456699704,
+    "p5": 0.00505981,
+    "p25": 0.0107774,
+    "p50": 0.0181372,
+    "p75": 0.0306585,
+    "p95": 0.0656851,
+    "point": 0.0130951,
+    "families": {
+      "unilateral-takeover": {
+        "mean": 0.00253641,
+        "p5": 0.0000522562,
+        "p95": 0.0101542
+      },
+      "dispersed-takeover": {
+        "mean": 0.00510799,
+        "p5": 0.000187913,
+        "p95": 0.0195366
+      },
+      "coordinated-takeover": {
+        "mean": 0.00263486,
+        "p5": 0.0000683367,
+        "p95": 0.0103589
+      },
+      "incremental-handover": {
+        "mean": 0.00833096,
+        "p5": 0.000385325,
+        "p95": 0.0311431
+      },
+      "entrenched-totalitarianism": {
+        "mean": 0.00253174,
+        "p5": 0.0000846877,
+        "p95": 0.00952745
+      },
+      "economic-stratification": {
+        "mean": 0.00190788,
+        "p5": 0.0000795485,
+        "p95": 0.00710728
+      },
+      "catastrophic-invention": {
+        "mean": 0.00147089,
+        "p5": 0.0000465505,
+        "p95": 0.005636
+      },
+      "automated-warfare": {
+        "mean": 0.000331005,
+        "p5": 0.0000075876,
+        "p95": 0.00131798
+      }
+    },
+    "inputs": "5d8baa38cc90",
+    "combined": {
+      "value": 0.00963353,
+      "low": 0.00171235,
+      "high": 0.0674546,
+      "votes": [
+        {
+          "who": "This site's step model",
+          "value": 0.0245337,
+          "ours": true
+        },
+        {
+          "who": "XPT domain experts",
+          "value": 0.0142955
+        },
+        {
+          "who": "XPT superforecasters",
+          "value": 0.00192057
+        },
+        {
+          "who": "Manifold",
+          "value": 0.0674546
+        },
+        {
+          "who": "Metaculus",
+          "value": 0.00171235
+        }
+      ]
+    },
+    "reconstructed": true
+  },
+  {
+    "date": "2026-03-06",
+    "mean": 0.02454728869520336,
+    "p5": 0.00506508,
+    "p25": 0.0107833,
+    "p50": 0.0181545,
+    "p75": 0.0306747,
+    "p95": 0.065693,
+    "point": 0.0131015,
+    "families": {
+      "unilateral-takeover": {
+        "mean": 0.00253641,
+        "p5": 0.0000522562,
+        "p95": 0.0101542
+      },
+      "dispersed-takeover": {
+        "mean": 0.00510799,
+        "p5": 0.000187913,
+        "p95": 0.0195366
+      },
+      "coordinated-takeover": {
+        "mean": 0.00263486,
+        "p5": 0.0000683367,
+        "p95": 0.0103589
+      },
+      "incremental-handover": {
+        "mean": 0.00833096,
+        "p5": 0.000385325,
+        "p95": 0.0311431
+      },
+      "entrenched-totalitarianism": {
+        "mean": 0.00253174,
+        "p5": 0.0000846877,
+        "p95": 0.00952745
+      },
+      "economic-stratification": {
+        "mean": 0.00190788,
+        "p5": 0.0000795485,
+        "p95": 0.00710728
+      },
+      "catastrophic-invention": {
+        "mean": 0.00147089,
+        "p5": 0.0000465505,
+        "p95": 0.005636
+      },
+      "automated-warfare": {
+        "mean": 0.000345005,
+        "p5": 0.00000794364,
+        "p95": 0.00137258
+      }
+    },
+    "inputs": "e78d8406d19f",
+    "combined": {
+      "value": 0.00967941,
+      "low": 0.00172021,
+      "high": 0.0682598,
+      "votes": [
+        {
+          "who": "This site's step model",
+          "value": 0.0245473,
+          "ours": true
+        },
+        {
+          "who": "XPT domain experts",
+          "value": 0.0143326
+        },
+        {
+          "who": "XPT superforecasters",
+          "value": 0.00192725
+        },
+        {
+          "who": "Manifold",
+          "value": 0.0682598
+        },
+        {
+          "who": "Metaculus",
+          "value": 0.00172021
+        }
+      ]
+    },
+    "reconstructed": true
+  },
+  {
+    "date": "2026-03-13",
+    "mean": 0.02454728869520336,
+    "p5": 0.00506508,
+    "p25": 0.0107833,
+    "p50": 0.0181545,
+    "p75": 0.0306747,
+    "p95": 0.065693,
+    "point": 0.0131015,
+    "families": {
+      "unilateral-takeover": {
+        "mean": 0.00253641,
+        "p5": 0.0000522562,
+        "p95": 0.0101542
+      },
+      "dispersed-takeover": {
+        "mean": 0.00510799,
+        "p5": 0.000187913,
+        "p95": 0.0195366
+      },
+      "coordinated-takeover": {
+        "mean": 0.00263486,
+        "p5": 0.0000683367,
+        "p95": 0.0103589
+      },
+      "incremental-handover": {
+        "mean": 0.00833096,
+        "p5": 0.000385325,
+        "p95": 0.0311431
+      },
+      "entrenched-totalitarianism": {
+        "mean": 0.00253174,
+        "p5": 0.0000846877,
+        "p95": 0.00952745
+      },
+      "economic-stratification": {
+        "mean": 0.00190788,
+        "p5": 0.0000795485,
+        "p95": 0.00710728
+      },
+      "catastrophic-invention": {
+        "mean": 0.00147089,
+        "p5": 0.0000465505,
+        "p95": 0.005636
+      },
+      "automated-warfare": {
+        "mean": 0.000345005,
+        "p5": 0.00000794364,
+        "p95": 0.00137258
+      }
+    },
+    "inputs": "cee2e8e5e19f",
+    "combined": {
+      "value": 0.00979354,
+      "low": 0.00174526,
+      "high": 0.0707573,
+      "votes": [
+        {
+          "who": "This site's step model",
+          "value": 0.0245473,
+          "ours": true
+        },
+        {
+          "who": "XPT domain experts",
+          "value": 0.0143696
+        },
+        {
+          "who": "XPT superforecasters",
+          "value": 0.00193393
+        },
+        {
+          "who": "Manifold",
+          "value": 0.0707573
+        },
+        {
+          "who": "Metaculus",
+          "value": 0.00174526
+        }
+      ]
+    },
+    "reconstructed": true
+  },
+  {
+    "date": "2026-03-20",
+    "mean": 0.02454728869520336,
+    "p5": 0.00506508,
+    "p25": 0.0107833,
+    "p50": 0.0181545,
+    "p75": 0.0306747,
+    "p95": 0.065693,
+    "point": 0.0131015,
+    "families": {
+      "unilateral-takeover": {
+        "mean": 0.00253641,
+        "p5": 0.0000522562,
+        "p95": 0.0101542
+      },
+      "dispersed-takeover": {
+        "mean": 0.00510799,
+        "p5": 0.000187913,
+        "p95": 0.0195366
+      },
+      "coordinated-takeover": {
+        "mean": 0.00263486,
+        "p5": 0.0000683367,
+        "p95": 0.0103589
+      },
+      "incremental-handover": {
+        "mean": 0.00833096,
+        "p5": 0.000385325,
+        "p95": 0.0311431
+      },
+      "entrenched-totalitarianism": {
+        "mean": 0.00253174,
+        "p5": 0.0000846877,
+        "p95": 0.00952745
+      },
+      "economic-stratification": {
+        "mean": 0.00190788,
+        "p5": 0.0000795485,
+        "p95": 0.00710728
+      },
+      "catastrophic-invention": {
+        "mean": 0.00147089,
+        "p5": 0.0000465505,
+        "p95": 0.005636
+      },
+      "automated-warfare": {
+        "mean": 0.000345005,
+        "p5": 0.00000794364,
+        "p95": 0.00137258
+      }
+    },
+    "inputs": "b7f95df3c6dd",
+    "combined": {
+      "value": 0.00980158,
+      "low": 0.0017506,
+      "high": 0.0704301,
+      "votes": [
+        {
+          "who": "This site's step model",
+          "value": 0.0245473,
+          "ours": true
+        },
+        {
+          "who": "XPT domain experts",
+          "value": 0.0144067
+        },
+        {
+          "who": "XPT superforecasters",
+          "value": 0.00194061
+        },
+        {
+          "who": "Manifold",
+          "value": 0.0704301
+        },
+        {
+          "who": "Metaculus",
+          "value": 0.0017506
+        }
+      ]
+    },
+    "reconstructed": true
+  },
+  {
+    "date": "2026-03-27",
+    "mean": 0.02466342150796618,
+    "p5": 0.00509969,
+    "p25": 0.0108475,
+    "p50": 0.0182596,
+    "p75": 0.0308515,
+    "p95": 0.0659661,
+    "point": 0.0131947,
+    "families": {
+      "unilateral-takeover": {
+        "mean": 0.00265581,
+        "p5": 0.0000561346,
+        "p95": 0.010605
+      },
+      "dispersed-takeover": {
+        "mean": 0.00510799,
+        "p5": 0.000187913,
+        "p95": 0.0195366
+      },
+      "coordinated-takeover": {
+        "mean": 0.00263486,
+        "p5": 0.0000683367,
+        "p95": 0.0103589
+      },
+      "incremental-handover": {
+        "mean": 0.00833096,
+        "p5": 0.000385325,
+        "p95": 0.0311431
+      },
+      "entrenched-totalitarianism": {
+        "mean": 0.00253174,
+        "p5": 0.0000846877,
+        "p95": 0.00952745
+      },
+      "economic-stratification": {
+        "mean": 0.00190788,
+        "p5": 0.0000795485,
+        "p95": 0.00710728
+      },
+      "catastrophic-invention": {
+        "mean": 0.00147089,
+        "p5": 0.0000465505,
+        "p95": 0.005636
+      },
+      "automated-warfare": {
+        "mean": 0.000345005,
+        "p5": 0.00000794364,
+        "p95": 0.00137258
+      }
+    },
+    "inputs": "503818f0f25a",
+    "combined": {
+      "value": 0.00976799,
+      "low": 0.00175756,
+      "high": 0.0683512,
+      "votes": [
+        {
+          "who": "This site's step model",
+          "value": 0.0246634,
+          "ours": true
+        },
+        {
+          "who": "XPT domain experts",
+          "value": 0.0144437
+        },
+        {
+          "who": "XPT superforecasters",
+          "value": 0.00194729
+        },
+        {
+          "who": "Manifold",
+          "value": 0.0683512
+        },
+        {
+          "who": "Metaculus",
+          "value": 0.00175756
+        }
+      ]
+    },
+    "reconstructed": true
+  },
+  {
+    "date": "2026-04-03",
+    "mean": 0.02466342150796618,
+    "p5": 0.00509969,
+    "p25": 0.0108475,
+    "p50": 0.0182596,
+    "p75": 0.0308515,
+    "p95": 0.0659661,
+    "point": 0.0131947,
+    "families": {
+      "unilateral-takeover": {
+        "mean": 0.00265581,
+        "p5": 0.0000561346,
+        "p95": 0.010605
+      },
+      "dispersed-takeover": {
+        "mean": 0.00510799,
+        "p5": 0.000187913,
+        "p95": 0.0195366
+      },
+      "coordinated-takeover": {
+        "mean": 0.00263486,
+        "p5": 0.0000683367,
+        "p95": 0.0103589
+      },
+      "incremental-handover": {
+        "mean": 0.00833096,
+        "p5": 0.000385325,
+        "p95": 0.0311431
+      },
+      "entrenched-totalitarianism": {
+        "mean": 0.00253174,
+        "p5": 0.0000846877,
+        "p95": 0.00952745
+      },
+      "economic-stratification": {
+        "mean": 0.00190788,
+        "p5": 0.0000795485,
+        "p95": 0.00710728
+      },
+      "catastrophic-invention": {
+        "mean": 0.00147089,
+        "p5": 0.0000465505,
+        "p95": 0.005636
+      },
+      "automated-warfare": {
+        "mean": 0.000345005,
+        "p5": 0.00000794364,
+        "p95": 0.00137258
+      }
+    },
+    "inputs": "d23dd2a029b5",
+    "combined": {
+      "value": 0.00980625,
+      "low": 0.00174086,
+      "high": 0.069848,
+      "votes": [
+        {
+          "who": "This site's step model",
+          "value": 0.0246634,
+          "ours": true
+        },
+        {
+          "who": "XPT domain experts",
+          "value": 0.0144808
+        },
+        {
+          "who": "XPT superforecasters",
+          "value": 0.00195398
+        },
+        {
+          "who": "Manifold",
+          "value": 0.069848
+        },
+        {
+          "who": "Metaculus",
+          "value": 0.00174086
+        }
+      ]
+    },
+    "reconstructed": true
+  },
+  {
+    "date": "2026-04-10",
+    "mean": 0.02466342150796618,
+    "p5": 0.00509969,
+    "p25": 0.0108475,
+    "p50": 0.0182596,
+    "p75": 0.0308515,
+    "p95": 0.0659661,
+    "point": 0.0131947,
+    "families": {
+      "unilateral-takeover": {
+        "mean": 0.00265581,
+        "p5": 0.0000561346,
+        "p95": 0.010605
+      },
+      "dispersed-takeover": {
+        "mean": 0.00510799,
+        "p5": 0.000187913,
+        "p95": 0.0195366
+      },
+      "coordinated-takeover": {
+        "mean": 0.00263486,
+        "p5": 0.0000683367,
+        "p95": 0.0103589
+      },
+      "incremental-handover": {
+        "mean": 0.00833096,
+        "p5": 0.000385325,
+        "p95": 0.0311431
+      },
+      "entrenched-totalitarianism": {
+        "mean": 0.00253174,
+        "p5": 0.0000846877,
+        "p95": 0.00952745
+      },
+      "economic-stratification": {
+        "mean": 0.00190788,
+        "p5": 0.0000795485,
+        "p95": 0.00710728
+      },
+      "catastrophic-invention": {
+        "mean": 0.00147089,
+        "p5": 0.0000465505,
+        "p95": 0.005636
+      },
+      "automated-warfare": {
+        "mean": 0.000345005,
+        "p5": 0.00000794364,
+        "p95": 0.00137258
+      }
+    },
+    "inputs": "efa24edbf271",
+    "combined": {
+      "value": 0.0097813,
+      "low": 0.00173554,
+      "high": 0.0688277,
+      "votes": [
+        {
+          "who": "This site's step model",
+          "value": 0.0246634,
+          "ours": true
+        },
+        {
+          "who": "XPT domain experts",
+          "value": 0.0145178
+        },
+        {
+          "who": "XPT superforecasters",
+          "value": 0.00196066
+        },
+        {
+          "who": "Manifold",
+          "value": 0.0688277
+        },
+        {
+          "who": "Metaculus",
+          "value": 0.00173554
+        }
+      ]
+    },
+    "reconstructed": true
+  },
+  {
+    "date": "2026-04-17",
+    "mean": 0.02466342150796618,
+    "p5": 0.00509969,
+    "p25": 0.0108475,
+    "p50": 0.0182596,
+    "p75": 0.0308515,
+    "p95": 0.0659661,
+    "point": 0.0131947,
+    "families": {
+      "unilateral-takeover": {
+        "mean": 0.00265581,
+        "p5": 0.0000561346,
+        "p95": 0.010605
+      },
+      "dispersed-takeover": {
+        "mean": 0.00510799,
+        "p5": 0.000187913,
+        "p95": 0.0195366
+      },
+      "coordinated-takeover": {
+        "mean": 0.00263486,
+        "p5": 0.0000683367,
+        "p95": 0.0103589
+      },
+      "incremental-handover": {
+        "mean": 0.00833096,
+        "p5": 0.000385325,
+        "p95": 0.0311431
+      },
+      "entrenched-totalitarianism": {
+        "mean": 0.00253174,
+        "p5": 0.0000846877,
+        "p95": 0.00952745
+      },
+      "economic-stratification": {
+        "mean": 0.00190788,
+        "p5": 0.0000795485,
+        "p95": 0.00710728
+      },
+      "catastrophic-invention": {
+        "mean": 0.00147089,
+        "p5": 0.0000465505,
+        "p95": 0.005636
+      },
+      "automated-warfare": {
+        "mean": 0.000345005,
+        "p5": 0.00000794364,
+        "p95": 0.00137258
+      }
+    },
+    "inputs": "57fb36740230",
+    "combined": {
+      "value": 0.00980865,
+      "low": 0.00174195,
+      "high": 0.0691107,
+      "votes": [
+        {
+          "who": "This site's step model",
+          "value": 0.0246634,
+          "ours": true
+        },
+        {
+          "who": "XPT domain experts",
+          "value": 0.0145549
+        },
+        {
+          "who": "XPT superforecasters",
+          "value": 0.00196734
+        },
+        {
+          "who": "Manifold",
+          "value": 0.0691107
+        },
+        {
+          "who": "Metaculus",
+          "value": 0.00174195
+        }
+      ]
+    },
+    "reconstructed": true
+  },
+  {
+    "date": "2026-04-24",
+    "mean": 0.02466342150796618,
+    "p5": 0.00509969,
+    "p25": 0.0108475,
+    "p50": 0.0182596,
+    "p75": 0.0308515,
+    "p95": 0.0659661,
+    "point": 0.0131947,
+    "families": {
+      "unilateral-takeover": {
+        "mean": 0.00265581,
+        "p5": 0.0000561346,
+        "p95": 0.010605
+      },
+      "dispersed-takeover": {
+        "mean": 0.00510799,
+        "p5": 0.000187913,
+        "p95": 0.0195366
+      },
+      "coordinated-takeover": {
+        "mean": 0.00263486,
+        "p5": 0.0000683367,
+        "p95": 0.0103589
+      },
+      "incremental-handover": {
+        "mean": 0.00833096,
+        "p5": 0.000385325,
+        "p95": 0.0311431
+      },
+      "entrenched-totalitarianism": {
+        "mean": 0.00253174,
+        "p5": 0.0000846877,
+        "p95": 0.00952745
+      },
+      "economic-stratification": {
+        "mean": 0.00190788,
+        "p5": 0.0000795485,
+        "p95": 0.00710728
+      },
+      "catastrophic-invention": {
+        "mean": 0.00147089,
+        "p5": 0.0000465505,
+        "p95": 0.005636
+      },
+      "automated-warfare": {
+        "mean": 0.000345005,
+        "p5": 0.00000794364,
+        "p95": 0.00137258
+      }
+    },
+    "inputs": "9abebb921f12",
+    "combined": {
+      "value": 0.00982592,
+      "low": 0.00174584,
+      "high": 0.0691542,
+      "votes": [
+        {
+          "who": "This site's step model",
+          "value": 0.0246634,
+          "ours": true
+        },
+        {
+          "who": "XPT domain experts",
+          "value": 0.0145919
+        },
+        {
+          "who": "XPT superforecasters",
+          "value": 0.00197402
+        },
+        {
+          "who": "Manifold",
+          "value": 0.0691542
+        },
+        {
+          "who": "Metaculus",
+          "value": 0.00174584
+        }
+      ]
+    },
+    "reconstructed": true
+  },
+  {
+    "date": "2026-05-01",
+    "mean": 0.02466342150796618,
+    "p5": 0.00509969,
+    "p25": 0.0108475,
+    "p50": 0.0182596,
+    "p75": 0.0308515,
+    "p95": 0.0659661,
+    "point": 0.0131947,
+    "families": {
+      "unilateral-takeover": {
+        "mean": 0.00265581,
+        "p5": 0.0000561346,
+        "p95": 0.010605
+      },
+      "dispersed-takeover": {
+        "mean": 0.00510799,
+        "p5": 0.000187913,
+        "p95": 0.0195366
+      },
+      "coordinated-takeover": {
+        "mean": 0.00263486,
+        "p5": 0.0000683367,
+        "p95": 0.0103589
+      },
+      "incremental-handover": {
+        "mean": 0.00833096,
+        "p5": 0.000385325,
+        "p95": 0.0311431
+      },
+      "entrenched-totalitarianism": {
+        "mean": 0.00253174,
+        "p5": 0.0000846877,
+        "p95": 0.00952745
+      },
+      "economic-stratification": {
+        "mean": 0.00190788,
+        "p5": 0.0000795485,
+        "p95": 0.00710728
+      },
+      "catastrophic-invention": {
+        "mean": 0.00147089,
+        "p5": 0.0000465505,
+        "p95": 0.005636
+      },
+      "automated-warfare": {
+        "mean": 0.000345005,
+        "p5": 0.00000794364,
+        "p95": 0.00137258
+      }
+    },
+    "inputs": "48409d8c69c9",
+    "combined": {
+      "value": 0.00988208,
+      "low": 0.00175821,
+      "high": 0.0701747,
+      "votes": [
+        {
+          "who": "This site's step model",
+          "value": 0.0246634,
+          "ours": true
+        },
+        {
+          "who": "XPT domain experts",
+          "value": 0.014629
+        },
+        {
+          "who": "XPT superforecasters",
+          "value": 0.0019807
+        },
+        {
+          "who": "Manifold",
+          "value": 0.0701747
+        },
+        {
+          "who": "Metaculus",
+          "value": 0.00175821
+        }
+      ]
+    },
+    "reconstructed": true
+  },
+  {
+    "date": "2026-05-08",
+    "mean": 0.02466342150796618,
+    "p5": 0.00509969,
+    "p25": 0.0108475,
+    "p50": 0.0182596,
+    "p75": 0.0308515,
+    "p95": 0.0659661,
+    "point": 0.0131947,
+    "families": {
+      "unilateral-takeover": {
+        "mean": 0.00265581,
+        "p5": 0.0000561346,
+        "p95": 0.010605
+      },
+      "dispersed-takeover": {
+        "mean": 0.00510799,
+        "p5": 0.000187913,
+        "p95": 0.0195366
+      },
+      "coordinated-takeover": {
+        "mean": 0.00263486,
+        "p5": 0.0000683367,
+        "p95": 0.0103589
+      },
+      "incremental-handover": {
+        "mean": 0.00833096,
+        "p5": 0.000385325,
+        "p95": 0.0311431
+      },
+      "entrenched-totalitarianism": {
+        "mean": 0.00253174,
+        "p5": 0.0000846877,
+        "p95": 0.00952745
+      },
+      "economic-stratification": {
+        "mean": 0.00190788,
+        "p5": 0.0000795485,
+        "p95": 0.00710728
+      },
+      "catastrophic-invention": {
+        "mean": 0.00147089,
+        "p5": 0.0000465505,
+        "p95": 0.005636
+      },
+      "automated-warfare": {
+        "mean": 0.000345005,
+        "p5": 0.00000794364,
+        "p95": 0.00137258
+      }
+    },
+    "inputs": "7150fe546fd1",
+    "combined": {
+      "value": 0.00989916,
+      "low": 0.00176206,
+      "high": 0.0702131,
+      "votes": [
+        {
+          "who": "This site's step model",
+          "value": 0.0246634,
+          "ours": true
+        },
+        {
+          "who": "XPT domain experts",
+          "value": 0.014666
+        },
+        {
+          "who": "XPT superforecasters",
+          "value": 0.00198739
+        },
+        {
+          "who": "Manifold",
+          "value": 0.0702131
+        },
+        {
+          "who": "Metaculus",
+          "value": 0.00176206
+        }
+      ]
+    },
+    "reconstructed": true
+  },
+  {
+    "date": "2026-05-15",
+    "mean": 0.02466342150796618,
+    "p5": 0.00509969,
+    "p25": 0.0108475,
+    "p50": 0.0182596,
+    "p75": 0.0308515,
+    "p95": 0.0659661,
+    "point": 0.0131947,
+    "families": {
+      "unilateral-takeover": {
+        "mean": 0.00265581,
+        "p5": 0.0000561346,
+        "p95": 0.010605
+      },
+      "dispersed-takeover": {
+        "mean": 0.00510799,
+        "p5": 0.000187913,
+        "p95": 0.0195366
+      },
+      "coordinated-takeover": {
+        "mean": 0.00263486,
+        "p5": 0.0000683367,
+        "p95": 0.0103589
+      },
+      "incremental-handover": {
+        "mean": 0.00833096,
+        "p5": 0.000385325,
+        "p95": 0.0311431
+      },
+      "entrenched-totalitarianism": {
+        "mean": 0.00253174,
+        "p5": 0.0000846877,
+        "p95": 0.00952745
+      },
+      "economic-stratification": {
+        "mean": 0.00190788,
+        "p5": 0.0000795485,
+        "p95": 0.00710728
+      },
+      "catastrophic-invention": {
+        "mean": 0.00147089,
+        "p5": 0.0000465505,
+        "p95": 0.005636
+      },
+      "automated-warfare": {
+        "mean": 0.000345005,
+        "p5": 0.00000794364,
+        "p95": 0.00137258
+      }
+    },
+    "inputs": "91b31aab90b3",
+    "combined": {
+      "value": 0.00991622,
+      "low": 0.0017659,
+      "high": 0.0702516,
+      "votes": [
+        {
+          "who": "This site's step model",
+          "value": 0.0246634,
+          "ours": true
+        },
+        {
+          "who": "XPT domain experts",
+          "value": 0.014703
+        },
+        {
+          "who": "XPT superforecasters",
+          "value": 0.00199407
+        },
+        {
+          "who": "Manifold",
+          "value": 0.0702516
+        },
+        {
+          "who": "Metaculus",
+          "value": 0.0017659
+        }
+      ]
+    },
+    "reconstructed": true
+  },
+  {
+    "date": "2026-05-22",
+    "mean": 0.024841570191831086,
+    "p5": 0.00511825,
+    "p25": 0.0109125,
+    "p50": 0.0183963,
+    "p75": 0.0310603,
+    "p95": 0.0664289,
+    "point": 0.0133224,
+    "families": {
+      "unilateral-takeover": {
+        "mean": 0.00284044,
+        "p5": 0.0000605061,
+        "p95": 0.011351
+      },
+      "dispersed-takeover": {
+        "mean": 0.00510799,
+        "p5": 0.000187913,
+        "p95": 0.0195366
+      },
+      "coordinated-takeover": {
+        "mean": 0.00263486,
+        "p5": 0.0000683367,
+        "p95": 0.0103589
+      },
+      "incremental-handover": {
+        "mean": 0.00833096,
+        "p5": 0.000385325,
+        "p95": 0.0311431
+      },
+      "entrenched-totalitarianism": {
+        "mean": 0.00253174,
+        "p5": 0.0000846877,
+        "p95": 0.00952745
+      },
+      "economic-stratification": {
+        "mean": 0.00190788,
+        "p5": 0.0000795485,
+        "p95": 0.00710728
+      },
+      "catastrophic-invention": {
+        "mean": 0.00147089,
+        "p5": 0.0000465505,
+        "p95": 0.005636
+      },
+      "automated-warfare": {
+        "mean": 0.000345005,
+        "p5": 0.00000794364,
+        "p95": 0.00137258
+      }
+    },
+    "inputs": "c55f2012be80",
+    "combined": {
+      "value": 0.0098415,
+      "low": 0.00174656,
+      "high": 0.0676554,
+      "votes": [
+        {
+          "who": "This site's step model",
+          "value": 0.0248416,
+          "ours": true
+        },
+        {
+          "who": "XPT domain experts",
+          "value": 0.0147401
+        },
+        {
+          "who": "XPT superforecasters",
+          "value": 0.00200075
+        },
+        {
+          "who": "Manifold",
+          "value": 0.0676554
+        },
+        {
+          "who": "Metaculus",
+          "value": 0.00174656
+        }
+      ]
+    },
+    "reconstructed": true
+  },
+  {
+    "date": "2026-05-29",
+    "mean": 0.024841570191831086,
+    "p5": 0.00511825,
+    "p25": 0.0109125,
+    "p50": 0.0183963,
+    "p75": 0.0310603,
+    "p95": 0.0664289,
+    "point": 0.0133224,
+    "families": {
+      "unilateral-takeover": {
+        "mean": 0.00284044,
+        "p5": 0.0000605061,
+        "p95": 0.011351
+      },
+      "dispersed-takeover": {
+        "mean": 0.00510799,
+        "p5": 0.000187913,
+        "p95": 0.0195366
+      },
+      "coordinated-takeover": {
+        "mean": 0.00263486,
+        "p5": 0.0000683367,
+        "p95": 0.0103589
+      },
+      "incremental-handover": {
+        "mean": 0.00833096,
+        "p5": 0.000385325,
+        "p95": 0.0311431
+      },
+      "entrenched-totalitarianism": {
+        "mean": 0.00253174,
+        "p5": 0.0000846877,
+        "p95": 0.00952745
+      },
+      "economic-stratification": {
+        "mean": 0.00190788,
+        "p5": 0.0000795485,
+        "p95": 0.00710728
+      },
+      "catastrophic-invention": {
+        "mean": 0.00147089,
+        "p5": 0.0000465505,
+        "p95": 0.005636
+      },
+      "automated-warfare": {
+        "mean": 0.000345005,
+        "p5": 0.00000794364,
+        "p95": 0.00137258
+      }
+    },
+    "inputs": "023ae3d7fb12",
+    "combined": {
+      "value": 0.00986984,
+      "low": 0.00175285,
+      "high": 0.0679734,
+      "votes": [
+        {
+          "who": "This site's step model",
+          "value": 0.0248416,
+          "ours": true
+        },
+        {
+          "who": "XPT domain experts",
+          "value": 0.0147771
+        },
+        {
+          "who": "XPT superforecasters",
+          "value": 0.00200743
+        },
+        {
+          "who": "Manifold",
+          "value": 0.0679734
+        },
+        {
+          "who": "Metaculus",
+          "value": 0.00175285
+        }
+      ]
+    },
+    "reconstructed": true
+  },
+  {
+    "date": "2026-06-05",
+    "mean": 0.024841570191831086,
+    "p5": 0.00511825,
+    "p25": 0.0109125,
+    "p50": 0.0183963,
+    "p75": 0.0310603,
+    "p95": 0.0664289,
+    "point": 0.0133224,
+    "families": {
+      "unilateral-takeover": {
+        "mean": 0.00284044,
+        "p5": 0.0000605061,
+        "p95": 0.011351
+      },
+      "dispersed-takeover": {
+        "mean": 0.00510799,
+        "p5": 0.000187913,
+        "p95": 0.0195366
+      },
+      "coordinated-takeover": {
+        "mean": 0.00263486,
+        "p5": 0.0000683367,
+        "p95": 0.0103589
+      },
+      "incremental-handover": {
+        "mean": 0.00833096,
+        "p5": 0.000385325,
+        "p95": 0.0311431
+      },
+      "entrenched-totalitarianism": {
+        "mean": 0.00253174,
+        "p5": 0.0000846877,
+        "p95": 0.00952745
+      },
+      "economic-stratification": {
+        "mean": 0.00190788,
+        "p5": 0.0000795485,
+        "p95": 0.00710728
+      },
+      "catastrophic-invention": {
+        "mean": 0.00147089,
+        "p5": 0.0000465505,
+        "p95": 0.005636
+      },
+      "automated-warfare": {
+        "mean": 0.000345005,
+        "p5": 0.00000794364,
+        "p95": 0.00137258
+      }
+    },
+    "inputs": "3a7359205741",
+    "combined": {
+      "value": 0.00988737,
+      "low": 0.00175679,
+      "high": 0.0680267,
+      "votes": [
+        {
+          "who": "This site's step model",
+          "value": 0.0248416,
+          "ours": true
+        },
+        {
+          "who": "XPT domain experts",
+          "value": 0.0148142
+        },
+        {
+          "who": "XPT superforecasters",
+          "value": 0.00201411
+        },
+        {
+          "who": "Manifold",
+          "value": 0.0680267
+        },
+        {
+          "who": "Metaculus",
+          "value": 0.00175679
+        }
+      ]
+    },
+    "reconstructed": true
+  },
+  {
+    "date": "2026-06-12",
+    "mean": 0.024841570191831086,
+    "p5": 0.00511825,
+    "p25": 0.0109125,
+    "p50": 0.0183963,
+    "p75": 0.0310603,
+    "p95": 0.0664289,
+    "point": 0.0133224,
+    "families": {
+      "unilateral-takeover": {
+        "mean": 0.00284044,
+        "p5": 0.0000605061,
+        "p95": 0.011351
+      },
+      "dispersed-takeover": {
+        "mean": 0.00510799,
+        "p5": 0.000187913,
+        "p95": 0.0195366
+      },
+      "coordinated-takeover": {
+        "mean": 0.00263486,
+        "p5": 0.0000683367,
+        "p95": 0.0103589
+      },
+      "incremental-handover": {
+        "mean": 0.00833096,
+        "p5": 0.000385325,
+        "p95": 0.0311431
+      },
+      "entrenched-totalitarianism": {
+        "mean": 0.00253174,
+        "p5": 0.0000846877,
+        "p95": 0.00952745
+      },
+      "economic-stratification": {
+        "mean": 0.00190788,
+        "p5": 0.0000795485,
+        "p95": 0.00710728
+      },
+      "catastrophic-invention": {
+        "mean": 0.00147089,
+        "p5": 0.0000465505,
+        "p95": 0.005636
+      },
+      "automated-warfare": {
+        "mean": 0.000345005,
+        "p5": 0.00000794364,
+        "p95": 0.00137258
+      }
+    },
+    "inputs": "672c90dab994",
+    "combined": {
+      "value": 0.00990589,
+      "low": 0.00176163,
+      "high": 0.06808,
+      "votes": [
+        {
+          "who": "This site's step model",
+          "value": 0.0248416,
+          "ours": true
+        },
+        {
+          "who": "XPT domain experts",
+          "value": 0.0148512
+        },
+        {
+          "who": "XPT superforecasters",
+          "value": 0.00202079
+        },
+        {
+          "who": "Manifold",
+          "value": 0.06808
+        },
+        {
+          "who": "Metaculus",
+          "value": 0.00176163
+        }
+      ]
+    },
+    "reconstructed": true
+  },
+  {
+    "date": "2026-06-19",
+    "mean": 0.024841570191831086,
+    "p5": 0.00511825,
+    "p25": 0.0109125,
+    "p50": 0.0183963,
+    "p75": 0.0310603,
+    "p95": 0.0664289,
+    "point": 0.0133224,
+    "families": {
+      "unilateral-takeover": {
+        "mean": 0.00284044,
+        "p5": 0.0000605061,
+        "p95": 0.011351
+      },
+      "dispersed-takeover": {
+        "mean": 0.00510799,
+        "p5": 0.000187913,
+        "p95": 0.0195366
+      },
+      "coordinated-takeover": {
+        "mean": 0.00263486,
+        "p5": 0.0000683367,
+        "p95": 0.0103589
+      },
+      "incremental-handover": {
+        "mean": 0.00833096,
+        "p5": 0.000385325,
+        "p95": 0.0311431
+      },
+      "entrenched-totalitarianism": {
+        "mean": 0.00253174,
+        "p5": 0.0000846877,
+        "p95": 0.00952745
+      },
+      "economic-stratification": {
+        "mean": 0.00190788,
+        "p5": 0.0000795485,
+        "p95": 0.00710728
+      },
+      "catastrophic-invention": {
+        "mean": 0.00147089,
+        "p5": 0.0000465505,
+        "p95": 0.005636
+      },
+      "automated-warfare": {
+        "mean": 0.000345005,
+        "p5": 0.00000794364,
+        "p95": 0.00137258
+      }
+    },
+    "inputs": "6e6ca5f391c7",
+    "combined": {
+      "value": 0.00954678,
+      "low": 0.001723,
+      "high": 0.0714085,
+      "votes": [
+        {
+          "who": "This site's step model",
+          "value": 0.0248416,
+          "ours": true
+        },
+        {
+          "who": "LEAP expert panel",
+          "value": 0.00766544
+        },
+        {
+          "who": "XPT domain experts",
+          "value": 0.0148882
+        },
+        {
+          "who": "XPT superforecasters",
+          "value": 0.00202748
+        },
+        {
+          "who": "Manifold",
+          "value": 0.0714085
+        },
+        {
+          "who": "Metaculus",
+          "value": 0.001723
+        }
+      ]
+    },
+    "reconstructed": true
+  },
+  {
+    "date": "2026-06-26",
+    "mean": 0.024841570191831086,
+    "p5": 0.00511825,
+    "p25": 0.0109125,
+    "p50": 0.0183963,
+    "p75": 0.0310603,
+    "p95": 0.0664289,
+    "point": 0.0133224,
+    "families": {
+      "unilateral-takeover": {
+        "mean": 0.00284044,
+        "p5": 0.0000605061,
+        "p95": 0.011351
+      },
+      "dispersed-takeover": {
+        "mean": 0.00510799,
+        "p5": 0.000187913,
+        "p95": 0.0195366
+      },
+      "coordinated-takeover": {
+        "mean": 0.00263486,
+        "p5": 0.0000683367,
+        "p95": 0.0103589
+      },
+      "incremental-handover": {
+        "mean": 0.00833096,
+        "p5": 0.000385325,
+        "p95": 0.0311431
+      },
+      "entrenched-totalitarianism": {
+        "mean": 0.00253174,
+        "p5": 0.0000846877,
+        "p95": 0.00952745
+      },
+      "economic-stratification": {
+        "mean": 0.00190788,
+        "p5": 0.0000795485,
+        "p95": 0.00710728
+      },
+      "catastrophic-invention": {
+        "mean": 0.00147089,
+        "p5": 0.0000465505,
+        "p95": 0.005636
+      },
+      "automated-warfare": {
+        "mean": 0.000345005,
+        "p5": 0.00000794364,
+        "p95": 0.00137258
+      }
+    },
+    "inputs": "8c98dadbafb6",
+    "combined": {
+      "value": 0.00955917,
+      "low": 0.00172474,
+      "high": 0.0714439,
+      "votes": [
+        {
+          "who": "This site's step model",
+          "value": 0.0248416,
+          "ours": true
+        },
+        {
+          "who": "LEAP expert panel",
+          "value": 0.00766923
+        },
+        {
+          "who": "XPT domain experts",
+          "value": 0.0149253
+        },
+        {
+          "who": "XPT superforecasters",
+          "value": 0.00203416
+        },
+        {
+          "who": "Manifold",
+          "value": 0.0714439
+        },
+        {
+          "who": "Metaculus",
+          "value": 0.00172474
+        }
+      ]
+    },
+    "reconstructed": true
+  },
+  {
+    "date": "2026-07-03",
+    "mean": 0.02358537544996787,
+    "p5": 0.00489593,
+    "p25": 0.0104092,
+    "p50": 0.0174913,
+    "p75": 0.0295182,
+    "p95": 0.0628609,
+    "point": 0.0125414,
+    "families": {
+      "unilateral-takeover": {
+        "mean": 0.00284044,
+        "p5": 0.0000605061,
+        "p95": 0.011351
+      },
+      "dispersed-takeover": {
+        "mean": 0.0048348,
+        "p5": 0.000173954,
+        "p95": 0.0185592
+      },
+      "coordinated-takeover": {
+        "mean": 0.00263486,
+        "p5": 0.0000683367,
+        "p95": 0.0103589
+      },
+      "incremental-handover": {
+        "mean": 0.00732006,
+        "p5": 0.000321283,
+        "p95": 0.0276629
+      },
+      "entrenched-totalitarianism": {
+        "mean": 0.00253174,
+        "p5": 0.0000846877,
+        "p95": 0.00952745
+      },
+      "economic-stratification": {
+        "mean": 0.00190788,
+        "p5": 0.0000795485,
+        "p95": 0.00710728
+      },
+      "catastrophic-invention": {
+        "mean": 0.00147089,
+        "p5": 0.0000465505,
+        "p95": 0.005636
+      },
+      "automated-warfare": {
+        "mean": 0.000345005,
+        "p5": 0.00000794364,
+        "p95": 0.00137258
+      }
+    },
+    "inputs": "6303d826f2d9",
+    "combined": {
+      "value": 0.0094437,
+      "low": 0.00171809,
+      "high": 0.0699413,
+      "votes": [
+        {
+          "who": "This site's step model",
+          "value": 0.0235854,
+          "ours": true
+        },
+        {
+          "who": "LEAP expert panel",
+          "value": 0.00767302
+        },
+        {
+          "who": "XPT domain experts",
+          "value": 0.0149623
+        },
+        {
+          "who": "XPT superforecasters",
+          "value": 0.00204084
+        },
+        {
+          "who": "Manifold",
+          "value": 0.0699413
+        },
+        {
+          "who": "Metaculus",
+          "value": 0.00171809
+        }
+      ]
+    },
+    "reconstructed": true
+  },
+  {
+    "date": "2026-07-10",
+    "mean": 0.02358537544996787,
+    "p5": 0.00489593,
+    "p25": 0.0104092,
+    "p50": 0.0174913,
+    "p75": 0.0295182,
+    "p95": 0.0628609,
+    "point": 0.0125414,
+    "families": {
+      "unilateral-takeover": {
+        "mean": 0.00284044,
+        "p5": 0.0000605061,
+        "p95": 0.011351
+      },
+      "dispersed-takeover": {
+        "mean": 0.0048348,
+        "p5": 0.000173954,
+        "p95": 0.0185592
+      },
+      "coordinated-takeover": {
+        "mean": 0.00263486,
+        "p5": 0.0000683367,
+        "p95": 0.0103589
+      },
+      "incremental-handover": {
+        "mean": 0.00732006,
+        "p5": 0.000321283,
+        "p95": 0.0276629
+      },
+      "entrenched-totalitarianism": {
+        "mean": 0.00253174,
+        "p5": 0.0000846877,
+        "p95": 0.00952745
+      },
+      "economic-stratification": {
+        "mean": 0.00190788,
+        "p5": 0.0000795485,
+        "p95": 0.00710728
+      },
+      "catastrophic-invention": {
+        "mean": 0.00147089,
+        "p5": 0.0000465505,
+        "p95": 0.005636
+      },
+      "automated-warfare": {
+        "mean": 0.000345005,
+        "p5": 0.00000794364,
+        "p95": 0.00137258
+      }
+    },
+    "inputs": "a54ad1385c7e",
+    "combined": {
+      "value": 0.00952396,
+      "low": 0.00177537,
+      "high": 0.0707344,
+      "votes": [
+        {
+          "who": "This site's step model",
+          "value": 0.0235854,
+          "ours": true
+        },
+        {
+          "who": "LEAP expert panel",
+          "value": 0.00767682
+        },
+        {
+          "who": "XPT domain experts",
+          "value": 0.0149993
+        },
+        {
+          "who": "XPT superforecasters",
+          "value": 0.00204752
+        },
+        {
+          "who": "Manifold",
+          "value": 0.0707344
+        },
+        {
+          "who": "Metaculus",
+          "value": 0.00177537
+        }
+      ]
+    },
+    "reconstructed": true
+  },
+  {
+    "date": "2026-07-17",
+    "mean": 0.02358537544996787,
+    "p5": 0.00489593,
+    "p25": 0.0104092,
+    "p50": 0.0174913,
+    "p75": 0.0295182,
+    "p95": 0.0628609,
+    "point": 0.0125414,
+    "families": {
+      "unilateral-takeover": {
+        "mean": 0.00284044,
+        "p5": 0.0000605061,
+        "p95": 0.011351
+      },
+      "dispersed-takeover": {
+        "mean": 0.0048348,
+        "p5": 0.000173954,
+        "p95": 0.0185592
+      },
+      "coordinated-takeover": {
+        "mean": 0.00263486,
+        "p5": 0.0000683367,
+        "p95": 0.0103589
+      },
+      "incremental-handover": {
+        "mean": 0.00732006,
+        "p5": 0.000321283,
+        "p95": 0.0276629
+      },
+      "entrenched-totalitarianism": {
+        "mean": 0.00253174,
+        "p5": 0.0000846877,
+        "p95": 0.00952745
+      },
+      "economic-stratification": {
+        "mean": 0.00190788,
+        "p5": 0.0000795485,
+        "p95": 0.00710728
+      },
+      "catastrophic-invention": {
+        "mean": 0.00147089,
+        "p5": 0.0000465505,
+        "p95": 0.005636
+      },
+      "automated-warfare": {
+        "mean": 0.000345005,
+        "p5": 0.00000794364,
+        "p95": 0.00137258
+      }
+    },
+    "inputs": "14bce9221a91",
+    "combined": {
+      "value": 0.00949293,
+      "low": 0.00176876,
+      "high": 0.0692829,
+      "votes": [
+        {
+          "who": "This site's step model",
+          "value": 0.0235854,
+          "ours": true
+        },
+        {
+          "who": "LEAP expert panel",
+          "value": 0.00768061
+        },
+        {
+          "who": "XPT domain experts",
+          "value": 0.0150363
+        },
+        {
+          "who": "XPT superforecasters",
+          "value": 0.0020542
+        },
+        {
+          "who": "Manifold",
+          "value": 0.0692829
+        },
+        {
+          "who": "Metaculus",
+          "value": 0.00176876
+        }
+      ]
+    },
+    "reconstructed": true
+  },
+  {
+    "date": "2026-07-24",
+    "mean": 0.023456663244453828,
+    "p5": 0.00486044,
+    "p25": 0.0103367,
+    "p50": 0.0173806,
+    "p75": 0.0293374,
+    "p95": 0.0626035,
+    "point": 0.0124368,
+    "families": {
+      "unilateral-takeover": {
+        "mean": 0.00270826,
+        "p5": 0.000056106,
+        "p95": 0.0108539
+      },
+      "dispersed-takeover": {
+        "mean": 0.0048348,
+        "p5": 0.000173954,
+        "p95": 0.0185592
+      },
+      "coordinated-takeover": {
+        "mean": 0.00263486,
+        "p5": 0.0000683367,
+        "p95": 0.0103589
+      },
+      "incremental-handover": {
+        "mean": 0.00732006,
+        "p5": 0.000321283,
+        "p95": 0.0276629
+      },
+      "entrenched-totalitarianism": {
+        "mean": 0.00253174,
+        "p5": 0.0000846877,
+        "p95": 0.00952745
+      },
+      "economic-stratification": {
+        "mean": 0.00190788,
+        "p5": 0.0000795485,
+        "p95": 0.00710728
+      },
+      "catastrophic-invention": {
+        "mean": 0.00147089,
+        "p5": 0.0000465505,
+        "p95": 0.005636
+      },
+      "automated-warfare": {
+        "mean": 0.000345005,
+        "p5": 0.00000794364,
+        "p95": 0.00137258
+      }
+    },
+    "inputs": "9f2c77ed18f5",
+    "combined": {
+      "value": 0.00949863,
+      "low": 0.00177212,
+      "high": 0.069353,
+      "votes": [
+        {
+          "who": "This site's step model",
+          "value": 0.0234567,
+          "ours": true
+        },
+        {
+          "who": "LEAP expert panel",
+          "value": 0.0076844
+        },
+        {
+          "who": "XPT domain experts",
+          "value": 0.0150734
+        },
+        {
+          "who": "XPT superforecasters",
+          "value": 0.00206088
+        },
+        {
+          "who": "Manifold",
+          "value": 0.069353
+        },
+        {
+          "who": "Metaculus",
+          "value": 0.00177212
+        }
+      ]
+    },
+    "reconstructed": true
+  },
+  {
+    "date": "2026-07-31",
+    "mean": 0.02370324395008219,
+    "p5": 0.0049024,
+    "p25": 0.0104468,
+    "p50": 0.0175662,
+    "p75": 0.0297073,
+    "p95": 0.0633095,
+    "point": 0.0126251,
+    "families": {
+      "unilateral-takeover": {
+        "mean": 0.00296269,
+        "p5": 0.0000629035,
+        "p95": 0.011817
+      },
+      "dispersed-takeover": {
+        "mean": 0.0048348,
+        "p5": 0.000173954,
+        "p95": 0.0185592
+      },
+      "coordinated-takeover": {
+        "mean": 0.00263486,
+        "p5": 0.0000683367,
+        "p95": 0.0103589
+      },
+      "incremental-handover": {
+        "mean": 0.00732006,
+        "p5": 0.000321283,
+        "p95": 0.0276629
+      },
+      "entrenched-totalitarianism": {
+        "mean": 0.00253174,
+        "p5": 0.0000846877,
+        "p95": 0.00952745
+      },
+      "economic-stratification": {
+        "mean": 0.00190788,
+        "p5": 0.0000795485,
+        "p95": 0.00710728
+      },
+      "catastrophic-invention": {
+        "mean": 0.00147089,
+        "p5": 0.0000465505,
+        "p95": 0.005636
+      },
+      "automated-warfare": {
+        "mean": 0.000345005,
+        "p5": 0.00000794364,
+        "p95": 0.00137258
+      }
+    },
+    "inputs": "0ee5b9ef4d91",
+    "combined": {
+      "value": 0.00952992,
+      "low": 0.00177548,
+      "high": 0.0694231,
+      "votes": [
+        {
+          "who": "This site's step model",
+          "value": 0.0237032,
+          "ours": true
+        },
+        {
+          "who": "LEAP expert panel",
+          "value": 0.00768819
+        },
+        {
+          "who": "XPT domain experts",
+          "value": 0.0151104
+        },
+        {
+          "who": "XPT superforecasters",
+          "value": 0.00206756
+        },
+        {
+          "who": "Manifold",
+          "value": 0.0694231
+        },
+        {
+          "who": "Metaculus",
+          "value": 0.00177548
+        }
+      ]
+    },
+    "reconstructed": true
+  },
+  {
+    "date": "2026-08-07",
+    "mean": 0.02370324395008219,
+    "p5": 0.0049024,
+    "p25": 0.0104468,
+    "p50": 0.0175662,
+    "p75": 0.0297073,
+    "p95": 0.0633095,
+    "point": 0.0126251,
+    "families": {
+      "unilateral-takeover": {
+        "mean": 0.00296269,
+        "p5": 0.0000629035,
+        "p95": 0.011817
+      },
+      "dispersed-takeover": {
+        "mean": 0.0048348,
+        "p5": 0.000173954,
+        "p95": 0.0185592
+      },
+      "coordinated-takeover": {
+        "mean": 0.00263486,
+        "p5": 0.0000683367,
+        "p95": 0.0103589
+      },
+      "incremental-handover": {
+        "mean": 0.00732006,
+        "p5": 0.000321283,
+        "p95": 0.0276629
+      },
+      "entrenched-totalitarianism": {
+        "mean": 0.00253174,
+        "p5": 0.0000846877,
+        "p95": 0.00952745
+      },
+      "economic-stratification": {
+        "mean": 0.00190788,
+        "p5": 0.0000795485,
+        "p95": 0.00710728
+      },
+      "catastrophic-invention": {
+        "mean": 0.00147089,
+        "p5": 0.0000465505,
+        "p95": 0.005636
+      },
+      "automated-warfare": {
+        "mean": 0.000345005,
+        "p5": 0.00000794364,
+        "p95": 0.00137258
+      }
+    },
+    "inputs": "0dcfd3ac5c07",
+    "combined": {
+      "value": 0.00949012,
+      "low": 0.00176725,
+      "high": 0.0677045,
+      "votes": [
+        {
+          "who": "This site's step model",
+          "value": 0.0237032,
+          "ours": true
+        },
+        {
+          "who": "LEAP expert panel",
+          "value": 0.00769199
+        },
+        {
+          "who": "XPT domain experts",
+          "value": 0.0151474
+        },
+        {
+          "who": "XPT superforecasters",
+          "value": 0.00207424
+        },
+        {
+          "who": "Manifold",
+          "value": 0.0677045
+        },
+        {
+          "who": "Metaculus",
+          "value": 0.00176725
+        }
+      ]
+    },
+    "reconstructed": true
+  },
+  {
+    "date": "2026-08-14",
+    "mean": 0.02370324395008219,
+    "p5": 0.0049024,
+    "p25": 0.0104468,
+    "p50": 0.0175662,
+    "p75": 0.0297073,
+    "p95": 0.0633095,
+    "point": 0.0126251,
+    "families": {
+      "unilateral-takeover": {
+        "mean": 0.00296269,
+        "p5": 0.0000629035,
+        "p95": 0.011817
+      },
+      "dispersed-takeover": {
+        "mean": 0.0048348,
+        "p5": 0.000173954,
+        "p95": 0.0185592
+      },
+      "coordinated-takeover": {
+        "mean": 0.00263486,
+        "p5": 0.0000683367,
+        "p95": 0.0103589
+      },
+      "incremental-handover": {
+        "mean": 0.00732006,
+        "p5": 0.000321283,
+        "p95": 0.0276629
+      },
+      "entrenched-totalitarianism": {
+        "mean": 0.00253174,
+        "p5": 0.0000846877,
+        "p95": 0.00952745
+      },
+      "economic-stratification": {
+        "mean": 0.00190788,
+        "p5": 0.0000795485,
+        "p95": 0.00710728
+      },
+      "catastrophic-invention": {
+        "mean": 0.00147089,
+        "p5": 0.0000465505,
+        "p95": 0.005636
+      },
+      "automated-warfare": {
+        "mean": 0.000345005,
+        "p5": 0.00000794364,
+        "p95": 0.00137258
+      }
+    },
+    "inputs": "a618ed131ace",
+    "combined": {
+      "value": 0.00947345,
+      "low": 0.0017356,
+      "high": 0.0677839,
+      "votes": [
+        {
+          "who": "This site's step model",
+          "value": 0.0237032,
+          "ours": true
+        },
+        {
+          "who": "LEAP expert panel",
+          "value": 0.00769578
+        },
+        {
+          "who": "XPT domain experts",
+          "value": 0.0151844
+        },
+        {
+          "who": "XPT superforecasters",
+          "value": 0.00208093
+        },
+        {
+          "who": "Manifold",
+          "value": 0.0677839
+        },
+        {
+          "who": "Metaculus",
+          "value": 0.0017356
+        }
+      ]
+    },
+    "reconstructed": true
+  },
+  {
+    "date": "2026-08-21",
+    "mean": 0.023715293734559675,
+    "p5": 0.00490539,
+    "p25": 0.0104523,
+    "p50": 0.0175799,
+    "p75": 0.0297243,
+    "p95": 0.0633255,
+    "point": 0.0126307,
+    "families": {
+      "unilateral-takeover": {
+        "mean": 0.00296269,
+        "p5": 0.0000629035,
+        "p95": 0.011817
+      },
+      "dispersed-takeover": {
+        "mean": 0.0048348,
+        "p5": 0.000173954,
+        "p95": 0.0185592
+      },
+      "coordinated-takeover": {
+        "mean": 0.00263486,
+        "p5": 0.0000683367,
+        "p95": 0.0103589
+      },
+      "incremental-handover": {
+        "mean": 0.00732006,
+        "p5": 0.000321283,
+        "p95": 0.0276629
+      },
+      "entrenched-totalitarianism": {
+        "mean": 0.00253174,
+        "p5": 0.0000846877,
+        "p95": 0.00952745
+      },
+      "economic-stratification": {
+        "mean": 0.00190788,
+        "p5": 0.0000795485,
+        "p95": 0.00710728
+      },
+      "catastrophic-invention": {
+        "mean": 0.00147089,
+        "p5": 0.0000465505,
+        "p95": 0.005636
+      },
+      "automated-warfare": {
+        "mean": 0.000357368,
+        "p5": 0.00000826518,
+        "p95": 0.00141869
+      }
+    },
+    "inputs": "d9b92844aca0",
+    "combined": {
+      "value": 0.00946701,
+      "low": 0.00173227,
+      "high": 0.0672235,
+      "votes": [
+        {
+          "who": "This site's step model",
+          "value": 0.0237153,
+          "ours": true
+        },
+        {
+          "who": "LEAP expert panel",
+          "value": 0.00769957
+        },
+        {
+          "who": "XPT domain experts",
+          "value": 0.0152215
+        },
+        {
+          "who": "XPT superforecasters",
+          "value": 0.00208761
+        },
+        {
+          "who": "Manifold",
+          "value": 0.0672235
+        },
+        {
+          "who": "Metaculus",
+          "value": 0.00173227
+        }
+      ]
+    },
+    "reconstructed": true
+  },
+  {
+    "date": "2026-08-28",
+    "mean": 0.02370324395008219,
+    "p5": 0.0049024,
+    "p25": 0.0104468,
+    "p50": 0.0175662,
+    "p75": 0.0297073,
+    "p95": 0.0633095,
+    "point": 0.0126251,
+    "families": {
+      "unilateral-takeover": {
+        "mean": 0.00296269,
+        "p5": 0.0000629035,
+        "p95": 0.011817
+      },
+      "dispersed-takeover": {
+        "mean": 0.0048348,
+        "p5": 0.000173954,
+        "p95": 0.0185592
+      },
+      "coordinated-takeover": {
+        "mean": 0.00263486,
+        "p5": 0.0000683367,
+        "p95": 0.0103589
+      },
+      "incremental-handover": {
+        "mean": 0.00732006,
+        "p5": 0.000321283,
+        "p95": 0.0276629
+      },
+      "entrenched-totalitarianism": {
+        "mean": 0.00253174,
+        "p5": 0.0000846877,
+        "p95": 0.00952745
+      },
+      "economic-stratification": {
+        "mean": 0.00190788,
+        "p5": 0.0000795485,
+        "p95": 0.00710728
+      },
+      "catastrophic-invention": {
+        "mean": 0.00147089,
+        "p5": 0.0000465505,
+        "p95": 0.005636
+      },
+      "automated-warfare": {
+        "mean": 0.000345005,
+        "p5": 0.00000794364,
+        "p95": 0.00137258
+      }
+    },
+    "inputs": "847a5bc6a2de",
+    "combined": {
+      "value": 0.00953946,
+      "low": 0.00174824,
+      "high": 0.069216,
+      "votes": [
+        {
+          "who": "This site's step model",
+          "value": 0.0237032,
+          "ours": true
+        },
+        {
+          "who": "LEAP expert panel",
+          "value": 0.00770336
+        },
+        {
+          "who": "XPT domain experts",
+          "value": 0.0152585
+        },
+        {
+          "who": "XPT superforecasters",
+          "value": 0.00209429
+        },
+        {
+          "who": "Manifold",
+          "value": 0.069216
+        },
+        {
+          "who": "Metaculus",
+          "value": 0.00174824
+        }
+      ]
+    },
+    "reconstructed": true
+  },
+  {
+    "date": "2026-09-04",
+    "mean": 0.02370324395008219,
+    "p5": 0.0049024,
+    "p25": 0.0104468,
+    "p50": 0.0175662,
+    "p75": 0.0297073,
+    "p95": 0.0633095,
+    "point": 0.0126251,
+    "families": {
+      "unilateral-takeover": {
+        "mean": 0.00296269,
+        "p5": 0.0000629035,
+        "p95": 0.011817
+      },
+      "dispersed-takeover": {
+        "mean": 0.0048348,
+        "p5": 0.000173954,
+        "p95": 0.0185592
+      },
+      "coordinated-takeover": {
+        "mean": 0.00263486,
+        "p5": 0.0000683367,
+        "p95": 0.0103589
+      },
+      "incremental-handover": {
+        "mean": 0.00732006,
+        "p5": 0.000321283,
+        "p95": 0.0276629
+      },
+      "entrenched-totalitarianism": {
+        "mean": 0.00253174,
+        "p5": 0.0000846877,
+        "p95": 0.00952745
+      },
+      "economic-stratification": {
+        "mean": 0.00190788,
+        "p5": 0.0000795485,
+        "p95": 0.00710728
+      },
+      "catastrophic-invention": {
+        "mean": 0.00147089,
+        "p5": 0.0000465505,
+        "p95": 0.005636
+      },
+      "automated-warfare": {
+        "mean": 0.000345005,
+        "p5": 0.00000794364,
+        "p95": 0.00137258
+      }
+    },
+    "inputs": "7f6c0bdfc085",
+    "combined": {
+      "value": 0.0111989,
+      "low": 0.0017635,
+      "high": 0.0692824,
+      "votes": [
+        {
+          "who": "This site's step model",
+          "value": 0.0237032,
+          "ours": true
+        },
+        {
+          "who": "AIRO, frontier AI models",
+          "value": 0.0286299
+        },
+        {
+          "who": "LEAP expert panel",
+          "value": 0.00770716
+        },
+        {
+          "who": "XPT domain experts",
+          "value": 0.0152955
+        },
+        {
+          "who": "XPT superforecasters",
+          "value": 0.00210097
+        },
+        {
+          "who": "Manifold",
+          "value": 0.0692824
+        },
+        {
+          "who": "Metaculus",
+          "value": 0.0017635
+        }
+      ]
+    },
+    "reconstructed": true
+  },
+  {
+    "date": "2026-09-11",
+    "mean": 0.02370324395008219,
+    "p5": 0.0049024,
+    "p25": 0.0104468,
+    "p50": 0.0175662,
+    "p75": 0.0297073,
+    "p95": 0.0633095,
+    "point": 0.0126251,
+    "families": {
+      "unilateral-takeover": {
+        "mean": 0.00296269,
+        "p5": 0.0000629035,
+        "p95": 0.011817
+      },
+      "dispersed-takeover": {
+        "mean": 0.0048348,
+        "p5": 0.000173954,
+        "p95": 0.0185592
+      },
+      "coordinated-takeover": {
+        "mean": 0.00263486,
+        "p5": 0.0000683367,
+        "p95": 0.0103589
+      },
+      "incremental-handover": {
+        "mean": 0.00732006,
+        "p5": 0.000321283,
+        "p95": 0.0276629
+      },
+      "entrenched-totalitarianism": {
+        "mean": 0.00253174,
+        "p5": 0.0000846877,
+        "p95": 0.00952745
+      },
+      "economic-stratification": {
+        "mean": 0.00190788,
+        "p5": 0.0000795485,
+        "p95": 0.00710728
+      },
+      "catastrophic-invention": {
+        "mean": 0.00147089,
+        "p5": 0.0000465505,
+        "p95": 0.005636
+      },
+      "automated-warfare": {
+        "mean": 0.000345005,
+        "p5": 0.00000794364,
+        "p95": 0.00137258
+      }
+    },
+    "inputs": "0f2644865f99",
+    "combined": {
+      "value": 0.0125052,
+      "low": 0.00178174,
+      "high": 0.0698138,
+      "votes": [
+        {
+          "who": "This site's step model",
+          "value": 0.0237032,
+          "ours": true
+        },
+        {
+          "who": "AIRO, frontier AI models",
+          "value": 0.0591157
+        },
+        {
+          "who": "LEAP expert panel",
+          "value": 0.00771095
+        },
+        {
+          "who": "XPT domain experts",
+          "value": 0.0153325
+        },
+        {
+          "who": "XPT superforecasters",
+          "value": 0.00210765
+        },
+        {
+          "who": "Manifold",
+          "value": 0.0698138
+        },
+        {
+          "who": "Metaculus",
+          "value": 0.00178174
+        }
+      ]
+    },
+    "reconstructed": true
+  },
+  {
+    "date": "2026-09-18",
+    "mean": 0.023689598995734393,
+    "p5": 0.00489885,
+    "p25": 0.010434,
+    "p50": 0.0175548,
+    "p75": 0.0296886,
+    "p95": 0.0632935,
+    "point": 0.0126186,
+    "families": {
+      "unilateral-takeover": {
+        "mean": 0.00296269,
+        "p5": 0.0000629035,
+        "p95": 0.011817
+      },
+      "dispersed-takeover": {
+        "mean": 0.0048348,
+        "p5": 0.000173954,
+        "p95": 0.0185592
+      },
+      "coordinated-takeover": {
+        "mean": 0.00263486,
+        "p5": 0.0000683367,
+        "p95": 0.0103589
+      },
+      "incremental-handover": {
+        "mean": 0.00732006,
+        "p5": 0.000321283,
+        "p95": 0.0276629
+      },
+      "entrenched-totalitarianism": {
+        "mean": 0.00253174,
+        "p5": 0.0000846877,
+        "p95": 0.00952745
+      },
+      "economic-stratification": {
+        "mean": 0.00190788,
+        "p5": 0.0000795485,
+        "p95": 0.00710728
+      },
+      "catastrophic-invention": {
+        "mean": 0.00147089,
+        "p5": 0.0000465505,
+        "p95": 0.005636
+      },
+      "automated-warfare": {
+        "mean": 0.000331005,
+        "p5": 0.0000075876,
+        "p95": 0.00131798
+      }
+    },
+    "inputs": "294fb3f7b857",
+    "combined": {
+      "value": 0.0142541,
+      "low": 0.00211433,
+      "high": 0.06987,
+      "votes": [
+        {
+          "who": "This site's step model",
+          "value": 0.0236896,
+          "ours": true
+        },
+        {
+          "who": "AIRO, frontier AI models",
+          "value": 0.0532365
+        },
+        {
+          "who": "LEAP expert panel",
+          "value": 0.00771474
+        },
+        {
+          "who": "XPT domain experts",
+          "value": 0.0153695
+        },
+        {
+          "who": "XPT superforecasters",
+          "value": 0.00211433
+        },
+        {
+          "who": "Manifold",
+          "value": 0.06987
+        },
+        {
+          "who": "Metaculus",
+          "value": 0.00499105
+        }
+      ]
+    },
+    "reconstructed": true
+  },
+  {
+    "date": "2026-09-25",
+    "mean": 0.023689598995734393,
+    "p5": 0.00489885,
+    "p25": 0.010434,
+    "p50": 0.0175548,
+    "p75": 0.0296886,
+    "p95": 0.0632935,
+    "point": 0.0126186,
+    "families": {
+      "unilateral-takeover": {
+        "mean": 0.00296269,
+        "p5": 0.0000629035,
+        "p95": 0.011817
+      },
+      "dispersed-takeover": {
+        "mean": 0.0048348,
+        "p5": 0.000173954,
+        "p95": 0.0185592
+      },
+      "coordinated-takeover": {
+        "mean": 0.00263486,
+        "p5": 0.0000683367,
+        "p95": 0.0103589
+      },
+      "incremental-handover": {
+        "mean": 0.00732006,
+        "p5": 0.000321283,
+        "p95": 0.0276629
+      },
+      "entrenched-totalitarianism": {
+        "mean": 0.00253174,
+        "p5": 0.0000846877,
+        "p95": 0.00952745
+      },
+      "economic-stratification": {
+        "mean": 0.00190788,
+        "p5": 0.0000795485,
+        "p95": 0.00710728
+      },
+      "catastrophic-invention": {
+        "mean": 0.00147089,
+        "p5": 0.0000465505,
+        "p95": 0.005636
+      },
+      "automated-warfare": {
+        "mean": 0.000331005,
+        "p5": 0.0000075876,
+        "p95": 0.00131798
+      }
+    },
+    "inputs": "109d0ac17bd5",
+    "combined": {
+      "value": 0.0149037,
+      "low": 0.00212101,
+      "high": 0.0742895,
+      "votes": [
+        {
+          "who": "This site's step model",
+          "value": 0.0236896,
+          "ours": true
+        },
+        {
+          "who": "AIRO, frontier AI models",
+          "value": 0.0533623
+        },
+        {
+          "who": "LEAP expert panel",
+          "value": 0.00771853
+        },
+        {
+          "who": "XPT domain experts",
+          "value": 0.0154066
+        },
+        {
+          "who": "XPT superforecasters",
+          "value": 0.00212101
+        },
+        {
+          "who": "Manifold",
+          "value": 0.0742895
+        },
+        {
+          "who": "Metaculus",
+          "value": 0.00634842
+        }
+      ]
+    },
+    "reconstructed": true
+  },
+  {
+    "date": "2026-10-02",
+    "mean": 0.024748487014056523,
+    "p5": 0.00509768,
+    "p25": 0.0108725,
+    "p50": 0.0183245,
+    "p75": 0.0310249,
+    "p95": 0.0662447,
+    "point": 0.0132963,
+    "families": {
+      "unilateral-takeover": {
+        "mean": 0.00296269,
+        "p5": 0.0000629035,
+        "p95": 0.011817
+      },
+      "dispersed-takeover": {
+        "mean": 0.00520696,
+        "p5": 0.000191459,
+        "p95": 0.0198667
+      },
+      "coordinated-takeover": {
+        "mean": 0.00335382,
+        "p5": 0.0000938808,
+        "p95": 0.0130821
+      },
+      "incremental-handover": {
+        "mean": 0.00732006,
+        "p5": 0.000321283,
+        "p95": 0.0276629
+      },
+      "entrenched-totalitarianism": {
+        "mean": 0.00253174,
+        "p5": 0.0000846877,
+        "p95": 0.00952745
+      },
+      "economic-stratification": {
+        "mean": 0.00190788,
+        "p5": 0.0000795485,
+        "p95": 0.00710728
+      },
+      "catastrophic-invention": {
+        "mean": 0.00147089,
+        "p5": 0.0000465505,
+        "p95": 0.005636
+      },
+      "automated-warfare": {
+        "mean": 0.000331005,
+        "p5": 0.0000075876,
+        "p95": 0.00131798
+      }
+    },
+    "inputs": "704285b57bbe",
+    "combined": {
+      "value": 0.014421,
+      "low": 0.00212769,
+      "high": 0.0739186,
+      "votes": [
+        {
+          "who": "This site's step model",
+          "value": 0.0247485,
+          "ours": true
+        },
+        {
+          "who": "AIRO, frontier AI models",
+          "value": 0.0412345
+        },
+        {
+          "who": "LEAP expert panel",
+          "value": 0.00772232
+        },
+        {
+          "who": "XPT domain experts",
+          "value": 0.0154436
+        },
+        {
+          "who": "XPT superforecasters",
+          "value": 0.00212769
+        },
+        {
+          "who": "Manifold",
+          "value": 0.0739186
+        },
+        {
+          "who": "Metaculus",
+          "value": 0.00629282
+        }
+      ]
+    },
+    "reconstructed": true
+  },
+  {
+    "date": "2026-10-09",
+    "mean": 0.024748487014056523,
+    "p5": 0.00509768,
+    "p25": 0.0108725,
+    "p50": 0.0183245,
+    "p75": 0.0310249,
+    "p95": 0.0662447,
+    "point": 0.0132963,
+    "families": {
+      "unilateral-takeover": {
+        "mean": 0.00296269,
+        "p5": 0.0000629035,
+        "p95": 0.011817
+      },
+      "dispersed-takeover": {
+        "mean": 0.00520696,
+        "p5": 0.000191459,
+        "p95": 0.0198667
+      },
+      "coordinated-takeover": {
+        "mean": 0.00335382,
+        "p5": 0.0000938808,
+        "p95": 0.0130821
+      },
+      "incremental-handover": {
+        "mean": 0.00732006,
+        "p5": 0.000321283,
+        "p95": 0.0276629
+      },
+      "entrenched-totalitarianism": {
+        "mean": 0.00253174,
+        "p5": 0.0000846877,
+        "p95": 0.00952745
+      },
+      "economic-stratification": {
+        "mean": 0.00190788,
+        "p5": 0.0000795485,
+        "p95": 0.00710728
+      },
+      "catastrophic-invention": {
+        "mean": 0.00147089,
+        "p5": 0.0000465505,
+        "p95": 0.005636
+      },
+      "automated-warfare": {
+        "mean": 0.000331005,
+        "p5": 0.0000075876,
+        "p95": 0.00131798
+      }
+    },
+    "inputs": "754e4fdb34c7",
+    "combined": {
+      "value": 0.014512,
+      "low": 0.00213437,
+      "high": 0.0740326,
+      "votes": [
+        {
+          "who": "This site's step model",
+          "value": 0.0247485,
+          "ours": true
+        },
+        {
+          "who": "AIRO, frontier AI models",
+          "value": 0.0501002
+        },
+        {
+          "who": "LEAP expert panel",
+          "value": 0.00772612
+        },
+        {
+          "who": "XPT domain experts",
+          "value": 0.0154806
+        },
+        {
+          "who": "XPT superforecasters",
+          "value": 0.00213437
+        },
+        {
+          "who": "Manifold",
+          "value": 0.0740326
+        },
+        {
+          "who": "Metaculus",
+          "value": 0.00532979
+        }
+      ]
+    },
+    "reconstructed": true
+  },
+  {
+    "date": "2026-10-16",
+    "mean": 0.024748487014056523,
+    "p5": 0.00509768,
+    "p25": 0.0108725,
+    "p50": 0.0183245,
+    "p75": 0.0310249,
+    "p95": 0.0662447,
+    "point": 0.0132963,
+    "families": {
+      "unilateral-takeover": {
+        "mean": 0.00296269,
+        "p5": 0.0000629035,
+        "p95": 0.011817
+      },
+      "dispersed-takeover": {
+        "mean": 0.00520696,
+        "p5": 0.000191459,
+        "p95": 0.0198667
+      },
+      "coordinated-takeover": {
+        "mean": 0.00335382,
+        "p5": 0.0000938808,
+        "p95": 0.0130821
+      },
+      "incremental-handover": {
+        "mean": 0.00732006,
+        "p5": 0.000321283,
+        "p95": 0.0276629
+      },
+      "entrenched-totalitarianism": {
+        "mean": 0.00253174,
+        "p5": 0.0000846877,
+        "p95": 0.00952745
+      },
+      "economic-stratification": {
+        "mean": 0.00190788,
+        "p5": 0.0000795485,
+        "p95": 0.00710728
+      },
+      "catastrophic-invention": {
+        "mean": 0.00147089,
+        "p5": 0.0000465505,
+        "p95": 0.005636
+      },
+      "automated-warfare": {
+        "mean": 0.000331005,
+        "p5": 0.0000075876,
+        "p95": 0.00131798
+      }
+    },
+    "inputs": "9e8b67d0c8cf",
+    "combined": {
+      "value": 0.0147224,
+      "low": 0.00214105,
+      "high": 0.0732928,
+      "votes": [
+        {
+          "who": "This site's step model",
+          "value": 0.0247485,
+          "ours": true
+        },
+        {
+          "who": "AIRO, frontier AI models",
+          "value": 0.0544413
+        },
+        {
+          "who": "LEAP expert panel",
+          "value": 0.00772991
+        },
+        {
+          "who": "XPT domain experts",
+          "value": 0.0155176
+        },
+        {
+          "who": "XPT superforecasters",
+          "value": 0.00214105
+        },
+        {
+          "who": "Manifold",
+          "value": 0.0732928
+        },
+        {
+          "who": "Metaculus",
+          "value": 0.00543336
+        }
+      ]
+    },
+    "reconstructed": true
+  },
+  {
+    "date": "2026-10-23",
+    "mean": 0.024889017875974806,
+    "p5": 0.00512362,
+    "p25": 0.0109468,
+    "p50": 0.0184493,
+    "p75": 0.0312265,
+    "p95": 0.0665667,
+    "point": 0.0134126,
+    "families": {
+      "unilateral-takeover": {
+        "mean": 0.00310723,
+        "p5": 0.0000676409,
+        "p95": 0.0123548
+      },
+      "dispersed-takeover": {
+        "mean": 0.00520696,
+        "p5": 0.000191459,
+        "p95": 0.0198667
+      },
+      "coordinated-takeover": {
+        "mean": 0.00335382,
+        "p5": 0.0000938808,
+        "p95": 0.0130821
+      },
+      "incremental-handover": {
+        "mean": 0.00732006,
+        "p5": 0.000321283,
+        "p95": 0.0276629
+      },
+      "entrenched-totalitarianism": {
+        "mean": 0.00253174,
+        "p5": 0.0000846877,
+        "p95": 0.00952745
+      },
+      "economic-stratification": {
+        "mean": 0.00190788,
+        "p5": 0.0000795485,
+        "p95": 0.00710728
+      },
+      "catastrophic-invention": {
+        "mean": 0.00147089,
+        "p5": 0.0000465505,
+        "p95": 0.005636
+      },
+      "automated-warfare": {
+        "mean": 0.000331005,
+        "p5": 0.0000075876,
+        "p95": 0.00131798
+      }
+    },
+    "inputs": "d18c63d611ce",
+    "combined": {
+      "value": 0.0153302,
+      "low": 0.00214773,
+      "high": 0.0721685,
+      "votes": [
+        {
+          "who": "This site's step model",
+          "value": 0.024889,
+          "ours": true
+        },
+        {
+          "who": "AIRO, frontier AI models",
+          "value": 0.0705537
+        },
+        {
+          "who": "LEAP expert panel",
+          "value": 0.0077337
+        },
+        {
+          "who": "XPT domain experts",
+          "value": 0.0155546
+        },
+        {
+          "who": "XPT superforecasters",
+          "value": 0.00214773
+        },
+        {
+          "who": "Manifold",
+          "value": 0.0721685
+        },
+        {
+          "who": "Metaculus",
+          "value": 0.00551993
+        }
+      ]
+    },
+    "reconstructed": true
+  },
+  {
+    "date": "2026-10-30",
+    "mean": 0.024889017875974806,
+    "p5": 0.00512362,
+    "p25": 0.0109468,
+    "p50": 0.0184493,
+    "p75": 0.0312265,
+    "p95": 0.0665667,
+    "point": 0.0134126,
+    "families": {
+      "unilateral-takeover": {
+        "mean": 0.00310723,
+        "p5": 0.0000676409,
+        "p95": 0.0123548
+      },
+      "dispersed-takeover": {
+        "mean": 0.00520696,
+        "p5": 0.000191459,
+        "p95": 0.0198667
+      },
+      "coordinated-takeover": {
+        "mean": 0.00335382,
+        "p5": 0.0000938808,
+        "p95": 0.0130821
+      },
+      "incremental-handover": {
+        "mean": 0.00732006,
+        "p5": 0.000321283,
+        "p95": 0.0276629
+      },
+      "entrenched-totalitarianism": {
+        "mean": 0.00253174,
+        "p5": 0.0000846877,
+        "p95": 0.00952745
+      },
+      "economic-stratification": {
+        "mean": 0.00190788,
+        "p5": 0.0000795485,
+        "p95": 0.00710728
+      },
+      "catastrophic-invention": {
+        "mean": 0.00147089,
+        "p5": 0.0000465505,
+        "p95": 0.005636
+      },
+      "automated-warfare": {
+        "mean": 0.000331005,
+        "p5": 0.0000075876,
+        "p95": 0.00131798
+      }
+    },
+    "inputs": "433a82c8aed9",
+    "combined": {
+      "value": 0.0156525,
+      "low": 0.00215441,
+      "high": 0.0767021,
+      "votes": [
+        {
+          "who": "This site's step model",
+          "value": 0.024889,
+          "ours": true
+        },
+        {
+          "who": "AIRO, frontier AI models",
+          "value": 0.0739841
+        },
+        {
+          "who": "LEAP expert panel",
+          "value": 0.00773749
+        },
+        {
+          "who": "XPT domain experts",
+          "value": 0.0155916
+        },
+        {
+          "who": "XPT superforecasters",
+          "value": 0.00215441
+        },
+        {
+          "who": "Manifold",
+          "value": 0.0767021
+        },
+        {
+          "who": "Metaculus",
+          "value": 0.00565839
+        }
+      ]
+    },
+    "reconstructed": true
+  },
+  {
+    "date": "2026-11-06",
+    "mean": 0.024889017875974806,
+    "p5": 0.00512362,
+    "p25": 0.0109468,
+    "p50": 0.0184493,
+    "p75": 0.0312265,
+    "p95": 0.0665667,
+    "point": 0.0134126,
+    "families": {
+      "unilateral-takeover": {
+        "mean": 0.00310723,
+        "p5": 0.0000676409,
+        "p95": 0.0123548
+      },
+      "dispersed-takeover": {
+        "mean": 0.00520696,
+        "p5": 0.000191459,
+        "p95": 0.0198667
+      },
+      "coordinated-takeover": {
+        "mean": 0.00335382,
+        "p5": 0.0000938808,
+        "p95": 0.0130821
+      },
+      "incremental-handover": {
+        "mean": 0.00732006,
+        "p5": 0.000321283,
+        "p95": 0.0276629
+      },
+      "entrenched-totalitarianism": {
+        "mean": 0.00253174,
+        "p5": 0.0000846877,
+        "p95": 0.00952745
+      },
+      "economic-stratification": {
+        "mean": 0.00190788,
+        "p5": 0.0000795485,
+        "p95": 0.00710728
+      },
+      "catastrophic-invention": {
+        "mean": 0.00147089,
+        "p5": 0.0000465505,
+        "p95": 0.005636
+      },
+      "automated-warfare": {
+        "mean": 0.000331005,
+        "p5": 0.0000075876,
+        "p95": 0.00131798
+      }
+    },
+    "inputs": "208debb61f66",
+    "combined": {
+      "value": 0.0153289,
+      "low": 0.0021611,
+      "high": 0.076089,
+      "votes": [
+        {
+          "who": "This site's step model",
+          "value": 0.024889,
+          "ours": true
+        },
+        {
+          "who": "AIRO, frontier AI models",
+          "value": 0.0651845
+        },
+        {
+          "who": "LEAP expert panel",
+          "value": 0.00774129
+        },
+        {
+          "who": "XPT domain experts",
+          "value": 0.0156286
+        },
+        {
+          "who": "XPT superforecasters",
+          "value": 0.0021611
+        },
+        {
+          "who": "Manifold",
+          "value": 0.076089
+        },
+        {
+          "who": "Metaculus",
+          "value": 0.00560378
+        }
+      ]
+    },
+    "reconstructed": true
+  },
+  {
+    "date": "2026-11-13",
+    "mean": 0.02511644106573743,
+    "p5": 0.00516175,
+    "p25": 0.0110374,
+    "p50": 0.0186258,
+    "p75": 0.0315158,
+    "p95": 0.0670553,
+    "point": 0.0135878,
+    "families": {
+      "unilateral-takeover": {
+        "mean": 0.00334211,
+        "p5": 0.0000741129,
+        "p95": 0.0132764
+      },
+      "dispersed-takeover": {
+        "mean": 0.00520696,
+        "p5": 0.000191459,
+        "p95": 0.0198667
+      },
+      "coordinated-takeover": {
+        "mean": 0.00335382,
+        "p5": 0.0000938808,
+        "p95": 0.0130821
+      },
+      "incremental-handover": {
+        "mean": 0.00732006,
+        "p5": 0.000321283,
+        "p95": 0.0276629
+      },
+      "entrenched-totalitarianism": {
+        "mean": 0.00253174,
+        "p5": 0.0000846877,
+        "p95": 0.00952745
+      },
+      "economic-stratification": {
+        "mean": 0.00190788,
+        "p5": 0.0000795485,
+        "p95": 0.00710728
+      },
+      "catastrophic-invention": {
+        "mean": 0.00147089,
+        "p5": 0.0000465505,
+        "p95": 0.005636
+      },
+      "automated-warfare": {
+        "mean": 0.000331005,
+        "p5": 0.0000075876,
+        "p95": 0.00131798
+      }
+    },
+    "inputs": "714d5e84ce16",
+    "combined": {
+      "value": 0.015757,
+      "low": 0.00216778,
+      "high": 0.0764264,
+      "votes": [
+        {
+          "who": "This site's step model",
+          "value": 0.0251164,
+          "ours": true
+        },
+        {
+          "who": "AIRO, frontier AI models",
+          "value": 0.0764264
+        },
+        {
+          "who": "LEAP expert panel",
+          "value": 0.00774508
+        },
+        {
+          "who": "XPT domain experts",
+          "value": 0.0156656
+        },
+        {
+          "who": "XPT superforecasters",
+          "value": 0.00216778
+        },
+        {
+          "who": "Manifold",
+          "value": 0.076106
+        },
+        {
+          "who": "Metaculus",
+          "value": 0.00565461
+        }
+      ]
+    },
+    "reconstructed": true
+  },
+  {
+    "date": "2026-11-20",
+    "mean": 0.02511644106573743,
+    "p5": 0.00516175,
+    "p25": 0.0110374,
+    "p50": 0.0186258,
+    "p75": 0.0315158,
+    "p95": 0.0670553,
+    "point": 0.0135878,
+    "families": {
+      "unilateral-takeover": {
+        "mean": 0.00334211,
+        "p5": 0.0000741129,
+        "p95": 0.0132764
+      },
+      "dispersed-takeover": {
+        "mean": 0.00520696,
+        "p5": 0.000191459,
+        "p95": 0.0198667
+      },
+      "coordinated-takeover": {
+        "mean": 0.00335382,
+        "p5": 0.0000938808,
+        "p95": 0.0130821
+      },
+      "incremental-handover": {
+        "mean": 0.00732006,
+        "p5": 0.000321283,
+        "p95": 0.0276629
+      },
+      "entrenched-totalitarianism": {
+        "mean": 0.00253174,
+        "p5": 0.0000846877,
+        "p95": 0.00952745
+      },
+      "economic-stratification": {
+        "mean": 0.00190788,
+        "p5": 0.0000795485,
+        "p95": 0.00710728
+      },
+      "catastrophic-invention": {
+        "mean": 0.00147089,
+        "p5": 0.0000465505,
+        "p95": 0.005636
+      },
+      "automated-warfare": {
+        "mean": 0.000331005,
+        "p5": 0.0000075876,
+        "p95": 0.00131798
+      }
+    },
+    "inputs": "09f8bdb4b1d2",
+    "combined": {
+      "value": 0.0148926,
+      "low": 0.00217446,
+      "high": 0.0717546,
+      "votes": [
+        {
+          "who": "This site's step model",
+          "value": 0.0251164,
+          "ours": true
+        },
+        {
+          "who": "AIRO, frontier AI models",
+          "value": 0.0599635
+        },
+        {
+          "who": "LEAP expert panel",
+          "value": 0.00774887
+        },
+        {
+          "who": "XPT domain experts",
+          "value": 0.0157026
+        },
+        {
+          "who": "XPT superforecasters",
+          "value": 0.00217446
+        },
+        {
+          "who": "Manifold",
+          "value": 0.0717546
+        },
+        {
+          "who": "Metaculus",
+          "value": 0.00520524
+        }
+      ]
+    },
+    "reconstructed": true
+  },
+  {
+    "date": "2026-11-27",
+    "mean": 0.02511644106573743,
+    "p5": 0.00516175,
+    "p25": 0.0110374,
+    "p50": 0.0186258,
+    "p75": 0.0315158,
+    "p95": 0.0670553,
+    "point": 0.0135878,
+    "families": {
+      "unilateral-takeover": {
+        "mean": 0.00334211,
+        "p5": 0.0000741129,
+        "p95": 0.0132764
+      },
+      "dispersed-takeover": {
+        "mean": 0.00520696,
+        "p5": 0.000191459,
+        "p95": 0.0198667
+      },
+      "coordinated-takeover": {
+        "mean": 0.00335382,
+        "p5": 0.0000938808,
+        "p95": 0.0130821
+      },
+      "incremental-handover": {
+        "mean": 0.00732006,
+        "p5": 0.000321283,
+        "p95": 0.0276629
+      },
+      "entrenched-totalitarianism": {
+        "mean": 0.00253174,
+        "p5": 0.0000846877,
+        "p95": 0.00952745
+      },
+      "economic-stratification": {
+        "mean": 0.00190788,
+        "p5": 0.0000795485,
+        "p95": 0.00710728
+      },
+      "catastrophic-invention": {
+        "mean": 0.00147089,
+        "p5": 0.0000465505,
+        "p95": 0.005636
+      },
+      "automated-warfare": {
+        "mean": 0.000331005,
+        "p5": 0.0000075876,
+        "p95": 0.00131798
+      }
+    },
+    "inputs": "9e289ee917a9",
+    "combined": {
+      "value": 0.0153294,
+      "low": 0.00218114,
+      "high": 0.0717987,
+      "votes": [
+        {
+          "who": "This site's step model",
+          "value": 0.0251164,
+          "ours": true
+        },
+        {
+          "who": "AIRO, frontier AI models",
+          "value": 0.0706207
+        },
+        {
+          "who": "LEAP expert panel",
+          "value": 0.00775266
+        },
+        {
+          "who": "XPT domain experts",
+          "value": 0.0157396
+        },
+        {
+          "who": "XPT superforecasters",
+          "value": 0.00218114
+        },
+        {
+          "who": "Manifold",
+          "value": 0.0717987
+        },
+        {
+          "who": "Metaculus",
+          "value": 0.00533024
+        }
+      ]
+    },
+    "reconstructed": true
+  },
+  {
+    "date": "2026-12-04",
+    "mean": 0.02511644106573743,
+    "p5": 0.00516175,
+    "p25": 0.0110374,
+    "p50": 0.0186258,
+    "p75": 0.0315158,
+    "p95": 0.0670553,
+    "point": 0.0135878,
+    "families": {
+      "unilateral-takeover": {
+        "mean": 0.00334211,
+        "p5": 0.0000741129,
+        "p95": 0.0132764
+      },
+      "dispersed-takeover": {
+        "mean": 0.00520696,
+        "p5": 0.000191459,
+        "p95": 0.0198667
+      },
+      "coordinated-takeover": {
+        "mean": 0.00335382,
+        "p5": 0.0000938808,
+        "p95": 0.0130821
+      },
+      "incremental-handover": {
+        "mean": 0.00732006,
+        "p5": 0.000321283,
+        "p95": 0.0276629
+      },
+      "entrenched-totalitarianism": {
+        "mean": 0.00253174,
+        "p5": 0.0000846877,
+        "p95": 0.00952745
+      },
+      "economic-stratification": {
+        "mean": 0.00190788,
+        "p5": 0.0000795485,
+        "p95": 0.00710728
+      },
+      "catastrophic-invention": {
+        "mean": 0.00147089,
+        "p5": 0.0000465505,
+        "p95": 0.005636
+      },
+      "automated-warfare": {
+        "mean": 0.000331005,
+        "p5": 0.0000075876,
+        "p95": 0.00131798
+      }
+    },
+    "inputs": "8af5889f8cfa",
+    "combined": {
+      "value": 0.0153519,
+      "low": 0.00218782,
+      "high": 0.0718427,
+      "votes": [
+        {
+          "who": "This site's step model",
+          "value": 0.0251164,
+          "ours": true
+        },
+        {
+          "who": "AIRO, frontier AI models",
+          "value": 0.0707566
+        },
+        {
+          "who": "LEAP expert panel",
+          "value": 0.00775645
+        },
+        {
+          "who": "XPT domain experts",
+          "value": 0.0157766
+        },
+        {
+          "who": "XPT superforecasters",
+          "value": 0.00218782
+        },
+        {
+          "who": "Manifold",
+          "value": 0.0718427
+        },
+        {
+          "who": "Metaculus",
+          "value": 0.00533968
+        }
+      ]
+    },
+    "reconstructed": true
+  },
+  {
     "date": "2026-12-11",
     "mean": 0.024522396367401333,
     "p5": 0.00505409,

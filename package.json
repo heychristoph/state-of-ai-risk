@@ -11,6 +11,7 @@
     "check": "tsx scripts/check.ts",
     "compute": "tsx scripts/compute.ts",
     "forecasts": "tsx scripts/fetch-forecasts.ts",
+    "backfill": "tsx scripts/backfill.ts",
     "build": "astro build",
     "preview": "astro preview",
     "typecheck": "tsc --noEmit && tsc -p worker",

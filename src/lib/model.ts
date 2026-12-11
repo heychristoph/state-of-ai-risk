@@ -44,6 +44,8 @@ export interface Model {
   sensitivity: Sensitivity[];
   drivers: Driver[];
   log: Entry[];
+  /** Dated evidence from before the first reading, used only for the rebuilt trace. */
+  backfill: Entry[];
   forecasts: OutsideForecast[];
   history: Reading[];
   comparisons: Comparison[];
@@ -130,6 +132,7 @@ export function load(): Model {
     sensitivity: sensitivity(engineRows),
     drivers: read<Driver[]>('data/drivers.json'),
     log,
+    backfill: read<Entry[]>('data/backfill.json'),
     forecasts,
     history: read<Reading[]>('data/history.json'),
     comparisons: read<Comparison[]>('data/comparisons.json'),

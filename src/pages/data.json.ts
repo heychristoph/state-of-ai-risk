@@ -18,6 +18,7 @@ export const GET: APIRoute = () => {
     })),
     history: m.history,
     log: m.log,
+    evidenceBeforeFirstReading: m.backfill,
     otherForecasts: m.forecasts,
   };
   return new Response(JSON.stringify(body, null, 1), { headers: { 'Content-Type': 'application/json; charset=utf-8' } });

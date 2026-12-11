@@ -4,6 +4,7 @@ import { z } from 'zod';
 import { load, loadFamilies, read, today } from '../src/lib/model';
 import { DAILY_CAP, STRENGTH, ifNo } from '../src/engine/update';
 import type { Entry, OutsideForecast, Reading } from '../src/engine/types';
+import { readingAt } from '../src/lib/past';
 
 const errors: string[] = [];
 const fail = (m: string) => errors.push(m);
@@ -119,6 +120,22 @@ for (const e of log) {
   }
 }
 
+// Backfill: dated evidence from before the first reading. Used only to rebuild past readings.
+const firstReading = read<{ firstReading: string }>('data/meta.json').firstReading;
+const backIds = new Set<string>();
+for (const e of read<Entry[]>('data/backfill.json')) {
+  const where = `backfill ${e.id}`;
+  if (!parse(entry, e, where)) continue;
+  if (backIds.has(e.id)) fail(`${where}: duplicate id`);
+  backIds.add(e.id);
+  if (e.kind !== 'evidence' || !e.direction || !e.strength) fail(`${where}: backfill holds evidence only`);
+  if (e.strength === 'strong') fail(`${where}: backfill items are weak or moderate`);
+  if (e.published >= firstReading) fail(`${where}: published on or after the first reading, it belongs in the log`);
+  if (e.date !== e.published) fail(`${where}: date must equal the publication date`);
+  const target = stepOf(e.step);
+  if (!target || target.sameAs) fail(`${where}: row ${e.step} does not exist or is a sameAs row`);
+}
+
 // Outside forecasts.
 for (const f of read<OutsideForecast[]>('data/forecasts.json')) {
   parse(forecast, f, `forecasts ${f.id}`);
@@ -136,6 +153,12 @@ if (!errors.length) {
   const m = load();
   const h: Reading[] = m.history;
   for (let i = 1; i < h.length; i++) if (h[i].date <= h[i - 1].date) fail(`history: ${h[i].date} is out of order`);
+  // Rebuilt readings must reproduce from the data as it stands.
+  for (const r of h.filter((x) => x.reconstructed)) {
+    if (r.date >= firstReading) fail(`history: rebuilt reading ${r.date} is not before the first reading`);
+    const again = readingAt(r.date);
+    if (Math.abs(again.mean - r.mean) > 1e-9 || Math.abs(again.combined!.value - r.combined!.value) > 1e-6) fail(`history: rebuilt reading ${r.date} does not reproduce, run npm run backfill`);
+  }
   const latest = h.at(-1);
   if (!latest) fail('history: no reading yet, run npm run compute');
   else if (latest.inputs !== m.inputs) fail(`history: the latest reading (${latest.date}) was computed from other inputs, run npm run compute`);
