@@ -317,6 +317,10 @@ html:has(dialog.consent[open]) { overflow: hidden; }
   .reading, .phead, .split { grid-template-columns: 1fr; gap: var(--s5); }
   .row { grid-template-columns: minmax(0, 1fr) 124px; gap: var(--s3) var(--s4); }
   .row .lane { grid-column: 1 / -1; grid-row: 2; }
+  .votes > li > .row > div:first-child, .votes summary.row > div:first-child { display: contents; }
+  .votes .row .src { grid-column: 1; grid-row: 1; }
+  .votes .row > div > p { grid-column: 1 / -1; grid-row: 2; margin: 0; max-width: none; }
+  .votes > li > .row > .lane, .votes summary.row > .lane { grid-row: 3; }
   .row .num { grid-row: 1; grid-column: 2; align-self: start; }
   .scale { display: none; }
   .stage { grid-template-columns: 1fr; gap: var(--s3); }
@@ -378,3 +382,5 @@ details[open] > summary { margin-bottom: var(--s3); }
 .rows.sub .row { padding: var(--s3) 0; }
 .rows.sub .row h4 { font-size: 16px; font-weight: 550; }
 .rows.sub .row .num b { font-size: 24px; }
+
+.votes .row p { max-width: none; }

@@ -56,7 +56,7 @@ const LOGO: Record<string, { src: string; alt: string; w: number; h: number }> =
                 <summary class="row ours">
                   <div><div class="src"><h3>Our step model</h3><span class="by">based on <img src="/logos/ero.png" alt="Existential Risk Observatory" width="125" height="30" /></span></div><p>AI causes an existential catastrophe</p></div>
                   <Lane stat={{ mean: v.value, p5: sp!.low, p95: sp!.high }} mine />
-                  <div class="num"><b>{pct(v.value)}</b><span>{pct(sp!.low)} to {pct(sp!.high)}</span></div>
+                  <div class="num"><b>{pct(v.value)}</b></div>
                 </summary>
                 <ul class="rows sub">
                   {m.families.map((f) => {
@@ -79,7 +79,7 @@ const LOGO: Record<string, { src: string; alt: string; w: number; h: number }> =
               <a class="row" href={d!.url}>
                 <div><div class="src">{logo && <img src={logo.src} alt={logo.alt} width={logo.w} height={logo.h} />}{!logo?.alt && <h3>{v.who}</h3>}</div><p>{d!.event}</p></div>
                 <Lane stat={{ mean: v.value, p5: sp?.low ?? v.value, p95: sp?.high ?? v.value }} />
-                <div class="num"><b>{pct(v.value)}</b>{sp && <span>{pct(sp.low)} to {pct(sp.high)}</span>}</div>
+                <div class="num"><b>{pct(v.value)}</b></div>
               </a>
             </li>
           );

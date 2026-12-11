@@ -109,7 +109,7 @@ const split = (ps: { date: string; v: number }[]) => ({ old: ps.filter((p) => p.
     {main.cur.length > 1 && <path class="trace-line" d={line(main.cur)} pathLength="1" fill="none" stroke="var(--pen)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />}
     <path class="hit" d={line(pts)} fill="none" stroke="transparent" stroke-width="16" />
     {(() => {
-      const label = `${pct(now.v)} Combined, ${shortDate(now.date)}`, tw = label.length * 7.9 + 16;
+      const label = `${pct(now.v)} Combined`, tw = label.length * 7.9 + 16;
       const tx = z.cls === 'wide' ? nx + 8 : Math.max(nx - tw, 2), ty = z.cls === 'wide' ? y(now.v) - 12 : y(now.v) - 34;
       return <g class="tip"><rect x={tx} y={ty} width={tw} height="24" fill="var(--pen)" /><text x={tx + 8} y={ty + 16}>{label}</text></g>;
     })()}
