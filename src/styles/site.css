@@ -13,8 +13,8 @@
   --ink-3: #5d6b63;
   --pen: #8a2f6f;
   --pen-soft: #8a2f6f33;
-  --pen-2: #0d6680;
-  --pen-2-soft: #0d668033;
+  --pen-2: #1f7a4d;
+  --pen-2-soft: #1f7a4d33;
   --sans: 'Archivo Variable', 'Helvetica Neue', Arial, sans-serif;
   --mono: 'Martian Mono Variable', ui-monospace, 'SF Mono', Menlo, monospace;
   --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px; --s8: 80px;
@@ -84,11 +84,16 @@ button, input { font: inherit; color: inherit; }
 .plot .src { outline: none; cursor: default; }
 .plot .src path:not(.hit) { stroke: var(--ink-3); }
 .plot .src circle { fill: var(--ink-3); }
+.plot .src.own path:not(.hit) { stroke: var(--pen-2); stroke-width: 2; stroke-dasharray: none; }
+.plot .src.own circle { fill: var(--pen-2); }
+.plot .src.own .tip rect { fill: var(--pen-2); }
+.plot .up { outline: none; cursor: pointer; }
+.plot .up:hover .tip, .plot .up:focus .tip { opacity: 1; }
 .plot .mk { outline: none; cursor: pointer; }
 .plot .mk:hover .tip, .plot .mk:focus .tip { opacity: 1; }
 .plot .tip { opacity: 0; pointer-events: none; }
 .plot .tip text { fill: var(--paper); }
-.plot .src:hover path:not(.hit), .plot .src:focus path:not(.hit) { stroke: var(--ink); stroke-width: 2; }
+.plot .src:not(.own):hover path:not(.hit), .plot .src:not(.own):focus path:not(.hit) { stroke: var(--ink); stroke-width: 2; }
 .plot .src:hover .tip, .plot .src:focus .tip, .plot .avg:hover .tip, .plot .avg:focus .tip { opacity: 1; }
 .plot .avg { outline: none; cursor: default; }
 .plot svg:has(.avg:hover) .main, .plot svg:has(.avg:focus) .main { opacity: 0; }
@@ -401,3 +406,11 @@ details[open] > summary { margin-bottom: var(--s3); }
 .yours[hidden] { display: none; }
 .yours b { color: var(--pen-2); font-size: 20px; }
 .yours .acts { display: flex; gap: var(--s2); flex-wrap: wrap; }
+
+/* evidence, linked at its step */
+.evi { list-style: none; margin: var(--s2) 0 0; padding: 0; font-size: 15px; line-height: 1.4; max-width: 62ch; }
+.evi li { display: grid; grid-template-columns: 16px minmax(0, 1fr); gap: 0 6px; padding: 4px 0; }
+.evi li > span:first-child { font-weight: 700; }
+.evi .up { color: var(--pen); }
+.evi .down { color: var(--pen-2); }
+.evi .src { grid-column: 2; font: 400 12px/1.5 var(--mono); color: var(--ink-2); }

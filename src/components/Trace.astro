@@ -4,8 +4,8 @@
 // on the line and named underneath. Readings rebuilt after the fact are dashed.
 import { addDays, daysBetween, pct, shortDate } from '../lib/format';
 import type { Reading } from '../engine/types';
-interface Props { history: Reading[] }
-const { history } = Astro.props;
+interface Props { history: Reading[]; events?: { date: string; label: string; up: boolean }[] }
+const { history, events = [] } = Astro.props;
 
 const SHORT: Record<string, string> = {
   "This site's step model": 'Our step model',
@@ -45,6 +45,12 @@ const marks = [...moves].sort((a, b) => Math.abs(b.part) - Math.abs(a.part)).sli
   .map((m, i) => ({ ...m, k: i + 1, from: pts[m.at - 1].v, pp: (Math.exp(m.part) - 1) * pts[m.at - 1].v }))
   .filter((m) => Math.abs(m.pp) > 0.001);
 
+// Each update to our own model sits on its line at the first reading that includes it.
+const updates = new Map<number, { date: string; label: string; up: boolean }[]>();
+for (const e of events) {
+  const at = pts.findIndex((p) => p.date >= e.date);
+  if (at >= 0) updates.set(at, [...(updates.get(at) ?? []), e]);
+}
 const all = pts.flatMap((p) => p.votes.map((v) => v.value));
 const TICKS = [0.001, 0.003, 0.01, 0.03, 0.1, 0.3];
 const yMin = TICKS.findLast((t) => t <= Math.min(...all) * 0.9) ?? TICKS[0];
@@ -91,7 +97,7 @@ const split = (ps: { date: string; v: number }[]) => ({ old: ps.filter((p) => p.
     {series.map((s) => {
       const p = split(s.pts), last = s.pts.at(-1)!;
       return (
-        <g class="src" tabindex="0">
+        <g class:list={['src', { own: s.ours }]} tabindex="0">
           {p.old.length > 1 && <path d={line(p.old)} fill="none" stroke-width="1.25" stroke-dasharray="2 3" />}
           {p.cur.length > 1 && <path d={line(p.cur)} fill="none" stroke-width="1.25" />}
           <circle cx={x(s.pts[0].date)} cy={y(s.pts[0].v)} r="2.5" />
@@ -101,6 +107,20 @@ const split = (ps: { date: string; v: number }[]) => ({ old: ps.filter((p) => p.
             const tx = z.cls === 'wide' ? nx + 8 : Math.max(nx - tw, 2), ty = z.cls === 'wide' ? y(last.v) - 12 : y(last.v) - 30;
             return <g class="tip"><rect x={tx} y={ty} width={tw} height="24" fill="var(--ink)" /><text x={tx + 8} y={ty + 16}>{label}</text></g>;
           })()}
+        </g>
+      );
+    })}
+    {[...updates].map(([at, es]) => {
+      const own = pts[at].votes.find((v) => v.ours);
+      if (!own) return null;
+      const ux = x(pts[at].date), uy = y(own.value);
+      const label = `${shortDate(pts[at].date)}: ${es.length > 1 ? `${es.length} updates. ` : ''}${es[0].label} ${es[0].up ? '↑' : '↓'}`;
+      const tw = label.length * 7.9 + 16, tx = Math.min(Math.max(ux - tw / 2, 2), W - tw - 2), ty = uy - 34;
+      return (
+        <g class="up" tabindex="0">
+          <circle cx={ux} cy={uy} r="12" fill="transparent" />
+          <circle cx={ux} cy={uy} r="4" fill="var(--pen-2)" stroke="var(--chart)" stroke-width="1.5" />
+          <g class="tip"><rect x={tx} y={ty} width={tw} height="24" fill="var(--pen-2)" /><text x={tx + 8} y={ty + 16}>{label}</text></g>
         </g>
       );
     })}

@@ -49,7 +49,7 @@ const LOGO: Record<string, { src: string; alt: string; w: number; h: number }> =
         <p class="value">{whole}{frac && <>.{frac}</>}<small>%</small></p>
         <p class="meta">{like(c.value, '10 years')}. {longDate(now.date)}.</p>
       </div>
-      <Trace history={m.history} />
+      <Trace history={m.history} events={[...m.backfill, ...m.log.filter((e) => e.status === 'applied')].map((e) => ({ date: e.kind === 'evidence' ? (e.published ?? e.date) : e.date, label: e.title.length > 40 ? e.title.slice(0, 38).trimEnd() + '…' : e.title, up: e.direction !== 'down' }))} />
     </div>
   </div>
   <section id="sources" style="padding-top:var(--s6)">
