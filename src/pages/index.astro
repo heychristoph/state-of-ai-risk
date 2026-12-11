@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import Lane from '../components/Lane.astro';
 import LaneScale from '../components/LaneScale.astro';
 import Trace from '../components/Trace.astro';
+import Sources from '../components/Sources.astro';
 import { load } from '../lib/model';
 import { GROUPS, longDate, oneIn, pct } from '../lib/format';
 import { site, review } from '../lib/site';
@@ -34,6 +35,7 @@ const [whole, frac] = (t.mean * 100).toPrecision(2).split('.');
       <Trace history={m.history} />
     </div>
   </div>
+  <Sources />
 
   <section>
     <div class="wrap">

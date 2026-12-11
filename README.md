@@ -28,6 +28,6 @@ npm run build      # build to dist/
 
 ## Credits
 
-The eight scenario families and their step structure come from the Existential Risk Observatory, the MIT AI Risk Initiative and the Future of Life Institute: [Existential Risk Scenarios from AI: A Systematic Review](https://existentialriskobservatory.org/papers_and_reports/Existential_Risk_Scenarios_from_AI_A_Systematic_Review.pdf) (2026), used under CC BY 4.0. Step wording is paraphrased. The probabilities are ours. The review's authors have not reviewed or endorsed this project.
+The eight scenario families and their step structure come from the Existential Risk Observatory and the MIT AI Risk Initiative: [Existential Risk Scenarios from AI: A Systematic Review](https://existentialriskobservatory.org/papers_and_reports/Existential_Risk_Scenarios_from_AI_A_Systematic_Review.pdf) (2026), used under CC BY 4.0. Step wording is paraphrased. The probabilities are ours. The review's authors have not reviewed or endorsed this project.
 
 Code MIT. Data and text CC BY 4.0.

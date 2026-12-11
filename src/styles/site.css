@@ -85,6 +85,18 @@ button, input { font: inherit; color: inherit; }
 @keyframes draw { from { stroke-dashoffset: 1; } }
 @keyframes land { from { opacity: 0; transform: translateY(-6px); } }
 
+/* credits */
+.credits { border-bottom: 1px solid var(--grid-strong); }
+.credits .wrap { display: flex; flex-wrap: wrap; gap: var(--s4) var(--s7); align-items: center; padding-top: var(--s5); padding-bottom: var(--s4); }
+.credit { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3) var(--s5); }
+.credit .k { font: 400 11.5px/1.4 var(--mono); color: var(--ink-3); }
+.credit ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3) var(--s5); }
+.credit a { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; opacity: 0.82; }
+.credit a:hover { opacity: 1; }
+.credit img { display: block; mix-blend-mode: multiply; }
+.credit .word { font: 650 16px/1.1 var(--sans); font-stretch: 105%; letter-spacing: -0.005em; white-space: nowrap; }
+.credits .note { flex-basis: 100%; }
+
 /* sections */
 section { padding: var(--s8) 0 0; }
 .dek { font-size: 20px; line-height: 1.45; color: var(--ink-2); max-width: 60ch; }

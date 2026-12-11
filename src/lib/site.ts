@@ -20,7 +20,7 @@ export const repo = 'https://github.com/heychristoph/state-of-ai-risk';
 
 export const review = {
   title: 'Existential Risk Scenarios from AI: A Systematic Review',
-  authors: 'Existential Risk Observatory, MIT AI Risk Initiative and Future of Life Institute',
+  authors: 'Existential Risk Observatory and the MIT AI Risk Initiative',
   year: 2026,
   url: 'https://existentialriskobservatory.org/papers_and_reports/Existential_Risk_Scenarios_from_AI_A_Systematic_Review.pdf',
   licence: 'CC BY 4.0',
