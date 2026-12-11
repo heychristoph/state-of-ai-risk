@@ -6,7 +6,7 @@ import { addDays, daysBetween, pct, shortDate } from '../lib/format';
 import type { Reading } from '../engine/types';
 interface Props { history: Reading[] }
 const { history } = Astro.props;
-const W = 720, H = 330, L = 46, R = 104, T = 14, B = 34;
+
 const pts = history.map((h) => ({ date: h.date, v: h.combined?.value ?? h.mean, lo: h.combined?.low ?? h.p5, hi: h.combined?.high ?? h.p95, model: h.mean, rebuilt: !!h.reconstructed }));
 const first = pts[0].date, now = pts.at(-1)!;
 const days = daysBetween(first, now.date);
@@ -15,8 +15,6 @@ const TICKS = [0.001, 0.003, 0.01, 0.03, 0.1, 0.3];
 const yMin = TICKS.findLast((t) => t <= Math.min(...pts.map((p) => p.lo)) * 0.9) ?? TICKS[0];
 const yMax = TICKS.find((t) => t >= Math.max(...pts.map((p) => p.hi)) * 1.1) ?? TICKS.at(-1)!;
 const yt = TICKS.filter((t) => t >= yMin && t <= yMax);
-const x = (d: string) => L + (daysBetween(first, d) / span) * (W - L - R);
-const y = (p: number) => T + (1 - (Math.log(Math.max(p, yMin)) - Math.log(yMin)) / (Math.log(yMax) - Math.log(yMin))) * (H - T - B);
 // Month starts for a long span, 30-day steps for a short one.
 const xt: string[] = [];
 if (days < 60) for (let i = 0; i * 30 <= span; i++) xt.push(addDays(first, i * 30));
@@ -30,21 +28,29 @@ else {
     if (i % every === 0) xt.push(d);
   }
 }
+const sizes = [{ cls: 'wide', W: 720, H: 330, L: 46, R: 104, T: 14, B: 34, skip: 1 }, { cls: 'narrow', W: 400, H: 300, L: 44, R: 92, T: 14, B: 34, skip: 2 }];
 const single = pts.length === 1;
 type P = (typeof pts)[number];
-const line = (ps: P[], f: (p: P) => number) => ps.map((p, i) => `${i ? 'L' : 'M'}${x(p.date).toFixed(1)} ${y(f(p)).toFixed(1)}`).join('');
-const band = (ps: P[]) => line(ps, (p) => p.hi) + [...ps].reverse().map((p) => `L${x(p.date).toFixed(1)} ${y(p.lo).toFixed(1)}`).join('') + 'Z';
 // The rebuilt part runs up to and including the first real reading, so the two parts join.
 const firstReal = pts.findIndex((p) => !p.rebuilt);
 const rebuilt = firstReal > 0 ? pts.slice(0, firstReal + 1) : [];
 const real = pts.slice(Math.max(firstReal, 0));
-const nx = x(now.date);
-const far = Math.abs(y(now.model) - y(now.v)) > 14;
+const draw = ({ W, H, L, R, T, B }: (typeof sizes)[number]) => {
+  const x = (d: string) => L + (daysBetween(first, d) / span) * (W - L - R);
+  const y = (p: number) => T + (1 - (Math.log(Math.max(p, yMin)) - Math.log(yMin)) / (Math.log(yMax) - Math.log(yMin))) * (H - T - B);
+  const line = (ps: P[], f: (p: P) => number) => ps.map((p, i) => `${i ? 'L' : 'M'}${x(p.date).toFixed(1)} ${y(f(p)).toFixed(1)}`).join('');
+  const band = (ps: P[]) => line(ps, (p) => p.hi) + [...ps].reverse().map((p) => `L${x(p.date).toFixed(1)} ${y(p.lo).toFixed(1)}`).join('') + 'Z';
+  const nx = x(now.date);
+  return { x, y, line, band, nx, far: Math.abs(y(now.model) - y(now.v)) > 14 };
+};
 ---
 <figure class="plot" style="margin:0">
-  <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`The headline over time. Latest reading ${pct(now.v)}. Sources range from ${pct(now.lo)} to ${pct(now.hi)}.`}>
+  {sizes.map((z) => {
+    const { W, H, L, R, T, B } = z, { x, y, line, band, nx, far } = draw(z);
+    return (
+  <svg class={z.cls} viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`The headline over time. Latest reading ${pct(now.v)}. Sources range from ${pct(now.lo)} to ${pct(now.hi)}.`}>
     {yt.map((t) => <><line x1={L} x2={W - R} y1={y(t)} y2={y(t)} stroke="var(--grid-strong)" /><text x={L - 8} y={y(t) + 4} text-anchor="end">{Number((t * 100).toPrecision(1))}%</text></>)}
-    {xt.map((d) => <><line x1={x(d)} x2={x(d)} y1={T} y2={H - B} stroke="var(--grid)" /><text x={x(d)} y={H - B + 18} text-anchor="middle">{days < 60 ? shortDate(d, d === first) : shortDate(d, d.slice(5, 7) === '01').replace(/^1 /, '')}</text></>)}
+    {xt.filter((_, i) => i % z.skip === 0).map((d) => <><line x1={x(d)} x2={x(d)} y1={T} y2={H - B} stroke="var(--grid)" /><text x={x(d)} y={H - B + 18} text-anchor="middle">{days < 60 ? shortDate(d, d === first) : shortDate(d, d.slice(5, 7) === '01').replace(/^1 /, '')}</text></>)}
     {single ? (
       <g class="pen-dot">
         <line x1={nx} x2={nx} y1={y(now.hi)} y2={y(now.lo)} stroke="var(--pen)" stroke-width="2" />
@@ -68,6 +74,8 @@ const far = Math.abs(y(now.model) - y(now.v)) > 14;
     <text x={nx + 14} y={y(now.hi) + 4}>{pct(now.hi)}</text>
     <text x={nx + 14} y={y(now.lo) + 4}>{pct(now.lo)}</text>
   </svg>
+    );
+  })}
   <figcaption class="cap">
     {single ? `First reading, ${shortDate(first, true)}. One point is added each day.` : rebuilt.length > 1 ? `Dashed: rebuilt from dated evidence and past forecasts. Solid: daily readings since ${shortDate(real[0].date, true)}.` : `Daily readings since ${shortDate(first, true)}.`}{' '}
     Plum: the combined figure. Grey: our step model. Shaded or bracketed: lowest to highest source. Log scale.

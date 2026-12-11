@@ -77,6 +77,8 @@ nothing.
 npm run compute
 npm run check
 npm run build
+npm run og      # redraws the share image, public/og.png, from the built site
+npm run build
 ```
 
 `compute` writes today's reading into `data/history.json`. `check` must pass. If it fails, fix the

@@ -18,18 +18,18 @@ const unscored = m.rows.filter((r) => !r.sameAs && !r.question);
       <p class="dek">A 10-year number cannot be checked for 10 years. Each step has a question that resolves by the end of 2027, and we are scored on those.</p>
       <div class="split">
         <div>
-          <h3>Registered in advance</h3>
+          <h2 class="h3">Registered in advance</h2>
           <p>Fixed on {longDate(m.meta.firstReading)}: our chance of yes, and where our estimate of the step goes on a yes. The value on a no follows from those two.</p>
         </div>
         <div>
-          <h3>Score so far</h3>
+          <h2 class="h3">Score so far</h2>
           {score === null
             ? <p>{qs.length} open, none resolved. No score yet.</p>
             : <p>{done.length} of {qs.length} resolved. Brier score {score.toFixed(3)}. 0 is perfect, 0.25 is what guessing 50% every time earns.</p>}
         </div>
       </div>
       <div class="tablewrap">
-        <table>
+        <table class="stack">
           <thead><tr><th>Question</th><th>Step</th><th class="n">Chance of yes</th><th class="n">Ours now</th><th class="n">If yes</th><th class="n">If no</th><th>Status</th></tr></thead>
           <tbody>
             {qs.map((r) => {
@@ -37,11 +37,11 @@ const unscored = m.rows.filter((r) => !r.sameAs && !r.question);
               return (
                 <tr id={r.key}>
                   <td>{q.text}</td>
-                  <td><a href={`/families/${f.id}#${r.id}`}>{f.short} {r.id}</a>{also.map((a) => <span class="note">also <a href={`/families/${a.family}#${a.id}`}>{famOf(a.family).short} {a.id}</a></span>)}</td>
-                  <td class="n">{pct(q.chance)}</td>
-                  <td class="n">{pct(r.ours.best)}</td>
-                  <td class="n">{pct(q.ifYes)}</td>
-                  <td class="n">{pct(r.ifNo!)}</td>
+                  <td data-l="Step"><a href={`/families/${f.id}#${r.id}`}>{f.short} {r.id}</a>{also.map((a) => <span class="note">also <a href={`/families/${a.family}#${a.id}`}>{famOf(a.family).short} {a.id}</a></span>)}</td>
+                  <td class="n" data-l="Chance of yes">{pct(q.chance)}</td>
+                  <td class="n" data-l="Ours now">{pct(r.ours.best)}</td>
+                  <td class="n" data-l="If yes">{pct(q.ifYes)}</td>
+                  <td class="n" data-l="If no">{pct(r.ifNo!)}</td>
                   <td>{r.resolved ? `Resolved ${r.resolved}` : `Open until ${longDate(q.resolves)}`}</td>
                 </tr>
               );

@@ -5,7 +5,9 @@
   "private": true,
   "type": "module",
   "license": "MIT",
-  "engines": { "node": ">=22" },
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "dev": "astro dev",
     "check": "tsx scripts/check.ts",
@@ -15,7 +17,8 @@
     "build": "astro build",
     "preview": "astro preview",
     "typecheck": "tsc --noEmit && tsc -p worker",
-    "deploy": "npm run build && wrangler deploy"
+    "deploy": "npm run build && wrangler deploy",
+    "og": "node scripts/og.mjs"
   },
   "dependencies": {
     "@fontsource-variable/archivo": "^5.3.1",

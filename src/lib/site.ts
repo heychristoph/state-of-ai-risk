@@ -2,7 +2,7 @@
 export const site = {
   name: 'State of AI Risk',
   url: 'https://stateofairisk.org',
-  description: 'The chance that AI causes an existential catastrophe within 10 years, built from a probability on every step of the eight known ways it could happen.',
+  description: 'The chance that AI causes an existential catastrophe within 10 years, averaged from independent forecasts and a step-by-step model of the eight known ways it could happen.',
 };
 
 // TODO before going live: confirm these with the publisher. Copied from charityevals.org, same publisher.
