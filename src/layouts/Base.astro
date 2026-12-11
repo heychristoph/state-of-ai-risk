@@ -1,9 +1,25 @@
 ---
 import '../styles/site.css';
+import Consent from '../components/Consent.astro';
 import { trace } from '../components/mark';
-interface Props { title: string; description: string; noindex?: boolean }
-const { title, description, noindex = false } = Astro.props;
-const full = title === 'State of AI Risk' ? title : `${title} | State of AI Risk`;
+import { load } from '../lib/model';
+import { longDate } from '../lib/format';
+import { repo, site } from '../lib/site';
+interface Props { title: string; description: string; current?: string; noindex?: boolean; family?: string }
+const { title, description, current, noindex = false, family } = Astro.props;
+const { meta, history } = load();
+const nav = [
+  { path: '/', label: 'Report' },
+  { path: '/families', label: 'Families' },
+  { path: '/model', label: 'Your numbers' },
+  { path: '/questions', label: 'Questions' },
+  { path: '/evidence', label: 'Evidence' },
+  { path: '/method', label: 'Method' },
+];
+const full = title === site.name ? title : `${title} | ${site.name}`;
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const canonical = new URL(path, site.url).href;
+const latest = history.at(-1);
 ---
 <!doctype html>
 <html lang="en">
@@ -12,20 +28,46 @@ const full = title === 'State of AI Risk' ? title : `${title} | State of AI Risk
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{full}</title>
     <meta name="description" content={description} />
-    {noindex && <meta name="robots" content="noindex" />}
+    {(noindex || meta.draft) && <meta name="robots" content="noindex" />}
+    <link rel="canonical" href={canonical} />
+    <meta property="og:title" content={full} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="theme-color" content="#f4f7f2" />
   </head>
-  <body>
+  <body data-track-family={family}>
     <a class="skip" href="#main">Skip to content</a>
+    {meta.draft && <div class="draft"><div class="wrap">{meta.draftNote} <a href="/method#draft">What that means</a></div></div>}
     <header class="top">
       <div class="wrap">
         <a class="brand" href="/">
           <svg viewBox="0 0 92 44" aria-hidden="true"><path d={trace} fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /></svg>
-          State of AI Risk
+          {site.name}
         </a>
+        <nav class="nav" aria-label="Main">
+          {nav.map((n) => <a href={n.path} aria-current={current === n.path ? 'page' : undefined}>{n.label}</a>)}
+        </nav>
       </div>
     </header>
     <main id="main"><slot /></main>
+    <footer>
+      <div class="wrap">
+        <p>
+          {latest && <>Reading for {longDate(latest.date)}. </>}Every figure is an estimate with a stated range, and most rest on judgment. The scenario families come from a published
+          review, used under CC BY 4.0. The probabilities are ours.
+        </p>
+        <nav aria-label="Footer">
+          <a href="/about">About</a>
+          <a href="/forecasts">Other forecasts</a>
+          <a href="/data.json">Data</a>
+          <a href={repo}>GitHub</a>
+          <a href="/privacy">Privacy</a>
+          <a href="/terms">Terms</a>
+        </nav>
+      </div>
+    </footer>
+    <Consent ask={path !== '/privacy'} />
   </body>
 </html>

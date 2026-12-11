@@ -1,4 +1,4 @@
-# Checks every push: types and the site build.
+# Checks every push: data rules, types and the site build.
 name: CI
 
 on:
@@ -21,6 +21,7 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - run: npm run check
       - run: npx tsc -p worker
       - run: npm run build
       - name: Dry-run the Worker bundle

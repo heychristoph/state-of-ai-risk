@@ -1,10 +1,13 @@
-# Builds the site and deploys it to Cloudflare. Manual only: Actions > Deploy > Run workflow.
+# Builds the site and deploys it to Cloudflare on every push to main. Actions > Deploy > Run workflow
+# redeploys by hand. The build checks the data first, so data that breaks a rule never ships.
 #
 # One-time setup: a Cloudflare API token from the "Edit Cloudflare Workers" template, stored as the
 # repository secret CLOUDFLARE_API_TOKEN.
 name: Deploy
 
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -41,4 +44,5 @@ jobs:
             echo "::error::The repository secret CLOUDFLARE_API_TOKEN is missing."
             exit 1
           fi
+          npm run check
           npm run deploy

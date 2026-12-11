@@ -1,0 +1,56 @@
+---
+// The analytics choice: a modal dialog on the first visit that stays until the visitor accepts or
+// declines. Both choices are buttons on this one layer, so declining takes one click. It is not shown
+// when the browser sends Global Privacy Control or Do Not Track (treated as "Decline"), nor on the
+// privacy page itself, which reopens it to change the choice.
+interface Props { ask?: boolean }
+const { ask = true } = Astro.props;
+---
+<dialog class="consent" id="consent" aria-labelledby="consent-title" aria-describedby="consent-text" data-ask={ask ? '' : undefined}>
+  <h2 id="consent-title">May we count your visit?</h2>
+  <p id="consent-text">
+    We would like to see which pages people read and which numbers they change. Accept, and a random id in this browser
+    connects the pages of your visit: no cookies, no names, no ads. Decline, and we count nothing.
+    <a href="/privacy#analytics">How it works</a>
+  </p>
+  <p class="consent-state" id="consent-state" aria-live="polite"></p>
+  <div class="consent-actions">
+    <button type="button" class="btn solid" data-consent="accept">Accept</button>
+    <button type="button" class="btn" data-consent="decline">Decline</button>
+  </div>
+</dialog>
+
+<script>
+  import { getConsent, setConsent, shouldAsk, initAnalytics } from '../lib/analytics';
+
+  const dialog = document.getElementById('consent') as HTMLDialogElement;
+  const state = document.getElementById('consent-state')!;
+  /** Opened on load without a choice: it stays until one is made. */
+  let blocking = false;
+
+  const open = (block: boolean) => {
+    blocking = block;
+    const c = getConsent();
+    state.textContent = c === 'granted' ? 'Your current choice: accepted.' : c === 'denied' ? 'Your current choice: declined.' : '';
+    if (!dialog.open) dialog.showModal();
+    dialog.querySelector<HTMLButtonElement>('[data-consent="accept"]')!.focus();
+  };
+
+  for (const b of dialog.querySelectorAll<HTMLButtonElement>('[data-consent]'))
+    b.addEventListener('click', () => {
+      setConsent(b.dataset.consent === 'accept');
+      blocking = false;
+      dialog.close();
+    });
+  // Escape closes it only when the visitor opened it to change an earlier choice.
+  dialog.addEventListener('cancel', (e) => {
+    if (blocking) e.preventDefault();
+  });
+  dialog.addEventListener('close', () => {
+    if (blocking) open(true);
+  });
+  for (const b of document.querySelectorAll<HTMLElement>('[data-consent-open]')) b.addEventListener('click', () => open(false));
+
+  if (dialog.hasAttribute('data-ask') && shouldAsk()) open(true);
+  initAnalytics();
+</script>

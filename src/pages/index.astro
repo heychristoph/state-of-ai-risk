@@ -1,11 +1,160 @@
 ---
 import Base from '../layouts/Base.astro';
+import Lane from '../components/Lane.astro';
+import LaneScale from '../components/LaneScale.astro';
+import Trace from '../components/Trace.astro';
+import { load } from '../lib/model';
+import { GROUPS, longDate, oneIn, pct } from '../lib/format';
+import { site, review } from '../lib/site';
+
+const m = load();
+const t = m.result.total;
+const now = m.history.at(-1)!;
+const rowOf = (key: string) => m.rows.find((r) => r.key === key)!;
+const famOf = (id: string) => m.families.find((f) => f.id === id)!;
+const top = m.sensitivity.slice(0, 6);
+const recent = m.log.filter((e) => e.status === 'applied').slice(-5).reverse();
+// The open questions whose answer would move their row the most, in log-odds terms.
+const open = m.rows
+  .filter((r) => r.question && !r.question.ref && !r.resolved)
+  .map((r) => ({ r, pull: Math.abs(Math.log(r.question!.ifYes / (1 - r.question!.ifYes)) - Math.log(r.range.best / (1 - r.range.best))) * r.question!.chance }))
+  .sort((a, b) => b.pull - a.pull)
+  .slice(0, 5);
+const [whole, frac] = (t.mean * 100).toPrecision(2).split('.');
 ---
-<Base title="State of AI Risk" description="In preparation." noindex>
+<Base title={site.name} description={`${pct(t.mean)}: the chance that AI causes an existential catastrophe within ${m.meta.windowYears} years, with a 90% range of ${pct(t.p5)} to ${pct(t.p95)}. Built from a probability on every step of the eight known ways it could happen.`} current="/">
+  <div class="paper">
+    <div class="wrap reading">
+      <div>
+        <h1>Chance that AI causes an existential catastrophe within {m.meta.windowYears} years</h1>
+        <p class="value">{whole}{frac && <>.{frac}</>}<small>%</small></p>
+        <p class="band">90% range {pct(t.p5)} to {pct(t.p95)}</p>
+        <p class="meta">About {oneIn(t.mean)}. Reading for {longDate(now.date)}. {m.rows.length} steps across {m.families.length} scenario families.</p>
+      </div>
+      <Trace history={m.history} />
+    </div>
+  </div>
+
   <section>
     <div class="wrap">
-      <h1>In preparation</h1>
-      <p class="dek">This address is a deployment test. Nothing here is published yet.</p>
+      <div class="sec-head">
+        <h2>What the number means</h2>
+      </div>
+      <div class="split">
+        <div>
+          <p class="dek">An existential catastrophe is one humanity does not come back from: people permanently lose control of the future, or do not survive.</p>
+          <p style="margin-top:var(--s4)">
+            A published review of 95 scenarios found eight ways AI could cause one. Each is a chain: premises that must hold, then steps that must happen in order.
+            This site puts a probability on every link, multiplies each chain, and reports the chance that at least one chain runs to its end within {m.meta.windowYears} years.
+          </p>
+          <p>The window rolls forward with the date. The number moves when evidence moves a link, and for no other reason. Every move is <a href="/evidence">logged with its source</a>.</p>
+        </div>
+        <div>
+          <h3>Why a range</h3>
+          <p>Nobody knows these probabilities. Each link has a low and a high as well as a best guess, and the range above is what those add up to. The mean, {pct(t.mean)}, is the figure to act on. Multiplying only the best guesses gives {pct(m.result.point.total)}.</p>
+          <h3>How to check it</h3>
+          <p>Every link names the evidence that bears on it and a <a href="/questions">question that resolves within 12 months</a>. Disagree with a number? <a href="/model">Change it and see what happens</a>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="families">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Eight ways it could happen</h2>
+        <p class="dek">The families and their steps come from the <a href={review.url}>systematic review</a> by the {review.authors}. The probabilities are ours.</p>
+      </div>
+      {GROUPS.map((g) => (
+        <div class="group">
+          <h3>{g.name}</h3>
+          <p class="note">{g.text}</p>
+          <ul class="rows">
+            {m.families.filter((f) => f.group === g.id).map((f) => {
+              const s = m.result.families[f.id];
+              return (
+                <li>
+                  <a class="row" href={`/families/${f.id}`}>
+                    <div>
+                      <h4>{f.name}</h4>
+                      <p>{f.summary}</p>
+                    </div>
+                    <Lane stat={s} />
+                    <div class="num"><b>{pct(s.mean)}</b><span>{pct(s.p5)} to {pct(s.p95)}</span></div>
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      ))}
+      <LaneScale />
+      <p class="note" style="margin-top:var(--s4)">Log scale. Dot: the mean. Block: the middle half. Line: the 90% range. Families overlap, so their chances do not add up exactly to the headline.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Where the weight sits</h2>
+        <p class="dek">A few links decide most of the number. These are the ones where being wrong matters most.</p>
+      </div>
+      <ol class="ranked">
+        {top.map((s) => {
+          const r = rowOf(s.key), f = famOf(r.family);
+          return (
+            <li>
+              <span class="what"><a href={`/families/${f.id}#${r.id}`}>{r.name}</a><span class="where">{f.name}, {r.id}. Now {pct(r.range.best)}, range {pct(r.range.low)} to {pct(r.range.high)}.</span></span>
+              <span class="move">headline <b>{pct(s.atLow)}</b> at its low, <b>{pct(s.atHigh)}</b> at its high</span>
+            </li>
+          );
+        })}
+      </ol>
+      <p class="more"><a href="/model">Set your own numbers</a></p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>What moved it</h2>
+      </div>
+      {recent.length === 0 ? (
+        <p class="empty"><b>Nothing yet.</b> The first reading was taken on {longDate(m.meta.firstReading)}. From here, each dated piece of evidence that moves a link appears on this page and in <a href="/evidence">the log</a>, with its source and the size of the move.</p>
+      ) : (
+        <ol class="ranked">
+          {recent.map((e) => {
+            const r = rowOf(e.step), f = famOf(r.family);
+            return (
+              <li>
+                <span class="what"><a href={e.url}>{e.title}</a><span class="where">{longDate(e.date)}. {f.name}, {r.id}: {r.name}.</span></span>
+                <span class="move">{e.kind === 'resolution' ? `resolved ${e.outcome}` : e.kind === 'revision' ? 'revised' : `${e.direction}, ${e.strength}`}</span>
+              </li>
+            );
+          })}
+        </ol>
+      )}
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>What would move it next</h2>
+        <p class="dek">Each question resolves by the end of 2027. What a yes or a no does to its link was fixed before the answer is known.</p>
+      </div>
+      <ol class="ranked">
+        {open.map(({ r }) => {
+          const f = famOf(r.family), q = r.question!;
+          return (
+            <li>
+              <span class="what"><a href={`/families/${f.id}#${r.id}`}>{q.text}</a><span class="where">{f.name}, {r.id}. Our chance of yes: {pct(q.chance)}.</span></span>
+              <span class="move">yes <b>{pct(q.ifYes)}</b>, no <b>{pct(r.ifNo!)}</b>, now {pct(r.range.best)}</span>
+            </li>
+          );
+        })}
+      </ol>
+      <p class="more"><a href="/questions">All {m.rows.filter((r) => r.question && !r.question.ref).length} questions</a></p>
     </div>
   </section>
 </Base>

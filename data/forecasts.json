@@ -1,0 +1,371 @@
+[
+  {
+    "id": "airo-2030",
+    "source": "panel",
+    "who": "AIRO, four frontier AI models",
+    "title": "AI-caused catastrophe by 2030",
+    "url": "https://forecastingresearch.substack.com/p/automating-catastrophic-risk-forecasts",
+    "value": 0.0047,
+    "n": "4 models",
+    "read": "2026-09-10",
+    "maps": [
+      "headline"
+    ],
+    "trust": "context",
+    "note": "AI forecasters with web search, median of four models.",
+    "by": 2030,
+    "event": "AI is the proximate cause of a catastrophe that kills at least 10% of people"
+  },
+  {
+    "id": "airo-2050",
+    "source": "panel",
+    "who": "AIRO, four frontier AI models",
+    "title": "AI-caused catastrophe by 2050",
+    "url": "https://forecastingresearch.substack.com/p/automating-catastrophic-risk-forecasts",
+    "value": 0.06,
+    "n": "4 models",
+    "read": "2026-09-10",
+    "maps": [
+      "headline"
+    ],
+    "trust": "context",
+    "note": "AI forecasters with web search, median of four models.",
+    "by": 2050,
+    "event": "AI is the proximate cause of a catastrophe that kills at least 10% of people"
+  },
+  {
+    "id": "airo-2100",
+    "source": "panel",
+    "who": "AIRO, four frontier AI models",
+    "title": "AI-caused catastrophe by 2100",
+    "url": "https://forecastingresearch.substack.com/p/automating-catastrophic-risk-forecasts",
+    "value": 0.123,
+    "n": "4 models",
+    "read": "2026-09-10",
+    "maps": [
+      "headline"
+    ],
+    "trust": "context",
+    "note": "AI forecasters with web search, median of four models.",
+    "by": 2100,
+    "event": "AI is the proximate cause of a catastrophe that kills at least 10% of people"
+  },
+  {
+    "id": "leap-2030",
+    "source": "panel",
+    "who": "LEAP expert panel",
+    "title": "AI-caused catastrophe by 2030",
+    "url": "https://forecastingresearch.substack.com/p/automating-catastrophic-risk-forecasts",
+    "value": 0.003,
+    "n": "",
+    "read": "2026-06-15",
+    "maps": [
+      "headline"
+    ],
+    "trust": "context",
+    "note": "Structured expert panel. Question wording similar to AIRO; the 10% threshold is not confirmed.",
+    "by": 2030,
+    "event": "AI-caused global catastrophe"
+  },
+  {
+    "id": "leap-2050",
+    "source": "panel",
+    "who": "LEAP expert panel",
+    "title": "AI-caused catastrophe by 2050",
+    "url": "https://forecastingresearch.substack.com/p/automating-catastrophic-risk-forecasts",
+    "value": 0.02,
+    "n": "",
+    "read": "2026-06-15",
+    "maps": [
+      "headline"
+    ],
+    "trust": "context",
+    "note": "Structured expert panel. Question wording similar to AIRO; the 10% threshold is not confirmed.",
+    "by": 2050,
+    "event": "AI-caused global catastrophe"
+  },
+  {
+    "id": "leap-2100",
+    "source": "panel",
+    "who": "LEAP expert panel",
+    "title": "AI-caused catastrophe by 2100",
+    "url": "https://forecastingresearch.substack.com/p/automating-catastrophic-risk-forecasts",
+    "value": 0.05,
+    "n": "",
+    "read": "2026-06-15",
+    "maps": [
+      "headline"
+    ],
+    "trust": "context",
+    "note": "Structured expert panel. Question wording similar to AIRO; the 10% threshold is not confirmed.",
+    "by": 2100,
+    "event": "AI-caused global catastrophe"
+  },
+  {
+    "id": "xpt-experts-2030",
+    "source": "panel",
+    "who": "XPT domain experts",
+    "title": "AI-caused catastrophe by 2030",
+    "url": "https://forum.effectivealtruism.org/posts/K2xQrrXn5ZSgtntuT/what-do-xpt-forecasts-tell-us-about-ai-risk-1",
+    "value": 0.0035,
+    "n": "",
+    "read": "2022-10-31",
+    "maps": [
+      "headline"
+    ],
+    "trust": "context",
+    "note": "Made in 2022, before current models.",
+    "by": 2030,
+    "event": "AI-caused catastrophe that kills at least 10% of people"
+  },
+  {
+    "id": "xpt-experts-2050",
+    "source": "panel",
+    "who": "XPT domain experts",
+    "title": "AI-caused catastrophe by 2050",
+    "url": "https://forum.effectivealtruism.org/posts/K2xQrrXn5ZSgtntuT/what-do-xpt-forecasts-tell-us-about-ai-risk-1",
+    "value": 0.05,
+    "n": "",
+    "read": "2022-10-31",
+    "maps": [
+      "headline"
+    ],
+    "trust": "context",
+    "note": "Made in 2022, before current models.",
+    "by": 2050,
+    "event": "AI-caused catastrophe that kills at least 10% of people"
+  },
+  {
+    "id": "xpt-experts-2100",
+    "source": "panel",
+    "who": "XPT domain experts",
+    "title": "AI-caused catastrophe by 2100",
+    "url": "https://forum.effectivealtruism.org/posts/K2xQrrXn5ZSgtntuT/what-do-xpt-forecasts-tell-us-about-ai-risk-1",
+    "value": 0.12,
+    "n": "",
+    "read": "2022-10-31",
+    "maps": [
+      "headline"
+    ],
+    "trust": "context",
+    "note": "Made in 2022, before current models.",
+    "by": 2100,
+    "event": "AI-caused catastrophe that kills at least 10% of people"
+  },
+  {
+    "id": "xpt-supers-2030",
+    "source": "panel",
+    "who": "XPT superforecasters",
+    "title": "AI-caused catastrophe by 2030",
+    "url": "https://forum.effectivealtruism.org/posts/K2xQrrXn5ZSgtntuT/what-do-xpt-forecasts-tell-us-about-ai-risk-1",
+    "value": 0.0001,
+    "n": "",
+    "read": "2022-10-31",
+    "maps": [
+      "headline"
+    ],
+    "trust": "context",
+    "note": "Made in 2022, before current models.",
+    "by": 2030,
+    "event": "AI-caused catastrophe that kills at least 10% of people"
+  },
+  {
+    "id": "xpt-supers-2050",
+    "source": "panel",
+    "who": "XPT superforecasters",
+    "title": "AI-caused catastrophe by 2050",
+    "url": "https://forum.effectivealtruism.org/posts/K2xQrrXn5ZSgtntuT/what-do-xpt-forecasts-tell-us-about-ai-risk-1",
+    "value": 0.0073,
+    "n": "",
+    "read": "2022-10-31",
+    "maps": [
+      "headline"
+    ],
+    "trust": "context",
+    "note": "Made in 2022, before current models.",
+    "by": 2050,
+    "event": "AI-caused catastrophe that kills at least 10% of people"
+  },
+  {
+    "id": "xpt-supers-2100",
+    "source": "panel",
+    "who": "XPT superforecasters",
+    "title": "AI-caused catastrophe by 2100",
+    "url": "https://forum.effectivealtruism.org/posts/K2xQrrXn5ZSgtntuT/what-do-xpt-forecasts-tell-us-about-ai-risk-1",
+    "value": 0.0213,
+    "n": "",
+    "read": "2022-10-31",
+    "maps": [
+      "headline"
+    ],
+    "trust": "context",
+    "note": "Made in 2022, before current models.",
+    "by": 2100,
+    "event": "AI-caused catastrophe that kills at least 10% of people"
+  },
+  {
+    "id": "xpt-experts-extinction-2100",
+    "source": "panel",
+    "who": "XPT domain experts",
+    "title": "AI-caused human extinction by 2100",
+    "url": "https://forum.effectivealtruism.org/posts/K2xQrrXn5ZSgtntuT/what-do-xpt-forecasts-tell-us-about-ai-risk-1",
+    "value": 0.03,
+    "n": "",
+    "read": "2022-10-31",
+    "maps": [
+      "headline"
+    ],
+    "trust": "context",
+    "note": "Extinction only. Narrower than this site's event on deaths, and silent on loss of control without deaths.",
+    "by": 2100,
+    "event": "AI-caused human extinction"
+  },
+  {
+    "id": "xpt-supers-extinction-2100",
+    "source": "panel",
+    "who": "XPT superforecasters",
+    "title": "AI-caused human extinction by 2100",
+    "url": "https://forum.effectivealtruism.org/posts/K2xQrrXn5ZSgtntuT/what-do-xpt-forecasts-tell-us-about-ai-risk-1",
+    "value": 0.0038,
+    "n": "",
+    "read": "2022-10-31",
+    "maps": [
+      "headline"
+    ],
+    "trust": "context",
+    "note": "Extinction only.",
+    "by": 2100,
+    "event": "AI-caused human extinction"
+  },
+  {
+    "id": "manifold-1pct-2030",
+    "source": "manifold",
+    "who": "Manifold",
+    "title": "Will a misaligned AI kill 1% of the world population within any 12 month period before 2030?",
+    "url": "https://manifold.markets/Akzzz123/will-ai-kill-1-of-the-world-populat",
+    "ref": "will-ai-kill-1-of-the-world-populat",
+    "value": 0.07,
+    "n": "12 traders",
+    "read": "2026-12-11",
+    "maps": [
+      "unilateral-takeover.C4"
+    ],
+    "trust": "thin",
+    "note": "Twelve traders, play money."
+  },
+  {
+    "id": "manifold-extinct-2030",
+    "source": "manifold",
+    "who": "Manifold",
+    "title": "Will AI wipe out humanity before the year 2030?",
+    "url": "https://manifold.markets/MartinRandall/will-ai-wipe-out-humanity-before-th-d8733b2114a8",
+    "ref": "will-ai-wipe-out-humanity-before-th-d8733b2114a8",
+    "value": 0.07,
+    "n": "1,133 traders",
+    "read": "2026-12-10",
+    "maps": [
+      "headline"
+    ],
+    "trust": "not-a-level",
+    "note": "Nobody can collect on a yes, and a no locks money up for years, so the price sits above what traders believe. Useful only for its movement."
+  },
+  {
+    "id": "manifold-extinct-2040",
+    "source": "manifold",
+    "who": "Manifold",
+    "title": "Will AI wipe out humanity before the year 2040?",
+    "url": "https://manifold.markets/Tripping/will-ai-wipe-out-humanity-before-th-6d1e8126d974",
+    "ref": "will-ai-wipe-out-humanity-before-th-6d1e8126d974",
+    "value": 0.08,
+    "n": "481 traders",
+    "read": "2026-12-11",
+    "maps": [
+      "headline"
+    ],
+    "trust": "not-a-level",
+    "note": "Same problem as the 2030 market."
+  },
+  {
+    "id": "manifold-100k-2029",
+    "source": "manifold",
+    "who": "Manifold",
+    "title": "Does an AI disaster kill at least 100,000 people before 2029?",
+    "url": "https://manifold.markets/ScroogeMcDuck/does-an-ai-accident-kill-at-least-1-16699bd37e14",
+    "ref": "does-an-ai-accident-kill-at-least-1-16699bd37e14",
+    "value": 0.21,
+    "n": "31 traders",
+    "read": "2026-12-11",
+    "maps": [
+      "catastrophic-invention.C2",
+      "automated-warfare.C1"
+    ],
+    "trust": "thin",
+    "note": "Few traders, play money."
+  },
+  {
+    "id": "manifold-1m-2029",
+    "source": "manifold",
+    "who": "Manifold",
+    "title": "Does an AI disaster kill at least 1,000,000 people before 2029?",
+    "url": "https://manifold.markets/ScroogeMcDuck/does-an-ai-accident-kill-at-least-1-9bfa31c52c0f",
+    "ref": "does-an-ai-accident-kill-at-least-1-9bfa31c52c0f",
+    "value": 0.12,
+    "n": "6 traders",
+    "read": "2026-12-11",
+    "maps": [
+      "catastrophic-invention.C2",
+      "automated-warfare.C1"
+    ],
+    "trust": "thin",
+    "note": "Six traders, play money."
+  },
+  {
+    "id": "metaculus-7814",
+    "source": "metaculus",
+    "who": "Metaculus",
+    "title": "AI malfunction causes at least 100 deaths or $1 billion in damage before 2032",
+    "url": "https://www.metaculus.com/questions/7814/",
+    "ref": "7814",
+    "value": 0.9,
+    "n": "158 forecasters",
+    "read": "2026-12-11",
+    "maps": [
+      "unilateral-takeover.C1",
+      "dispersed-takeover.C1"
+    ],
+    "trust": "fair",
+    "note": "A precursor. A long way from any end state."
+  },
+  {
+    "id": "metaculus-2513",
+    "source": "metaculus",
+    "who": "Metaculus",
+    "title": "If an AI catastrophe occurs, will it reduce the human population by 95% or more?",
+    "url": "https://www.metaculus.com/questions/2513/ai-catastrophe-to-cause-near-extinction/",
+    "ref": "2513",
+    "value": 0.25,
+    "n": "348 forecasters",
+    "read": "2026-12-11",
+    "maps": [
+      "headline"
+    ],
+    "trust": "fair",
+    "note": "A bridge from the panels' event (10% dead) toward this site's event."
+  },
+  {
+    "id": "metaculus-1495",
+    "source": "metaculus",
+    "who": "Metaculus",
+    "title": "If a global catastrophe occurs by 2100, will it be due to an AI failure mode?",
+    "url": "https://www.metaculus.com/questions/1495/gc-to-be-caused-by-ai-if-it-occurs/",
+    "ref": "1495",
+    "value": 0.43,
+    "n": "484 forecasters",
+    "read": "2026-12-11",
+    "maps": [
+      "headline"
+    ],
+    "trust": "context",
+    "note": "Conditional on a catastrophe happening."
+  }
+]
