@@ -36,8 +36,8 @@ const years = `${m.meta.windowYears} years`;
       <div>
         <h1>Chance that AI causes an existential catastrophe within {years}</h1>
         <p class="value">{whole}{frac && <>.{frac}</>}<small>%</small></p>
-        <p class="band">About {oneIn(c.value)}. Sources range from {pct(c.low)} to {pct(c.high)}.</p>
-        <p class="meta">{like(c.value, '10 years')}. Reading for {longDate(now.date)}.</p>
+        <p class="band">About {oneIn(c.value)}</p>
+        <p class="meta">{like(c.value, '10 years')}. {longDate(now.date)}.</p>
       </div>
       <Trace history={m.history} />
     </div>
@@ -47,8 +47,7 @@ const years = `${m.meta.windowYears} years`;
   <section id="sources">
     <div class="wrap">
       <div class="sec-head">
-        <h2>Where the number comes from</h2>
-        <p class="dek">{outside.length} independent forecaster groups and our own step model. One vote each, averaged.</p>
+        <h2>Average of {c.votes.length} sources</h2>
       </div>
       <ul class="rows votes">
         {votes.map((v) => {
@@ -58,9 +57,7 @@ const years = `${m.meta.windowYears} years`;
               <a class:list={['row', { ours: v.ours }]} href={v.ours ? '#families' : '/forecasts'}>
                 <div>
                   <h3>{v.who}</h3>
-                  {v.ours
-                    ? <p>Our own judgment on {m.rows.length} steps across {m.families.length} scenario families. One vote of {c.votes.length}.</p>
-                    : <p>{d!.event}. {d!.n && `${d!.n}, `}{shortDate(d!.read, true)}.</p>}
+                  {!v.ours && d!.n && <p>{d!.n}</p>}
                 </div>
                 <Lane stat={{ mean: v.value, p5: v.value, p95: v.value }} mine={v.ours} />
                 <div class="num"><b>{pct(v.value)}</b></div>
@@ -70,15 +67,14 @@ const years = `${m.meta.windowYears} years`;
         })}
       </ul>
       <LaneScale />
-      <p class="note" style="margin-top:var(--s4)">Each source's own figures, read at the {m.meta.windowYears}-year mark. They do not all forecast the same event. <a href="/forecasts">What each one measures</a> and <a href="/method#pool">how they are averaged</a>.</p>
+      <p class="more"><a href="/forecasts">What each one measures</a></p>
     </div>
   </section>
 
   <section id="families">
     <div class="wrap">
       <div class="sec-head">
-        <h2>Our step model: eight ways it could happen</h2>
-        <p class="dek">An existential catastrophe is one humanity does not come back from. A published review found eight routes. We put a chance on every step. Together: {pct(t.mean)}, 90% range {pct(t.p5)} to {pct(t.p95)}.</p>
+        <h2>Our step model: {pct(t.mean)}</h2>
       </div>
       {GROUPS.map((g) => (
         <div class="group">
@@ -91,7 +87,6 @@ const years = `${m.meta.windowYears} years`;
                   <a class="row" href={`/families/${f.id}`}>
                     <div>
                       <h4>{f.name}</h4>
-                      <p>{f.summary}</p>
                     </div>
                     <Lane stat={s} />
                     <div class="num"><b>{pct(s.mean)}</b><span>{pct(s.p5)} to {pct(s.p95)}</span></div>
@@ -103,23 +98,21 @@ const years = `${m.meta.windowYears} years`;
         </div>
       ))}
       <LaneScale />
-      <p class="note" style="margin-top:var(--s4)">Log scale. Dot: mean. Block: middle half. Line: 90% range.</p>
     </div>
   </section>
 
   <section>
     <div class="wrap">
       <div class="sec-head">
-        <h2>Where the weight sits</h2>
-        <p class="dek">The steps where being wrong matters most.</p>
+        <h2>Steps that matter most</h2>
       </div>
       <ol class="ranked">
         {top.map((s) => {
           const r = rowOf(s.key), f = famOf(r.family);
           return (
             <li>
-              <span class="what"><a href={`/families/${f.id}#${r.id}`}>{r.name}</a><span class="where">{f.name}, {r.id}. Now {pct(r.range.best)}, range {pct(r.range.low)} to {pct(r.range.high)}.</span></span>
-              <span class="move">step model <b>{pct(s.atLow)}</b> at its low, <b>{pct(s.atHigh)}</b> at its high</span>
+              <span class="what"><a href={`/families/${f.id}#${r.id}`}>{r.name}</a><span class="where">{f.name}</span></span>
+              <span class="move"><b>{pct(r.range.best)}</b>, model {pct(s.atLow)} to {pct(s.atHigh)}</span>
             </li>
           );
         })}
@@ -139,7 +132,7 @@ const years = `${m.meta.windowYears} years`;
             const r = rowOf(e.step), f = famOf(r.family);
             return (
               <li>
-                <span class="what"><a href={e.url}>{e.title}</a><span class="where">{longDate(e.date)}. {f.name}, {r.id}: {r.name}.</span></span>
+                <span class="what"><a href={e.url}>{e.title}</a><span class="where">{shortDate(e.date, true)}. {r.name}</span></span>
                 <span class="move">{e.kind === 'resolution' ? `resolved ${e.outcome}` : e.kind === 'revision' ? 'revised' : `${e.direction}, ${e.strength}`}</span>
               </li>
             );
@@ -153,16 +146,15 @@ const years = `${m.meta.windowYears} years`;
   <section>
     <div class="wrap">
       <div class="sec-head">
-        <h2>What would move it next</h2>
-        <p class="dek">Questions that resolve by the end of 2027. The effect of each answer is fixed in advance.</p>
+        <h2>Questions for 2027</h2>
       </div>
       <ol class="ranked">
         {open.map(({ r }) => {
           const f = famOf(r.family), q = r.question!;
           return (
             <li>
-              <span class="what"><a href={`/families/${f.id}#${r.id}`}>{q.text}</a><span class="where">{f.name}, {r.id}. Our chance of yes: {pct(q.chance)}.</span></span>
-              <span class="move">yes <b>{pct(q.ifYes)}</b>, no <b>{pct(r.ifNo!)}</b>, now {pct(r.ours.best)}</span>
+              <span class="what"><a href={`/families/${f.id}#${r.id}`}>{q.text}</a><span class="where">{f.name}</span></span>
+              <span class="move"><b>{pct(q.chance)}</b> yes</span>
             </li>
           );
         })}

@@ -1,21 +1,54 @@
 ---
-// The headline over time, drawn at build time on a log scale: the combined figure as a pen trace,
-// the spread of its sources as a band, and our step model as a thin line. Readings rebuilt after the
-// fact are dashed. The paper runs a little ahead of the pen.
+// The headline over time on a log scale, with every source drawn as its own line so a change
+// in the headline can be traced to the source that caused it. The biggest changes are numbered
+// on the line and named underneath. Readings rebuilt after the fact are dashed.
 import { addDays, daysBetween, pct, shortDate } from '../lib/format';
 import type { Reading } from '../engine/types';
 interface Props { history: Reading[] }
 const { history } = Astro.props;
 
-const pts = history.map((h) => ({ date: h.date, v: h.combined?.value ?? h.mean, lo: h.combined?.low ?? h.p5, hi: h.combined?.high ?? h.p95, model: h.mean, rebuilt: !!h.reconstructed }));
+const SHORT: Record<string, string> = {
+  "This site's step model": 'Our step model',
+  'AIRO, frontier AI models': 'AIRO AI models',
+  'LEAP expert panel': 'LEAP experts',
+  'XPT domain experts': 'XPT experts',
+  'XPT superforecasters': 'Superforecasters',
+};
+const short = (w: string) => SHORT[w] ?? w;
+const votesOf = (h: Reading) => h.combined?.votes ?? [{ who: "This site's step model", value: h.mean, ours: true }];
+const pts = history.map((h) => ({ date: h.date, v: h.combined?.value ?? h.mean, rebuilt: !!h.reconstructed, votes: votesOf(h) }));
 const first = pts[0].date, now = pts.at(-1)!;
 const days = daysBetween(first, now.date);
-const span = days < 60 ? 90 : Math.ceil(days * 1.08);
+const span = Math.max(days, 30);
+const names = [...new Set(pts.flatMap((p) => p.votes.map((v) => v.who)))];
+const series = names.map((who) => ({ who, ours: pts.some((p) => p.votes.find((v) => v.who === who)?.ours), pts: pts.flatMap((p) => { const v = p.votes.find((x) => x.who === who); return v ? [{ date: p.date, v: v.value }] : []; }) }));
+
+// Each change in the headline, split exactly by source: the headline is the mean of log-odds.
+const lo = (p: number) => Math.log(p / (1 - p));
+type Move = { who: string; date: string; part: number; joined: boolean; at: number };
+const steps: Move[] = [];
+for (let i = 1; i < pts.length; i++) {
+  const a = pts[i - 1], b = pts[i], n = b.votes.length;
+  for (const v of b.votes) {
+    const was = a.votes.find((x) => x.who === v.who);
+    const part = (lo(v.value) - (was ? lo(was.value) : lo(a.v))) / n;
+    if (Math.abs(part) > 0.015) steps.push({ who: v.who, date: b.date, part, joined: !was, at: i });
+  }
+}
+// Moves by one source within a few readings are one change.
+const moves: (Move & { last: number })[] = [];
+for (const s of steps) {
+  const m = moves.findLast((x) => x.who === s.who);
+  if (m && s.at - m.last <= 3) { m.part += s.part; m.last = s.at; } else moves.push({ ...s, last: s.at });
+}
+const marks = [...moves].sort((a, b) => Math.abs(b.part) - Math.abs(a.part)).filter((m) => Math.abs(m.part) > 0.03).slice(0, 3).sort((a, b) => a.at - b.at)
+  .map((m, i) => ({ ...m, k: i + 1, from: pts[m.at - 1].v, pp: (Math.exp(m.part) - 1) * pts[m.at - 1].v }));
+
+const all = pts.flatMap((p) => p.votes.map((v) => v.value));
 const TICKS = [0.001, 0.003, 0.01, 0.03, 0.1, 0.3];
-const yMin = TICKS.findLast((t) => t <= Math.min(...pts.map((p) => p.lo)) * 0.9) ?? TICKS[0];
-const yMax = TICKS.find((t) => t >= Math.max(...pts.map((p) => p.hi)) * 1.1) ?? TICKS.at(-1)!;
+const yMin = TICKS.findLast((t) => t <= Math.min(...all) * 0.9) ?? TICKS[0];
+const yMax = TICKS.find((t) => t >= Math.max(...all) * 1.1) ?? TICKS.at(-1)!;
 const yt = TICKS.filter((t) => t >= yMin && t <= yMax);
-// Month starts for a long span, 30-day steps for a short one.
 const xt: string[] = [];
 if (days < 60) for (let i = 0; i * 30 <= span; i++) xt.push(addDays(first, i * 30));
 else {
@@ -28,56 +61,57 @@ else {
     if (i % every === 0) xt.push(d);
   }
 }
-const sizes = [{ cls: 'wide', W: 720, H: 330, L: 46, R: 104, T: 14, B: 34, skip: 1 }, { cls: 'narrow', W: 400, H: 300, L: 44, R: 92, T: 14, B: 34, skip: 2 }];
-const single = pts.length === 1;
-type P = (typeof pts)[number];
-// The rebuilt part runs up to and including the first real reading, so the two parts join.
+const sizes = [{ cls: 'wide', W: 720, H: 360, L: 40, R: 178, T: 14, B: 30, skip: 1 }, { cls: 'narrow', W: 400, H: 340, L: 36, R: 172, T: 14, B: 30, skip: 2 }];
 const firstReal = pts.findIndex((p) => !p.rebuilt);
-const rebuilt = firstReal > 0 ? pts.slice(0, firstReal + 1) : [];
-const real = pts.slice(Math.max(firstReal, 0));
+const realFrom = firstReal < 0 ? now.date : pts[firstReal].date;
 const draw = ({ W, H, L, R, T, B }: (typeof sizes)[number]) => {
   const x = (d: string) => L + (daysBetween(first, d) / span) * (W - L - R);
   const y = (p: number) => T + (1 - (Math.log(Math.max(p, yMin)) - Math.log(yMin)) / (Math.log(yMax) - Math.log(yMin))) * (H - T - B);
-  const line = (ps: P[], f: (p: P) => number) => ps.map((p, i) => `${i ? 'L' : 'M'}${x(p.date).toFixed(1)} ${y(f(p)).toFixed(1)}`).join('');
-  const band = (ps: P[]) => line(ps, (p) => p.hi) + [...ps].reverse().map((p) => `L${x(p.date).toFixed(1)} ${y(p.lo).toFixed(1)}`).join('') + 'Z';
-  const nx = x(now.date);
-  return { x, y, line, band, nx, far: Math.abs(y(now.model) - y(now.v)) > 14 };
+  const line = (ps: { date: string; v: number }[]) => ps.map((p, i) => `${i ? 'L' : 'M'}${x(p.date).toFixed(1)} ${y(p.v).toFixed(1)}`).join('');
+  // Labels at the right edge, pushed apart so none overlap.
+  const labels = [{ who: 'Combined', v: now.v, main: true, ours: false }, ...series.filter((s) => s.pts.at(-1)!.date === now.date).map((s) => ({ who: short(s.who), v: s.pts.at(-1)!.v, main: false, ours: s.ours }))]
+    .map((l) => ({ ...l, y0: y(l.v), ly: y(l.v) })).sort((a, b) => a.y0 - b.y0);
+  const GAP = 15;
+  for (let i = 1; i < labels.length; i++) labels[i].ly = Math.max(labels[i].ly, labels[i - 1].ly + GAP);
+  const over = labels.at(-1)!.ly - (H - B);
+  if (over > 0) { labels.at(-1)!.ly -= over; for (let i = labels.length - 2; i >= 0; i--) labels[i].ly = Math.min(labels[i].ly, labels[i + 1].ly - GAP); }
+  return { x, y, line, labels, nx: x(now.date) };
 };
+const split = (ps: { date: string; v: number }[]) => ({ old: ps.filter((p) => p.date <= realFrom), cur: ps.filter((p) => p.date >= realFrom) });
 ---
 <figure class="plot" style="margin:0">
   {sizes.map((z) => {
-    const { W, H, L, R, T, B } = z, { x, y, line, band, nx, far } = draw(z);
+    const { W, H, L, R, T, B } = z, { x, y, line, labels, nx } = draw(z);
+    const main = split(pts);
     return (
-  <svg class={z.cls} viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`The headline over time. Latest reading ${pct(now.v)}. Sources range from ${pct(now.lo)} to ${pct(now.hi)}.`}>
+  <svg class={z.cls} viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`The headline and each of its sources over time. Latest ${pct(now.v)}.`}>
     {yt.map((t) => <><line x1={L} x2={W - R} y1={y(t)} y2={y(t)} stroke="var(--grid-strong)" /><text x={L - 8} y={y(t) + 4} text-anchor="end">{Number((t * 100).toPrecision(1))}%</text></>)}
-    {xt.filter((_, i) => i % z.skip === 0).map((d) => <><line x1={x(d)} x2={x(d)} y1={T} y2={H - B} stroke="var(--grid)" /><text x={x(d)} y={H - B + 18} text-anchor="middle">{days < 60 ? shortDate(d, d === first) : shortDate(d, d.slice(5, 7) === '01').replace(/^1 /, '')}</text></>)}
-    {single ? (
-      <g class="pen-dot">
-        <line x1={nx} x2={nx} y1={y(now.hi)} y2={y(now.lo)} stroke="var(--pen)" stroke-width="2" />
-        <line x1={nx - 6} x2={nx + 6} y1={y(now.hi)} y2={y(now.hi)} stroke="var(--pen)" stroke-width="2" />
-        <line x1={nx - 6} x2={nx + 6} y1={y(now.lo)} y2={y(now.lo)} stroke="var(--pen)" stroke-width="2" />
-      </g>
-    ) : (
-      <>
-        {rebuilt.length > 1 && <path d={band(rebuilt)} fill="var(--pen)" opacity="0.09" />}
-        {real.length > 1 && <path d={band(real)} fill="var(--pen)" opacity="0.14" />}
-        {rebuilt.length > 1 && <path d={line(rebuilt, (p) => p.model)} fill="none" stroke="var(--ink-3)" stroke-width="1.25" stroke-dasharray="2 4" />}
-        {real.length > 1 && <path d={line(real, (p) => p.model)} fill="none" stroke="var(--ink-3)" stroke-width="1.25" />}
-        {rebuilt.length > 1 && <path d={line(rebuilt, (p) => p.v)} fill="none" stroke="var(--pen)" stroke-width="2.5" stroke-dasharray="7 5" stroke-linejoin="round" />}
-        {real.length > 1 && <path class="trace-line" d={line(real, (p) => p.v)} pathLength="1" fill="none" stroke="var(--pen)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" />}
-      </>
-    )}
-    <circle cx={nx} cy={y(now.model)} r="3.5" fill="var(--ink-3)" />
-    <circle class="pen-dot" cx={nx} cy={y(now.v)} r="6" fill="var(--pen)" stroke="var(--chart)" stroke-width="2" />
-    <text class="t-pen" x={nx + 14} y={y(now.v) + 4}>{pct(now.v)}</text>
-    {far && <text x={nx + 14} y={y(now.model) + 4}>{pct(now.model)} ours</text>}
-    <text x={nx + 14} y={y(now.hi) + 4}>{pct(now.hi)}</text>
-    <text x={nx + 14} y={y(now.lo) + 4}>{pct(now.lo)}</text>
+    {xt.filter((_, i) => i % z.skip === 0).map((d) => <text x={x(d)} y={H - B + 18} text-anchor="middle">{days < 60 ? shortDate(d, d === first) : shortDate(d, d.slice(5, 7) === '01').replace(/^1 /, '')}</text>)}
+    {series.map((s) => {
+      const p = split(s.pts), stroke = s.ours ? 'var(--ink)' : 'var(--ink-3)';
+      return (
+        <g>
+          <title>{short(s.who)}</title>
+          {p.old.length > 1 && <path d={line(p.old)} fill="none" stroke={stroke} stroke-width="1.25" stroke-dasharray="2 3" />}
+          {p.cur.length > 1 && <path d={line(p.cur)} fill="none" stroke={stroke} stroke-width="1.25" />}
+          <circle cx={x(s.pts[0].date)} cy={y(s.pts[0].v)} r="2.5" fill={stroke} />
+        </g>
+      );
+    })}
+    {main.old.length > 1 && <path d={line(main.old)} fill="none" stroke="var(--pen)" stroke-width="3" stroke-dasharray="7 5" stroke-linejoin="round" />}
+    {main.cur.length > 1 && <path class="trace-line" d={line(main.cur)} pathLength="1" fill="none" stroke="var(--pen)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />}
+    {marks.map((m) => <g><circle cx={x(m.date)} cy={y(pts[m.at].v)} r="9" fill="var(--pen)" stroke="var(--chart)" stroke-width="2" /><text class="t-mark" x={x(m.date)} y={y(pts[m.at].v) + 4} text-anchor="middle">{m.k}</text></g>)}
+    <circle class="pen-dot" cx={nx} cy={y(now.v)} r="5.5" fill="var(--pen)" stroke="var(--chart)" stroke-width="2" />
+    {labels.map((l) => <><line x1={nx + 4} x2={nx + 12} y1={l.y0} y2={l.ly} stroke={l.main ? 'var(--pen)' : 'var(--grid-strong)'} /><text class={l.main ? 't-pen' : l.ours ? 't-ink' : undefined} x={nx + 16} y={l.ly + 4}>{pct(l.v)} {l.who}</text></>)}
   </svg>
     );
   })}
-  <figcaption class="cap">
-    {single ? `First reading, ${shortDate(first, true)}. One point is added each day.` : rebuilt.length > 1 ? `Dashed: rebuilt from dated evidence and past forecasts. Solid: daily readings since ${shortDate(real[0].date, true)}.` : `Daily readings since ${shortDate(first, true)}.`}{' '}
-    Plum: the combined figure. Grey: our step model. Shaded or bracketed: lowest to highest source. Log scale.
-  </figcaption>
+  {marks.length > 0 && (
+    <ol class="moves">
+      {marks.map((m) => (
+        <li><b>{m.k}</b><span>{shortDate(m.date)}</span><span>{short(m.who)} {m.joined ? 'added' : m.part > 0 ? 'rose' : 'fell'}</span><span class="d">{m.pp > 0 ? '+' : '−'}{Math.abs(m.pp * 100).toPrecision(1)} pts</span></li>
+      ))}
+    </ol>
+  )}
+  {firstReal > 0 && <figcaption class="cap">Dashed: <a href="/method#past">rebuilt</a></figcaption>}
 </figure>
