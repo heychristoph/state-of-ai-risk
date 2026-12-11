@@ -22,12 +22,12 @@ async function get(url: string, tries = 3): Promise<string> {
 }
 const n0 = (n: number) => n.toLocaleString('en-US');
 
-interface Got { value: number; n?: string; url?: string; title?: string; closed?: boolean; low?: number; high?: number }
+interface Got { value: number; n?: string; url?: string; title?: string; closed?: boolean; low?: number; high?: number; volume?: number }
 
 async function manifold(ref: string): Promise<Got> {
   const m = JSON.parse(await get(`https://api.manifold.markets/v0/slug/${ref}`));
   if (typeof m.probability !== 'number') throw new Error('no probability');
-  return { value: m.probability, n: `${n0(m.uniqueBettorCount)} traders`, url: m.url, closed: m.isResolved };
+  return { value: m.probability, n: `${n0(m.uniqueBettorCount)} traders`, url: m.url, closed: m.isResolved, volume: Math.round(m.volume ?? 0) };
 }
 
 async function metaculus(ref: string): Promise<Got> {
@@ -98,6 +98,7 @@ for (const f of forecasts) {
     f.value = value;
     if (got.n) f.n = got.n;
     if (got.url) f.url = got.url;
+    if (got.volume) f.volume = got.volume;
     if (got.low !== undefined && got.high !== undefined) { f.low = got.low; f.high = got.high; } else { delete f.low; delete f.high; }
     f.read = 'read' in got ? (got as { read: string }).read : day;
     if (got.closed) problems.push(`${f.id}: closed or resolved on the platform, review it`);

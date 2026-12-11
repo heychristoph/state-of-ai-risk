@@ -106,6 +106,8 @@ export interface OutsideForecast {
   /** The source's own spread around its value, where it publishes one. */
   low?: number;
   high?: number;
+  /** Play money traded on a market, in mana. */
+  volume?: number;
 }
 
 export interface Reading {

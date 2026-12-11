@@ -108,7 +108,7 @@
     "note": "Median of frontier AI models with web search, run by the Forecasting Research Institute and refreshed about weekly.",
     "by": 2028,
     "event": "AI causes human extinction",
-    "low": 1e-05,
+    "low": 0.00001,
     "high": 0.00136
   },
   {
@@ -318,7 +318,7 @@
     "title": "AI-caused catastrophe by 2030",
     "url": "https://forum.effectivealtruism.org/posts/K2xQrrXn5ZSgtntuT/what-do-xpt-forecasts-tell-us-about-ai-risk-1",
     "value": 0.0035,
-    "n": "",
+    "n": "89 experts",
     "read": "2022-10-31",
     "maps": [
       "headline"
@@ -338,7 +338,7 @@
     "title": "AI-caused catastrophe by 2050",
     "url": "https://forum.effectivealtruism.org/posts/K2xQrrXn5ZSgtntuT/what-do-xpt-forecasts-tell-us-about-ai-risk-1",
     "value": 0.05,
-    "n": "",
+    "n": "89 experts",
     "read": "2022-10-31",
     "maps": [
       "headline"
@@ -358,7 +358,7 @@
     "title": "AI-caused catastrophe by 2100",
     "url": "https://forum.effectivealtruism.org/posts/K2xQrrXn5ZSgtntuT/what-do-xpt-forecasts-tell-us-about-ai-risk-1",
     "value": 0.12,
-    "n": "",
+    "n": "89 experts",
     "read": "2022-10-31",
     "maps": [
       "headline"
@@ -378,7 +378,7 @@
     "title": "AI-caused catastrophe by 2030",
     "url": "https://forum.effectivealtruism.org/posts/K2xQrrXn5ZSgtntuT/what-do-xpt-forecasts-tell-us-about-ai-risk-1",
     "value": 0.0001,
-    "n": "",
+    "n": "80 superforecasters",
     "read": "2022-10-31",
     "maps": [
       "headline"
@@ -398,7 +398,7 @@
     "title": "AI-caused catastrophe by 2050",
     "url": "https://forum.effectivealtruism.org/posts/K2xQrrXn5ZSgtntuT/what-do-xpt-forecasts-tell-us-about-ai-risk-1",
     "value": 0.0073,
-    "n": "",
+    "n": "80 superforecasters",
     "read": "2022-10-31",
     "maps": [
       "headline"
@@ -418,7 +418,7 @@
     "title": "AI-caused catastrophe by 2100",
     "url": "https://forum.effectivealtruism.org/posts/K2xQrrXn5ZSgtntuT/what-do-xpt-forecasts-tell-us-about-ai-risk-1",
     "value": 0.0213,
-    "n": "",
+    "n": "80 superforecasters",
     "read": "2022-10-31",
     "maps": [
       "headline"
@@ -438,7 +438,7 @@
     "title": "AI-caused human extinction by 2100",
     "url": "https://forum.effectivealtruism.org/posts/K2xQrrXn5ZSgtntuT/what-do-xpt-forecasts-tell-us-about-ai-risk-1",
     "value": 0.03,
-    "n": "",
+    "n": "89 experts",
     "read": "2022-10-31",
     "maps": [
       "headline"
@@ -455,7 +455,7 @@
     "title": "AI-caused human extinction by 2100",
     "url": "https://forum.effectivealtruism.org/posts/K2xQrrXn5ZSgtntuT/what-do-xpt-forecasts-tell-us-about-ai-risk-1",
     "value": 0.0038,
-    "n": "",
+    "n": "80 superforecasters",
     "read": "2022-10-31",
     "maps": [
       "headline"
@@ -479,7 +479,8 @@
       "unilateral-takeover.C4"
     ],
     "trust": "thin",
-    "note": "Twelve traders, play money."
+    "note": "Twelve traders, play money.",
+    "volume": 646
   },
   {
     "id": "manifold-extinct-2030",
@@ -500,7 +501,8 @@
     "pool": [
       "headline"
     ],
-    "event": "AI wipes out humanity"
+    "event": "AI wipes out humanity",
+    "volume": 7436972
   },
   {
     "id": "manifold-extinct-2040",
@@ -521,7 +523,8 @@
     "pool": [
       "headline"
     ],
-    "event": "AI wipes out humanity"
+    "event": "AI wipes out humanity",
+    "volume": 1718067
   },
   {
     "id": "manifold-100k-2029",
@@ -538,7 +541,8 @@
       "automated-warfare.C1"
     ],
     "trust": "thin",
-    "note": "Few traders, play money."
+    "note": "Few traders, play money.",
+    "volume": 4093
   },
   {
     "id": "manifold-1m-2029",
@@ -555,7 +559,8 @@
       "automated-warfare.C1"
     ],
     "trust": "thin",
-    "note": "Six traders, play money."
+    "note": "Six traders, play money.",
+    "volume": 156
   },
   {
     "id": "metaculus-7814",
@@ -625,7 +630,8 @@
     "pool": [
       "headline"
     ],
-    "event": "AI wipes out humanity"
+    "event": "AI wipes out humanity",
+    "volume": 282781
   },
   {
     "id": "manifold-extinct-2100",
@@ -646,7 +652,8 @@
     "pool": [
       "headline"
     ],
-    "event": "AI wipes out humanity"
+    "event": "AI wipes out humanity",
+    "volume": 4171938
   },
   {
     "id": "metaculus-27035",
@@ -855,7 +862,8 @@
     ],
     "trust": "thin",
     "note": "Lost work, not lost leverage. Play money.",
-    "n": "178 traders"
+    "n": "178 traders",
+    "volume": 35313
   },
   {
     "id": "manifold-massive-catastrophe-2030",
@@ -872,6 +880,7 @@
     ],
     "trust": "thin",
     "note": "1,000,000 deaths or $100 billion in damage. Far below an end state. Play money.",
-    "n": "48 traders"
+    "n": "48 traders",
+    "volume": 4692
   }
 ]
