@@ -50,7 +50,10 @@ const latest = history.at(-1);
           <svg viewBox="0 0 92 44" aria-hidden="true"><path d={trace} fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /></svg>
           {site.name}
         </a>
-        <nav class="nav" aria-label="Main">
+        <button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav" onclick="const n=document.getElementById('nav').classList.toggle('open');this.setAttribute('aria-expanded',n)">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
+        </button>
+        <nav class="nav" id="nav" aria-label="Main">
           {nav.map((n) => <a href={n.path} aria-current={current === n.path ? 'page' : undefined}>{n.label}</a>)}
         </nav>
       </div>
@@ -58,9 +61,6 @@ const latest = history.at(-1);
     <main id="main"><slot /></main>
     <footer>
       <div class="wrap">
-        <p>
-          {latest && <>{longDate(latest.date)}. </>}Estimates, not facts.
-        </p>
         <nav aria-label="Footer">
           <a href="/about">About</a>
           <a href="/forecasts">Forecasts</a>

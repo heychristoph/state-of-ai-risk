@@ -26,7 +26,7 @@ const rebuilt = m.history.filter((h) => h.reconstructed).length;
   <p>The sources, their own figures and the limits of this are on the <a href="/forecasts">forecasts page</a>.</p>
 
   <h2>Our step model</h2>
-  <p>The eight families and their steps come from <a href={review.url}>{review.title}</a> by the {review.authors} ({review.year}), used under <a href={review.licenceUrl}>{review.licence}</a>. The review gives no probabilities. Step wording is paraphrased, and the authors have not reviewed or endorsed this site.</p>
+  <p>The eight families and their steps come from <a href={review.url}>{review.title}</a> by the {review.authors} ({review.year}), used under <a href={review.licenceUrl}>{review.licence}</a>.</p>
   <ul>
     <li>Each step has a best guess, a low and a high: the chance it holds within the window, given every step above it. Low to high is a 90% range.</li>
     <li>Where an independent forecast of the same thing exists, the step is the average of that and our guess. That is true of {covered} of {steps.length} steps. The rest are our judgment and are labelled so.</li>
@@ -44,7 +44,7 @@ const rebuilt = m.history.filter((h) => h.reconstructed).length;
   {rebuilt > 0 && (
     <>
       <h2 id="past">The past trace</h2>
-      <p>Readings before {m.meta.firstReading} are rebuilt, one per week. Each uses the outside forecasts as they stood that week, and our steps with every later piece of dated evidence taken out. The evidence was chosen and graded with hindsight, so the dashed line shows direction, not what we would have published then. It steps up when a source starts: the LEAP panel in June, AIRO in September.</p>
+      <p>Readings before {m.meta.firstReading} are rebuilt, one per week. Each uses the outside forecasts as they stood that week, and our steps with every later piece of dated evidence taken out. It steps up when a source starts: the LEAP panel in June, AIRO in September.</p>
     </>
   )}
 

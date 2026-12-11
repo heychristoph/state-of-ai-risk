@@ -41,8 +41,9 @@ for (const s of steps) {
   const m = moves.findLast((x) => x.who === s.who);
   if (m && s.at - m.last <= 3) { m.part += s.part; m.last = s.at; } else moves.push({ ...s, last: s.at });
 }
-const marks = [...moves].sort((a, b) => Math.abs(b.part) - Math.abs(a.part)).filter((m) => Math.abs(m.part) > 0.03).slice(0, 3).sort((a, b) => a.at - b.at)
-  .map((m, i) => ({ ...m, k: i + 1, from: pts[m.at - 1].v, pp: (Math.exp(m.part) - 1) * pts[m.at - 1].v }));
+const marks = [...moves].sort((a, b) => Math.abs(b.part) - Math.abs(a.part)).slice(0, 6).sort((a, b) => a.at - b.at)
+  .map((m, i) => ({ ...m, k: i + 1, from: pts[m.at - 1].v, pp: (Math.exp(m.part) - 1) * pts[m.at - 1].v }))
+  .filter((m) => Math.abs(m.pp) > 0.001);
 
 const all = pts.flatMap((p) => p.votes.map((v) => v.value));
 const TICKS = [0.001, 0.003, 0.01, 0.03, 0.1, 0.3];
@@ -61,7 +62,7 @@ else {
     if (i % every === 0) xt.push(d);
   }
 }
-const sizes = [{ cls: 'wide', W: 720, H: 360, L: 40, R: 170, T: 14, B: 30, skip: 1 }, { cls: 'narrow', W: 400, H: 340, L: 36, R: 172, T: 14, B: 30, skip: 2 }];
+const sizes = [{ cls: 'wide', W: 720, H: 360, L: 40, R: 170, T: 14, B: 30, skip: 1 }, { cls: 'narrow', W: 400, H: 330, L: 42, R: 50, T: 14, B: 30, skip: 2 }];
 const firstReal = pts.findIndex((p) => !p.rebuilt);
 const realFrom = firstReal < 0 ? now.date : pts[firstReal].date;
 const draw = ({ W, H, L, R, T, B }: (typeof sizes)[number]) => {
@@ -95,24 +96,29 @@ const split = (ps: { date: string; v: number }[]) => ({ old: ps.filter((p) => p.
           {p.cur.length > 1 && <path d={line(p.cur)} fill="none" stroke-width="1.25" />}
           <circle cx={x(s.pts[0].date)} cy={y(s.pts[0].v)} r="2.5" />
           <path class="hit" d={line(s.pts)} fill="none" stroke="transparent" stroke-width="14" />
-          <text class="t-ink" x={nx + 12} y={y(last.v) + 4}>{pct(last.v)} {short(s.who)}</text>
+          {z.cls === 'wide'
+            ? <text class="t-ink" x={nx + 12} y={y(last.v) + 4}>{pct(last.v)} {short(s.who)}</text>
+            : <text class="t-ink" x={nx - 4} y={y(last.v) - 8} text-anchor="end">{pct(last.v)} {short(s.who)}</text>}
         </g>
       );
     })}
     {main.old.length > 1 && <path d={line(main.old)} fill="none" stroke="var(--pen)" stroke-width="3" stroke-dasharray="7 5" stroke-linejoin="round" />}
     {main.cur.length > 1 && <path class="trace-line" d={line(main.cur)} pathLength="1" fill="none" stroke="var(--pen)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />}
-    {marks.map((m) => <g><circle cx={x(m.date)} cy={y(pts[m.at].v)} r="9" fill="var(--pen)" stroke="var(--chart)" stroke-width="2" /><text class="t-mark" x={x(m.date)} y={y(pts[m.at].v) + 4} text-anchor="middle">{m.k}</text></g>)}
+    {marks.map((m) => {
+      const mx = x(m.date), my = y(pts[m.at].v);
+      const label = `${shortDate(m.date)}: ${short(m.who)} ${m.joined ? 'added' : m.part > 0 ? 'rose' : 'fell'}, ${m.pp > 0 ? '+' : '−'}${Math.abs(m.pp * 100).toPrecision(1)} pts`;
+      const tw = label.length * 7.9 + 16, tx = Math.min(Math.max(mx - tw / 2, 2), W - tw - 2), ty = my + 14;
+      return (
+        <g class="mk" tabindex="0">
+          <circle cx={mx} cy={my} r="14" fill="transparent" />
+          <circle cx={mx} cy={my} r="5" fill="var(--chart)" stroke="var(--pen)" stroke-width="2.5" />
+          <g class="tip"><rect x={tx} y={ty} width={tw} height="24" fill="var(--ink)" /><text x={tx + 8} y={ty + 16}>{label}</text></g>
+        </g>
+      );
+    })}
     <circle class="pen-dot" cx={nx} cy={y(now.v)} r="5.5" fill="var(--pen)" stroke="var(--chart)" stroke-width="2" />
-    <text class="t-pen main" x={nx + 12} y={y(now.v) + 4}>{pct(now.v)} Combined</text>
+    <text class="t-pen main" x={nx + 10} y={y(now.v) + 4}>{pct(now.v)}{z.cls === 'wide' && ' Combined'}</text>
   </svg>
     );
   })}
-  {marks.length > 0 && (
-    <ol class="moves">
-      {marks.map((m) => (
-        <li><b>{m.k}</b><span>{shortDate(m.date)}</span><span>{short(m.who)} {m.joined ? 'added' : m.part > 0 ? 'rose' : 'fell'}</span><span class="d">{m.pp > 0 ? '+' : '−'}{Math.abs(m.pp * 100).toPrecision(1)} pts</span></li>
-      ))}
-    </ol>
-  )}
-  {firstReal > 0 && <figcaption class="cap">Dashed: <a href="/method#past">rebuilt</a></figcaption>}
 </figure>

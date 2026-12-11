@@ -50,6 +50,8 @@ button, input { font: inherit; color: inherit; }
 .brand { display: inline-flex; align-items: center; gap: 12px; color: var(--ink); text-decoration: none; font: 750 18px/1 var(--sans); font-stretch: 118%; letter-spacing: -0.01em; }
 .brand svg { width: 46px; height: 22px; flex: none; }
 .nav { display: flex; gap: var(--s5); flex-wrap: wrap; }
+.burger { display: none; align-items: center; justify-content: center; width: 44px; height: 44px; margin-right: -10px; background: none; border: 0; color: var(--ink); cursor: pointer; }
+.burger svg { width: 24px; height: 24px; }
 .nav a { color: var(--ink-2); text-decoration: none; font-size: 15px; font-weight: 500; padding: 4px 0; border-bottom: 2px solid transparent; }
 .nav a:hover { color: var(--ink); border-bottom-color: var(--grid-strong); }
 .nav a[aria-current='page'] { color: var(--ink); border-bottom-color: var(--ink); }
@@ -81,6 +83,10 @@ button, input { font: inherit; color: inherit; }
 .plot .src { outline: none; cursor: default; }
 .plot .src path:not(.hit) { stroke: var(--ink-3); }
 .plot .src circle { fill: var(--ink-3); }
+.plot .mk { outline: none; cursor: pointer; }
+.plot .mk .tip { opacity: 0; pointer-events: none; }
+.plot .mk .tip text { fill: var(--paper); }
+.plot .mk:hover .tip, .plot .mk:focus .tip { opacity: 1; }
 .plot .src text { opacity: 0; pointer-events: none; paint-order: stroke; stroke: var(--chart); stroke-width: 4px; }
 .plot .src:hover path:not(.hit), .plot .src:focus path:not(.hit) { stroke: var(--ink); stroke-width: 2; }
 .plot .src:hover text, .plot .src:focus text { opacity: 1; }
@@ -297,11 +303,15 @@ html:has(dialog.consent[open]) { overflow: hidden; }
 @media (max-width: 900px) {
   body { font-size: 16px; }
   .plot .wide { display: none; }
+  .plot { margin-inline: -14px !important; }
+  .burger { display: inline-flex; }
+  .top .wrap { flex-wrap: wrap; }
+  .nav { display: none; flex-basis: 100%; flex-direction: column; gap: 0; padding-bottom: var(--s3); }
+  .nav.open { display: flex; }
+  .nav a { padding: 10px 0; border-bottom: 1px solid var(--grid-strong); font-size: 17px; }
   .moves { grid-template-columns: 1fr; }
   .plot .narrow { display: block; }
   section { padding-top: var(--s7); }
-  .nav { gap: var(--s4); }
-  .nav a { font-size: 14px; }
   .reading, .phead, .split { grid-template-columns: 1fr; gap: var(--s5); }
   .row { grid-template-columns: minmax(0, 1fr) 124px; gap: var(--s3) var(--s4); }
   .row .lane { grid-column: 1 / -1; grid-row: 2; }
@@ -349,3 +359,20 @@ details > summary::-webkit-details-marker { display: none; }
 details > summary::after { content: ' +'; }
 details[open] > summary::after { content: ' −'; }
 details[open] > summary { margin-bottom: var(--s3); }
+
+/* source rows with logos, and our model folded to one row */
+.row .src { display: flex; align-items: center; gap: 10px; }
+.row .src img { flex: none; }
+.row.ours .src { flex-wrap: wrap; }
+.row .src img { display: block; mix-blend-mode: multiply; }
+.row .src .by { display: inline-flex; align-items: center; gap: 8px; font: 400 12px/1.4 var(--mono); color: var(--ink-2); }
+.fold > summary { list-style: none; cursor: pointer; font: inherit; color: inherit; margin: 0; width: auto; text-decoration: none; }
+.fold > summary::after, .fold[open] > summary::after { content: none; }
+.fold > summary h3::after { content: ' +'; color: var(--ink-3); font-weight: 400; }
+.fold[open] > summary h3::after { content: ' −'; }
+.fold[open] > summary { margin-bottom: 0; }
+.rows.sub { border-top: 1px solid var(--grid-strong); margin-left: var(--s5); }
+.rows.sub li:last-child { border-bottom: 0; }
+.rows.sub .row { padding: var(--s3) 0; }
+.rows.sub .row h4 { font-size: 16px; font-weight: 550; }
+.rows.sub .row .num b { font-size: 24px; }
