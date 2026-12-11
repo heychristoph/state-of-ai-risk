@@ -12,8 +12,6 @@ const count = (s: string) => m.rows.filter((r) => !r.sameAs && r.status === s).l
   <section style="padding-top:var(--s7)">
     <div class="wrap">
       <h1>The eight families</h1>
-      <p class="dek">Every scenario in the <a href={review.url}>review</a> falls into one of eight families. Each is a chain, and every step has to hold.</p>
-      <p class="note" style="margin-top:var(--s4)">Steps today: {count('observed')} observed, {count('early-signs')} with early signs, {count('not-seen')} not seen.</p>
       {GROUPS.map((g) => (
         <div class="group">
           <h2 style="font-size:22px">{g.name}</h2>
@@ -26,7 +24,6 @@ const count = (s: string) => m.rows.filter((r) => !r.sameAs && r.status === s).l
                     <div>
                       <h3>{f.name}</h3>
                       <p>{f.summary}</p>
-                      <p class="mono" style="margin-top:6px">{f.steps.map((r) => `${r.id} ${STATUS[r.status].toLowerCase()}`).join(' · ')}</p>
                     </div>
                     <Lane stat={s} />
                     <div class="num"><b>{pct(s.mean)}</b><span>{pct(s.p5)} to {pct(s.p95)}</span></div>
@@ -38,7 +35,6 @@ const count = (s: string) => m.rows.filter((r) => !r.sameAs && r.status === s).l
         </div>
       ))}
       <LaneScale />
-      <p class="note" style="margin-top:var(--s4)">Chance within {m.meta.windowYears} years. Log scale. Dot: mean. Line: 90% range.</p>
     </div>
   </section>
 </Base>

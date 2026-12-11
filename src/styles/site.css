@@ -338,3 +338,10 @@ html:has(dialog.consent[open]) { overflow: hidden; }
   html { scroll-behavior: auto; }
   .trace-line, .pen-dot { animation: none; }
 }
+
+/* detail behind a click */
+details > summary { cursor: pointer; font: 500 12px/1.6 var(--mono); color: var(--ink-2); margin-top: var(--s2); width: fit-content; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; list-style: none; }
+details > summary::-webkit-details-marker { display: none; }
+details > summary::after { content: ' +'; }
+details[open] > summary::after { content: ' −'; }
+details[open] > summary { margin-bottom: var(--s3); }

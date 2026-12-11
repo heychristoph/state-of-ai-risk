@@ -30,18 +30,16 @@ const product = f.steps.map((r) => pct(r.range.best)).join(' × ');
       <div>
         <h1>{f.name}</h1>
         <p class="dek">{f.summary}</p>
-        <p class="note" style="margin-top:var(--s4)">{f.scenarios} of the 95 scenarios in the <a href={review.url}>review</a>.</p>
       </div>
       <div class="result">
         <p class="figure">{pct(s.mean)}</p>
         <div style="margin-top:var(--s3)"><Lane stat={s} /></div>
-        <p class="note">Chance within {m.meta.windowYears} years. 90% range {pct(s.p5)} to {pct(s.p95)}. {like(s.mean, '10 years')}.</p>
+        <p class="note">{pct(s.p5)} to {pct(s.p95)}. {like(s.mean, '10 years')}.</p>
       </div>
     </div>
 
     <section style="padding-top:var(--s7)">
-      <h2>The chain</h2>
-      <p class="dek">Each step's chance assumes every step above it already holds.</p>
+      <h2>Steps, each given the ones above</h2>
       <div class="chain">
         {f.steps.map((r) => {
           const q = r.question, outside = forecastsFor(r.source), d = driverOf(m.rows.find((x) => x.key === r.source)?.driver);
@@ -53,8 +51,11 @@ const product = f.steps.map((r) => pct(r.range.best)).join(' × ');
               </div>
               <div>
                 <h3 class="q">{r.name}</h3>
-                <p class="sub">{r.text}{r.mechanisms.length > 0 && <> Ways it could happen: {r.mechanisms.join(', ')}.</>}</p>
+                <p class="sub">{r.text}</p>
+                <details>
+                <summary>Detail</summary>
                 <dl>
+                  {r.mechanisms.length > 0 && <><dt>Ways it could happen</dt><dd>{r.mechanisms.join(', ')}.</dd></>}
                   <dt>Why this number</dt>
                   <dd>{r.why}{r.sameAs && <> <a href={`/families/${r.sameAs.split('.')[0]}#${r.sameAs.split('.')[1]}`}>See it there</a>.</>}</dd>
                   {!r.sameAs && <><dt>Evidence that counts</dt><dd>{r.evidence}</dd></>}
@@ -67,7 +68,6 @@ const product = f.steps.map((r) => pct(r.range.best)).join(' × ');
                       </dd>
                     </>
                   )}
-                  {!q && !r.sameAs && <><dt>Question</dt><dd>Nothing about this step resolves within 12 months.</dd></>}
                   {d && <><dt>Moves together with</dt><dd>{d.name}. {d.text}</dd></>}
                   {outside.length > 0 && (
                     <>
@@ -75,8 +75,8 @@ const product = f.steps.map((r) => pct(r.range.best)).join(' × ');
                       {outside.map((o) => <dd><a href={o.url}>{o.title}</a>: {o.value === null ? 'not read yet' : pct(o.value)} ({o.who}{o.n && `, ${o.n}`}). {o.pool?.includes(r.source) ? 'Counted.' : 'Context only.'} {o.note}</dd>)}
                     </>
                   )}
-                  <dt>What has moved it</dt>
-                  {r.trail.length === 0 ? <dd>Nothing yet.</dd> : (
+                  {r.trail.length > 0 && (
+                    <><dt>What has moved it</dt>
                     <dd>
                       <ul class="trail">
                         {r.trail.map((a) => (
@@ -86,18 +86,18 @@ const product = f.steps.map((r) => pct(r.range.best)).join(' × ');
                           </li>
                         ))}
                       </ul>
-                    </dd>
+                    </dd></>
                   )}
                 </dl>
+                </details>
               </div>
               <div class="est">
                 <p class="best">{pct(r.range.best)}</p>
                 <p class="unit">range {pct(r.range.low)} to {pct(r.range.high)}</p>
                 <Strip range={r.range} />
                 <p class="basis">{r.votes.length > 1
-                  ? <>Average of {r.votes.map((v, i) => <>{i > 0 && (i === r.votes.length - 1 ? ' and ' : ', ')}{v.ours ? 'our judgment' : v.who} {pct(v.value)}</>)}.</>
-                  : <>Our judgment only. No independent forecast of this step exists.</>}</p>
-                <p class="like">{like(r.range.best)}</p>
+                  ? <>Average: {r.votes.map((v, i) => <>{i > 0 && ', '}{v.ours ? 'ours' : v.who} {pct(v.value)}</>)}</>
+                  : <>Our judgment only</>}</p>
               </div>
             </article>
           );
@@ -106,12 +106,11 @@ const product = f.steps.map((r) => pct(r.range.best)).join(' × ');
           <p class="label">{f.end ? f.end.id : 'End'}</p>
           <div>
             <h3 class="q">End state</h3>
-            <p class="sub">{f.end ? f.end.text : `${f.steps.at(-1)!.text} The last step above is the end state and carries its own chance.`}</p>
+            <p class="sub">{f.end ? f.end.text : f.steps.at(-1)!.text}</p>
           </div>
         </div>
       </div>
-      <p class="formula eq">{product} = {pct(m.result.point.families[f.id])} with best guesses alone.<br />Drawing every step across its range gives a mean of {pct(s.mean)}.</p>
-      <p class="note" style="margin-top:var(--s3)">Step wording is paraphrased from the review. <a href="/model">Change these numbers</a>.</p>
+      <p class="formula eq">{product} = {pct(m.result.point.families[f.id])}. Across the ranges: {pct(s.mean)}. <a href="/model">Change these numbers</a></p>
       <nav class="pager" aria-label="Families">
         <span>{prev && <a href={`/families/${prev.id}`}>Previous: {prev.name}</a>}</span>
         <span>{next && <a href={`/families/${next.id}`}>Next: {next.name}</a>}</span>

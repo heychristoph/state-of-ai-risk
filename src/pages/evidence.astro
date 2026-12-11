@@ -15,10 +15,9 @@ const mult = (d: number) => Math.exp(d).toFixed(2);
   <section style="padding-top:var(--s7)">
     <div class="wrap">
       <h1>Evidence</h1>
-      <p class="dek">Every change to our estimate of a step, with its source.</p>
 
       {applied.length === 0 ? (
-        <p class="empty"><b>The log is empty.</b> Our estimates stand at the baseline of {longDate(m.meta.firstReading)}.</p>
+        <p class="empty">No changes since {longDate(m.meta.firstReading)}.</p>
       ) : (
         <ol class="log">
           {applied.map((e) => {
@@ -28,8 +27,8 @@ const mult = (d: number) => Math.exp(d).toFixed(2);
                 <p class="when">{longDate(e.date)}<br />{f.short} {r.id}</p>
                 <div>
                   <h3><a href={e.url}>{e.title}</a></h3>
-                  <p>{e.publisher}, {longDate(e.published)}. {e.summary}</p>
-                  <p class="note">Bears on <a href={`/families/${f.id}#${r.id}`}>{r.name}</a>. Logged by {e.by}{e.reviewedBy && `, reviewed by ${e.reviewedBy}`}.</p>
+                  <p class="note">{e.publisher}. <a href={`/families/${f.id}#${r.id}`}>{r.name}</a></p>
+                  <details><summary>Summary</summary><p>{e.summary} Logged by {e.by}{e.reviewedBy && `, reviewed by ${e.reviewedBy}`}.</p></details>
                 </div>
                 <p class="delta">
                   {a && <>{pct(a.before.best)} to <b>{pct(a.after.best)}</b><br /></>}
@@ -44,14 +43,13 @@ const mult = (d: number) => Math.exp(d).toFixed(2);
       {proposed.length > 0 && (
         <>
           <h2 style="margin-top:var(--s7)">Waiting for review</h2>
-          <p class="dek">Found by the daily search. A person has to confirm these before they move anything.</p>
           <ol class="log">
             {proposed.map((e) => {
               const r = rowOf(e.step), f = famOf(r.family);
               return (
                 <li>
                   <p class="when">{longDate(e.date)}<br />{f.short} {r.id}</p>
-                  <div><h3><a href={e.url}>{e.title}</a></h3><p>{e.publisher}, {longDate(e.published)}. {e.summary}</p></div>
+                  <div><h3><a href={e.url}>{e.title}</a></h3><p class="note">{e.publisher}</p><details><summary>Summary</summary><p>{e.summary}</p></details></div>
                   <p class="delta">{e.kind === 'evidence' ? `${e.strength}, ${e.direction}` : e.kind === 'resolution' ? `would resolve ${e.outcome}` : 'revision'}</p>
                 </li>
               );
@@ -60,8 +58,8 @@ const mult = (d: number) => Math.exp(d).toFixed(2);
         </>
       )}
 
-      <h2 style="margin-top:var(--s7)" id="before">Before the first reading</h2>
-      <p class="dek">Evidence from 2026, graded with hindsight. Today's estimates already include it. It is used only to <a href="/method#past">rebuild the past trace</a>.</p>
+      <h2 style="margin-top:var(--s7)" id="before">Earlier in 2026</h2>
+      <p class="note">Used only to <a href="/method#past">rebuild the past trace</a>.</p>
       <ol class="log">
         {[...m.backfill].reverse().map((e) => {
           const r = rowOf(e.step), f = famOf(r.family);
@@ -70,8 +68,8 @@ const mult = (d: number) => Math.exp(d).toFixed(2);
               <p class="when">{longDate(e.published)}<br />{f.short} {r.id}</p>
               <div>
                 <h3><a href={e.url}>{e.title}</a></h3>
-                <p>{e.publisher}. {e.summary}</p>
-                <p class="note">Bears on <a href={`/families/${f.id}#${r.id}`}>{r.name}</a>.</p>
+                <p class="note">{e.publisher}. <a href={`/families/${f.id}#${r.id}`}>{r.name}</a></p>
+                <details><summary>Summary</summary><p>{e.summary}</p></details>
               </div>
               <p class="delta">{e.strength}, {e.direction}</p>
             </li>
@@ -79,7 +77,8 @@ const mult = (d: number) => Math.exp(d).toFixed(2);
         })}
       </ol>
 
-      <h2 style="margin-top:var(--s7)">The rules</h2>
+      <details style="margin-top:var(--s6)">
+      <summary>Rules</summary>
       <dl class="vocab">
         <div><dt>What counts</dt><dd>A dated, public source that bears on one step: an incident, an evaluation, a safety report, a law, a deployment, an official statistic. Commentary does not count.</dd></div>
         <div><dt>How far a step moves</dt><dd>A fixed amount, the same for every step: weak multiplies the odds by {mult(STRENGTH.weak)}, moderate by {mult(STRENGTH.moderate)}, strong by {mult(STRENGTH.strong)}. Down divides instead.</dd></div>
@@ -89,6 +88,7 @@ const mult = (d: number) => Math.exp(d).toFixed(2);
         <div><dt>Independent forecasts</dt><dd>Outside forecasts never change our estimate. They are averaged with it, in the open, on the <a href="/forecasts">forecasts page</a>.</dd></div>
         <div><dt>Never</dt><dd>Entries are never edited or removed. A mistake is corrected by a new entry.</dd></div>
       </dl>
+      </details>
     </div>
   </section>
 </Base>

@@ -15,19 +15,7 @@ const unscored = m.rows.filter((r) => !r.sameAs && !r.question);
   <section style="padding-top:var(--s7)">
     <div class="wrap">
       <h1>Questions</h1>
-      <p class="dek">A 10-year number cannot be checked for 10 years. Each step has a question that resolves by the end of 2027, and we are scored on those.</p>
-      <div class="split">
-        <div>
-          <h2 class="h3">Registered in advance</h2>
-          <p>Fixed on {longDate(m.meta.firstReading)}: our chance of yes, and where our estimate of the step goes on a yes. The value on a no follows from those two.</p>
-        </div>
-        <div>
-          <h2 class="h3">Score so far</h2>
-          {score === null
-            ? <p>{qs.length} open, none resolved. No score yet.</p>
-            : <p>{done.length} of {qs.length} resolved. Brier score {score.toFixed(3)}. 0 is perfect, 0.25 is what guessing 50% every time earns.</p>}
-        </div>
-      </div>
+      <p class="note">{score === null ? `${qs.length} open, none resolved. Resolve by end of 2027.` : `${done.length} of ${qs.length} resolved. Brier score ${score.toFixed(3)}.`} Chances fixed on {longDate(m.meta.firstReading)}.</p>
       <div class="tablewrap">
         <table class="stack">
           <thead><tr><th>Question</th><th>Step</th><th class="n">Chance of yes</th><th class="n">Ours now</th><th class="n">If yes</th><th class="n">If no</th><th>Status</th></tr></thead>
