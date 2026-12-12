@@ -45,5 +45,7 @@ const out = [{
   ].join('\n'),
   resolves: end,
 }];
-writeFileSync('data/bot-questions.json', JSON.stringify(out, null, 2) + '\n');
-console.log('bot questions: 1 headline question');
+// Other questions in the file, such as the nuclear one for the Nuclear page, are written by hand and kept.
+const kept = read<{ key: string }[]>('data/bot-questions.json').filter((q) => q.key !== 'headline');
+writeFileSync('data/bot-questions.json', JSON.stringify([...out, ...kept], null, 2) + '\n');
+console.log(`bot questions: 1 headline question, ${kept.length} kept`);
