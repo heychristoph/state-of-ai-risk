@@ -559,7 +559,12 @@ h1.with-logo img { flex: none; }
 .bctl input[type='range'] { display: block; width: 100%; margin: var(--s3) 0; accent-color: var(--ink); }
 .bctl.changed .num { color: var(--pen-2); }
 .bctl.changed input[type='range'] { accent-color: var(--pen-2); }
-.prose .bctl p, .prose .bpair p { margin: 0; font-size: 15px; color: var(--ink-2); max-width: none; }
+.prose .bctl p, .prose .bpair p { margin: 0; font-size: 15px; color: var(--ink-2); max-width: 60ch; }
 .prose .bpair .bctl + p { margin-top: var(--s3); }
 .prose .bpair + p.mono { margin-top: var(--s3); max-width: none; }
 @media (max-width: 900px) { .bpair { grid-template-columns: minmax(0, 1fr); gap: var(--s4); } }
+.prose .rows.fix { padding-left: 0; max-width: var(--measure); margin-top: var(--s3); }
+.prose .rows.fix li { padding: var(--s4) 0; margin: 0; }
+.prose .rows.fix h3 { margin: 0; font-size: 19px; }
+.prose .rows.fix p { margin: 4px 0 0; font-size: 15px; color: var(--ink-2); }
+.prose .rows.fix p.mono { font-size: 12px; }

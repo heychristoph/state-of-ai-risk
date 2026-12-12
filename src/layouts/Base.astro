@@ -13,7 +13,9 @@ const { meta, history } = load();
 const nav = [
   { path: '/', label: 'Report' },
   { path: '/model', label: 'Your model' },
+  { path: '/bias', label: 'Bias' },
   { path: '/method', label: 'Method' },
+  { path: '/fix-it', label: 'Fix it' },
 ];
 const full = title === site.name ? title : `${title} | ${site.name}`;
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';

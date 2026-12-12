@@ -24,7 +24,7 @@ const r2 = (v: number) => v.toFixed(2);
 const range = (p: Part) => (p.interval ? `, range ${times(p.interval[0])} to ${times(p.interval[1])}` : '');
 const cites = (ps: Part[], own: { title: string; url: string }[]) => [...new Map([...own, ...ps.flatMap((p) => p.citations ?? [])].map((k) => [k.url, k])).values()];
 ---
-<Base title="Bias" description="How each source's low forecasts have turned out, and the correction that follows." current="/">
+<Base title="Bias" description="How each source's low forecasts have turned out, and the correction that follows." current="/bias">
   <div class="wrap prose">
     <h1>Bias</h1>
     <p>Forecasts of rare events tend to run high. Each source gets two factors on its odds: one for how its forecasts below 10% have turned out, one for how its AI questions turned out against its other questions. A measured factor is pulled toward ×1, further the less data is behind it. Where a source has no record of its own, the factor is inferred from the literature or from similar forecasters, and is marked as inferred.</p>
