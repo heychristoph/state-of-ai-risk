@@ -24,7 +24,7 @@ todo = [q for q in json.load(open("data/bot-questions.json")) if f"futuresearch-
 async def main():
     if not todo:
         sys.exit("futuresearch: already answered. Nothing asked.")
-    frame = DataFrame([{"question": q["question"], "resolution_date": q["resolves"]} for q in todo])
+    frame = DataFrame([{"question": q["question"], "resolution_criteria": q["resolution_criteria"] + "\n" + q["fine_print"], "resolution_date": q["resolves"], "background": q["background"]} for q in todo])
     res = await forecast(input=frame, forecast_type="binary", effort_level=E.HIGH)
     if res.error:
         print("FutureSearch error:", res.error)

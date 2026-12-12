@@ -44,6 +44,14 @@ def prompt(q, research):
 Your interview question is:
 {q['question']}
 
+Question background:
+{q['background']}
+
+This question's outcome will be determined by the specific criteria below. These criteria have not yet been satisfied:
+{q['resolution_criteria']}
+
+{q['fine_print']}
+
 Question resolves on: {q['resolves']}
 
 {"Your research assistant says:" + chr(10) + research if research else ""}
@@ -61,9 +69,13 @@ You write your rationale remembering that good forecasters put extra weight on t
 The last thing you write is your final answer as: "Probability: ZZ%", 0-100"""
 
 
+def whole(q):
+    return "\n\n".join([q["question"], "Background: " + q["background"], "Resolution criteria:\n" + q["resolution_criteria"], "Fine print:\n" + q["fine_print"]])
+
+
 def probability(s):
     m = re.findall(r"Probability:\s*([0-9]+(?:\.[0-9]+)?)\s*%", s)
-    return min(0.999, max(0.001, float(m[-1]) / 100)) if m else None
+    return min(0.999, max(0.0001, float(m[-1]) / 100)) if m else None
 
 
 def lightningrod_model():
@@ -73,10 +85,10 @@ def lightningrod_model():
 
 
 def ask_lightningrod(q, model):
-    body = {"model": model, "answer_type": "binary", "messages": [{"role": "user", "content": q["question"]}]}
+    body = {"model": model, "answer_type": "binary", "messages": [{"role": "user", "content": whole(q)}]}
     msg = call(f"{LR_BASE}/chat/completions", LR_KEY, body)["choices"][0]["message"]
     m = re.search(r"<answer>\s*([0-9.]+)\s*</answer>", msg.get("content") or "")
-    return (min(0.999, max(0.001, float(m.group(1)))) if m else None), (msg.get("thinking") or msg.get("content") or "")
+    return (min(0.999, max(0.0001, float(m.group(1)))) if m else None), (msg.get("thinking") or msg.get("content") or "")
 
 
 def ask_gateway(q, model, research):
@@ -88,7 +100,7 @@ def ask_gateway(q, model, research):
 def brief(q):
     if not RESEARCH:
         return ""
-    return text(call(f"{CF_BASE}/chat/completions", CF_TOKEN, {"model": RESEARCH, "messages": [{"role": "user", "content": "You are an assistant to a superforecaster. Search the web and write a concise, dated rundown of the most relevant news and evidence for this question. Do not forecast.\n\n" + q["question"]}]}))
+    return text(call(f"{CF_BASE}/chat/completions", CF_TOKEN, {"model": RESEARCH, "messages": [{"role": "user", "content": "You are an assistant to a superforecaster. Search the web and write a concise, dated rundown of the most relevant news and evidence for this question. Do not forecast.\n\n" + whole(q)}]}))
 
 
 def label(model):

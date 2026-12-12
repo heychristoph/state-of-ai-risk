@@ -72,8 +72,10 @@ If nothing moved and nothing waits, one line.
 
 ## AI forecasters
 
-Each outside AI forecaster is asked one question: will any of the eight end states happen within
-10 years. Its answer is one source in the headline average. No family or step questions.
+Each outside AI forecaster is asked one question: will AI cause an existential catastrophe within
+10 years. It carries the review's definition, the eight end states, a but-for test for AI's role, and
+a rule for when an end state counts as reached. Each answer is one source in the headline average.
+No family or step questions. The wording lives in `scripts/bot-questions.ts`.
 
 - `npm run bot-questions` writes that question to `data/bot-questions.json`.
 - `python3 scripts/ask-futuresearch.py` asks FutureSearch. Needs `FUTURESEARCH_API_KEY` and
