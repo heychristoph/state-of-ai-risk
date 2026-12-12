@@ -5,11 +5,10 @@ import martian from '@fontsource-variable/martian-mono/files/martian-mono-latin-
 import Consent from '../components/Consent.astro';
 import { trace, trefoil } from '../components/mark';
 import { load } from '../lib/model';
-import { longDate } from '../lib/format';
 import { repo, site } from '../lib/site';
 interface Props { title: string; description: string; current?: string; noindex?: boolean; family?: string; /** The Nuclear page: its own accent, and the name with AI struck out for the nuclear mark. */ nuclear?: boolean }
 const { title, description, current, noindex = false, family, nuclear = false } = Astro.props;
-const { meta, history } = load();
+const { meta } = load();
 const nav = [
   { path: '/', label: 'Report' },
   { path: '/model', label: 'Your model' },
@@ -18,9 +17,9 @@ const nav = [
   { path: '/method', label: 'Method' },
 ];
 const full = title === site.name ? title : `${title} | ${site.name}`;
-const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+// Pages are built as files (method.html) and served without the extension, so the address drops it.
+const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '').replace(/\/$/, '') || '/';
 const canonical = new URL(path, site.url).href;
-const latest = history.at(-1);
 ---
 <!doctype html>
 <html lang="en">
