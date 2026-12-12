@@ -27,16 +27,16 @@ function chart(s: BiasSource, kind: Kind, raw: number) {
   const rq = s.adjustment.resolved_questions, members = part.pool_members?.map(([m]) => sourceById(m)!) ?? [];
   if (s.low_prob.points?.length) {
     bins = s.low_prob.points.filter((b) => b.group === group(kind));
-    caption = `${kind === 'low' ? 'Non-AI' : 'AI'} questions. Hollow: corrected${kind === 'ai' ? ', both factors' : ''}.${part.support && (part.support[0] > 0.001 || part.support[1] < 0.999) ? ` Faint: outside the ${range(part)} range of the data.` : ''}`;
+    caption = `${kind === 'low' ? 'Non-AI' : 'AI'} questions.${part.support && (part.support[0] > 0.001 || part.support[1] < 0.999) ? ` Faint: outside the ${range(part)} range of the data.` : ''}`;
   } else if (rq) {
     bins = rq.filter((q) => q.ai === (kind === 'ai')).map(one);
-    caption = `One dot per resolved question, at 100% if it happened. Hollow: corrected${kind === 'ai' ? ', both factors' : ''}. Data covers ${range(part)}.`;
+    caption = `One dot per resolved question, at 100% if it happened. Data covers ${range(part)}.`;
   } else if (members.length && kind === 'low' && s.low_prob.bins.length) {
     bins = s.low_prob.bins;
-    caption = `Its own published points, from simulated-world questions, without counts. Hollow: corrected. Faint: outside ${range(part)}.`;
+    caption = `Its own published points, from simulated-world questions, without counts. Faint: outside ${range(part)}.`;
   } else if (members.length) {
     bins = members.flatMap((m) => (m.low_prob.points ?? []).filter((b) => b.group === group(kind)));
-    caption = `No data of its own. Dots: ${members.map((m) => m.label).join(' and ')}, ${kind === 'low' ? 'non-AI' : 'AI'} questions. Hollow: corrected.`;
+    caption = `No data of its own. Dots: ${members.map((m) => m.label).join(' and ')}, ${kind === 'low' ? 'non-AI' : 'AI'} questions.`;
   } else if (kind === 'ai' && s.adjustment.resolved_amounts) {
     bins = s.adjustment.resolved_amounts.map((q) => ({ ...one({ forecast: q.forecast, outcome: q.actual }), n: null, yes: null }));
     caption = 'Amounts, not yes/no: forecast against actual. Above the diagonal is more AI progress than forecast. Not turned into a factor.';
@@ -47,9 +47,9 @@ function chart(s: BiasSource, kind: Kind, raw: number) {
   const at = (p: number) => factorAt(lo, p) * (kind === 'ai' ? factorAt(ai, p) : 1);
   if (plain || !part.support) return { bins, factors: plain ? undefined : bins.map(k), caption, curve: [] as [number, number][], mark: undefined };
   const mark = { p: raw, k: at(raw), outside: !inRange(part, raw) };
-  if (mark.outside) return { bins, factors: undefined, caption: `${caption.split('. Hollow')[0].split('. Faint')[0]}. Its ${pct(raw)} forecast is ${raw < part.support[0] ? 'below' : 'above'} this data, so no correction.`, curve: [] as [number, number][], mark };
+  if (mark.outside) return { bins, factors: undefined, caption: `${caption.split('. Faint')[0].split('. Data covers')[0].replace(/\.$/, '')}. Its ${pct(raw)} forecast is ${raw < part.support[0] ? 'below' : 'above'} this data, so no correction.`, curve: [] as [number, number][], mark };
   const curve: [number, number][] = Array.from({ length: 41 }, (_, i) => { const a = Math.max(part.support![0], 0.001), b = Math.min(part.support![1], 0.999), p = Math.min(b, Math.exp(Math.log(a) + (i / 40) * Math.log(b / a))); return [p, at(p)]; });
-  return { bins, factors: bins.map(k), caption: `${caption} Line: fitted curve. Purple dot: its forecast here.`, curve, mark };
+  return { bins, factors: bins.map(k), caption: `${caption} Line: fitted curve${kind === 'ai' ? ', both factors' : ''}. Purple: its forecast here; hollow: corrected${kind === 'ai' ? '' : ' by this factor'}.`, curve, mark };
 }
 /** One plain sentence per slider: which way the record points at this source's own forecast. The chart carries the numbers. */
 const short = (m: BiasSource) => m.label.split(' (')[0].replace(/ Ask$/, '');

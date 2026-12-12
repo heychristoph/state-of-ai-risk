@@ -27,15 +27,13 @@ const tip = (b: Bin, k: number | null | undefined) => `Forecast ${pct(b.mean_pre
     <text x={(L + W - R) / 2} y={H - 6} text-anchor="middle">Forecast</text>
     <text transform={`translate(12 ${(T + H - B) / 2}) rotate(-90)`} text-anchor="middle">Came true</text>
     <line x1={x(MIN)} y1={y(MIN)} x2={x(MAX)} y2={y(MAX)} stroke="var(--ink-3)" stroke-dasharray="4 4" />
-    {path && <path class="cv" d={path} fill="none" stroke="var(--pen)" stroke-width="2" data-curve={JSON.stringify(curve.map(([p, k]) => [Number(p.toPrecision(4)), Number((k / def).toPrecision(5))]))} />}
+    {path && <path class="cv" d={path} fill="none" stroke="var(--ink)" stroke-width="2" data-curve={JSON.stringify(curve.map(([p, k]) => [Number(p.toPrecision(4)), Number((k / def).toPrecision(5))]))} />}
     {shown.map(({ b, k }) => {
-      const zero = b.obs < MIN, twin = typeof k === 'number' && !zero, cx = twin ? x(adj(b.mean_pred, k)) : 0;
+      const zero = b.obs < MIN;
       return (
         <g opacity={k === null ? 0.3 : 1}>
           <title>{tip(b, k)}</title>
           {b.ci_hi !== null && b.ci_lo !== null && <line x1={x(b.mean_pred)} x2={x(b.mean_pred)} y1={y(Math.max(b.ci_lo, MIN))} y2={y(b.ci_hi)} stroke="var(--ink-2)" stroke-width="1.5" />}
-          {twin && <line class="to" x1={x(b.mean_pred)} x2={cx} y1={y(b.obs)} y2={y(b.obs)} stroke="var(--pen)" stroke-width="1.5" data-p={b.mean_pred} data-k={k! / def} />}
-          {twin && <circle class="to" cx={cx} cy={y(b.obs)} r="4.5" fill="var(--chart)" stroke="var(--pen)" stroke-width="2" data-p={b.mean_pred} data-k={k! / def} />}
           <circle cx={x(b.mean_pred)} cy={y(b.obs)} r="4.5" fill={zero ? 'var(--chart)' : 'var(--ink)'} stroke={zero ? 'var(--ink)' : 'var(--chart)'} stroke-width="1.5" />
           <circle cx={x(b.mean_pred)} cy={y(b.obs)} r="12" fill="transparent" />
         </g>
@@ -44,9 +42,10 @@ const tip = (b: Bin, k: number | null | undefined) => `Forecast ${pct(b.mean_pre
     {mark && (
       <g>
         <title>{mark.outside ? `Its forecast here, ${pct(mark.p)}: outside the range the data covers, not corrected` : `Its forecast here, ${pct(mark.p)}: corrected ${pct(adj(mark.p, mark.k))}`}</title>
-        <line class="fc" x1={x(mark.p)} x2={x(mark.p)} y1={y(mark.p)} y2={my} stroke="var(--pen)" stroke-width="1.5" data-p={mark.p} data-k={mark.k / def} />
+        {!mark.outside && <line class="fc" x1={x(mark.p)} x2={x(adj(mark.p, mark.k))} y1={my} y2={my} stroke="var(--pen)" stroke-width="2" data-p={mark.p} data-k={mark.k / def} />}
+        {!mark.outside && <circle class="fc to" cx={x(adj(mark.p, mark.k))} cy={my} r="5.5" fill="var(--chart)" stroke="var(--pen)" stroke-width="2.5" data-p={mark.p} data-k={mark.k / def} />}
         <circle class="fc" cx={x(mark.p)} cy={my} r="6" fill="var(--pen)" stroke="var(--chart)" stroke-width="2" data-p={mark.p} data-k={mark.k / def} />
-        {mark.outside && <text x={right ? x(mark.p) - 10 : x(mark.p) + 10} y={y(mark.p) + 16} text-anchor={right ? 'end' : 'start'} style="paint-order:stroke;stroke:var(--chart);stroke-width:4px">outside data range</text>}
+        {mark.outside && <text class="fo" x={right ? x(mark.p) - 10 : x(mark.p) + 10} y={y(mark.p) + 16} text-anchor={right ? 'end' : 'start'} style="paint-order:stroke;stroke:var(--chart);stroke-width:4px">outside data range</text>}
       </g>
     )}
   </svg>
