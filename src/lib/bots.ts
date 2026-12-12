@@ -10,6 +10,7 @@ export const BOTS: Bot[] = [
     name: 'Metaculus Autocast',
     url: 'https://autocast.metaculus.com/',
     link: 'Autocast',
+    logo: { src: '/logos/autocast.svg', w: 28, h: 28 },
     about: [
       'The AI forecasting agent Metaculus opened to the public on 2 December 2026.',
       'It searches the web and earlier Metaculus forecasts, runs three forecasters separately and averages them.',
