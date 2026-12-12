@@ -12,13 +12,10 @@
     "maps": [
       "headline"
     ],
-    "trust": "fair",
+    "trust": "context",
     "note": "Median of frontier AI models with web search, run by the Forecasting Research Institute and refreshed about weekly.",
     "by": 2028,
     "event": "AI systems become the primary determinant of human events globally",
-    "pool": [
-      "headline"
-    ],
     "low": 0.00037,
     "high": 0.0112
   },
@@ -35,13 +32,10 @@
     "maps": [
       "headline"
     ],
-    "trust": "fair",
+    "trust": "context",
     "note": "Median of frontier AI models with web search, run by the Forecasting Research Institute and refreshed about weekly.",
     "by": 2030,
     "event": "AI systems become the primary determinant of human events globally",
-    "pool": [
-      "headline"
-    ],
     "low": 0.00378,
     "high": 0.041
   },
@@ -58,13 +52,10 @@
     "maps": [
       "headline"
     ],
-    "trust": "fair",
+    "trust": "context",
     "note": "Median of frontier AI models with web search, run by the Forecasting Research Institute and refreshed about weekly.",
     "by": 2050,
     "event": "AI systems become the primary determinant of human events globally",
-    "pool": [
-      "headline"
-    ],
     "low": 0.0832,
     "high": 0.194
   },
@@ -81,13 +72,10 @@
     "maps": [
       "headline"
     ],
-    "trust": "fair",
+    "trust": "context",
     "note": "Median of frontier AI models with web search, run by the Forecasting Research Institute and refreshed about weekly.",
     "by": 2100,
     "event": "AI systems become the primary determinant of human events globally",
-    "pool": [
-      "headline"
-    ],
     "low": 0.194,
     "high": 0.296
   },
@@ -184,12 +172,15 @@
     "maps": [
       "headline"
     ],
-    "trust": "context",
+    "trust": "fair",
     "note": "Median of frontier AI models with web search, run by the Forecasting Research Institute and refreshed about weekly.",
     "by": 2028,
     "event": "AI is the proximate cause of a catastrophe that kills at least 10% of people",
     "low": 0.00055,
-    "high": 0.00419
+    "high": 0.00419,
+    "pool": [
+      "headline"
+    ]
   },
   {
     "id": "airo-catastrophe-2030",
@@ -204,12 +195,15 @@
     "maps": [
       "headline"
     ],
-    "trust": "context",
+    "trust": "fair",
     "note": "Median of frontier AI models with web search, run by the Forecasting Research Institute and refreshed about weekly.",
     "by": 2030,
     "event": "AI is the proximate cause of a catastrophe that kills at least 10% of people",
     "low": 0.00382,
-    "high": 0.0173
+    "high": 0.0173,
+    "pool": [
+      "headline"
+    ]
   },
   {
     "id": "airo-catastrophe-2050",
@@ -224,12 +218,15 @@
     "maps": [
       "headline"
     ],
-    "trust": "context",
+    "trust": "fair",
     "note": "Median of frontier AI models with web search, run by the Forecasting Research Institute and refreshed about weekly.",
     "by": 2050,
     "event": "AI is the proximate cause of a catastrophe that kills at least 10% of people",
     "low": 0.0398,
-    "high": 0.0906
+    "high": 0.0906,
+    "pool": [
+      "headline"
+    ]
   },
   {
     "id": "airo-catastrophe-2100",
@@ -244,12 +241,15 @@
     "maps": [
       "headline"
     ],
-    "trust": "context",
+    "trust": "fair",
     "note": "Median of frontier AI models with web search, run by the Forecasting Research Institute and refreshed about weekly.",
     "by": 2100,
     "event": "AI is the proximate cause of a catastrophe that kills at least 10% of people",
     "low": 0.0776,
-    "high": 0.14
+    "high": 0.14,
+    "pool": [
+      "headline"
+    ]
   },
   {
     "id": "leap-2030",

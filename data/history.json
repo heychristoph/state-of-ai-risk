@@ -2964,10 +2964,10 @@
         "p95": 0.00137258
       }
     },
-    "inputs": "7f6c0bdfc085",
+    "inputs": "94a621e9de80",
     "combined": {
-      "value": 0.0111989,
-      "low": 0.0017635,
+      "value": 0.00970399,
+      "low": 0.00171947,
       "high": 0.0692824,
       "votes": [
         {
@@ -2977,7 +2977,7 @@
         },
         {
           "who": "AIRO, frontier AI models",
-          "value": 0.0286299
+          "value": 0.0108528
         },
         {
           "who": "LEAP expert panel",
@@ -2997,7 +2997,7 @@
         },
         {
           "who": "Metaculus",
-          "value": 0.0017635
+          "value": 0.00171947
         }
       ]
     },
@@ -3054,10 +3054,10 @@
         "p95": 0.00137258
       }
     },
-    "inputs": "0f2644865f99",
+    "inputs": "f01025cf5776",
     "combined": {
-      "value": 0.0125052,
-      "low": 0.00178174,
+      "value": 0.0106868,
+      "low": 0.00173197,
       "high": 0.0698138,
       "votes": [
         {
@@ -3067,7 +3067,7 @@
         },
         {
           "who": "AIRO, frontier AI models",
-          "value": 0.0591157
+          "value": 0.0207999
         },
         {
           "who": "LEAP expert panel",
@@ -3087,7 +3087,7 @@
         },
         {
           "who": "Metaculus",
-          "value": 0.00178174
+          "value": 0.00173197
         }
       ]
     },
@@ -3144,9 +3144,9 @@
         "p95": 0.00131798
       }
     },
-    "inputs": "294fb3f7b857",
+    "inputs": "a67486457a62",
     "combined": {
-      "value": 0.0142541,
+      "value": 0.011963,
       "low": 0.00211433,
       "high": 0.06987,
       "votes": [
@@ -3157,7 +3157,7 @@
         },
         {
           "who": "AIRO, frontier AI models",
-          "value": 0.0532365
+          "value": 0.0162516
         },
         {
           "who": "LEAP expert panel",
@@ -3177,7 +3177,7 @@
         },
         {
           "who": "Metaculus",
-          "value": 0.00499105
+          "value": 0.00490263
         }
       ]
     },
@@ -3234,9 +3234,9 @@
         "p95": 0.00131798
       }
     },
-    "inputs": "109d0ac17bd5",
+    "inputs": "3dfb77ee4095",
     "combined": {
-      "value": 0.0149037,
+      "value": 0.0125096,
       "low": 0.00212101,
       "high": 0.0742895,
       "votes": [
@@ -3247,7 +3247,7 @@
         },
         {
           "who": "AIRO, frontier AI models",
-          "value": 0.0533623
+          "value": 0.0162922
         },
         {
           "who": "LEAP expert panel",
@@ -3267,7 +3267,7 @@
         },
         {
           "who": "Metaculus",
-          "value": 0.00634842
+          "value": 0.00623613
         }
       ]
     },
@@ -3324,9 +3324,9 @@
         "p95": 0.00131798
       }
     },
-    "inputs": "704285b57bbe",
+    "inputs": "3ab4034b6043",
     "combined": {
-      "value": 0.014421,
+      "value": 0.0126189,
       "low": 0.00212769,
       "high": 0.0739186,
       "votes": [
@@ -3337,7 +3337,7 @@
         },
         {
           "who": "AIRO, frontier AI models",
-          "value": 0.0412345
+          "value": 0.0160571
         },
         {
           "who": "LEAP expert panel",
@@ -3357,7 +3357,7 @@
         },
         {
           "who": "Metaculus",
-          "value": 0.00629282
+          "value": 0.00643071
         }
       ]
     },
@@ -3414,9 +3414,9 @@
         "p95": 0.00131798
       }
     },
-    "inputs": "754e4fdb34c7",
+    "inputs": "acc8dfba5a97",
     "combined": {
-      "value": 0.014512,
+      "value": 0.0125977,
       "low": 0.00213437,
       "high": 0.0740326,
       "votes": [
@@ -3427,7 +3427,7 @@
         },
         {
           "who": "AIRO, frontier AI models",
-          "value": 0.0501002
+          "value": 0.018661
         },
         {
           "who": "LEAP expert panel",
@@ -3447,7 +3447,7 @@
         },
         {
           "who": "Metaculus",
-          "value": 0.00532979
+          "value": 0.00541702
         }
       ]
     },
@@ -3504,9 +3504,9 @@
         "p95": 0.00131798
       }
     },
-    "inputs": "9e8b67d0c8cf",
+    "inputs": "a6eaa98d2f7b",
     "combined": {
-      "value": 0.0147224,
+      "value": 0.012792,
       "low": 0.00214105,
       "high": 0.0732928,
       "votes": [
@@ -3517,7 +3517,7 @@
         },
         {
           "who": "AIRO, frontier AI models",
-          "value": 0.0544413
+          "value": 0.0208694
         },
         {
           "who": "LEAP expert panel",
@@ -3537,7 +3537,7 @@
         },
         {
           "who": "Metaculus",
-          "value": 0.00543336
+          "value": 0.00541281
         }
       ]
     },
@@ -3594,9 +3594,9 @@
         "p95": 0.00131798
       }
     },
-    "inputs": "d18c63d611ce",
+    "inputs": "616c35937d92",
     "combined": {
-      "value": 0.0153302,
+      "value": 0.0134767,
       "low": 0.00214773,
       "high": 0.0721685,
       "votes": [
@@ -3607,7 +3607,7 @@
         },
         {
           "who": "AIRO, frontier AI models",
-          "value": 0.0705537
+          "value": 0.0292788
         },
         {
           "who": "LEAP expert panel",
@@ -3627,7 +3627,7 @@
         },
         {
           "who": "Metaculus",
-          "value": 0.00551993
+          "value": 0.00556266
         }
       ]
     },
@@ -3684,9 +3684,9 @@
         "p95": 0.00131798
       }
     },
-    "inputs": "433a82c8aed9",
+    "inputs": "88c3d9ac8c7d",
     "combined": {
-      "value": 0.0156525,
+      "value": 0.0133577,
       "low": 0.00215441,
       "high": 0.0767021,
       "votes": [
@@ -3697,7 +3697,7 @@
         },
         {
           "who": "AIRO, frontier AI models",
-          "value": 0.0739841
+          "value": 0.0263928
         },
         {
           "who": "LEAP expert panel",
@@ -3717,7 +3717,7 @@
         },
         {
           "who": "Metaculus",
-          "value": 0.00565839
+          "value": 0.00540978
         }
       ]
     },
@@ -3774,9 +3774,9 @@
         "p95": 0.00131798
       }
     },
-    "inputs": "208debb61f66",
+    "inputs": "8fc2e78cd19f",
     "combined": {
-      "value": 0.0153289,
+      "value": 0.013416,
       "low": 0.0021611,
       "high": 0.076089,
       "votes": [
@@ -3787,7 +3787,7 @@
         },
         {
           "who": "AIRO, frontier AI models",
-          "value": 0.0651845
+          "value": 0.0270864
         },
         {
           "who": "LEAP expert panel",
@@ -3807,7 +3807,7 @@
         },
         {
           "who": "Metaculus",
-          "value": 0.00560378
+          "value": 0.00544713
         }
       ]
     },
@@ -3864,11 +3864,11 @@
         "p95": 0.00131798
       }
     },
-    "inputs": "714d5e84ce16",
+    "inputs": "5d987e1ee771",
     "combined": {
-      "value": 0.015757,
+      "value": 0.013877,
       "low": 0.00216778,
-      "high": 0.0764264,
+      "high": 0.076106,
       "votes": [
         {
           "who": "This site's step model",
@@ -3877,7 +3877,7 @@
         },
         {
           "who": "AIRO, frontier AI models",
-          "value": 0.0764264
+          "value": 0.0319794
         },
         {
           "who": "LEAP expert panel",
@@ -3897,7 +3897,7 @@
         },
         {
           "who": "Metaculus",
-          "value": 0.00565461
+          "value": 0.00574241
         }
       ]
     },
@@ -3954,9 +3954,9 @@
         "p95": 0.00131798
       }
     },
-    "inputs": "09f8bdb4b1d2",
+    "inputs": "676305be6f19",
     "combined": {
-      "value": 0.0148926,
+      "value": 0.0126043,
       "low": 0.00217446,
       "high": 0.0717546,
       "votes": [
@@ -3967,7 +3967,7 @@
         },
         {
           "who": "AIRO, frontier AI models",
-          "value": 0.0599635
+          "value": 0.0191404
         },
         {
           "who": "LEAP expert panel",
@@ -3987,7 +3987,7 @@
         },
         {
           "who": "Metaculus",
-          "value": 0.00520524
+          "value": 0.00520762
         }
       ]
     },
@@ -4044,9 +4044,9 @@
         "p95": 0.00131798
       }
     },
-    "inputs": "9e289ee917a9",
+    "inputs": "7e739d5d067f",
     "combined": {
-      "value": 0.0153294,
+      "value": 0.0127027,
       "low": 0.00218114,
       "high": 0.0717987,
       "votes": [
@@ -4057,7 +4057,7 @@
         },
         {
           "who": "AIRO, frontier AI models",
-          "value": 0.0706207
+          "value": 0.0197696
         },
         {
           "who": "LEAP expert panel",
@@ -4077,7 +4077,7 @@
         },
         {
           "who": "Metaculus",
-          "value": 0.00533024
+          "value": 0.00528863
         }
       ]
     },
@@ -4134,9 +4134,9 @@
         "p95": 0.00131798
       }
     },
-    "inputs": "8af5889f8cfa",
+    "inputs": "4106edd2f069",
     "combined": {
-      "value": 0.0153519,
+      "value": 0.0130371,
       "low": 0.00218782,
       "high": 0.0718427,
       "votes": [
@@ -4147,7 +4147,7 @@
         },
         {
           "who": "AIRO, frontier AI models",
-          "value": 0.0707566
+          "value": 0.0236838
         },
         {
           "who": "LEAP expert panel",
@@ -4167,7 +4167,7 @@
         },
         {
           "who": "Metaculus",
-          "value": 0.00533968
+          "value": 0.00525188
         }
       ]
     },
@@ -4226,7 +4226,7 @@
     },
     "inputs": "b234d5d8ed12",
     "combined": {
-      "value": 0.015477,
+      "value": 0.0134017,
       "low": 0.0021945,
       "high": 0.0761314,
       "votes": [
@@ -4237,7 +4237,7 @@
         },
         {
           "who": "AIRO, frontier AI models",
-          "value": 0.0707716
+          "value": 0.0266628
         },
         {
           "who": "LEAP expert panel",
@@ -4313,9 +4313,9 @@
         "p95": 0.00131798
       }
     },
-    "inputs": "e86f923dd90e",
+    "inputs": "d5f21927fb34",
     "combined": {
-      "value": 0.015466,
+      "value": 0.0134129,
       "low": 0.00219545,
       "high": 0.0761339,
       "votes": [
@@ -4326,7 +4326,7 @@
         },
         {
           "who": "AIRO, frontier AI models",
-          "value": 0.0707824
+          "value": 0.0266678
         },
         {
           "who": "LEAP expert panel",
@@ -4346,7 +4346,7 @@
         },
         {
           "who": "Metaculus",
-          "value": 0.00541287
+          "value": 0.00547241
         }
       ]
     }
