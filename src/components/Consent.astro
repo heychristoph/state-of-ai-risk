@@ -1,8 +1,8 @@
 ---
 // The analytics choice: a modal dialog on the first visit that stays until the visitor accepts or
-// declines. Both choices are buttons on this one layer, so declining takes one click. It is not shown
-// when the browser sends Global Privacy Control or Do Not Track (treated as "Decline"), nor on the
-// privacy page itself, which reopens it to change the choice.
+// declines. Both choices are buttons on this one layer, so declining takes one click. It is shown
+// even when the browser sends Global Privacy Control or Do Not Track (nothing is counted until the
+// visitor accepts), but not on the privacy page itself, which reopens it to change the choice.
 interface Props { ask?: boolean }
 const { ask = true } = Astro.props;
 ---
