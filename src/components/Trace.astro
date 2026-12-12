@@ -4,7 +4,7 @@
 // one dot at the latest reading. Readings rebuilt after the fact are dashed.
 import { addDays, daysBetween, pct, shortDate } from '../lib/format';
 import type { Reading } from '../engine/types';
-interface Props { history: Reading[]; events?: { date: string; label: string; up: boolean }[]; /** Sources published once: drawn as one dot, not a line. */ once?: string[] }
+interface Props { history: Reading[]; events?: { date: string; title: string; url?: string; step: string; href?: string; up: boolean }[]; /** Sources published once: drawn as one dot, not a line. */ once?: { who: string; read: string }[] }
 const { history, events = [], once = [] } = Astro.props;
 
 const SHORT: Record<string, string> = {
@@ -46,7 +46,7 @@ const marks = [...moves].sort((a, b) => Math.abs(b.part) - Math.abs(a.part)).sli
   .filter((m) => Math.abs(m.pp) > 0.001);
 
 // Each update to our own model sits on its line at the first reading that includes it.
-const updates = new Map<number, { date: string; label: string; up: boolean }[]>();
+const updates = new Map<number, NonNullable<Props['events']>>();
 for (const e of events) {
   const at = pts.findIndex((p) => p.date >= e.date);
   if (at >= 0) updates.set(at, [...(updates.get(at) ?? []), e]);
@@ -90,6 +90,7 @@ const split = (ps: { date: string; v: number }[]) => ({ old: ps.filter((p) => p.
   {sizes.map((z) => {
     const { W, H, L, R, T, B } = z, { x, y, line, labels, nx } = draw(z);
     const main = split(pts);
+    const tip = (label: string, tx0: number, ty: number, right = false) => { const tw = label.length * 7.9 + 16, tx = right ? Math.max(tx0 - tw, 2) : Math.min(Math.max(tx0, 2), Math.max(W - tw - 2, 2)); return <g class="tip"><rect x={tx} y={ty} width={tw} height="24" fill="var(--ink)" /><text x={tx + 8} y={ty + 16}>{label}</text></g>; };
     return (
   <svg class={z.cls} viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`The headline and each of its sources over time. Latest ${pct(now.v)}.`}>
     {yt.map((t) => <><line x1={L} x2={W - R} y1={y(t)} y2={y(t)} stroke="var(--grid-strong)" /><text x={L - 8} y={y(t) + 4} text-anchor="end">{Number((t * 100).toPrecision(1))}%</text></>)}
@@ -98,19 +99,24 @@ const split = (ps: { date: string; v: number }[]) => ({ old: ps.filter((p) => p.
       const p = split(s.pts), last = s.pts.at(-1)!;
       return (
         <g class:list={['src', { own: s.ours }]} tabindex="0">
-          {once.includes(s.who) ? <>
-            <circle cx={x(last.date)} cy={y(last.v)} r="3.5" />
-            <circle class="hit" cx={x(last.date)} cy={y(last.v)} r="12" fill="transparent" />
-          </> : <>
-            {p.old.length > 1 && <path d={line(p.old)} fill="none" stroke-width="1.25" stroke-dasharray="2 3" />}
-            {p.cur.length > 1 && <path d={line(p.cur)} fill="none" stroke-width="1.25" />}
-            <circle cx={x(s.pts[0].date)} cy={y(s.pts[0].v)} r="2.5" />
-            <path class="hit" d={line(s.pts)} fill="none" stroke="transparent" stroke-width="14" />
-          </>}
           {(() => {
-            const label = `${pct(last.v)} ${short(s.who)}`, tw = label.length * 7.9 + 16;
-            const tx = z.cls === 'wide' ? nx + 8 : Math.max(nx - tw, 2), ty = z.cls === 'wide' ? y(last.v) - 12 : y(last.v) - 30;
-            return <g class="tip"><rect x={tx} y={ty} width={tw} height="24" fill="var(--ink)" /><text x={tx + 8} y={ty + 16}>{label}</text></g>;
+            // Published once: a dot at its own date. Older than the chart: at the left edge, tagged with its year.
+            const o = once.find((k) => k.who === s.who);
+            if (!o) return <>
+              {p.old.length > 1 && <path d={line(p.old)} fill="none" stroke-width="1.25" stroke-dasharray="2 3" />}
+              {p.cur.length > 1 && <path d={line(p.cur)} fill="none" stroke-width="1.25" />}
+              <circle cx={x(s.pts[0].date)} cy={y(s.pts[0].v)} r="2.5" />
+              <path class="hit" d={line(s.pts)} fill="none" stroke="transparent" stroke-width="14" />
+              {tip(`${pct(last.v)} ${short(s.who)}`, z.cls === 'wide' ? nx + 8 : nx, z.cls === 'wide' ? y(last.v) - 12 : y(last.v) - 30, z.cls !== 'wide')}
+            </>;
+            const before = o.read < first, at = before ? s.pts[0] : s.pts.find((q) => q.date >= o.read) ?? last;
+            const cx = before ? L + 5 : x(at.date), cy = y(at.v);
+            return <>
+              <circle cx={cx} cy={cy} r="3.5" />
+              {before && <text class="yr" x={cx + 8} y={cy + 4}>{o.read.slice(0, 4)}</text>}
+              <circle class="hit" cx={cx + (before ? 14 : 0)} cy={cy} r="16" fill="transparent" />
+              {tip(`${pct(at.v)} ${short(s.who)}${before ? `, ${o.read.slice(0, 4)}` : ''}`, cx + 10, cy - 30)}
+            </>;
           })()}
         </g>
       );
@@ -119,13 +125,12 @@ const split = (ps: { date: string; v: number }[]) => ({ old: ps.filter((p) => p.
       const own = pts[at].votes.find((v) => v.ours);
       if (!own) return null;
       const ux = x(pts[at].date), uy = y(own.value);
-      const label = `${shortDate(pts[at].date)}: ${es.length > 1 ? `${es.length} updates. ` : ''}${es[0].label} ${es[0].up ? '↑' : '↓'}`;
-      const tw = label.length * 7.9 + 16, tx = Math.min(Math.max(ux - tw / 2, 2), W - tw - 2), ty = uy - 34;
+      const was = pts[at - 1]?.votes.find((v) => v.ours)?.value;
+      const card = { date: shortDate(pts[at].date, true), from: was === undefined ? '' : (was * 100).toFixed(2) + '%', to: (own.value * 100).toFixed(2) + '%', items: es.map((e) => ({ title: e.title, url: e.url, step: e.step, href: e.href, up: e.up })) };
       return (
-        <g class="up" tabindex="0">
+        <g class="up" tabindex="0" role="button" aria-label={`${card.date}: ${es[0].title}`} data-card={JSON.stringify(card)}>
           <circle cx={ux} cy={uy} r="12" fill="transparent" />
-          <circle cx={ux} cy={uy} r="4" fill="var(--pen-2)" stroke="var(--chart)" stroke-width="1.5" />
-          <g class="tip"><rect x={tx} y={ty} width={tw} height="24" fill="var(--pen-2)" /><text x={tx + 8} y={ty + 16}>{label}</text></g>
+          <circle class="dot" cx={ux} cy={uy} r="4" fill="var(--pen-2)" stroke="var(--chart)" stroke-width="1.5" />
         </g>
       );
     })}
@@ -144,4 +149,20 @@ const split = (ps: { date: string; v: number }[]) => ({ old: ps.filter((p) => p.
   </svg>
     );
   })}
+  <figcaption class="card" hidden></figcaption>
 </figure>
+<script>
+  // A tapped update dot on our model's line shows its evidence under the chart.
+  const esc = (t: string) => t.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
+  for (const fig of document.querySelectorAll<HTMLElement>('figure.plot')) {
+    const box = fig.querySelector<HTMLElement>('.card')!;
+    const show = (g: Element) => {
+      const c = JSON.parse((g as HTMLElement).dataset.card!) as { date: string; from: string; to: string; items: { title: string; url?: string; step: string; href?: string; up: boolean }[] };
+      fig.querySelectorAll('.up.on').forEach((x) => x.classList.remove('on'));
+      fig.querySelectorAll(`.up[data-card]`).forEach((x) => { if ((x as HTMLElement).dataset.card === (g as HTMLElement).dataset.card) x.classList.add('on'); });
+      box.innerHTML = `<p class="when">${esc(c.date)}${c.from && c.from !== c.to ? ` · our model ${c.from} to ${c.to}` : ''}</p>` + c.items.map((i) => `<p>${i.url ? `<a href="${esc(i.url)}">${esc(i.title)}</a>` : esc(i.title)}</p><p class="step">${i.up ? '↑' : '↓'} ${i.href ? `<a href="${esc(i.href)}">${esc(i.step)}</a>` : esc(i.step)}</p>`).join('');
+      box.hidden = false;
+    };
+    fig.querySelectorAll('.up').forEach((g) => { g.addEventListener('click', () => show(g)); g.addEventListener('focus', () => show(g)); g.addEventListener('mouseenter', () => show(g)); });
+  }
+</script>

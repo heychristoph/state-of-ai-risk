@@ -1,59 +1,45 @@
 [
  {
-  "p": 2.35e-05,
-  "text": "an American dying from a hornet, wasp or bee sting, over a lifetime",
-  "span": "lifetime",
-  "source": "National Safety Council, Injury Facts, 2024 data",
-  "url": "https://injuryfacts.nsc.org/all-injuries/preventable-death-overview/odds-of-dying/"
+  "p": 0.00001526,
+  "text": "a coin landing heads 16 times in a row",
+  "span": "event",
+  "source": "Exact odds",
+  "url": ""
  },
  {
-  "p": 2.95e-05,
-  "text": "an American dying in a dog attack, over a lifetime",
-  "span": "lifetime",
-  "source": "National Safety Council, Injury Facts, 2024 data",
-  "url": "https://injuryfacts.nsc.org/all-injuries/preventable-death-overview/odds-of-dying/"
+  "p": 0.00003052,
+  "text": "a coin landing heads 15 times in a row",
+  "span": "event",
+  "source": "Exact odds",
+  "url": ""
  },
  {
-  "p": 6.48e-05,
-  "text": "an American dying by electrocution, over a lifetime",
-  "span": "lifetime",
-  "source": "National Safety Council, Injury Facts, 2024 data",
-  "url": "https://injuryfacts.nsc.org/all-injuries/preventable-death-overview/odds-of-dying/"
+  "p": 0.00006104,
+  "text": "a coin landing heads 14 times in a row",
+  "span": "event",
+  "source": "Exact odds",
+  "url": ""
  },
  {
-  "p": 7.08e-05,
-  "text": "an American dying in a hurricane, tornado or other major storm, over a lifetime",
-  "span": "lifetime",
-  "source": "National Safety Council, Injury Facts, 2024 data",
-  "url": "https://injuryfacts.nsc.org/all-injuries/preventable-death-overview/odds-of-dying/"
+  "p": 0.0001221,
+  "text": "a coin landing heads 13 times in a row",
+  "span": "event",
+  "source": "Exact odds",
+  "url": ""
  },
  {
-  "p": 0.0002674,
-  "text": "an American dying of sunstroke, over a lifetime",
-  "span": "lifetime",
-  "source": "National Safety Council, Injury Facts, 2024 data",
-  "url": "https://injuryfacts.nsc.org/all-injuries/preventable-death-overview/odds-of-dying/"
+  "p": 0.0002441,
+  "text": "a coin landing heads 12 times in a row",
+  "span": "event",
+  "source": "Exact odds",
+  "url": ""
  },
  {
-  "p": 0.0003233,
-  "text": "an American dying in a bicycle crash, over a lifetime",
-  "span": "lifetime",
-  "source": "National Safety Council, Injury Facts, 2024 data",
-  "url": "https://injuryfacts.nsc.org/all-injuries/preventable-death-overview/odds-of-dying/"
- },
- {
-  "p": 0.0004225,
-  "text": "an American dying by choking on food, over a lifetime",
-  "span": "lifetime",
-  "source": "National Safety Council, Injury Facts, 2024 data",
-  "url": "https://injuryfacts.nsc.org/all-injuries/preventable-death-overview/odds-of-dying/"
- },
- {
-  "p": 0.000441,
-  "text": "a 20-year-old American woman dying within a year",
-  "span": "1 year",
-  "source": "Social Security Administration, 2023 period life table",
-  "url": "https://www.ssa.gov/oact/STATS/table4c6.html"
+  "p": 0.0004883,
+  "text": "a coin landing heads 11 times in a row",
+  "span": "event",
+  "source": "Exact odds",
+  "url": ""
  },
  {
   "p": 0.000713,
@@ -63,207 +49,67 @@
   "url": "https://www.cdc.gov/nchs/fastats/multiple.htm"
  },
  {
-  "p": 0.0007326,
-  "text": "an American dying in a fire, over a lifetime",
-  "span": "lifetime",
-  "source": "National Safety Council, Injury Facts, 2024 data",
-  "url": "https://injuryfacts.nsc.org/all-injuries/preventable-death-overview/odds-of-dying/"
+  "p": 0.0007716,
+  "text": "rolling four sixes with four dice",
+  "span": "event",
+  "source": "Exact odds",
+  "url": ""
  },
  {
-  "p": 0.000878,
-  "text": "a 30-year-old American woman dying within a year",
-  "span": "1 year",
-  "source": "Social Security Administration, 2023 period life table",
-  "url": "https://www.ssa.gov/oact/STATS/table4c6.html"
+  "p": 0.0009766,
+  "text": "a coin landing heads 10 times in a row",
+  "span": "event",
+  "source": "Exact odds",
+  "url": ""
  },
  {
-  "p": 0.0009756,
-  "text": "an American dying by drowning, over a lifetime",
-  "span": "lifetime",
-  "source": "National Safety Council, Injury Facts, 2024 data",
-  "url": "https://injuryfacts.nsc.org/all-injuries/preventable-death-overview/odds-of-dying/"
+  "p": 0.001953,
+  "text": "a coin landing heads 9 times in a row",
+  "span": "event",
+  "source": "Exact odds",
+  "url": ""
  },
  {
-  "p": 0.001235,
-  "text": "a 20-year-old American man dying within a year",
-  "span": "1 year",
-  "source": "Social Security Administration, 2023 period life table",
-  "url": "https://www.ssa.gov/oact/STATS/table4c6.html"
+  "p": 0.003906,
+  "text": "a coin landing heads 8 times in a row",
+  "span": "event",
+  "source": "Exact odds",
+  "url": ""
  },
  {
-  "p": 0.0013774,
-  "text": "an American dying in a motorcycle crash, over a lifetime",
-  "span": "lifetime",
-  "source": "National Safety Council, Injury Facts, 2024 data",
-  "url": "https://injuryfacts.nsc.org/all-injuries/preventable-death-overview/odds-of-dying/"
+  "p": 0.00463,
+  "text": "rolling three sixes with three dice",
+  "span": "event",
+  "source": "Exact odds",
+  "url": ""
  },
  {
-  "p": 0.001643,
-  "text": "a 40-year-old American woman dying within a year",
-  "span": "1 year",
-  "source": "Social Security Administration, 2023 period life table",
-  "url": "https://www.ssa.gov/oact/STATS/table4c6.html"
+  "p": 0.007813,
+  "text": "a coin landing heads 7 times in a row",
+  "span": "event",
+  "source": "Exact odds",
+  "url": ""
  },
  {
-  "p": 0.0020325,
-  "text": "an American dying as a pedestrian hit by a vehicle, over a lifetime",
-  "span": "lifetime",
-  "source": "National Safety Council, Injury Facts, 2024 data",
-  "url": "https://injuryfacts.nsc.org/all-injuries/preventable-death-overview/odds-of-dying/"
+  "p": 0.01563,
+  "text": "a coin landing heads 6 times in a row",
+  "span": "event",
+  "source": "Exact odds",
+  "url": ""
  },
  {
-  "p": 0.002085,
-  "text": "a 30-year-old American man dying within a year",
-  "span": "1 year",
-  "source": "Social Security Administration, 2023 period life table",
-  "url": "https://www.ssa.gov/oact/STATS/table4c6.html"
+  "p": 0.01923,
+  "text": "drawing the ace of spades from a shuffled deck",
+  "span": "event",
+  "source": "Exact odds",
+  "url": ""
  },
  {
-  "p": 0.00303,
-  "text": "a 50-year-old American woman dying within a year",
-  "span": "1 year",
-  "source": "Social Security Administration, 2023 period life table",
-  "url": "https://www.ssa.gov/oact/STATS/table4c6.html"
- },
- {
-  "p": 0.003115,
-  "text": "a 40-year-old American man dying within a year",
-  "span": "1 year",
-  "source": "Social Security Administration, 2023 period life table",
-  "url": "https://www.ssa.gov/oact/STATS/table4c6.html"
- },
- {
-  "p": 0.0035714,
-  "text": "an American dying in a gun assault, over a lifetime",
-  "span": "lifetime",
-  "source": "National Safety Council, Injury Facts, 2024 data",
-  "url": "https://injuryfacts.nsc.org/all-injuries/preventable-death-overview/odds-of-dying/"
- },
- {
-  "p": 0.005126,
-  "text": "a 50-year-old American man dying within a year",
-  "span": "1 year",
-  "source": "Social Security Administration, 2023 period life table",
-  "url": "https://www.ssa.gov/oact/STATS/table4c6.html"
- },
- {
-  "p": 0.00602,
-  "text": "a 20-year-old American woman dying within 10 years",
-  "span": "10 years",
-  "source": "Social Security Administration, 2023 period life table",
-  "url": "https://www.ssa.gov/oact/STATS/table4c6.html"
- },
- {
-  "p": 0.006923,
-  "text": "a 60-year-old American woman dying within a year",
-  "span": "1 year",
-  "source": "Social Security Administration, 2023 period life table",
-  "url": "https://www.ssa.gov/oact/STATS/table4c6.html"
- },
- {
-  "p": 0.00854,
-  "text": "a 25-year-old American woman dying within 10 years",
-  "span": "10 years",
-  "source": "Social Security Administration, 2023 period life table",
-  "url": "https://www.ssa.gov/oact/STATS/table4c6.html"
- },
- {
-  "p": 0.009901,
-  "text": "an American dying in a motor-vehicle crash, over a lifetime",
-  "span": "lifetime",
-  "source": "National Safety Council, Injury Facts, 2024 data",
-  "url": "https://injuryfacts.nsc.org/all-injuries/preventable-death-overview/odds-of-dying/"
- },
- {
-  "p": 0.011236,
-  "text": "an American dying from a fall, over a lifetime",
-  "span": "lifetime",
-  "source": "National Safety Council, Injury Facts, 2024 data",
-  "url": "https://injuryfacts.nsc.org/all-injuries/preventable-death-overview/odds-of-dying/"
- },
- {
-  "p": 0.011337,
-  "text": "a 60-year-old American man dying within a year",
-  "span": "1 year",
-  "source": "Social Security Administration, 2023 period life table",
-  "url": "https://www.ssa.gov/oact/STATS/table4c6.html"
- },
- {
-  "p": 0.0113636,
-  "text": "an American dying by suicide, over a lifetime",
-  "span": "lifetime",
-  "source": "National Safety Council, Injury Facts, 2024 data",
-  "url": "https://injuryfacts.nsc.org/all-injuries/preventable-death-overview/odds-of-dying/"
- },
- {
-  "p": 0.01181,
-  "text": "a 30-year-old American woman dying within 10 years",
-  "span": "10 years",
-  "source": "Social Security Administration, 2023 period life table",
-  "url": "https://www.ssa.gov/oact/STATS/table4c6.html"
- },
- {
-  "p": 0.0119048,
-  "text": "an American dying of an opioid overdose, over a lifetime",
-  "span": "lifetime",
-  "source": "National Safety Council, Injury Facts, 2024 data",
-  "url": "https://injuryfacts.nsc.org/all-injuries/preventable-death-overview/odds-of-dying/"
- },
- {
-  "p": 0.014769,
-  "text": "a 70-year-old American woman dying within a year",
-  "span": "1 year",
-  "source": "Social Security Administration, 2023 period life table",
-  "url": "https://www.ssa.gov/oact/STATS/table4c6.html"
- },
- {
-  "p": 0.01567,
-  "text": "a 20-year-old American man dying within 10 years",
-  "span": "10 years",
-  "source": "Social Security Administration, 2023 period life table",
-  "url": "https://www.ssa.gov/oact/STATS/table4c6.html"
- },
- {
-  "p": 0.01593,
-  "text": "a 35-year-old American woman dying within 10 years",
-  "span": "10 years",
-  "source": "Social Security Administration, 2023 period life table",
-  "url": "https://www.ssa.gov/oact/STATS/table4c6.html"
- },
- {
-  "p": 0.02022,
-  "text": "a 25-year-old American man dying within 10 years",
-  "span": "10 years",
-  "source": "Social Security Administration, 2023 period life table",
-  "url": "https://www.ssa.gov/oact/STATS/table4c6.html"
- },
- {
-  "p": 0.02138,
-  "text": "a 40-year-old American woman dying within 10 years",
-  "span": "10 years",
-  "source": "Social Security Administration, 2023 period life table",
-  "url": "https://www.ssa.gov/oact/STATS/table4c6.html"
- },
- {
-  "p": 0.022903,
-  "text": "a 70-year-old American man dying within a year",
-  "span": "1 year",
-  "source": "Social Security Administration, 2023 period life table",
-  "url": "https://www.ssa.gov/oact/STATS/table4c6.html"
- },
- {
-  "p": 0.02506,
-  "text": "a 30-year-old American man dying within 10 years",
-  "span": "10 years",
-  "source": "Social Security Administration, 2023 period life table",
-  "url": "https://www.ssa.gov/oact/STATS/table4c6.html"
- },
- {
-  "p": 0.02981,
-  "text": "a 45-year-old American woman dying within 10 years",
-  "span": "10 years",
-  "source": "Social Security Administration, 2023 period life table",
-  "url": "https://www.ssa.gov/oact/STATS/table4c6.html"
+  "p": 0.02778,
+  "text": "rolling a double six",
+  "span": "event",
+  "source": "Exact odds",
+  "url": ""
  },
  {
   "p": 0.0301,
@@ -273,276 +119,108 @@
   "url": "https://www.cdc.gov/nchs/fastats/multiple.htm"
  },
  {
-  "p": 0.0306,
-  "text": "a 35-year-old American man dying within 10 years",
-  "span": "10 years",
-  "source": "Social Security Administration, 2023 period life table",
-  "url": "https://www.ssa.gov/oact/STATS/table4c6.html"
+  "p": 0.03125,
+  "text": "a coin landing heads 5 times in a row",
+  "span": "event",
+  "source": "Exact odds",
+  "url": ""
  },
  {
-  "p": 0.03801,
-  "text": "a 40-year-old American man dying within 10 years",
-  "span": "10 years",
-  "source": "Social Security Administration, 2023 period life table",
-  "url": "https://www.ssa.gov/oact/STATS/table4c6.html"
+  "p": 0.0625,
+  "text": "a coin landing heads 4 times in a row",
+  "span": "event",
+  "source": "Exact odds",
+  "url": ""
  },
  {
-  "p": 0.0384615,
-  "text": "an American dying of a stroke, over a lifetime",
-  "span": "lifetime",
-  "source": "National Safety Council, Injury Facts, 2024 data",
-  "url": "https://injuryfacts.nsc.org/all-injuries/preventable-death-overview/odds-of-dying/"
+  "p": 0.07692,
+  "text": "drawing an ace from a shuffled deck",
+  "span": "event",
+  "source": "Exact odds",
+  "url": ""
  },
  {
-  "p": 0.041183,
-  "text": "an 80-year-old American woman dying within a year",
-  "span": "1 year",
-  "source": "Social Security Administration, 2023 period life table",
-  "url": "https://www.ssa.gov/oact/STATS/table4c6.html"
+  "p": 0.125,
+  "text": "a coin landing heads 3 times in a row",
+  "span": "event",
+  "source": "Exact odds",
+  "url": ""
  },
  {
-  "p": 0.04397,
-  "text": "a 50-year-old American woman dying within 10 years",
-  "span": "10 years",
-  "source": "Social Security Administration, 2023 period life table",
-  "url": "https://www.ssa.gov/oact/STATS/table4c6.html"
+  "p": 0.1667,
+  "text": "rolling a six",
+  "span": "event",
+  "source": "Exact odds",
+  "url": ""
  },
  {
-  "p": 0.0454545,
-  "text": "an American dying of any preventable injury, over a lifetime",
-  "span": "lifetime",
-  "source": "National Safety Council, Injury Facts, 2024 data",
-  "url": "https://injuryfacts.nsc.org/all-injuries/preventable-death-overview/odds-of-dying/"
+  "p": 0.25,
+  "text": "a coin landing heads 2 times in a row",
+  "span": "event",
+  "source": "Exact odds",
+  "url": ""
  },
  {
-  "p": 0.05022,
-  "text": "a 45-year-old American man dying within 10 years",
-  "span": "10 years",
-  "source": "Social Security Administration, 2023 period life table",
-  "url": "https://www.ssa.gov/oact/STATS/table4c6.html"
+  "p": 0.3333,
+  "text": "rolling a one or a two",
+  "span": "event",
+  "source": "Exact odds",
+  "url": ""
  },
  {
-  "p": 0.055633,
-  "text": "an 80-year-old American man dying within a year",
-  "span": "1 year",
-  "source": "Social Security Administration, 2023 period life table",
-  "url": "https://www.ssa.gov/oact/STATS/table4c6.html"
+  "p": 0.5,
+  "text": "a coin landing heads",
+  "span": "event",
+  "source": "Exact odds",
+  "url": ""
  },
  {
-  "p": 0.06602,
-  "text": "a 55-year-old American woman dying within 10 years",
-  "span": "10 years",
-  "source": "Social Security Administration, 2023 period life table",
-  "url": "https://www.ssa.gov/oact/STATS/table4c6.html"
+  "p": 0.6667,
+  "text": "rolling a three or higher",
+  "span": "event",
+  "source": "Exact odds",
+  "url": ""
  },
  {
-  "p": 0.07223,
-  "text": "a 50-year-old American man dying within 10 years",
-  "span": "10 years",
-  "source": "Social Security Administration, 2023 period life table",
-  "url": "https://www.ssa.gov/oact/STATS/table4c6.html"
+  "p": 0.75,
+  "text": "2 coin flips not all landing heads",
+  "span": "event",
+  "source": "Exact odds",
+  "url": ""
  },
  {
-  "p": 0.09559,
-  "text": "a 60-year-old American woman dying within 10 years",
-  "span": "10 years",
-  "source": "Social Security Administration, 2023 period life table",
-  "url": "https://www.ssa.gov/oact/STATS/table4c6.html"
+  "p": 0.8333,
+  "text": "not rolling a six",
+  "span": "event",
+  "source": "Exact odds",
+  "url": ""
  },
  {
-  "p": 0.10575,
-  "text": "a 55-year-old American man dying within 10 years",
-  "span": "10 years",
-  "source": "Social Security Administration, 2023 period life table",
-  "url": "https://www.ssa.gov/oact/STATS/table4c6.html"
+  "p": 0.875,
+  "text": "3 coin flips not all landing heads",
+  "span": "event",
+  "source": "Exact odds",
+  "url": ""
  },
  {
-  "p": 0.129176,
-  "text": "a 90-year-old American woman dying within a year",
-  "span": "1 year",
-  "source": "Social Security Administration, 2023 period life table",
-  "url": "https://www.ssa.gov/oact/STATS/table4c6.html"
+  "p": 0.9375,
+  "text": "4 coin flips not all landing heads",
+  "span": "event",
+  "source": "Exact odds",
+  "url": ""
  },
  {
-  "p": 0.13903,
-  "text": "a 65-year-old American woman dying within 10 years",
-  "span": "10 years",
-  "source": "Social Security Administration, 2023 period life table",
-  "url": "https://www.ssa.gov/oact/STATS/table4c6.html"
+  "p": 0.9688,
+  "text": "5 coin flips not all landing heads",
+  "span": "event",
+  "source": "Exact odds",
+  "url": ""
  },
  {
-  "p": 0.1428571,
-  "text": "an American dying of cancer, over a lifetime",
-  "span": "lifetime",
-  "source": "National Safety Council, Injury Facts, 2024 data",
-  "url": "https://injuryfacts.nsc.org/all-injuries/preventable-death-overview/odds-of-dying/"
- },
- {
-  "p": 0.14937,
-  "text": "a 60-year-old American man dying within 10 years",
-  "span": "10 years",
-  "source": "Social Security Administration, 2023 period life table",
-  "url": "https://www.ssa.gov/oact/STATS/table4c6.html"
- },
- {
-  "p": 0.159458,
-  "text": "a 90-year-old American man dying within a year",
-  "span": "1 year",
-  "source": "Social Security Administration, 2023 period life table",
-  "url": "https://www.ssa.gov/oact/STATS/table4c6.html"
- },
- {
-  "p": 0.1666667,
-  "text": "an American dying of heart disease, over a lifetime",
-  "span": "lifetime",
-  "source": "National Safety Council, Injury Facts, 2024 data",
-  "url": "https://injuryfacts.nsc.org/all-injuries/preventable-death-overview/odds-of-dying/"
- },
- {
-  "p": 0.17825,
-  "text": "an 85-year-old American man living 10 more years",
-  "span": "10 years",
-  "source": "Social Security Administration, 2023 period life table",
-  "url": "https://www.ssa.gov/oact/STATS/table4c6.html"
- },
- {
-  "p": 0.20595,
-  "text": "a 65-year-old American man dying within 10 years",
-  "span": "10 years",
-  "source": "Social Security Administration, 2023 period life table",
-  "url": "https://www.ssa.gov/oact/STATS/table4c6.html"
- },
- {
-  "p": 0.2157,
-  "text": "a 70-year-old American woman dying within 10 years",
-  "span": "10 years",
-  "source": "Social Security Administration, 2023 period life table",
-  "url": "https://www.ssa.gov/oact/STATS/table4c6.html"
- },
- {
-  "p": 0.25495,
-  "text": "an 85-year-old American woman living 10 more years",
-  "span": "10 years",
-  "source": "Social Security Administration, 2023 period life table",
-  "url": "https://www.ssa.gov/oact/STATS/table4c6.html"
- },
- {
-  "p": 0.29383,
-  "text": "a 70-year-old American man dying within 10 years",
-  "span": "10 years",
-  "source": "Social Security Administration, 2023 period life table",
-  "url": "https://www.ssa.gov/oact/STATS/table4c6.html"
- },
- {
-  "p": 0.34259,
-  "text": "a 75-year-old American woman dying within 10 years",
-  "span": "10 years",
-  "source": "Social Security Administration, 2023 period life table",
-  "url": "https://www.ssa.gov/oact/STATS/table4c6.html"
- },
- {
-  "p": 0.37537,
-  "text": "an 80-year-old American man living 10 more years",
-  "span": "10 years",
-  "source": "Social Security Administration, 2023 period life table",
-  "url": "https://www.ssa.gov/oact/STATS/table4c6.html"
- },
- {
-  "p": 0.43422,
-  "text": "a 75-year-old American man dying within 10 years",
-  "span": "10 years",
-  "source": "Social Security Administration, 2023 period life table",
-  "url": "https://www.ssa.gov/oact/STATS/table4c6.html"
- },
- {
-  "p": 0.47215,
-  "text": "an 80-year-old American woman living 10 more years",
-  "span": "10 years",
-  "source": "Social Security Administration, 2023 period life table",
-  "url": "https://www.ssa.gov/oact/STATS/table4c6.html"
- },
- {
-  "p": 0.52785,
-  "text": "an 80-year-old American woman dying within 10 years",
-  "span": "10 years",
-  "source": "Social Security Administration, 2023 period life table",
-  "url": "https://www.ssa.gov/oact/STATS/table4c6.html"
- },
- {
-  "p": 0.56578,
-  "text": "a 75-year-old American man living 10 more years",
-  "span": "10 years",
-  "source": "Social Security Administration, 2023 period life table",
-  "url": "https://www.ssa.gov/oact/STATS/table4c6.html"
- },
- {
-  "p": 0.62463,
-  "text": "an 80-year-old American man dying within 10 years",
-  "span": "10 years",
-  "source": "Social Security Administration, 2023 period life table",
-  "url": "https://www.ssa.gov/oact/STATS/table4c6.html"
- },
- {
-  "p": 0.65741,
-  "text": "a 75-year-old American woman living 10 more years",
-  "span": "10 years",
-  "source": "Social Security Administration, 2023 period life table",
-  "url": "https://www.ssa.gov/oact/STATS/table4c6.html"
- },
- {
-  "p": 0.70617,
-  "text": "a 70-year-old American man living 10 more years",
-  "span": "10 years",
-  "source": "Social Security Administration, 2023 period life table",
-  "url": "https://www.ssa.gov/oact/STATS/table4c6.html"
- },
- {
-  "p": 0.74505,
-  "text": "an 85-year-old American woman dying within 10 years",
-  "span": "10 years",
-  "source": "Social Security Administration, 2023 period life table",
-  "url": "https://www.ssa.gov/oact/STATS/table4c6.html"
- },
- {
-  "p": 0.7843,
-  "text": "a 70-year-old American woman living 10 more years",
-  "span": "10 years",
-  "source": "Social Security Administration, 2023 period life table",
-  "url": "https://www.ssa.gov/oact/STATS/table4c6.html"
- },
- {
-  "p": 0.79405,
-  "text": "a 65-year-old American man living 10 more years",
-  "span": "10 years",
-  "source": "Social Security Administration, 2023 period life table",
-  "url": "https://www.ssa.gov/oact/STATS/table4c6.html"
- },
- {
-  "p": 0.82175,
-  "text": "an 85-year-old American man dying within 10 years",
-  "span": "10 years",
-  "source": "Social Security Administration, 2023 period life table",
-  "url": "https://www.ssa.gov/oact/STATS/table4c6.html"
- },
- {
-  "p": 0.85063,
-  "text": "a 60-year-old American man living 10 more years",
-  "span": "10 years",
-  "source": "Social Security Administration, 2023 period life table",
-  "url": "https://www.ssa.gov/oact/STATS/table4c6.html"
- },
- {
-  "p": 0.86097,
-  "text": "a 65-year-old American woman living 10 more years",
-  "span": "10 years",
-  "source": "Social Security Administration, 2023 period life table",
-  "url": "https://www.ssa.gov/oact/STATS/table4c6.html"
- },
- {
-  "p": 0.90441,
-  "text": "a 60-year-old American woman living 10 more years",
-  "span": "10 years",
-  "source": "Social Security Administration, 2023 period life table",
-  "url": "https://www.ssa.gov/oact/STATS/table4c6.html"
+  "p": 0.9844,
+  "text": "6 coin flips not all landing heads",
+  "span": "event",
+  "source": "Exact odds",
+  "url": ""
  }
 ]

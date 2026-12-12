@@ -88,7 +88,12 @@ button, input { font: inherit; color: inherit; }
 .plot .src.own circle:not(.hit) { fill: var(--pen-2); }
 .plot .src.own .tip rect { fill: var(--pen-2); }
 .plot .up { outline: none; cursor: pointer; }
-.plot .up:hover .tip, .plot .up:focus .tip { opacity: 1; }
+.plot .up:hover .dot, .plot .up.on .dot { r: 6px; }
+.plot .yr { font-size: 11px; fill: var(--ink-3); }
+.plot .card { margin-top: var(--s2); padding: 10px 12px; border-left: 3px solid var(--pen-2); background: var(--paper); font-size: 15px; line-height: 1.35; }
+.plot .card p { margin: 0; }
+.plot .card .when, .plot .card .step { font: 400 12px/1.6 var(--mono); color: var(--ink-2); }
+.plot .card .step + p { margin-top: 8px; }
 .plot .mk { outline: none; cursor: pointer; }
 .plot .mk:hover .tip, .plot .mk:focus .tip { opacity: 1; }
 .plot .tip { opacity: 0; pointer-events: none; }
@@ -312,6 +317,7 @@ html:has(dialog.consent[open]) { overflow: hidden; }
   body { font-size: 16px; }
   .plot .wide { display: none; }
   .plot { margin-inline: -14px !important; }
+  .plot .card { margin-inline: 14px; }
   .burger { display: inline-flex; }
   .top .wrap { flex-wrap: wrap; }
   .nav { display: none; flex-basis: 100%; flex-direction: column; gap: 0; padding-bottom: var(--s3); }
