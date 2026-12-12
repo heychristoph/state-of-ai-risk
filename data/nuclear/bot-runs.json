@@ -6,7 +6,6 @@
   "model": "",
   "value": 0.001,
   "setup": "Three forecasters, averaged: 0.1%, 0.1% and 0.08% (Autocast shows 0.1% for each and for the average). Autocast does not say which model is which",
-  "private": true,
   "link": "https://autocast.metaculus.com/questions/bdf1724f-7e20-43c7-a1ed-7733f78386a8",
   "research": "",
   "answer": "",
