@@ -50,3 +50,4 @@ copy?.addEventListener('click', async () => {
 });
 addEventListener('storage', () => { s = settings(); render(); });
 render();
+if (!document.getElementById('bias')) document.documentElement.classList.remove('bias-pending');

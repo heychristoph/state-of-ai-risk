@@ -13,13 +13,14 @@ export function getStaticPaths() {
   return BOTS.filter((b) => runs().some((r) => r.bot === b.id)).map((b) => ({ params: { id: b.id } }));
 }
 const bot = BOTS.find((b) => b.id === Astro.params.id)!;
+const asked = runs().filter((r) => r.bot === bot.id && r.question).sort((a, b) => b.date.localeCompare(a.date))[0];
 const mine = runs().filter((r) => r.bot === bot.id).sort((a, b) => b.date.localeCompare(a.date));
 ---
 <Base title={bot.name} description={`${bot.name}: every forecast it has made for this site, with the model used and the full write-up.`} current="/">
   <div class="wrap prose">
     <h1 class="with-logo">{bot.logo && <img src={bot.logo.src} alt="" width={bot.logo.w * 1.5} height={bot.logo.h * 1.5} />}{bot.name}</h1>
     <p class="dek">{bot.about}</p>
-    <p class="links"><a class="btn" href={bot.url}>{bot.link}</a> <a class="btn" href="/method#question">The question</a></p>
+    <p class="links"><a class="btn" href={bot.url}>{bot.link}</a> <a class="btn" href={asked ? '#question' : '/method#question'}>The question</a></p>
   </div>
   <div class="wrap" style="padding-top:var(--s6)">
     <LaneScale />
@@ -31,12 +32,6 @@ const mine = runs().filter((r) => r.bot === bot.id).sort((a, b) => b.date.locale
             <p>{r.model && `${r.model}. `}{r.setup}.</p>
             <div class="explain writeup" slot="explain">
               {r.summary && <p>{r.summary}</p>}
-              {r.question && (
-                <>
-                  <p>{r.deviation}</p>
-                  <details class="fold asked"><summary>The question as asked</summary><blockquote>{r.question.split('\n\n').map((l) => <p>{l}</p>)}</blockquote></details>
-                </>
-              )}
               {r.research && <><h4 class="part">Research</h4><Fragment set:html={md(r.research)} /></>}
               {r.note && <p>{r.note}</p>}
               {r.parts && (
@@ -59,4 +54,11 @@ const mine = runs().filter((r) => r.bot === bot.id).sort((a, b) => b.date.locale
       ))}
     </ul>
   </div>
+  {asked && (
+    <div class="wrap prose" style="padding-top:0">
+      <h2 id="question">The question as asked</h2>
+      <p>{asked.deviation} The full wording is on the <a href="/method#question">Method page</a>.</p>
+      <blockquote class="question">{asked.question!.split('\n\n').map((l) => <p>{l}</p>)}</blockquote>
+    </div>
+  )}
 </Base>

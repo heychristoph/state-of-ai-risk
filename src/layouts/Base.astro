@@ -27,6 +27,11 @@ const latest = history.at(-1);
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="preload" href={archivo} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={martian} as="font" type="font/woff2" crossorigin />
+    <script is:inline>
+      // A visitor with the bias correction on gets the corrected figures in the first paint: the parts
+      // that change stay unseen, in place, until they are set.
+      try { if (JSON.parse(localStorage.getItem('stateofairisk:bias') || '{}').on || location.hash.includes('~b1')) { document.documentElement.classList.add('bias-pending'); setTimeout(function () { document.documentElement.classList.remove('bias-pending'); }, 2000); } } catch (e) {}
+    </script>
     <title>{full}</title>
     <meta name="description" content={description} />
     {(noindex || meta.draft) && <meta name="robots" content="noindex" />}

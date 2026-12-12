@@ -24,8 +24,17 @@ function apply() {
     const num = row.querySelector(':scope > .num')!;
     num.querySelector('b')!.textContent = pct(v);
     num.querySelector('s')!.hidden = pct(v) === pct(raw);
+    // The strip keeps the original as a hollow dot, joined to the corrected one.
     const lane = row.querySelector<HTMLElement>(':scope > .lane');
-    if (lane) for (const el of lane.querySelectorAll<HTMLElement>('.at, .r90')) el.style.left = `${(familyX(v) * 100).toFixed(2)}%`;
+    if (lane) {
+      const a = familyX(raw) * 100, b = familyX(v) * 100, moved = pct(v) !== pct(raw);
+      let was = lane.querySelector<HTMLElement>('.was');
+      if (!was) { was = document.createElement('span'); was.className = 'was'; was.style.left = `${a.toFixed(2)}%`; lane.insertBefore(was, lane.querySelector('.at')); }
+      was.hidden = !moved;
+      lane.querySelector<HTMLElement>('.at')!.style.left = `${b.toFixed(2)}%`;
+      const link = lane.querySelector<HTMLElement>('.r90')!;
+      link.style.left = `${Math.min(a, b).toFixed(2)}%`; link.style.width = `${Math.abs(a - b).toFixed(2)}%`;
+    }
   }
   // The list stays in order of the figures it shows.
   for (const list of document.querySelectorAll<HTMLElement>('[data-bias-sort]')) {
@@ -47,3 +56,6 @@ box.addEventListener('change', () => { s.on = box.checked; keep({ ...settings(),
 addEventListener('storage', () => { Object.assign(s, settings()); box.checked = s.on; apply(); });
 addEventListener('pageshow', (e) => { if (e.persisted) { Object.assign(s, settings()); box.checked = s.on; apply(); } });
 if (s.on) apply();
+document.documentElement.classList.remove('bias-pending');
+// The switch slides only when the visitor moves it.
+requestAnimationFrame(() => requestAnimationFrame(() => box.classList.add('ready')));
