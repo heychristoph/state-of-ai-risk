@@ -96,7 +96,7 @@
     "note": "Median of four frontier AI models with web search, run by the Forecasting Research Institute.",
     "by": 2028,
     "event": "AI causes human extinction",
-    "low": 1e-05,
+    "low": 0.00001,
     "high": 0.00136
   },
   {
@@ -614,7 +614,7 @@
     "url": "https://www.metaculus.com/questions/1493/",
     "ref": "1493",
     "value": 0.4,
-    "n": "386 forecasters",
+    "n": "385 forecasters",
     "read": "2026-12-12",
     "maps": [
       "headline"
