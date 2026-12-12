@@ -1,6 +1,8 @@
 ---
 import Prose from '../layouts/Prose.astro';
 import { load, read } from '../lib/model';
+import { loadNuclear } from '../lib/nuclear';
+import { pool, type Vote } from '../engine/pool';
 import { longDate, pct } from '../lib/format';
 import { repo, review } from '../lib/site';
 import { biasData } from '../lib/bias';
@@ -8,6 +10,25 @@ import { MAX_H, MIN_H } from '../lib/adjust';
 const m = load();
 const t = m.result, c = m.combined;
 const rebuilt = m.history.filter((h) => h.reconstructed).length;
+// How much the average leans on single sources, said in numbers under "Where this is weak".
+const lean = (votes: Vote[], forecasts: { who: string; source: string; note?: string }[]) => {
+  const of = (who: string) => forecasts.find((f) => f.who === who)!;
+  const asked = votes.filter((v) => of(v.who).source === 'bot');
+  const drop = votes.map((v) => pool(votes.filter((x) => x !== v)).value);
+  const w = votes.reduce((a, v) => a + (v.weight ?? 1), 0);
+  return {
+    n: votes.length, asked: asked.length,
+    without: pool(votes.filter((v) => !asked.includes(v))).value,
+    low: Math.min(...drop), high: Math.max(...drop),
+    plain: votes.reduce((a, v) => a + (v.weight ?? 1) * v.value, 0) / w,
+    fri: votes.filter((v) => /Forecasting Research Institute/.test(of(v.who).note ?? '')).length,
+    models: votes.filter((v) => ['bot', 'airo'].includes(of(v.who).source)).length,
+  };
+};
+const ai = lean(c.votes, m.forecasts);
+const nuclear = loadNuclear();
+const nuc = lean(nuclear.combined.votes, nuclear.forecasts);
+const firstReal = (h: { date: string; reconstructed?: boolean }[]) => h.find((x) => !x.reconstructed)!.date;
 const Y = m.meta.windowYears;
 // The AI question, then the nuclear question for the Nuclear page: the same text with only what must change.
 const questions = read<{ key: string; question: string; background: string; resolution_criteria: string; fine_print: string }[]>('data/bot-questions.json').map((q) => {
@@ -16,18 +37,18 @@ const questions = read<{ key: string; question: string; background: string; reso
 });
 const linked = (t: string, label: string) => t.split(/(https?:\/\/\S+?)(?=[,.]?(?:\s|$))/).map((x) => (x.startsWith('http') ? `<a href="${x}">${label}</a>` : x)).join('');
 ---
-<Prose title="Method" description="How the number is built: an average of published forecasts, one vote per source." current="/method">
+<Prose title="Method" description="How the number is built: an average of forecasts, one vote per source, and where it is weak." current="/method">
   <h2>The event</h2>
-  <p>An existential catastrophe is the destruction of humanity's long-term potential: extinction, an unrecoverable collapse of civilization, or a permanently entrenched dystopia. The definition is Toby Ord's, as used in <a href={review.url}>{review.title}</a> ({review.year}). The number is the chance that AI causes one within {Y} years of today. The window rolls forward.</p>
+  <p>An existential catastrophe is the destruction of humanity's long-term potential: extinction, an unrecoverable collapse of civilization, or a permanently entrenched dystopia. The definition is Toby Ord's, as used in <a href={review.url}>{review.title}</a> ({review.year}). The number is an average of forecasts of the chance that AI causes one within {Y} years of today. The window rolls forward.</p>
 
   <h2 id="pool">The headline is an average</h2>
   <p>The headline is the average of the sources on the <a href="/#sources">main page</a>. Every source has one vote.</p>
   <ul>
-    <li>A panel of hundreds and a small market count the same.</li>
-    <li>A vote loses weight with age. It counts half once the forecast is {m.meta.halfLifeYears} years old, a quarter at {m.meta.halfLifeYears * 2}. Sources re-read every day keep full weight.</li>
-    <li>From each source, the single question closest to our event.</li>
-    <li>Averaged in log-odds, the geometric mean of odds. One extreme source moves it less than in a plain average.</li>
-    <li>Markets and platforms are re-read every day. Panels published once keep their figure.</li>
+    <li>A large panel, a small market and a single run of an AI tool count the same.</li>
+    <li>A vote loses weight with age. It counts half once the forecast is {m.meta.halfLifeYears} years old, a quarter at {m.meta.halfLifeYears * 2}. A source that is re-read keeps full weight, even if nobody has traded or forecast since.</li>
+    <li>From each source we take one question, or the same question at several end years. Where a source asks more than one, the choice is ours and it moves the number. For AIRO and XPT we take a catastrophe that kills 10% of people, not their extinction questions. For Manifold and Metaculus we take extinction.</li>
+    <li>Averaged in log-odds, the geometric mean of odds. A very high source moves it less than in a plain average, a very low source moves it more. A plain average of the same votes is {pct(ai.plain)}.</li>
+    <li>Markets and platforms are re-read on each update, daily since {longDate(m.meta.firstReading)}. Panels published once keep their figure. The AI forecasters we ask are not asked again each day.</li>
   </ul>
   <div class="bctls">
     <div class="bctl" data-half-life>
@@ -44,20 +65,20 @@ const linked = (t: string, label: string) => t.split(/(https?:\/\/\S+?)(?=[,.]?(
   <ul>
     <li><strong>Several end years.</strong> We turn each figure into cumulative risk, join neighbouring years with straight lines, and read the line at the end of our window. That assumes risk arrives at an even rate between two of their years. If it is back-loaded, our figure is too high.</li>
     <li><strong>Old forecasts.</strong> For a forecast made in the past, the risk the line places before today is left out. A 2022 panel is still treated as what its members would say now.</li>
-    <li><strong>One end year.</strong> Metaculus gives one figure, for before 2100. We scale it by the share of risk up to 2100 that the other dated sources place in our window. Its timing is borrowed entirely from them. This is the weakest conversion.</li>
+    <li><strong>One end year.</strong> On the main page Metaculus gives one figure, for before 2100. We scale it by the share of risk up to 2100 that the other dated sources place in our window. Its timing is borrowed entirely from them. This is the weakest conversion.</li>
   </ul>
 
   <h2 id="bias">Correcting for bias</h2>
-  <p>Forecasts of rare events tend to run high. The main page can correct each source for it. The headline is the uncorrected average. The evidence and the sliders are on the <a href="/bias">Bias page</a>.</p>
+  <p>Where a source has a long record, its low forecasts came true less often than forecast: clearly for Manifold and Metaculus, weakly for the AI forecasters. The panels' few resolved questions do not show it. The main page can correct each source for it. The headline is the uncorrected average. The evidence and the sliders are on the <a href="/bias">Bias page</a>.</p>
   <ul>
     <li><strong>One correction per source</strong>, on its odds: fitted on how often its past forecasts came true at each forecast level.</li>
-    <li><strong>Only where the record supports it.</strong> A forecast outside the range the record covers is left alone, and so is a source whose correction did not predict better on questions held back from the fit.</li>
-    <li><strong>No record of its own.</strong> The correction is the average of similar forecasters, and marked as inferred.</li>
+    <li><strong>Only where the record supports it.</strong> A forecast outside the range the record covers is left alone, and so is a source whose correction did not beat no correction by more than one standard error on questions held back from the fit. That is a low bar.</li>
+    <li><strong>No record of its own.</strong> AIRO and Autocast get the average of the lines fitted for FutureSearch and Prophet Arena, marked as inferred. That average includes FutureSearch's line, which did not pass the test for FutureSearch itself.</li>
     <li><strong>Short questions, long forecast.</strong> The records come from questions that resolved within about a year. Using them on a {Y}-year forecast is an extrapolation.</li>
   </ul>
 
   <h2 id="question">The questions we ask AI forecasters</h2>
-  <p>Each AI forecaster we ask gets one question and nothing else from this site: the AI question, and for the <a href="/nuclear">Nuclear page</a> the same question about nuclear war. Where a tool limits the length, it gets a shortened version. The exact text used is shown with each forecast.</p>
+  <p>Each AI forecaster we ask gets one question and nothing else from this site: the AI question, and for the <a href="/nuclear">Nuclear page</a> the same question about nuclear war. Where a tool limits the length, it gets a shortened version. The text used is shown with each forecast, where the tool's record keeps it.</p>
   {questions.map((q) => (
     <details class="qfold" id={`question-${q.key}`}>
       <summary><strong>{q.question}</strong></summary>
@@ -81,7 +102,7 @@ const linked = (t: string, label: string) => t.split(/(https?:\/\/\S+?)(?=[,.]?(
   </ul>
 
   <h2>Your model</h2>
-  <p><a href="/model">Your model</a> is a tool for working out your own number. It is not part of the headline. Its eight paths and their steps come from the <a href={review.url}>review</a>, used under <a href={review.licenceUrl}>{review.licence}</a>. The starting numbers are ours.</p>
+  <p><a href="/model">Your model</a> is a tool for working out your own number. It is not part of the headline. Its eight paths and their steps come from the <a href={review.url}>review</a>, used under <a href={review.licenceUrl}>{review.licence}</a>. The starting numbers were set by Claude, an AI model, and no person has reviewed them.</p>
   <ul>
     <li>Each step has one default, a point estimate: the chance it holds within the window, given every step above it.</li>
     <li>A path's chance is the product of its steps.</li>
@@ -95,23 +116,35 @@ const linked = (t: string, label: string) => t.split(/(https?:\/\/\S+?)(?=[,.]?(
   {rebuilt > 0 && (
     <>
       <h2 id="past">The past trace</h2>
-      <p>Readings before {longDate(m.meta.firstReading)} are rebuilt, one per week. Each uses the outside forecasts as they stood that week. The line steps when a source starts.</p>
+      <p>Readings before {longDate(firstReal(m.history))} are rebuilt, one per week{firstReal(nuclear.history) !== firstReal(m.history) && `, and on the Nuclear page before ${longDate(firstReal(nuclear.history))}`}. Each uses the outside forecasts as they stood that week. The line steps when a source starts.</p>
     </>
   )}
 
-  <h2>Where this is weak</h2>
+  <h2 id="nuclear">The Nuclear page</h2>
+  <p>The <a href="/nuclear">Nuclear page</a> is a comparison, built the same way from the most comparable figures that exist. Its inputs are weaker than the main page would accept:</p>
   <ul>
+    <li>One author's estimate, Toby Ord's, for the next 100 years.</li>
+    <li>Manifold markets with few traders: {nuclear.forecasts.filter((f) => f.source === 'manifold' && f.pool?.includes('headline')).map((f) => parseInt(f.n!)).sort((x, y) => x - y).join(', ')}.</li>
+    <li>A Metaculus figure that is our product of two of its questions.</li>
+    <li>{nuc.asked} of its {nuc.n} sources are AI forecasters we asked, once each. Each answered about 0.1%, and one of them reported 0%. Without them the average is {pct(nuc.without)}, not {pct(nuclear.combined.value)}.</li>
+  </ul>
+
+  <h2 id="weak">Where this is weak</h2>
+  <ul>
+    <li><strong>It is an average of forecasts, not a measurement.</strong> Nobody knows the chance. Leaving out any one source moves the average to between {pct(ai.low)} and {pct(ai.high)}, so the second digit carries no information.</li>
+    <li><strong>{ai.asked} of the {ai.n} sources are AI forecasters we asked ourselves, once each.</strong> They are not published forecasts. Without them the average is {pct(ai.without)}.</li>
+    <li><strong>The sources are not independent.</strong> {ai.fri} of the {ai.n} come from one institute, the Forecasting Research Institute, and two of those are groups in one tournament. {ai.models} are AI models. The AI forecasters read and cite the other sources. Counting {ai.n} votes overstates how much evidence there is.</li>
     <li><strong>The sources disagree widely.</strong> The average hides that.</li>
     <li><strong>Different events.</strong> Most sources do not forecast exactly our event. The average mixes deaths, extinction and loss of control, and we do not adjust for that.</li>
     <li><strong>Our conversions.</strong> Most {Y}-year figures are our reading of forecasts made for other dates.</li>
     <li><strong>An AI is forecasting AI risk.</strong> Claude built this site and set the step defaults. Several of the sources are AI models. No person has reviewed the step defaults.</li>
-    <li><strong>One run.</strong> Each AI forecaster we asked ran once.</li>
+    <li><strong>One run.</strong> Each AI forecaster we asked ran once. A second run could give a different number.</li>
     <li><strong>Chains mislead.</strong> In Your model, long chains multiply to small numbers whatever the truth.</li>
     <li><strong>The map is a map of what was written.</strong> 56 of the 95 scenarios are takeovers. Unwritten routes are not counted.</li>
   </ul>
 
   <h2>Check it yourself</h2>
-  <p>Inputs and code are <a href={repo}>public</a>. Everything is in <a href="/data.json">one data file</a>.</p>
+  <p>Inputs and code are <a href={repo}>public</a>. The headline, its history, the forecasts, the AI forecasters' runs, the step model and the Nuclear page's data are in <a href="/data.json">one data file</a>. The bias records are in the repository.</p>
 </Prose>
 
 <script>

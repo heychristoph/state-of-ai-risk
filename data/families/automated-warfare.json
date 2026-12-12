@@ -29,7 +29,7 @@
       "name": "AI can drive escalation",
       "text": "AI is placed where it can escalate a conflict.",
       "value": 0.4,
-      "why": "Militaries are adopting AI for speed. Nuclear powers have so far said people stay in the launch decision.",
+      "why": "Militaries are adopting AI for speed. Several nuclear powers have said people stay in the launch decision.",
       "updated": "2026-12-11"
     },
     {
@@ -37,7 +37,7 @@
       "name": "Runaway escalation",
       "text": "Escalation runs faster than people can intervene.",
       "value": 0.03,
-      "why": "Seventy years of near misses ended with a person declining to act. The step asks for that person to be absent or too slow.",
+      "why": "Several known near misses ended with a person declining to act. The step asks for that person to be absent or too slow.",
       "updated": "2026-12-11"
     },
     {

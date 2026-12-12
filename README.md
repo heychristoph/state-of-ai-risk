@@ -1,13 +1,14 @@
 # State of AI Risk
 
-The chance that AI causes an existential catastrophe within the next 10 years, as one number that
-updates daily.
+The chance that AI causes an existential catastrophe within the next 10 years, as one number: an
+average of forecasts, re-read daily since 11 December 2026.
 
-- **The headline** is the average of every outside forecast we can find (FRI's AIRO AI
+- **The headline** is the average of nine sources: FRI's AIRO AI
   forecasters, the LEAP and XPT panels, Metaculus, Manifold, and three AI forecasters we ask
-  ourselves: Metaculus Autocast, FutureSearch and Prophet Arena). One vote each, weighted by age
+  ourselves, once each: Metaculus Autocast, FutureSearch and Prophet Arena. The sources overlap
+  and are not independent. One vote each, weighted by age
   (a vote halves every 2 years), averaged in log-odds.
-- **The step model** lets you work out your own number from the eight known ways it could happen.
+- **The step model** lets you work out your own number from eight paths, taken from a 2026 review of 95 published scenarios.
   It is not part of the headline. Each step has one default with its reasoning and the date it was last updated.
 
 Live at https://stateofairisk.org.

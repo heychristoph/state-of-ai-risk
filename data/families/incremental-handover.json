@@ -16,7 +16,7 @@
       "name": "Real authority is delegated",
       "text": "Real decision authority is delegated to AI across economic, cultural and institutional functions.",
       "value": 0.7,
-      "why": "Delegation follows cost. It is already happening in narrow classes of decision and nothing in sight stops it widening.",
+      "why": "Delegation follows cost. It is already happening in narrow classes of decision and we see no barrier to it widening.",
       "updated": "2026-12-11"
     },
     {
@@ -32,7 +32,7 @@
       "name": "Correction out of reach",
       "text": "Taking authority back becomes impossible.",
       "value": 0.015,
-      "why": "Irreversible within 10 years is a high bar: the people who ran things by hand are still alive. This link has the least evidence and moves the headline most.",
+      "why": "Irreversible within 10 years is a high bar: the people who ran things by hand are still alive. This step has the least evidence. Its path is the largest, so it weighs most in the model's total.",
       "updated": "2026-12-11"
     }
   ]

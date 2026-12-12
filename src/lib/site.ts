@@ -2,7 +2,7 @@
 export const site = {
   name: 'State of AI Risk',
   url: 'https://stateofairisk.org',
-  description: 'The chance that AI causes an existential catastrophe within 10 years, averaged from published forecasts.',
+  description: 'An average of forecasts of the chance that AI causes an existential catastrophe within 10 years.',
 };
 
 export const publisher = {

@@ -7,7 +7,7 @@ import Trace from '../components/Trace.astro';
 import { conversion, load, voteDetail } from '../lib/model';
 import { BOTS, runs } from '../lib/bots';
 import { biasId } from '../lib/bias';
-import { pct } from '../lib/format';
+import { longDate, pct, tick } from '../lib/format';
 import { likeText, nearest } from '../lib/compare';
 import { site } from '../lib/site';
 
@@ -36,26 +36,30 @@ const basis = (v: (typeof votes)[number]) => {
 const how = (v: (typeof votes)[number]) => {
   const k = conversion(m, v);
   if (!k) return '';
-  if (k.kind === 'share') return `Their forecast: ${pct(k.at.value!)} ${yr(k.at)}. We take ${Math.round(k.share * 100)}% of it for ${years}.`;
-  const ends = k.from ? `${pct(k.from.value!)} ${yr(k.from)}, ${pct(k.to.value!)} ${yr(k.to)}` : `${pct(k.to.value!)} ${yr(k.to)}`;
+  if (k.kind === 'share') return `Their forecast: ${tick(k.at.value!)} ${yr(k.at)}. We take ${Math.round(k.share * 100)}% of it for ${years}.`;
+  const ends = k.from ? `${tick(k.from.value!)} ${yr(k.from)}, ${tick(k.to.value!)} ${yr(k.to)}` : `${tick(k.to.value!)} ${yr(k.to)}`;
   return `Their forecast: ${ends}.`;
 };
 const botRuns = runs();
+const asked = c.votes.filter((v) => botRuns.some((r) => v.from.includes(r.id))).length;
 const latestRun = (v: (typeof votes)[number]) => botRuns.filter((r) => v.from.includes(r.id)).sort((a, b) => b.date.localeCompare(a.date))[0];
 const big = (n: number) => (n >= 1e6 ? `${(n / 1e6).toPrecision(2)} million` : n.toLocaleString('en-US'));
 const cred = (v: (typeof votes)[number]) => {
-  const fs = own(v), vol = fs.reduce((a, f) => a + (f.volume ?? 0), 0);
-  const n = fs.map((f) => f.n).filter(Boolean).sort((a, b) => parseInt(b.replace(/,/g, '')) - parseInt(a.replace(/,/g, '')))[0];
+  // Only the questions the 10-year figure is read from: the two end years around the window's end, or the one figure.
+  const k = conversion(m, v), used = k ? (k.kind === 'share' ? [k.at] : [k.from, k.to].filter((f) => !!f)) : own(v);
+  const vol = used.reduce((a, f) => a + (f!.volume ?? 0), 0), ns = [...new Set(used.map((f) => f!.n).filter(Boolean))];
+  const n = ns.length > 1 && ns.every((x) => / traders$/.test(x!)) ? `${ns.map((x) => x!.replace(' traders', '')).join(' and ')} traders in the two markets used` : ns[0];
   return [n, vol > 0 && `${big(vol)} play-money traded`, (v.weight ?? 1) < 0.95 && `counts as ${Number((v.weight ?? 1).toFixed(2))} of a vote, by age`].filter(Boolean).join(' · ');
 };
 ---
-<Base title={site.name} description={`${pct(c.value)}: the chance that AI causes an existential catastrophe within ${years}. The average of ${c.votes.length} sources.`} current="/">
+<Base title={site.name} description={`${pct(c.value)}: the average of ${c.votes.length} forecasts of the chance that AI causes an existential catastrophe within ${years}. Reading for ${longDate(now.date)}.`} current="/">
   <div class="paper">
     <div class="wrap reading">
       <div>
         <h1>Chance that AI causes an existential catastrophe within {years}</h1>
         <p class="value" data-headline>{whole}{frac && <>.{frac}</>}<small>%</small></p>
         <p class="meta" data-headline-like>{like(c.value) && `${like(c.value)}.`}</p>
+        <p class="meta">Average of {c.votes.length} forecasts, {asked} of them from AI forecasters we asked. Reading for {longDate(now.date)}. <a href="/method#weak">Where this is weak</a></p>
       </div>
       <Trace halfLife={m.meta.halfLifeYears} history={m.history} own={t} once={[...new Map(m.forecasts.filter((f) => f.source === 'panel' && f.pool?.includes('headline')).map((f) => [f.who, { who: f.who, read: f.read }])).values()]} />
     </div>
@@ -76,7 +80,7 @@ const cred = (v: (typeof votes)[number]) => {
                   {how(v) && <p>{how(v)}</p>}
                   {run?.summary && <p>{run.summary}</p>}
                   {!bot && <p class="mono">{cred(v)}</p>}
-                  {conversion(m, v) ? <a class="btn" href={d!.url}>See full model</a> : <a class="btn" href={bot ? `/forecasters/${bot.id}` : '/method#question'}>See full model</a>}
+                  {conversion(m, v) ? <a class="btn" href={d!.url}>See source</a> : <a class="btn" href={bot ? `/forecasters/${bot.id}` : '/method#question'}>See full model</a>}
                 </div>
               </Row>
             </li>
@@ -87,7 +91,7 @@ const cred = (v: (typeof votes)[number]) => {
         <li>
           <Row value={t} low={m.result.low} high={m.result.high} mine live="total">
             <div class="src"><h3>Your model</h3><span class="by">based on <img src="/logos/ero.png" alt="Existential Risk Observatory" width="125" height="30" /></span></div>
-            <p>A step model of eight paths. Not part of the average.</p>
+            <p>A step model of eight paths. Not part of the average. Starting numbers set by Claude, not reviewed by a person.</p>
             <Fragment slot="explain">
               <div class="explain wide"><p>Between <span data-live-low>{pct(m.result.low)}</span> and <span data-live-high>{pct(m.result.high)}</span>, depending on how the paths overlap. We show the geometric midpoint.</p></div>
               <ul class="rows sub">

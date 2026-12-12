@@ -15,9 +15,10 @@ git checkout main && git pull origin main
 
 ```
 npm run forecasts
+npm run nuclear
 ```
 
-Re-reads every forecast with a `ref` (Manifold, Metaculus, Kalshi, AIRO) and rewrites
+`forecasts` re-reads every forecast with a `ref` (Manifold, Metaculus, Kalshi, AIRO) and rewrites
 `data/forecasts.json` and `data/airo-history.json`. Values are copied as published. Lines starting
 with `!` are problems: a source that failed keeps its last value. Report them. If a market closed or
 resolved, say so and leave it for a person.
@@ -30,6 +31,9 @@ Adding a forecast: put it in `data/forecasts.json` with `maps: ["headline"]`. Gi
 
 Everything else is context: `maps` without `pool`. One source has one vote. Never pool a figure
 built by multiplying questions.
+
+`nuclear` re-reads the Nuclear page's Manifold and Metaculus figures and writes its reading for
+today into `data/nuclear/`.
 
 These rules are for the AI headline. The Nuclear page (`data/nuclear/forecasts.json`) is a comparison
 and takes the most comparable figures that exist, so it is looser on purpose: its Metaculus vote is

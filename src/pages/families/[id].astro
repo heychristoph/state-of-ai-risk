@@ -30,6 +30,7 @@ const data = { rows: m.engineRows, defaults: m.result, family: f.id, comparisons
       <div>
         <h1>Chance of {CHANCE[f.id] ?? f.name.toLowerCase()} within {m.meta.windowYears} years</h1>
         <p class="value" data-fam-figure>{pct(s)}</p>
+        <p class="meta">From the step model below. Its starting numbers were set by Claude, an AI model, and no person has reviewed them.</p>
       </div>
     </div>
   </div>

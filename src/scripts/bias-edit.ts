@@ -40,7 +40,7 @@ function render() {
     const slider = row.querySelector<HTMLInputElement>('input')!;
     row.classList.toggle('changed', !!s.h);
     if (document.activeElement !== slider) slider.value = String(s.h ?? data.halfLife * 10);
-    row.querySelector('.num')!.textContent = `${Number(half.toFixed(1))} years`;
+    row.querySelector('.num')!.textContent = `${Number(half.toFixed(1))} ${Number(half.toFixed(1)) === 1 ? 'year' : 'years'}`;
   }
   for (const el of document.querySelectorAll<HTMLElement>('[data-bias-avg]')) { el.textContent = pct(mine); el.classList.toggle('mine', changed); }
   if (reset) reset.disabled = !changed;
