@@ -39,6 +39,7 @@ function render() {
       const c = adj(Number(el.dataset.p), Number(el.dataset.k) * f), cy = y(c).toFixed(1), cx = x(c).toFixed(1);
       if (el instanceof SVGCircleElement) { el.setAttribute('cy', cy); if (el.classList.contains('to')) el.setAttribute('cx', cx); } else { el.setAttribute('y1', cy); el.setAttribute('y2', cy); el.setAttribute('x2', cx); }
     }
+    fig.classList.toggle('mine', fig.dataset.calib!.split(',').some((key) => key in s.f));
     const fo = fig.querySelector<SVGElement>('.fo'), dot = fig.querySelector<SVGElement>('circle.fc:not(.to)');
     if (fo && dot) fo.style.visibility = Math.abs(f - 1) < 1e-9 ? '' : 'hidden';
   }

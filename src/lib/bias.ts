@@ -5,6 +5,8 @@ import { adj, toF, toI } from './adjust';
 
 export interface Bin { lo: number; hi: number; n: number | null; yes: number | null; mean_pred: number; obs: number; ci_lo: number | null; ci_hi: number | null; ratio: number; ratio_ci: [number, number] | null }
 export interface Part {
+  /** The line in log-odds: logit(true) = a + b * logit(forecast), after shrinkage. */
+  llo?: { a: number; b: number };
   /** "measured", "measured: few resolved questions, prior-shrunk", "inferred", "inferred: pooled LLM forecasters" or "none". */
   basis: string;
   /** The curve's factor at a 2% forecast; the site uses the curve at each forecast's own level instead. */
