@@ -85,4 +85,6 @@ No family or step questions. The wording lives in `scripts/bot-questions.ts`.
   template bot's prompt. Check `BOT_MODELS` against the gateway's model catalog first.
 - Both skip a forecaster that has already answered, so they are not part of the daily run. Re-ask by
   deleting the entries, at most monthly.
+- Metaculus Autocast (https://autocast.metaculus.com/) has no API we know of and blocks automated access. A person runs
+  the question there and the result is recorded by hand in `data/forecasts.json` and `data/bot-runs.json` (bot `autocast`).
 - Then `npm run compute`, `npm run check`, build as above.

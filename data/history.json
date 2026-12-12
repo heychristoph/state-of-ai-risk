@@ -1515,7 +1515,7 @@
   {
     "date": "2026-12-12",
     "combined": {
-      "value": 0.0144153,
+      "value": 0.0121353,
       "low": 0.00219545,
       "high": 0.0761339,
       "votes": [
@@ -1542,10 +1542,6 @@
         {
           "who": "Metaculus",
           "value": 0.00547241
-        },
-        {
-          "who": "Metaculus Bot (Claude Fable 5.2)",
-          "value": 0.04
         }
       ]
     }

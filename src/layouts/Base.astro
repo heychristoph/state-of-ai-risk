@@ -1,5 +1,7 @@
 ---
 import '../styles/site.css';
+import archivo from '@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2?url';
+import martian from '@fontsource-variable/martian-mono/files/martian-mono-latin-wght-normal.woff2?url';
 import Consent from '../components/Consent.astro';
 import { trace } from '../components/mark';
 import { load } from '../lib/model';
@@ -23,6 +25,8 @@ const latest = history.at(-1);
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="preload" href={archivo} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={martian} as="font" type="font/woff2" crossorigin />
     <title>{full}</title>
     <meta name="description" content={description} />
     {(noindex || meta.draft) && <meta name="robots" content="noindex" />}

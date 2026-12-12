@@ -104,7 +104,7 @@ def brief(q):
 
 
 def label(model):
-    return f"Metaculus Bot ({model.split('/')[-1]})"
+    return model.split("/")[-1]
 
 
 def main():
@@ -117,7 +117,7 @@ def main():
         bots.append(("lightningrod", "lightningrod", name, f"Lightning Rod {name}", "https://www.lightningrod.ai/models", "Forecasting-tuned model", lambda q, r, mid=mid: ask_lightningrod(q, mid)))
     if CF_TOKEN and CF_ACCOUNT:
         for model in MODELS:
-            bots.append(("metaculus-bot-" + re.sub(r"[^a-z0-9]+", "-", model.split("/")[-1].lower()), "metaculus-bot", model.split("/")[-1], label(model), "https://github.com/Metaculus/metac-bot-template", f"Median of {RUNS} runs" + (", with web research" if RESEARCH else ", no web research"), lambda q, r, model=model: ask_gateway(q, model, r)))
+            bots.append((re.sub(r"[^a-z0-9]+", "-", model.split("/")[-1].lower()), "frontier-model", model.split("/")[-1], label(model), "https://github.com/Metaculus/metac-bot-template", f"Median of {RUNS} runs" + (", with web research" if RESEARCH else ", no web research"), lambda q, r, model=model: ask_gateway(q, model, r)))
     if not bots:
         sys.exit("No forecaster secret is set (LIGHTNINGROD_API_KEY, or CLOUDFLARE_AI_TOKEN with CLOUDFLARE_ACCOUNT_ID). Nothing asked.")
     print("forecasters:", ", ".join(b[1] for b in bots), "| questions:", len(qs))

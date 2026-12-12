@@ -6,15 +6,14 @@ export interface Bot { id: string; name: string; url: string; link: string; logo
 
 export const BOTS: Bot[] = [
   {
-    id: 'metaculus-bot',
-    name: 'Metaculus Bot',
-    url: 'https://github.com/Metaculus/metac-bot-template',
-    link: 'Template bot on GitHub',
+    id: 'autocast',
+    name: 'Metaculus Autocast',
+    url: 'https://autocast.metaculus.com/',
+    link: 'Autocast',
     logo: { src: '/logos/metaculus-icon.png', w: 28, h: 28 },
     about: [
-      'The open-source template bot Metaculus publishes for its AI forecasting tournaments.',
-      'Two steps: a research step that searches the web and writes a dated rundown, then one fixed prompt that asks for the status quo, a No scenario, a Yes scenario, a rationale and a probability.',
-      'Any language model can drive it. Each model is its own source with its own vote.',
+      'The AI forecasting agent Metaculus opened to the public on 2 December 2026.',
+      'It searches the web and earlier Metaculus forecasts, has three frontier models forecast separately, and averages them.',
       'We give it one question and nothing else from this site.',
     ],
   },
