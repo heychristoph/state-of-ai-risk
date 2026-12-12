@@ -34,8 +34,13 @@ function render() {
     // The curve and the source's own forecast on it follow the sliders the same way.
     const cv = fig.querySelector<SVGPathElement>('.cv');
     if (cv) cv.setAttribute('d', (JSON.parse(cv.dataset.curve!) as [number, number][]).map(([p, r], i) => `${i ? 'L' : 'M'}${x(p).toFixed(1)} ${y(adj(p, r * f)).toFixed(1)}`).join(''));
-    for (const el of fig.querySelectorAll<SVGElement>('.fc')) el.setAttribute(el instanceof SVGCircleElement ? 'cy' : 'y2', y(adj(Number(el.dataset.p), Number(el.dataset.k) * f)).toFixed(1));
-    for (const el of fig.querySelectorAll<SVGElement>('.to')) el.setAttribute(el instanceof SVGCircleElement ? 'cx' : 'x2', x(adj(Number(el.dataset.p), Number(el.dataset.k) * f)).toFixed(1));
+    // The source's forecast sits on the curve (filled); its corrected value is the hollow dot at the same height, on the diagonal.
+    for (const el of fig.querySelectorAll<SVGElement>('.fc')) {
+      const c = adj(Number(el.dataset.p), Number(el.dataset.k) * f), cy = y(c).toFixed(1), cx = x(c).toFixed(1);
+      if (el instanceof SVGCircleElement) { el.setAttribute('cy', cy); if (el.classList.contains('to')) el.setAttribute('cx', cx); } else { el.setAttribute('y1', cy); el.setAttribute('y2', cy); el.setAttribute('x2', cx); }
+    }
+    const fo = fig.querySelector<SVGElement>('.fo'), dot = fig.querySelector<SVGElement>('circle.fc:not(.to)');
+    if (fo && dot) fo.style.visibility = Math.abs(f - 1) < 1e-9 ? '' : 'hidden';
   }
   const half = s.h ? s.h / 10 : data.halfLife;
   const mine = poolOf(data.sources.map((x) => adj(x.raw, factorOf(x.id, s.f, defaults))), data.sources.map((x) => weightOf(x.age, half))), changed = Object.keys(s.f).length > 0 || !!s.h;
