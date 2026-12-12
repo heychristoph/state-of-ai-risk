@@ -16,13 +16,10 @@ const mine = runs().filter((r) => r.bot === bot.id).sort((a, b) => b.date.locale
 <Base title={bot.name} description={`${bot.name}: every forecast it has made for this site, with the model used and the full write-up.`} current="/">
   <div class="wrap prose">
     <h1 class="with-logo">{bot.logo && <img src={bot.logo.src} alt="" width={bot.logo.w * 1.5} height={bot.logo.h * 1.5} />}{bot.name}</h1>
-    <ul>
-      {bot.about.map((l) => <li>{l}</li>)}
-    </ul>
+    <p class="dek">{bot.about}</p>
     <p class="links"><a class="btn" href={bot.url}>{bot.link}</a> <a class="btn" href="/method#question">The question</a></p>
-    <h2>Forecasts</h2>
   </div>
-  <div class="wrap" style="padding-top:var(--s4)">
+  <div class="wrap" style="padding-top:var(--s6)">
     <LaneScale />
     <ul class="rows votes">
       {mine.map((r) => (
@@ -32,8 +29,12 @@ const mine = runs().filter((r) => r.bot === bot.id).sort((a, b) => b.date.locale
             <p>{r.model && `${r.model}. `}{r.setup}.</p>
             <div class="explain writeup" slot="explain">
               {r.summary && <p>{r.summary}</p>}
-              <h4 class="part">Question asked</h4>
-              {r.question ? <><p>{r.deviation}</p><blockquote>{r.question.split('\n\n').map((l) => <p>{l}</p>)}</blockquote></> : <p>The <a href="/method#question">full question</a>, word for word.</p>}
+              {r.question && (
+                <>
+                  <p>{r.deviation}</p>
+                  <details class="fold asked"><summary>The question as asked</summary><blockquote>{r.question.split('\n\n').map((l) => <p>{l}</p>)}</blockquote></details>
+                </>
+              )}
               {r.research && <><h4 class="part">Research</h4><Fragment set:html={md(r.research)} /></>}
               {r.note && <p>{r.note}</p>}
               {r.parts && (

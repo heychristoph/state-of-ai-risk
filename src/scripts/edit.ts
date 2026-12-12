@@ -74,7 +74,7 @@ function render() {
   for (const [sel, v] of [['[data-live-low]', res.low], ['[data-live-high]', res.high]] as const) document.querySelectorAll(sel).forEach((el) => (el.textContent = pct(v)));
   if (hint) {
     const like = likeText(nearest(data.comparisons, res.total));
-    hint.textContent = `${like ? `${like}. ` : ''}${changed ? `${mine.size} step${mine.size === 1 ? '' : 's'} changed.` : 'No changes yet.'}`;
+    hint.textContent = `${like ? `${like}. ` : ''}${changed ? `${mine.size} step${mine.size === 1 ? '' : 's'} changed.` : ''}`;
   }
   if (figure && data.family) figure.textContent = pct(res.families[data.family]);
   for (const el of document.querySelectorAll<HTMLElement>('[data-fam-value]')) el.textContent = pct(res.families[el.dataset.famValue!]);

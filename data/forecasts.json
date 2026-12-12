@@ -13,7 +13,7 @@
       "headline"
     ],
     "trust": "context",
-    "note": "Median of frontier AI models with web search, run by the Forecasting Research Institute and refreshed about weekly.",
+    "note": "Median of four frontier AI models with web search, run by the Forecasting Research Institute.",
     "by": 2028,
     "event": "AI systems become the primary determinant of human events globally",
     "low": 0.00037,
@@ -33,7 +33,7 @@
       "headline"
     ],
     "trust": "context",
-    "note": "Median of frontier AI models with web search, run by the Forecasting Research Institute and refreshed about weekly.",
+    "note": "Median of four frontier AI models with web search, run by the Forecasting Research Institute.",
     "by": 2030,
     "event": "AI systems become the primary determinant of human events globally",
     "low": 0.00378,
@@ -53,7 +53,7 @@
       "headline"
     ],
     "trust": "context",
-    "note": "Median of frontier AI models with web search, run by the Forecasting Research Institute and refreshed about weekly.",
+    "note": "Median of four frontier AI models with web search, run by the Forecasting Research Institute.",
     "by": 2050,
     "event": "AI systems become the primary determinant of human events globally",
     "low": 0.0832,
@@ -73,7 +73,7 @@
       "headline"
     ],
     "trust": "context",
-    "note": "Median of frontier AI models with web search, run by the Forecasting Research Institute and refreshed about weekly.",
+    "note": "Median of four frontier AI models with web search, run by the Forecasting Research Institute.",
     "by": 2100,
     "event": "AI systems become the primary determinant of human events globally",
     "low": 0.194,
@@ -93,7 +93,7 @@
       "headline"
     ],
     "trust": "context",
-    "note": "Median of frontier AI models with web search, run by the Forecasting Research Institute and refreshed about weekly.",
+    "note": "Median of four frontier AI models with web search, run by the Forecasting Research Institute.",
     "by": 2028,
     "event": "AI causes human extinction",
     "low": 1e-05,
@@ -113,7 +113,7 @@
       "headline"
     ],
     "trust": "context",
-    "note": "Median of frontier AI models with web search, run by the Forecasting Research Institute and refreshed about weekly.",
+    "note": "Median of four frontier AI models with web search, run by the Forecasting Research Institute.",
     "by": 2030,
     "event": "AI causes human extinction",
     "low": 0.0002,
@@ -133,7 +133,7 @@
       "headline"
     ],
     "trust": "context",
-    "note": "Median of frontier AI models with web search, run by the Forecasting Research Institute and refreshed about weekly.",
+    "note": "Median of four frontier AI models with web search, run by the Forecasting Research Institute.",
     "by": 2050,
     "event": "AI causes human extinction",
     "low": 0.01036,
@@ -153,7 +153,7 @@
       "headline"
     ],
     "trust": "context",
-    "note": "Median of frontier AI models with web search, run by the Forecasting Research Institute and refreshed about weekly.",
+    "note": "Median of four frontier AI models with web search, run by the Forecasting Research Institute.",
     "by": 2100,
     "event": "AI causes human extinction",
     "low": 0.0265,
@@ -173,7 +173,7 @@
       "headline"
     ],
     "trust": "fair",
-    "note": "Median of frontier AI models with web search, run by the Forecasting Research Institute and refreshed about weekly.",
+    "note": "Median of four frontier AI models with web search, run by the Forecasting Research Institute.",
     "by": 2028,
     "event": "AI is the proximate cause of a catastrophe that kills at least 10% of people",
     "low": 0.00055,
@@ -196,7 +196,7 @@
       "headline"
     ],
     "trust": "fair",
-    "note": "Median of frontier AI models with web search, run by the Forecasting Research Institute and refreshed about weekly.",
+    "note": "Median of four frontier AI models with web search, run by the Forecasting Research Institute.",
     "by": 2030,
     "event": "AI is the proximate cause of a catastrophe that kills at least 10% of people",
     "low": 0.00382,
@@ -219,7 +219,7 @@
       "headline"
     ],
     "trust": "fair",
-    "note": "Median of frontier AI models with web search, run by the Forecasting Research Institute and refreshed about weekly.",
+    "note": "Median of four frontier AI models with web search, run by the Forecasting Research Institute.",
     "by": 2050,
     "event": "AI is the proximate cause of a catastrophe that kills at least 10% of people",
     "low": 0.0398,
@@ -242,7 +242,7 @@
       "headline"
     ],
     "trust": "fair",
-    "note": "Median of frontier AI models with web search, run by the Forecasting Research Institute and refreshed about weekly.",
+    "note": "Median of four frontier AI models with web search, run by the Forecasting Research Institute.",
     "by": 2100,
     "event": "AI is the proximate cause of a catastrophe that kills at least 10% of people",
     "low": 0.0776,
@@ -255,8 +255,8 @@
     "id": "leap-2030",
     "source": "panel",
     "who": "LEAP expert panel",
-    "title": "AI-caused catastrophe by 2030",
-    "url": "https://forecastingresearch.substack.com/p/automating-catastrophic-risk-forecasts",
+    "title": "A global AI-related catastrophe by 2030",
+    "url": "https://leap.forecastingresearch.org/forecasts/ai-catastrophic-risk",
     "value": 0.003,
     "n": "192 experts",
     "read": "2026-06-15",
@@ -264,9 +264,9 @@
       "headline"
     ],
     "trust": "fair",
-    "note": "Longitudinal Expert AI Panel, Forecasting Research Institute. Wave of May and June 2026.",
+    "note": "Longitudinal Expert AI Panel, Forecasting Research Institute. Wave 9, collected 19 May to 10 June 2026. Median of experts.",
     "by": 2030,
-    "event": "AI-caused global catastrophe",
+    "event": "A global AI-related catastrophe",
     "pool": [
       "headline"
     ]
@@ -275,8 +275,8 @@
     "id": "leap-2050",
     "source": "panel",
     "who": "LEAP expert panel",
-    "title": "AI-caused catastrophe by 2050",
-    "url": "https://forecastingresearch.substack.com/p/automating-catastrophic-risk-forecasts",
+    "title": "A global AI-related catastrophe by 2050",
+    "url": "https://leap.forecastingresearch.org/forecasts/ai-catastrophic-risk",
     "value": 0.02,
     "n": "192 experts",
     "read": "2026-06-15",
@@ -284,9 +284,9 @@
       "headline"
     ],
     "trust": "fair",
-    "note": "Longitudinal Expert AI Panel, Forecasting Research Institute. Wave of May and June 2026.",
+    "note": "Longitudinal Expert AI Panel, Forecasting Research Institute. Wave 9, collected 19 May to 10 June 2026. Median of experts.",
     "by": 2050,
-    "event": "AI-caused global catastrophe",
+    "event": "A global AI-related catastrophe",
     "pool": [
       "headline"
     ]
@@ -295,8 +295,8 @@
     "id": "leap-2100",
     "source": "panel",
     "who": "LEAP expert panel",
-    "title": "AI-caused catastrophe by 2100",
-    "url": "https://forecastingresearch.substack.com/p/automating-catastrophic-risk-forecasts",
+    "title": "A global AI-related catastrophe by 2100",
+    "url": "https://leap.forecastingresearch.org/forecasts/ai-catastrophic-risk",
     "value": 0.05,
     "n": "192 experts",
     "read": "2026-06-15",
@@ -304,9 +304,9 @@
       "headline"
     ],
     "trust": "fair",
-    "note": "Longitudinal Expert AI Panel, Forecasting Research Institute. Wave of May and June 2026.",
+    "note": "Longitudinal Expert AI Panel, Forecasting Research Institute. Wave 9, collected 19 May to 10 June 2026. Median of experts.",
     "by": 2100,
-    "event": "AI-caused global catastrophe",
+    "event": "A global AI-related catastrophe",
     "pool": [
       "headline"
     ]
@@ -315,7 +315,7 @@
     "id": "xpt-experts-2030",
     "source": "panel",
     "who": "XPT domain experts",
-    "title": "AI-caused catastrophe by 2030",
+    "title": "AI catastrophic risk (>10% of humans die within 5 years) by 2030",
     "url": "https://forum.effectivealtruism.org/posts/K2xQrrXn5ZSgtntuT/what-do-xpt-forecasts-tell-us-about-ai-risk-1",
     "value": 0.0035,
     "n": "30 AI experts",
@@ -326,7 +326,7 @@
     "trust": "fair",
     "note": "Existential Risk Persuasion Tournament, Forecasting Research Institute, 2022. Median of domain experts.",
     "by": 2030,
-    "event": "AI-caused catastrophe that kills at least 10% of people",
+    "event": "AI-caused catastrophe in which more than 10% of people die within 5 years",
     "pool": [
       "headline"
     ]
@@ -335,7 +335,7 @@
     "id": "xpt-experts-2050",
     "source": "panel",
     "who": "XPT domain experts",
-    "title": "AI-caused catastrophe by 2050",
+    "title": "AI catastrophic risk (>10% of humans die within 5 years) by 2050",
     "url": "https://forum.effectivealtruism.org/posts/K2xQrrXn5ZSgtntuT/what-do-xpt-forecasts-tell-us-about-ai-risk-1",
     "value": 0.05,
     "n": "30 AI experts",
@@ -346,7 +346,7 @@
     "trust": "fair",
     "note": "Existential Risk Persuasion Tournament, Forecasting Research Institute, 2022. Median of domain experts.",
     "by": 2050,
-    "event": "AI-caused catastrophe that kills at least 10% of people",
+    "event": "AI-caused catastrophe in which more than 10% of people die within 5 years",
     "pool": [
       "headline"
     ]
@@ -355,7 +355,7 @@
     "id": "xpt-experts-2100",
     "source": "panel",
     "who": "XPT domain experts",
-    "title": "AI-caused catastrophe by 2100",
+    "title": "AI catastrophic risk (>10% of humans die within 5 years) by 2100",
     "url": "https://forum.effectivealtruism.org/posts/K2xQrrXn5ZSgtntuT/what-do-xpt-forecasts-tell-us-about-ai-risk-1",
     "value": 0.12,
     "n": "30 AI experts",
@@ -366,7 +366,7 @@
     "trust": "fair",
     "note": "Existential Risk Persuasion Tournament, Forecasting Research Institute, 2022. Median of domain experts.",
     "by": 2100,
-    "event": "AI-caused catastrophe that kills at least 10% of people",
+    "event": "AI-caused catastrophe in which more than 10% of people die within 5 years",
     "pool": [
       "headline"
     ]
@@ -375,7 +375,7 @@
     "id": "xpt-supers-2030",
     "source": "panel",
     "who": "XPT superforecasters",
-    "title": "AI-caused catastrophe by 2030",
+    "title": "AI catastrophic risk (>10% of humans die within 5 years) by 2030",
     "url": "https://forum.effectivealtruism.org/posts/K2xQrrXn5ZSgtntuT/what-do-xpt-forecasts-tell-us-about-ai-risk-1",
     "value": 0.0001,
     "n": "88 superforecasters",
@@ -386,7 +386,7 @@
     "trust": "fair",
     "note": "Existential Risk Persuasion Tournament, Forecasting Research Institute, 2022. Median of superforecasters.",
     "by": 2030,
-    "event": "AI-caused catastrophe that kills at least 10% of people",
+    "event": "AI-caused catastrophe in which more than 10% of people die within 5 years",
     "pool": [
       "headline"
     ]
@@ -395,7 +395,7 @@
     "id": "xpt-supers-2050",
     "source": "panel",
     "who": "XPT superforecasters",
-    "title": "AI-caused catastrophe by 2050",
+    "title": "AI catastrophic risk (>10% of humans die within 5 years) by 2050",
     "url": "https://forum.effectivealtruism.org/posts/K2xQrrXn5ZSgtntuT/what-do-xpt-forecasts-tell-us-about-ai-risk-1",
     "value": 0.0073,
     "n": "88 superforecasters",
@@ -406,7 +406,7 @@
     "trust": "fair",
     "note": "Existential Risk Persuasion Tournament, Forecasting Research Institute, 2022. Median of superforecasters.",
     "by": 2050,
-    "event": "AI-caused catastrophe that kills at least 10% of people",
+    "event": "AI-caused catastrophe in which more than 10% of people die within 5 years",
     "pool": [
       "headline"
     ]
@@ -415,7 +415,7 @@
     "id": "xpt-supers-2100",
     "source": "panel",
     "who": "XPT superforecasters",
-    "title": "AI-caused catastrophe by 2100",
+    "title": "AI catastrophic risk (>10% of humans die within 5 years) by 2100",
     "url": "https://forum.effectivealtruism.org/posts/K2xQrrXn5ZSgtntuT/what-do-xpt-forecasts-tell-us-about-ai-risk-1",
     "value": 0.0213,
     "n": "88 superforecasters",
@@ -426,7 +426,7 @@
     "trust": "fair",
     "note": "Existential Risk Persuasion Tournament, Forecasting Research Institute, 2022. Median of superforecasters.",
     "by": 2100,
-    "event": "AI-caused catastrophe that kills at least 10% of people",
+    "event": "AI-caused catastrophe in which more than 10% of people die within 5 years",
     "pool": [
       "headline"
     ]
@@ -435,7 +435,7 @@
     "id": "xpt-experts-extinction-2100",
     "source": "panel",
     "who": "XPT domain experts",
-    "title": "AI-caused human extinction by 2100",
+    "title": "AI catastrophic risk (>10% of humans die within 5 years) by 2100",
     "url": "https://forum.effectivealtruism.org/posts/K2xQrrXn5ZSgtntuT/what-do-xpt-forecasts-tell-us-about-ai-risk-1",
     "value": 0.03,
     "n": "89 experts",
@@ -446,13 +446,13 @@
     "trust": "context",
     "note": "Extinction only. Narrower than this site's event on deaths, and silent on loss of control without deaths.",
     "by": 2100,
-    "event": "AI-caused human extinction"
+    "event": "AI-caused catastrophe in which more than 10% of people die within 5 years"
   },
   {
     "id": "xpt-supers-extinction-2100",
     "source": "panel",
     "who": "XPT superforecasters",
-    "title": "AI-caused human extinction by 2100",
+    "title": "AI catastrophic risk (>10% of humans die within 5 years) by 2100",
     "url": "https://forum.effectivealtruism.org/posts/K2xQrrXn5ZSgtntuT/what-do-xpt-forecasts-tell-us-about-ai-risk-1",
     "value": 0.0038,
     "n": "80 superforecasters",
@@ -463,7 +463,7 @@
     "trust": "context",
     "note": "Extinction only.",
     "by": 2100,
-    "event": "AI-caused human extinction"
+    "event": "AI-caused catastrophe in which more than 10% of people die within 5 years"
   },
   {
     "id": "manifold-extinct-2030",
@@ -589,7 +589,7 @@
     "id": "metaculus-27035",
     "source": "metaculus",
     "who": "Metaculus",
-    "title": "Will AI cause the human population to fall below 5,000 before 2100?",
+    "title": "Will AI cause the human population to fall below 5000 individuals before 2100?",
     "url": "https://www.metaculus.com/questions/27035/",
     "ref": "27035",
     "value": 0.028,

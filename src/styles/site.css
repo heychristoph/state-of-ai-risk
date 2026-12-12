@@ -511,3 +511,5 @@ h1.with-logo img { flex: none; }
 .writeup .rows.sub .row > div:first-child { padding-left: 0; }
 .writeup blockquote { display: grid; gap: var(--s2); }
 .writeup ul:not(.rows) li { border-bottom: 0; }
+.writeup .asked > summary { font: 500 12px/1.4 var(--mono); color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.writeup .asked[open] > summary { margin-bottom: var(--s2); }
