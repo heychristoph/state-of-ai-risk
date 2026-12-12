@@ -3,9 +3,9 @@
 import { pct } from '../engine/model';
 import { ONE, adj, factorOf, keep, pack, poolOf, settings, times, toF, unpack, weightOf } from '../lib/adjust';
 
-type Data = { sources: { who: string; id: string; raw: number; def: number; defAi: number; age: number }[]; halfLife: number };
+type Data = { sources: { who: string; id: string; raw: number; def: number; age: number }[]; halfLife: number };
 const data = JSON.parse(document.getElementById('bias-data')!.textContent!) as Data;
-const defaults = Object.fromEntries(data.sources.flatMap((s) => [[s.id, s.def], [`${s.id}+ai`, s.defAi]]));
+const defaults = Object.fromEntries(data.sources.map((s) => [s.id, s.def]));
 const linked = unpack(location.hash, defaults);
 if (linked) { keep(linked); if (!document.getElementById('model-data')) history.replaceState(null, '', location.pathname); }
 let s = settings();
@@ -23,7 +23,7 @@ function render() {
     el.textContent = pct(adj(x.raw, factorOf(x.id, s.f, defaults)));
     const was = el.parentElement!.querySelector('s');
     if (was) was.hidden = el.textContent === pct(x.raw);
-    el.classList.toggle('mine', x.id in s.f || `${x.id}+ai` in s.f);
+    el.classList.toggle('mine', x.id in s.f);
   }
   // On the charts, each hollow dot is its forecast corrected by the curve at its own level (data-k, relative to the
   // defaults), scaled by how far the visitor moved the sliders.

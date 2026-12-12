@@ -1,7 +1,7 @@
 ---
 // One bias factor as a slider: a multiplier on a source's odds, from a tenth to ten times.
 import { MAX_I, MIN_I, ONE, times, toF } from '../lib/adjust';
-interface Props { /** The factor's key: a source id, or id + "+ai". */ k: string; title: string; def: number; label: string; /** What the default is: fitted to a record, or inferred. */ mark?: string }
+interface Props { /** The factor's key: a source id. */ k: string; title: string; def: number; label: string; /** What the default is: fitted to a record, or inferred. */ mark?: string }
 const { k, title, def, label, mark = 'fitted' } = Astro.props;
 // Two marks under the track to come back to: no correction, and the fitted default. The left one
 // hangs to the left of its tick and the right one to the right, so they never collide.

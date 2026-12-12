@@ -45,12 +45,12 @@ function chart(s: BiasSource, kind: Kind, raw: number) {
   // The curve across the range the data covers, and where this source's own forecast sits on it. Where
   // the forecast lies outside that range nothing is corrected, so the chart shows the record alone.
   const at = (p: number) => factorAt(lo, p) * (kind === 'ai' ? factorAt(ai, p) : 1);
-  if (part.applied === false) return { bins, factors: undefined, caption: `${caption.split('. Hollow')[0].split('. Faint')[0]}. Not applied: on held-out questions it did not predict better than no correction.`, curve: [] as [number, number][], mark: undefined };
+  if (part.applied === false) return { bins, factors: undefined, caption: `${caption.split('. Faint')[0].split('. Data covers')[0].replace(/\.$/, '')}. Not applied: on held-out questions it did not predict better than no correction.`, curve: [] as [number, number][], mark: undefined };
   if (plain || !part.support) return { bins, factors: plain ? undefined : bins.map(k), caption, curve: [] as [number, number][], mark: undefined };
   const mark = { p: raw, k: at(raw), outside: !inRange(part, raw) };
   if (mark.outside) return { bins, factors: undefined, caption: `${caption.split('. Faint')[0].split('. Data covers')[0].replace(/\.$/, '')}. Its ${pct(raw)} forecast is ${raw < part.support[0] ? 'below' : 'above'} this data, so no correction.`, curve: [] as [number, number][], mark };
   const curve: [number, number][] = Array.from({ length: 41 }, (_, i) => { const a = Math.max(part.support![0], 0.001), b = Math.min(part.support![1], 0.999), p = Math.min(b, Math.exp(Math.log(a) + (i / 40) * Math.log(b / a))); return [p, at(p)]; });
-  return { bins, factors: bins.map(k), caption: `${caption} Line: fitted curve${kind === 'ai' ? ', both factors' : ''}. Purple: its forecast here; hollow: corrected${kind === 'ai' ? '' : ' by this factor'}.`, curve, mark };
+  return { bins, factors: bins.map(k), caption: `${caption} Line: fitted curve${kind === 'ai' ? ', both factors' : ''}. Purple: its forecast here; hollow: corrected.`, curve, mark };
 }
 /** One plain sentence per slider: which way the record points at this source's own forecast. The chart carries the numbers. */
 const short = (m: BiasSource) => m.label.split(' (')[0].replace(/ Ask$/, '');
@@ -85,8 +85,8 @@ const cites = (ps: Part[], own: { title: string; url: string }[]) => [...new Map
   </div>
   <div class="wrap prose bias-page" style="padding-top:0">
     {sources.map((v) => {
-      const s = biasOf(v.who)!, lo = s.adjustment.low_prob, ai = s.adjustment.ai_domain;
-      const cl = chart(s, 'low', v.raw), ca = chart(s, 'ai', v.raw);
+      const s = biasOf(v.who)!, lo = s.adjustment.low_prob;
+      const cl = chart(s, 'low', v.raw);
       const logo = logoOf(v.who);
       return (
         <>
@@ -96,17 +96,11 @@ const cites = (ps: Part[], own: { title: string; url: string }[]) => [...new Map
           </div>
           <div class="bpair">
             <div>
-              <BiasRow k={v.id} title="Long shots" def={v.def} label={`${v.who}, long shots`} mark={lo.basis.startsWith('measured') ? 'fitted' : 'inferred'}>{say(s, 'low', v.raw, v.def)}</BiasRow>
+              <BiasRow k={v.id} title="Correction" def={v.def} label={`${v.who}, correction`} mark={lo.basis.startsWith('measured') ? 'fitted' : 'inferred'}>{say(s, 'low', v.raw, v.def)}</BiasRow>
             </div>
             {cl.bins.length > 0 && <Calib bins={cl.bins} factors={cl.factors} curve={cl.curve} mark={cl.mark} keys={[v.id]} def={toF(v.def)} name={v.who} unit={UNIT[v.id] ?? 'questions'} caption={cl.caption} />}
           </div>
-          <div class="bpair">
-            <div>
-              <BiasRow k={`${v.id}+ai`} title="AI questions" def={v.defAi} label={`${v.who}, AI questions`} mark={ai.basis.startsWith('measured') ? 'fitted' : 'inferred'}>{say(s, 'ai', v.raw, v.defAi)}</BiasRow>
-            </div>
-            {ca.bins.length > 0 && <Calib bins={ca.bins} factors={ca.factors} curve={ca.curve} mark={ca.mark} keys={[v.id, `${v.id}+ai`]} def={toF(v.def) * toF(v.defAi)} name={`${v.who}, AI questions`} unit={UNIT[v.id] ?? 'questions'} caption={ca.caption} />}
-          </div>
-          <p class="mono">{cites([lo, ai], s.citations).map((k, i) => <>{i > 0 && ' · '}<a href={k.url.replace('/{slug}/forecasts', '')}>{k.title}</a></>)}</p>
+          <p class="mono">{cites([lo], s.citations).map((k, i) => <>{i > 0 && ' · '}<a href={k.url.replace('/{slug}/forecasts', '')}>{k.title}</a></>)}</p>
         </>
       );
     })}

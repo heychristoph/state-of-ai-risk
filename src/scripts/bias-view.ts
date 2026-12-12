@@ -6,9 +6,9 @@ import { adj, factorOf, keep, poolOf, settings, unpack, weightOf } from '../lib/
 import { likeText, nearest, type Comparison } from '../lib/compare';
 import { familyX } from '../lib/format';
 
-type Data = { sources: { who: string; id: string; raw: number; def: number; defAi: number; age: number }[]; comparisons: Comparison[]; halfLife: number };
+type Data = { sources: { who: string; id: string; raw: number; def: number; age: number }[]; comparisons: Comparison[]; halfLife: number };
 const data = JSON.parse(document.getElementById('bias-data')!.textContent!) as Data;
-const defaults = Object.fromEntries(data.sources.flatMap((s) => [[s.id, s.def], [`${s.id}+ai`, s.defAi]]));
+const defaults = Object.fromEntries(data.sources.map((s) => [s.id, s.def]));
 // A shared link's settings win over what is stored.
 const linked = unpack(location.hash, defaults);
 if (linked) { keep(linked); if (!document.getElementById('model-data')) history.replaceState(null, '', location.pathname); }
