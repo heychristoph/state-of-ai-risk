@@ -1,0 +1,45 @@
+{
+  "id": "war",
+  "name": "War goes nuclear",
+  "short": "War",
+  "group": "destruction",
+  "scenarios": 4,
+  "order": 1,
+  "summary": "A conventional war that involves a nuclear-armed state, directly or as a backer, escalates until one side uses nuclear weapons, on purpose or through the fog of war.",
+  "end": null,
+  "steps": [
+    {
+      "id": "P1",
+      "name": "War involving a nuclear-armed state",
+      "text": "A nuclear-armed state fights a conventional war, directly or through a side it backs.",
+      "value": 0.97,
+      "why": "Seen often. Russia in Ukraine, India and Pakistan in May 2025, Israel and Iran in June 2025.",
+      "updated": "2026-12-12"
+    },
+    {
+      "id": "C1",
+      "name": "Nuclear weapons are used in it",
+      "text": "A side uses nuclear weapons in the war, whether it meant to escalate or not.",
+      "value": 0.14,
+      "why": "Metaculus gives 33% that a nuclear weapon is detonated as an act of war by 2050 (question 4779), about 16% over ten years, and 86% that the next such use follows a conventional war (question 7408). Both read 12 December 2026.",
+      "updated": "2026-12-12"
+    },
+    {
+      "id": "C2",
+      "name": "Use grows into a large exchange",
+      "text": "First use grows into a war of dozens to hundreds of warheads between major powers.",
+      "value": 0.11,
+      "why": "Metaculus gives 10% to a global thermonuclear war by 2070 (question 3517), about 2.4% over ten years. That is 11% of the 22% we read from questions 4779, 8644 and 8645 for any non-test use of a state's weapon within ten years. Read 12 December 2026.",
+      "updated": "2026-12-12"
+    },
+    {
+      "id": "C3",
+      "name": "No recovery",
+      "text": "Humanity does not recover, through extinction or a collapse it cannot rebuild from.",
+      "endState": true,
+      "value": 0.04,
+      "why": "Average in log-odds of three figures for extinction or near-extinction given a nuclear catastrophe. XPT 2022: superforecasters 1.9% and nuclear experts 6.9%, their extinction forecast over their catastrophe forecast. Metaculus: 5% that a nuclear catastrophe cuts the population by 95% or more (question 1585, read 12 December 2026).",
+      "updated": "2026-12-12"
+    }
+  ]
+}

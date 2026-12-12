@@ -5,7 +5,7 @@ import { loadNuclear } from '../lib/nuclear';
 import { runs } from '../lib/bots';
 import { pool, type Vote } from '../engine/pool';
 import { longDate, pct } from '../lib/format';
-import { repo, review } from '../lib/site';
+import { gcri, repo, review } from '../lib/site';
 import { biasData } from '../lib/bias';
 import { MAX_H, MIN_H } from '../lib/adjust';
 const m = load();
@@ -133,6 +133,8 @@ const linked = (t: string, label: string) => t.split(/(https?:\/\/\S+?)(?=[,.]?(
     <li>A Metaculus figure that is our product of two of its questions.</li>
     <li>{nuc.asked} of its {nuc.n} sources are AI forecasters we ask every week. {soFar} Each answered about 0.1%, and one of them reported 0%. Without them the average is {pct(nuc.without)}, not {pct(nuclear.combined.value)}.</li>
   </ul>
+
+  <p>The Nuclear page has its own <a href="/nuclear/model">Your model</a>, built the same way. Its four paths group the 14 scenarios of <a href={gcri.url}>{gcri.title}</a> ({gcri.year}), which stops at the outbreak of nuclear war. The last two steps, a large exchange and no recovery, are ours. Its starting numbers come from Metaculus, the XPT and GCRI's list of past incidents, except one that is ours. Each step says which.</p>
 
   <h2 id="weak">Where this is weak</h2>
   <ul>

@@ -39,11 +39,27 @@ export interface Model {
   comparisons: Comparison[];
 }
 
-export function loadFamilies(): Family[] {
-  return readdirSync(join(root, 'data/families'))
+export function loadFamilies(dir = 'data/families'): Family[] {
+  return readdirSync(join(root, dir))
     .filter((f) => f.endsWith('.json'))
-    .map((f) => read<Family>(`data/families/${f}`))
+    .map((f) => read<Family>(`${dir}/${f}`))
     .sort((a, b) => a.order - b.order);
+}
+
+/** A step model read from one folder of paths: the AI one in data/families, the nuclear one in data/nuclear/families. */
+export function stepModel(dir = 'data/families') {
+  const families = loadFamilies(dir);
+  const steps = new Map<string, Step>();
+  for (const f of families) for (const s of f.steps) steps.set(`${f.id}.${s.id}`, s);
+  const view = (f: Family, s: Step): RowView => {
+    const key = `${f.id}.${s.id}`, source = s.sameAs ?? key, src = steps.get(source);
+    if (!src || src.value === null || !src.updated) throw new Error(`${key}: no default (sameAs ${s.sameAs ?? 'unset'})`);
+    return { ...s, key, family: f.id, source, default: src.value, updated: src.updated };
+  };
+  const views: FamilyView[] = families.map((f) => ({ ...f, steps: f.steps.map((s) => view(f, s)) }));
+  const rows = views.flatMap((f) => f.steps);
+  const engineRows: Row[] = rows.map((r) => ({ key: r.key, family: r.family, value: r.default, sameAs: r.sameAs }));
+  return { families: views, rows, engineRows, result: run(engineRows) };
 }
 
 /**
@@ -76,25 +92,15 @@ let cached: Model | undefined;
 export function load(): Model {
   if (cached) return cached;
   const meta = read<Meta>('data/meta.json');
-  const families = loadFamilies();
   const forecasts = read<OutsideForecast[]>('data/forecasts.json');
-  const steps = new Map<string, Step>();
-  for (const f of families) for (const s of f.steps) steps.set(`${f.id}.${s.id}`, s);
-  const view = (f: Family, s: Step): RowView => {
-    const key = `${f.id}.${s.id}`, source = s.sameAs ?? key, src = steps.get(source);
-    if (!src || src.value === null || !src.updated) throw new Error(`${key}: no default (sameAs ${s.sameAs ?? 'unset'})`);
-    return { ...s, key, family: f.id, source, default: src.value, updated: src.updated };
-  };
-  const views: FamilyView[] = families.map((f) => ({ ...f, steps: f.steps.map((s) => view(f, s)) }));
-  const rows = views.flatMap((f) => f.steps);
-  const engineRows: Row[] = rows.map((r) => ({ key: r.key, family: r.family, value: r.default, sameAs: r.sameAs }));
+  const { families: views, rows, engineRows, result } = stepModel();
   const history = read<Reading[]>('data/history.json');
   cached = {
     meta,
     families: views,
     rows,
     engineRows,
-    result: run(engineRows),
+    result,
     combined: combine(forecasts, process.env.REPORT_DATE ?? history.at(-1)?.date ?? today(), meta.windowYears, meta.halfLifeYears),
     forecasts,
     history,

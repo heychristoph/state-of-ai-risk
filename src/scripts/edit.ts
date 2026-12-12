@@ -6,7 +6,7 @@ import { track } from '../lib/analytics';
 import { likeText, nearest, type Comparison } from '../lib/compare';
 import { keep, pack, settings } from '../lib/adjust';
 
-type Data = { rows: Row[]; defaults: Result; family?: string; comparisons: Comparison[]; /** Source id -> default bias factor, where the page also carries the bias settings. */ bias?: Record<string, number> };
+type Data = { rows: Row[]; defaults: Result; family?: string; /** Where this browser keeps the visitor's numbers: the AI model by default. */ store?: string; comparisons: Comparison[]; /** Source id -> default bias factor, where the page also carries the bias settings. */ bias?: Record<string, number> };
 const data = JSON.parse(document.getElementById('model-data')!.textContent!) as Data;
 const base = new Map(data.rows.map((r) => [r.key, r]));
 const LO = logit(0.001), HI = logit(0.999);
@@ -16,7 +16,7 @@ const clampP = (p: number) => Math.min(0.999, Math.max(0.001, p));
 /** Percent as typed into a field: enough digits to be exact, no trailing zeros. */
 const field = (p: number) => String(Number((p * 100).toPrecision(3)));
 const fit = (n: HTMLInputElement) => (n.style.width = `${n.value.length + 0.2}ch`);
-const KEY = 'stateofairisk:mine';
+const KEY = data.store ?? 'stateofairisk:mine';
 const B64 = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
 /** The steps with a number of their own, in page order. */
 const own = data.rows.filter((r) => !r.sameAs);

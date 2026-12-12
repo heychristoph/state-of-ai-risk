@@ -25,3 +25,11 @@ export const review = {
   licence: 'CC BY 4.0',
   licenceUrl: 'https://creativecommons.org/licenses/by/4.0/',
 };
+
+/** The source of the nuclear step model's paths. A working paper: its scenarios are paraphrased, not copied. */
+export const gcri = {
+  title: 'A Model for the Probability of Nuclear War',
+  authors: 'Seth Baum, Robert de Neufville and Anthony Barrett, Global Catastrophic Risk Institute',
+  year: 2018,
+  url: 'https://gcrinstitute.org/papers/042_nuclear-probability.pdf',
+};

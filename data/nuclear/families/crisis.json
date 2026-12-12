@@ -1,0 +1,45 @@
+{
+  "id": "crisis",
+  "name": "Crisis goes nuclear",
+  "short": "Crisis",
+  "group": "destruction",
+  "scenarios": 2,
+  "order": 2,
+  "summary": "A standoff between nuclear-armed states, with no war yet, ends in a first strike.",
+  "end": null,
+  "steps": [
+    {
+      "id": "P1",
+      "name": "Crisis between nuclear-armed states",
+      "text": "Two nuclear-armed states face a crisis in which nuclear use is threatened or prepared.",
+      "value": 0.95,
+      "why": "Seen often: GCRI lists crises from Berlin and Cuba to Kashmir and the Taiwan Strait. Nuclear threats have been part of the war in Ukraine since 2022.",
+      "updated": "2026-12-12"
+    },
+    {
+      "id": "C1",
+      "name": "First strike without war",
+      "text": "A state launches nuclear weapons before any conventional war has started.",
+      "value": 0.023,
+      "why": "The 14% of deliberate use that Metaculus expects without a conventional war first (question 7408), applied to its 16% for a deliberate use within ten years (question 4779). Read 12 December 2026.",
+      "updated": "2026-12-12"
+    },
+    {
+      "id": "C2",
+      "name": "Use grows into a large exchange",
+      "text": "First use grows into a war of dozens to hundreds of warheads between major powers.",
+      "value": null,
+      "why": "The same step as in War goes nuclear.",
+      "sameAs": "war.C2"
+    },
+    {
+      "id": "C3",
+      "name": "No recovery",
+      "text": "Humanity does not recover, through extinction or a collapse it cannot rebuild from.",
+      "endState": true,
+      "value": null,
+      "why": "The same step as in War goes nuclear.",
+      "sameAs": "war.C3"
+    }
+  ]
+}

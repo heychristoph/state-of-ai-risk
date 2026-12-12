@@ -1,0 +1,45 @@
+{
+  "id": "false-alarm",
+  "name": "False alarm",
+  "short": "False alarm",
+  "group": "destruction",
+  "scenarios": 4,
+  "order": 3,
+  "summary": "A state wrongly believes it is under nuclear attack and launches what it thinks is a retaliation.",
+  "end": null,
+  "steps": [
+    {
+      "id": "P1",
+      "name": "Serious false alarm",
+      "text": "Early warning shows a nuclear attack that is not happening: an exercise, a rocket, a human error or a glitch.",
+      "value": 0.6,
+      "why": "GCRI lists 15 false alarms from 1960 to 2018, three of them since 1991: the Norwegian rocket in 1995, a missile test over the Mediterranean in 2013 and the Hawaii alert in 2018.",
+      "updated": "2026-12-12"
+    },
+    {
+      "id": "C1",
+      "name": "Leaders launch on it",
+      "text": "Leaders believe the alarm and launch nuclear weapons in what they think is retaliation.",
+      "value": 0.08,
+      "why": "Metaculus gives 20% that the first offensive use of a state's weapon is a launch on a false belief of attack (question 8644), about 5% over ten years. Read 12 December 2026.",
+      "updated": "2026-12-12"
+    },
+    {
+      "id": "C2",
+      "name": "Use grows into a large exchange",
+      "text": "First use grows into a war of dozens to hundreds of warheads between major powers.",
+      "value": null,
+      "why": "The same step as in War goes nuclear.",
+      "sameAs": "war.C2"
+    },
+    {
+      "id": "C3",
+      "name": "No recovery",
+      "text": "Humanity does not recover, through extinction or a collapse it cannot rebuild from.",
+      "endState": true,
+      "value": null,
+      "why": "The same step as in War goes nuclear.",
+      "sameAs": "war.C3"
+    }
+  ]
+}

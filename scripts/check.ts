@@ -31,22 +31,25 @@ const parse = <T>(schema: z.ZodType<T>, v: unknown, where: string): T | undefine
   return r.success ? r.data : undefined;
 };
 
-// Families and steps.
+// Families and steps: the AI step model and the nuclear one. sameAs stays within its own model.
 const families = loadFamilies();
 const keys = new Set<string>();
-for (const f of families) {
-  parse(family, f, `families/${f.id}`);
-  for (const s of f.steps) keys.add(`${f.id}.${s.id}`);
-}
-const stepOf = (key: string) => { const [fid, sid] = key.split('.'); return families.find((f) => f.id === fid)?.steps.find((s) => s.id === sid); };
-for (const f of families) for (const s of f.steps) {
-  const where = `${f.id}.${s.id}`;
-  if (s.sameAs) {
-    const target = stepOf(s.sameAs);
-    if (!target) fail(`${where}: sameAs ${s.sameAs} does not exist`);
-    else if (target.sameAs) fail(`${where}: sameAs points at a step that is itself sameAs`);
-    if (s.value !== null) fail(`${where}: a sameAs step carries no default of its own`);
-  } else if (s.value === null || !s.updated) fail(`${where}: needs a default and the day it was last updated`);
+for (const [dir, where] of [['data/families', 'families'], ['data/nuclear/families', 'nuclear/families']] as const) {
+  const fams = dir === 'data/families' ? families : loadFamilies(dir);
+  for (const f of fams) {
+    parse(family, f, `${where}/${f.id}`);
+    for (const s of f.steps) keys.add(`${where}:${f.id}.${s.id}`);
+  }
+  const stepOf = (key: string) => { const [fid, sid] = key.split('.'); return fams.find((f) => f.id === fid)?.steps.find((s) => s.id === sid); };
+  for (const f of fams) for (const s of f.steps) {
+    const at = `${where}/${f.id}.${s.id}`;
+    if (s.sameAs) {
+      const target = stepOf(s.sameAs);
+      if (!target) fail(`${at}: sameAs ${s.sameAs} does not exist`);
+      else if (target.sameAs) fail(`${at}: sameAs points at a step that is itself sameAs`);
+      if (s.value !== null) fail(`${at}: a sameAs step carries no default of its own`);
+    } else if (s.value === null || !s.updated) fail(`${at}: needs a default and the day it was last updated`);
+  }
 }
 const firstReading = read<{ firstReading: string }>('data/meta.json').firstReading;
 
@@ -84,4 +87,4 @@ if (errors.length) {
   console.error(errors.map((e) => '✗ ' + e).join('\n'));
   process.exit(1);
 }
-console.log(`data ok: ${families.length} families, ${keys.size} steps`);
+console.log(`data ok: ${families.length} families, ${keys.size} steps across both step models`);
