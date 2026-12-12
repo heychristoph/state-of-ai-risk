@@ -15,6 +15,7 @@ const data = {
   repo,
   comparisons: m.comparisons,
 };
+import StepDetail from '../components/StepDetail.astro';
 ---
 <Base title="Your numbers" description="Change any probability in the model and see what it does to the headline. Your numbers stay in your browser and in the link you share." current="/model">
   <section style="padding-top:var(--s7)">
@@ -44,6 +45,7 @@ const data = {
           <div class="erow same">
             <span class="id">{r.id}</span>
             <span class="nm">{r.name}<span>Same as {m.families.find((x) => x.id === r.sameAs!.split('.')[0])!.name} {r.sameAs.split('.')[1]}</span></span>
+            <StepDetail r={r} intro />
           </div>
         ) : (
           <div class="erow" data-row={r.key}>
@@ -51,6 +53,7 @@ const data = {
             <label class="nm" for={`n-${r.key}`}>{r.name}<span data-pub>published {pct(r.range.best)}</span></label>
             <input type="range" min="0" max="1000" step="1" aria-label={`${r.name}, slider`} data-slider />
             <span class="field"><input type="number" id={`n-${r.key}`} min="0.1" max="99.9" step="any" inputmode="decimal" data-number />%</span>
+            <StepDetail r={r} intro />
           </div>
         ))}
       </div>

@@ -38,9 +38,9 @@ const basis = (v: (typeof votes)[number]) => {
 const how = (v: (typeof votes)[number]) => {
   const k = conversion(m, v);
   if (!k) return '';
-  if (k.kind === 'share') return `Their forecast: ${pct(k.at.value!)} ${yr(k.at)}. That is one figure for the whole period, with nothing on when. We take ${Math.round(k.share * 100)}% of it, the share of risk up to then that the other sources place in the next ${years}: ${pct(v.value)}. This is the weakest conversion on the page.`;
-  const ends = k.from ? `${pct(k.from.value!)} ${yr(k.from)} and ${pct(k.to.value!)} ${yr(k.to)}` : `${pct(k.to.value!)} ${yr(k.to)}`;
-  return `Their forecast: ${ends}, not the next ${years}. We ${k.from ? 'join the two' : 'join today and that figure'} with a straight line in cumulative risk and read it at ${endMonth(k.end)}${k.extended ? ', extending the line past their last year' : ''}${k.stale ? ', leaving out the part of that risk that fell before today' : ''}: ${pct(v.value)}.`;
+  if (k.kind === 'share') return `Their forecast: ${pct(k.at.value!)} ${yr(k.at)}. We take ${Math.round(k.share * 100)}% of it for ${years}: ${pct(v.value)}. Weakest conversion.`;
+  const ends = k.from ? `${pct(k.from.value!)} ${yr(k.from)}, ${pct(k.to.value!)} ${yr(k.to)}` : `${pct(k.to.value!)} ${yr(k.to)}`;
+  return `Their forecast: ${ends}. Our straight-line read at ${years}: ${pct(v.value)}.`;
 };
 const big = (n: number) => (n >= 1e6 ? `${(n / 1e6).toPrecision(2)} million` : n.toLocaleString('en-US'));
 const cred = (v: (typeof votes)[number]) => {
@@ -60,13 +60,14 @@ const LOGO: Record<string, { src: string; alt: string; w: number; h: number }> =
       <div>
         <h1>Chance that AI causes an existential catastrophe within {years}</h1>
         <p class="value">{whole}{frac && <>.{frac}</>}<small>%</small></p>
-        <p class="meta">{like(c.value) && <>{like(c.value)}. </>}{longDate(now.date)}.</p>
+        {like(c.value) && <p class="meta">{like(c.value)}.</p>}
       </div>
       <Trace history={m.history} once={[...new Map(m.forecasts.filter((f) => f.source === 'panel' && f.pool?.includes('headline')).map((f) => [f.who, { who: f.who, read: f.read }])).values()]} events={[...m.backfill, ...m.log.filter((e) => e.status === 'applied')].map((e) => { const r = m.rows.find((x) => x.key === e.step), f = m.families.find((x) => x.id === e.step.split('.')[0]); return { date: e.kind === 'evidence' ? (e.published ?? e.date) : e.date, title: e.title, url: e.url, step: [f?.name, r?.name].filter(Boolean).join(': '), href: f ? `/families/${f.id}` : undefined, up: e.direction !== 'down' }; })} />
     </div>
   </div>
   <section id="sources" style="padding-top:var(--s6)">
     <div class="wrap">
+      <LaneScale />
       <ul class="rows votes">
         {votes.map((v) => {
           const d = voteDetail(m, v), sp = v.ours ? { low: t.p5, high: t.p95 } : voteSpread(m, v), logo = LOGO[v.who] ?? (v.who.startsWith('XPT') || v.who.startsWith('LEAP') || v.who.startsWith('AIRO') ? FRI : null);
@@ -78,7 +79,7 @@ const LOGO: Record<string, { src: string; alt: string; w: number; h: number }> =
                   <Lane stat={{ mean: v.value, p5: sp!.low, p95: sp!.high }} />
                   <div class="num"><b>{pct(v.value)}</b></div>
                 </summary>
-                <div class="explain"><p>We do not know how the eight paths depend on each other. The total lies between the largest one, {pct(t.p5)}, and their sum, {pct(t.p95)}. We take the geometric midpoint, {pct(t.mean)}, as we do when averaging the outside sources.</p></div>
+                <div class="explain wide"><p>Between {pct(t.p5)} and {pct(t.p95)}, depending on how the paths overlap. We show the geometric midpoint.</p></div>
                 <ul class="rows sub">
                   {m.families.map((f) => {
                     const s = m.result.families[f.id];
@@ -106,7 +107,6 @@ const LOGO: Record<string, { src: string; alt: string; w: number; h: number }> =
                 </summary>
                 <div class="explain">
                   <p>{how(v)}</p>
-                  <p>{own(v)[0].note}</p>
                   <p class="mono">{cred(v)}</p>
                   <a class="btn" href={d!.url}>See full model</a>
                 </div>
@@ -115,7 +115,6 @@ const LOGO: Record<string, { src: string; alt: string; w: number; h: number }> =
           );
         })}
       </ul>
-      <LaneScale />
     </div>
   </section>
 </Base>

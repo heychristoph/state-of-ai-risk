@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro';
 import Lane from '../../components/Lane.astro';
 import Strip from '../../components/Strip.astro';
 import Trace from '../../components/Trace.astro';
+import StepDetail from '../../components/StepDetail.astro';
 import { load } from '../../lib/model';
 import { GROUPS, STATUS, longDate, pct, shortDate } from '../../lib/format';
 import { STRENGTH } from '../../engine/update';
@@ -50,7 +51,7 @@ const data = {
       <div>
         <h1>Chance of {CHANCE[f.id] ?? f.name.toLowerCase()} within {m.meta.windowYears} years</h1>
         <p class="value" data-fam-figure>{pct(s.mean)}</p>
-        <p class="meta">{like(s.mean) && <>{like(s.mean)}. </>}{longDate(m.history.at(-1)!.date)}.</p>
+        {like(s.mean) && <p class="meta">{like(s.mean)}.</p>}
       </div>
       <Trace history={famHistory} single={f.name} events={famEvents} />
     </div>
@@ -68,7 +69,6 @@ const data = {
       </div>
       <div class="chain">
         {f.steps.map((r) => {
-          const outside = forecastsFor(r.source), d = driverOf(m.rows.find((x) => x.key === r.source)?.driver);
           return (
             <article class="stage" id={r.id}>
               <div class="head">
@@ -78,42 +78,7 @@ const data = {
               <div>
                 <h3 class="q">{r.name}</h3>
                 <p class="sub">{r.text}</p>
-                {evidenceFor(r.source).length > 0 && (
-                  <ul class="evi">
-                    {evidenceFor(r.source).map((e) => <li><span class={e.direction}>{e.direction === 'down' ? '↓' : '↑'}</span><a href={e.url}>{e.title}</a><span class="src">{e.publisher}, {shortDate(e.published ?? e.date, true)}</span></li>)}
-                  </ul>
-                )}
-                <details>
-                <summary>Detail</summary>
-                <dl>
-                  {r.mechanisms.length > 0 && <><dt>Ways it could happen</dt><dd>{r.mechanisms.join(', ')}.</dd></>}
-                  <dt>Why this number</dt>
-                  <dd>{r.why}{r.sameAs && <> <a href={`/families/${r.sameAs.split('.')[0]}#${r.sameAs.split('.')[1]}`}>See it there</a>.</>}</dd>
-                  {!r.sameAs && <><dt>Evidence that counts</dt><dd>{r.evidence}</dd></>}
-                  {d && <><dt>Moves together with</dt><dd>{d.name}. {d.text}</dd></>}
-                  {outside.length > 0 && (
-                    <>
-                      <dt>Independent forecasts</dt>
-                      {outside.map((o) => o.source === 'bot'
-                        ? <dd><a href={o.url}>{o.who}</a>: {pct(o.value!)}. {o.pool?.includes(r.source) ? 'Counted.' : `${o.note}`}</dd>
-                        : <dd><a href={o.url}>{o.title}</a>: {o.value === null ? 'not read yet' : pct(o.value)} ({o.who}{o.n && `, ${o.n}`}). {o.pool?.includes(r.source) ? 'Counted.' : 'Context only.'} {o.note}</dd>)}
-                    </>
-                  )}
-                  {r.trail.length > 0 && (
-                    <><dt>What has moved it</dt>
-                    <dd>
-                      <ul class="trail">
-                        {r.trail.map((a) => (
-                          <li>
-                            {longDate(a.entry.date)}: <a href={a.entry.url}>{a.entry.title}</a> ({a.entry.publisher}). {a.entry.summary}
-                            <span class="ifs">{pct(a.before.best)} to <b>{pct(a.after.best)}</b>. {a.entry.kind === 'evidence' ? `${a.entry.strength} evidence, ${a.entry.direction}: ${STRENGTH[a.entry.strength!]} in log-odds.` : a.entry.kind === 'resolution' ? `Question resolved ${a.entry.outcome}.` : `Revised by a person: ${a.entry.reason}`}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </dd></>
-                  )}
-                </dl>
-                </details>
+                <StepDetail r={r} />
               </div>
               <div class="est" data-row={r.source}>
                 <label class="best"><input type="number" min="0.1" max="99.9" step="any" inputmode="decimal" aria-label={`${r.name}, percent`} value={Number((r.range.best * 100).toPrecision(3))} data-number />%</label>

@@ -31,11 +31,12 @@ export function oneIn(p: number): string {
   return `1 in ${r.toLocaleString('en-US')}`;
 }
 
-// Scales. Family and headline chances sit between 0.001% and 10%, so they share a log scale. A
+// Scales. Family and headline chances sit between 0.01% and 10%, so they share one log scale: the
+// chart's axis and every row strip use these same bounds and ticks. A
 // single row can be anywhere from 0.1% to 99.9%, so rows use a log-odds scale.
-export const FAMILY_MIN = 0.00001, FAMILY_MAX = 0.1;
+export const FAMILY_MIN = 0.0001, FAMILY_MAX = 0.1;
 export const familyX = (p: number) => clamp01((Math.log10(p) - Math.log10(FAMILY_MIN)) / (Math.log10(FAMILY_MAX) - Math.log10(FAMILY_MIN)));
-export const FAMILY_TICKS = [0.00001, 0.0001, 0.001, 0.01, 0.1];
+export const FAMILY_TICKS = [0.0001, 0.0003, 0.001, 0.003, 0.01, 0.03, 0.1];
 export const ROW_MIN = 0.001, ROW_MAX = 0.999;
 export const rowX = (p: number) => clamp01((logit(p) - logit(ROW_MIN)) / (logit(ROW_MAX) - logit(ROW_MIN)));
 export const ROW_TICKS = [0.01, 0.1, 0.5, 0.9, 0.99];

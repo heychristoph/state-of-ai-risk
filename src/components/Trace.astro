@@ -2,7 +2,7 @@
 // The headline over time on a log scale, with every source that updates drawn as its own line so
 // a change in the headline can be traced to the source that caused it. Sources published once are
 // one dot at the latest reading. Readings rebuilt after the fact are dashed.
-import { addDays, daysBetween, pct, shortDate } from '../lib/format';
+import { FAMILY_MAX, FAMILY_MIN, FAMILY_TICKS, addDays, daysBetween, pct, shortDate } from '../lib/format';
 import type { Reading } from '../engine/types';
 interface Props { history: Reading[]; events?: { date: string; title: string; url?: string; step: string; href?: string; up: boolean }[]; /** Sources published once: drawn as one dot, not a line. */ once?: { who: string; read: string }[]; /** One line only: `mean` of each reading, named `label`. */ single?: string }
 const { history, events = [], once = [], single } = Astro.props;
@@ -51,11 +51,8 @@ for (const e of events) {
   const at = pts.findIndex((p) => p.date >= e.date);
   if (at >= 0) updates.set(at, [...(updates.get(at) ?? []), e]);
 }
-const all = pts.flatMap((p) => p.votes.map((v) => v.value));
-const TICKS = [0.00001, 0.00003, 0.0001, 0.0003, 0.001, 0.003, 0.01, 0.03, 0.1, 0.3];
-const yMin = TICKS.findLast((t) => t <= Math.min(...all) * 0.9) ?? TICKS[0];
-const yMax = TICKS.find((t) => t >= Math.max(...all) * 1.1) ?? TICKS.at(-1)!;
-const yt = TICKS.filter((t) => t >= yMin && t <= yMax);
+// The same log scale as the row strips: one set of bounds and ticks for the whole site.
+const yMin = FAMILY_MIN, yMax = FAMILY_MAX, yt = FAMILY_TICKS;
 const xt: string[] = [];
 if (days < 60) for (let i = 0; i * 30 <= span; i++) xt.push(addDays(first, i * 30));
 else {
@@ -90,46 +87,38 @@ const split = (ps: { date: string; v: number }[]) => ({ old: ps.filter((p) => p.
   {sizes.map((z) => {
     const { W, H, L, R, T, B } = z, { x, y, line, labels, nx } = draw(z);
     const main = split(pts);
-    const tip = (label: string, tx0: number, ty: number, right = false) => { const tw = label.length * 7.9 + 16, tx = right ? Math.max(tx0 - tw, 2) : Math.min(Math.max(tx0, 2), Math.max(W - tw - 2, 2)); return <g class="tip"><rect x={tx} y={ty} width={tw} height="24" fill="var(--ink)" /><text x={tx + 8} y={ty + 16}>{label}</text></g>; };
+    const tip = (label: string, tx0: number, ty: number, right = false, fill = 'var(--ink)') => { const tw = label.length * 8.6 + 16, tx = right ? Math.max(tx0 - tw, 2) : Math.min(Math.max(tx0, 2), Math.max(W - tw - 2, 2)); return <g class="tip"><rect x={tx} y={ty} width={tw} height="24" fill={fill} /><text x={tx + 8} y={ty + 16}>{label}</text></g>; };
+    // Where each source is drawn. Published once: a dot at its own date; older than the chart: at the left edge, tagged with its year.
+    const marks = series.map((s) => {
+      const p = split(s.pts), last = s.pts.at(-1)!, o = once.find((k) => k.who === s.who);
+      if (!o) return { s, p, o: undefined, before: false, cx: 0, cy: 0, tip: tip(`${pct(last.v)} ${short(s.who)}`, z.cls === 'wide' ? nx + 8 : nx, z.cls === 'wide' ? y(last.v) - 12 : y(last.v) - 30, z.cls !== 'wide') };
+      const before = o.read < first, at = before ? s.pts[0] : s.pts.find((q) => q.date >= o.read) ?? last;
+      // Drawn at the value counted today, so the dot agrees with its row.
+      const cx = before ? L + 5 : x(at.date), cy = y(last.v);
+      return { s, p, o, before, cx, cy, tip: tip(`${pct(last.v)} ${short(s.who)}${before ? `, ${o.read.slice(0, 4)}` : ''}`, cx + 10, cy - 30) };
+    });
     return (
   <svg class={z.cls} viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`The headline and each of its sources over time. Latest ${pct(now.v)}.`}>
     {yt.map((t) => <><line x1={L} x2={W - R} y1={y(t)} y2={y(t)} stroke="var(--grid-strong)" /><text x={L - 8} y={y(t) + 4} text-anchor="end">{Number((t * 100).toPrecision(1)).toLocaleString('en', { maximumFractionDigits: 4 })}%</text></>)}
     {xt.filter((_, i) => i % z.skip === 0).map((d) => <text x={x(d)} y={H - B + 18} text-anchor="middle">{days < 60 ? shortDate(d, d === first) : shortDate(d, d.slice(5, 7) === '01').replace(/^1 /, '')}</text>)}
-    {series.map((s) => {
-      const p = split(s.pts), last = s.pts.at(-1)!;
-      return (
-        <g class:list={['src', { own: s.ours }]} tabindex="0">
-          {(() => {
-            // Published once: a dot at its own date. Older than the chart: at the left edge, tagged with its year.
-            const o = once.find((k) => k.who === s.who);
-            if (!o) return <>
-              {p.old.length > 1 && <path d={line(p.old)} fill="none" stroke-width="1.25" stroke-dasharray="2 3" />}
-              {p.cur.length > 1 && <path d={line(p.cur)} fill="none" stroke-width="1.25" />}
-              <circle cx={x(s.pts[0].date)} cy={y(s.pts[0].v)} r="2.5" />
-              <path class="hit" d={line(s.pts)} fill="none" stroke="transparent" stroke-width="14" />
-              {tip(`${pct(last.v)} ${short(s.who)}`, z.cls === 'wide' ? nx + 8 : nx, z.cls === 'wide' ? y(last.v) - 12 : y(last.v) - 30, z.cls !== 'wide')}
-            </>;
-            const before = o.read < first, at = before ? s.pts[0] : s.pts.find((q) => q.date >= o.read) ?? last;
-            const cx = before ? L + 5 : x(at.date), cy = y(at.v);
-            return <>
-              <circle cx={cx} cy={cy} r="3.5" />
-              {before && <text class="yr" x={cx + 8} y={cy + 4}>{o.read.slice(0, 4)}</text>}
-              <circle class="hit" cx={cx + (before ? 14 : 0)} cy={cy} r="16" fill="transparent" />
-              {tip(`${pct(at.v)} ${short(s.who)}${before ? `, ${o.read.slice(0, 4)}` : ''}`, cx + 10, cy - 30)}
-            </>;
-          })()}
-        </g>
-      );
-    })}
-    <g class="avg" tabindex="0">
+    {marks.map((k, i) => (
+      <g class="src" tabindex="0" data-s={i}>
+        {k.o ? <>
+          <circle cx={k.cx} cy={k.cy} r="3.5" />
+          {k.before && <text class="yr" x={k.cx + 8} y={k.cy + 4}>{k.o.read.slice(0, 4)}</text>}
+          <circle class="hit" cx={k.cx + (k.before ? 14 : 0)} cy={k.cy} r="16" fill="transparent" />
+        </> : <>
+          {k.p.old.length > 1 && <path d={line(k.p.old)} fill="none" stroke-width="1.25" stroke-dasharray="2 3" />}
+          {k.p.cur.length > 1 && <path d={line(k.p.cur)} fill="none" stroke-width="1.25" />}
+          <circle cx={x(k.s.pts[0].date)} cy={y(k.s.pts[0].v)} r="2.5" />
+          <path class="hit" d={line(k.s.pts)} fill="none" stroke="transparent" stroke-width="14" />
+        </>}
+      </g>
+    ))}
+    <g class="avg" tabindex="0" data-s="avg">
     {main.old.length > 1 && <path d={line(main.old)} fill="none" stroke="var(--pen)" stroke-width="3" stroke-dasharray="7 5" stroke-linejoin="round" />}
     {main.cur.length > 1 && <path class="trace-line" d={line(main.cur)} pathLength="1" fill="none" stroke="var(--pen)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />}
     <path class="hit" d={line(pts)} fill="none" stroke="transparent" stroke-width="16" />
-    {(() => {
-      const label = single ? pct(now.v) : `${pct(now.v)} Combined`, tw = label.length * 7.9 + 16;
-      const tx = z.cls === 'wide' ? nx + 8 : Math.max(nx - tw, 2), ty = z.cls === 'wide' ? y(now.v) - 12 : y(now.v) - 34;
-      return <g class="tip"><rect x={tx} y={ty} width={tw} height="24" fill="var(--pen)" /><text x={tx + 8} y={ty + 16}>{label}</text></g>;
-    })()}
     </g>
     {[...updates].map(([at, es]) => {
       const own = single ? { value: pts[at].v } : pts[at].votes.find((v) => v.ours);
@@ -147,6 +136,11 @@ const split = (ps: { date: string; v: number }[]) => ({ old: ps.filter((p) => p.
     })}
     <circle class="pen-dot" cx={nx} cy={y(now.v)} r="5.5" fill="var(--pen)" stroke="var(--chart)" stroke-width="2" />
     {z.cls === 'wide' && !single && <text class="t-pen main" x={nx + 10} y={y(now.v) + 4}>Combined</text>}
+    {/* Labels last, so they sit above every line and dot. */}
+    <g class="tips">
+      {marks.map((k, i) => <g data-t={i}>{k.tip}</g>)}
+      <g data-t="avg">{tip(single ? pct(now.v) : `${pct(now.v)} Combined`, z.cls === 'wide' ? nx + 8 : nx, z.cls === 'wide' ? y(now.v) - 12 : y(now.v) - 34, z.cls !== 'wide', 'var(--pen)')}</g>
+    </g>
   </svg>
     );
   })}

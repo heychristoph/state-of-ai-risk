@@ -1,0 +1,56 @@
+---
+// What is known about one step: its evidence, how it could happen, why it has its number, and what
+// has moved it. One component for the family pages and Your numbers, so the two cannot drift apart.
+import { load, type RowView } from '../lib/model';
+import { longDate, pct, shortDate } from '../lib/format';
+import { STRENGTH } from '../engine/update';
+interface Props { r: RowView; /** Put the step's text and evidence inside the expander too. */ intro?: boolean }
+const { r, intro = false } = Astro.props;
+const m = load();
+const outside = m.forecasts.filter((o) => o.maps.includes(r.source));
+const d = m.drivers.find((x) => x.id === m.rows.find((x) => x.key === r.source)?.driver);
+const evidence = [...m.backfill, ...m.log.filter((e) => e.status === 'applied' && e.kind === 'evidence')].filter((e) => e.step === r.source).sort((a, b) => ((a.published ?? a.date) < (b.published ?? b.date) ? 1 : -1));
+---
+{!intro && <Fragment>{evidence.length > 0 && (
+  <ul class="evi">
+    {evidence.map((e) => <li><span class={e.direction}>{e.direction === 'down' ? '↓' : '↑'}</span><a href={e.url}>{e.title}</a><span class="src">{e.publisher}, {shortDate(e.published ?? e.date, true)}</span></li>)}
+  </ul>
+)}</Fragment>}
+<details class="step-detail">
+<summary>Detail</summary>
+{intro && <p class="sub">{r.text}</p>}
+{intro && <Fragment>{evidence.length > 0 && (
+  <ul class="evi">
+    {evidence.map((e) => <li><span class={e.direction}>{e.direction === 'down' ? '↓' : '↑'}</span><a href={e.url}>{e.title}</a><span class="src">{e.publisher}, {shortDate(e.published ?? e.date, true)}</span></li>)}
+  </ul>
+)}</Fragment>}
+<dl>
+  {r.mechanisms.length > 0 && <><dt>Ways it could happen</dt><dd>{r.mechanisms.join(', ')}.</dd></>}
+  <dt>Why this number</dt>
+  <dd>{r.why}{r.sameAs && <> <a href={`/families/${r.sameAs.split('.')[0]}#${r.sameAs.split('.')[1]}`}>See it there</a>.</>}</dd>
+  {!r.sameAs && <><dt>Evidence that counts</dt><dd>{r.evidence}</dd></>}
+  {d && <><dt>Moves together with</dt><dd>{d.name}. {d.text}</dd></>}
+  {outside.length > 0 && (
+    <>
+      <dt>Independent forecasts</dt>
+      {outside.map((o) => o.source === 'bot'
+        ? <dd><a href={o.url}>{o.who}</a>: {pct(o.value!)}. {o.pool?.includes(r.source) ? 'Counted.' : `${o.note}`}</dd>
+        : <dd><a href={o.url}>{o.title}</a>: {o.value === null ? 'not read yet' : pct(o.value)} ({o.who}{o.n && `, ${o.n}`}). {o.pool?.includes(r.source) ? 'Counted.' : 'Context only.'} {o.note}</dd>)}
+    </>
+  )}
+  {r.trail.length > 0 && (
+    <><dt>What has moved it</dt>
+    <dd>
+      <ul class="trail">
+        {r.trail.map((a) => (
+          <li>
+            {longDate(a.entry.date)}: <a href={a.entry.url}>{a.entry.title}</a> ({a.entry.publisher}). {a.entry.summary}
+            <span class="ifs">{pct(a.before.best)} to <b>{pct(a.after.best)}</b>. {a.entry.kind === 'evidence' ? `${a.entry.strength} evidence, ${a.entry.direction}: ${STRENGTH[a.entry.strength!]} in log-odds.` : a.entry.kind === 'resolution' ? `Question resolved ${a.entry.outcome}.` : `Revised by a person: ${a.entry.reason}`}</span>
+          </li>
+        ))}
+      </ul>
+    </dd></>
+  )}
+</dl>
+</details>
+
