@@ -16,6 +16,8 @@ export interface Part {
   pool_members?: [string, number][];
   /** false: tested on held-out questions it did not predict better than no correction, so the default is x1. */
   applied?: boolean;
+  /** The held-out test: log-score gain per 1,000 questions and its standard error. */
+  test?: { n: number; gain_per_1000: number; se_per_1000: number; z: number | null };
   interval: [number, number] | null;
   measured?: { value: number; ci: [number, number]; n?: number; yes?: number; n_ai?: number; yes_ai?: number };
   reasoning?: string[];
