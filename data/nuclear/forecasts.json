@@ -245,7 +245,7 @@
   {
     "id": "autocast-nuclear",
     "who": "Metaculus Autocast",
-    "url": "https://autocast.metaculus.com/",
+    "url": "https://autocast.metaculus.com/questions/bdf1724f-7e20-43c7-a1ed-7733f78386a8",
     "value": 0.001,
     "n": "Claude, GPT and Gemini, averaged · 147 sources",
     "source": "bot",

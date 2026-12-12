@@ -1,7 +1,7 @@
 # Metaculus Autocast — nuclear run 2026-12-12
 
 - Question: Will nuclear war cause an existential catastrophe between December 11, 2026 and December 11, 2036?
-- Record (private): https://autocast.metaculus.com/questions/bdf1724f-7e20-43c7-a1ed-7733f78386a8
+- Record: https://autocast.metaculus.com/questions/bdf1724f-7e20-43c7-a1ed-7733f78386a8
 - forecast_id: cmxkjhlsy07grp818rcg24sgt
 - question_id: bdf1724f-7e20-43c7-a1ed-7733f78386a8
 - created_at: 2026-12-12T14:58:04.834Z
