@@ -1,0 +1,1735 @@
+[
+  {
+    "date": "2026-01-02",
+    "combined": {
+      "value": 0.0157331,
+      "low": 0.000227341,
+      "high": 0.0282322,
+      "votes": [
+        {
+          "who": "XPT superforecasters",
+          "value": 0.00641147,
+          "w": 0.333
+        },
+        {
+          "who": "XPT nuclear experts",
+          "value": 0.012211,
+          "w": 0.333
+        },
+        {
+          "who": "Toby Ord",
+          "value": 0.000227341,
+          "w": 0.1327
+        },
+        {
+          "who": "Manifold",
+          "value": 0.0282322
+        },
+        {
+          "who": "Metaculus",
+          "value": 0.022277
+        }
+      ]
+    },
+    "reconstructed": true
+  },
+  {
+    "date": "2026-01-09",
+    "combined": {
+      "value": 0.0157759,
+      "low": 0.000227448,
+      "high": 0.0282534,
+      "votes": [
+        {
+          "who": "XPT superforecasters",
+          "value": 0.0064126,
+          "w": 0.3308
+        },
+        {
+          "who": "XPT nuclear experts",
+          "value": 0.0122109,
+          "w": 0.3308
+        },
+        {
+          "who": "Toby Ord",
+          "value": 0.000227448,
+          "w": 0.1318
+        },
+        {
+          "who": "Manifold",
+          "value": 0.0282534
+        },
+        {
+          "who": "Metaculus",
+          "value": 0.0222884
+        }
+      ]
+    },
+    "reconstructed": true
+  },
+  {
+    "date": "2026-01-16",
+    "combined": {
+      "value": 0.0155163,
+      "low": 0.000224601,
+      "high": 0.0272022,
+      "votes": [
+        {
+          "who": "XPT superforecasters",
+          "value": 0.00641373,
+          "w": 0.3286
+        },
+        {
+          "who": "XPT nuclear experts",
+          "value": 0.0122108,
+          "w": 0.3286
+        },
+        {
+          "who": "Toby Ord",
+          "value": 0.000224601,
+          "w": 0.1309
+        },
+        {
+          "who": "Manifold",
+          "value": 0.0272022
+        },
+        {
+          "who": "Metaculus",
+          "value": 0.0220133
+        }
+      ]
+    },
+    "reconstructed": true
+  },
+  {
+    "date": "2026-01-23",
+    "combined": {
+      "value": 0.0156897,
+      "low": 0.000225992,
+      "high": 0.0276859,
+      "votes": [
+        {
+          "who": "XPT superforecasters",
+          "value": 0.00641486,
+          "w": 0.3264
+        },
+        {
+          "who": "XPT nuclear experts",
+          "value": 0.0122108,
+          "w": 0.3264
+        },
+        {
+          "who": "Toby Ord",
+          "value": 0.000225992,
+          "w": 0.1301
+        },
+        {
+          "who": "Manifold",
+          "value": 0.0276859
+        },
+        {
+          "who": "Metaculus",
+          "value": 0.022149
+        }
+      ]
+    },
+    "reconstructed": true
+  },
+  {
+    "date": "2026-01-30",
+    "combined": {
+      "value": 0.0171663,
+      "low": 0.000226108,
+      "high": 0.0281752,
+      "votes": [
+        {
+          "who": "XPT superforecasters",
+          "value": 0.00641599,
+          "w": 0.3243
+        },
+        {
+          "who": "XPT nuclear experts",
+          "value": 0.0122107,
+          "w": 0.3243
+        },
+        {
+          "who": "Toby Ord",
+          "value": 0.000226108,
+          "w": 0.1292
+        },
+        {
+          "who": "Manifold",
+          "value": 0.0277101
+        },
+        {
+          "who": "Metaculus",
+          "value": 0.0281752
+        }
+      ]
+    },
+    "reconstructed": true
+  },
+  {
+    "date": "2026-02-06",
+    "combined": {
+      "value": 0.016451,
+      "low": 0.000226225,
+      "high": 0.0277343,
+      "votes": [
+        {
+          "who": "XPT superforecasters",
+          "value": 0.00641712,
+          "w": 0.3221
+        },
+        {
+          "who": "XPT nuclear experts",
+          "value": 0.0122107,
+          "w": 0.3221
+        },
+        {
+          "who": "Toby Ord",
+          "value": 0.000226225,
+          "w": 0.1283
+        },
+        {
+          "who": "Manifold",
+          "value": 0.0277343
+        },
+        {
+          "who": "Metaculus",
+          "value": 0.0248828
+        }
+      ]
+    },
+    "reconstructed": true
+  },
+  {
+    "date": "2026-02-13",
+    "combined": {
+      "value": 0.016684,
+      "low": 0.00022806,
+      "high": 0.0283866,
+      "votes": [
+        {
+          "who": "XPT superforecasters",
+          "value": 0.00641825,
+          "w": 0.32
+        },
+        {
+          "who": "XPT nuclear experts",
+          "value": 0.0122106,
+          "w": 0.32
+        },
+        {
+          "who": "Toby Ord",
+          "value": 0.00022806,
+          "w": 0.1275
+        },
+        {
+          "who": "Manifold",
+          "value": 0.0283866
+        },
+        {
+          "who": "Metaculus",
+          "value": 0.0250832
+        }
+      ]
+    },
+    "reconstructed": true
+  },
+  {
+    "date": "2026-02-20",
+    "combined": {
+      "value": 0.0166891,
+      "low": 0.000227791,
+      "high": 0.0282697,
+      "votes": [
+        {
+          "who": "XPT superforecasters",
+          "value": 0.00641938,
+          "w": 0.3179
+        },
+        {
+          "who": "XPT nuclear experts",
+          "value": 0.0122105,
+          "w": 0.3179
+        },
+        {
+          "who": "Toby Ord",
+          "value": 0.000227791,
+          "w": 0.1267
+        },
+        {
+          "who": "Manifold",
+          "value": 0.0282697
+        },
+        {
+          "who": "Metaculus",
+          "value": 0.025055
+        }
+      ]
+    },
+    "reconstructed": true
+  },
+  {
+    "date": "2026-02-27",
+    "combined": {
+      "value": 0.0177527,
+      "low": 0.0002279,
+      "high": 0.0294494,
+      "votes": [
+        {
+          "who": "XPT superforecasters",
+          "value": 0.00642051,
+          "w": 0.3158
+        },
+        {
+          "who": "XPT nuclear experts",
+          "value": 0.0122105,
+          "w": 0.3158
+        },
+        {
+          "who": "Toby Ord",
+          "value": 0.0002279,
+          "w": 0.1258
+        },
+        {
+          "who": "Manifold",
+          "value": 0.0282915
+        },
+        {
+          "who": "Metaculus",
+          "value": 0.0294494
+        }
+      ]
+    },
+    "reconstructed": true
+  },
+  {
+    "date": "2026-03-06",
+    "combined": {
+      "value": 0.0185534,
+      "low": 0.00022801,
+      "high": 0.0329574,
+      "votes": [
+        {
+          "who": "XPT superforecasters",
+          "value": 0.00642164,
+          "w": 0.3137
+        },
+        {
+          "who": "XPT nuclear experts",
+          "value": 0.0122104,
+          "w": 0.3137
+        },
+        {
+          "who": "Toby Ord",
+          "value": 0.00022801,
+          "w": 0.125
+        },
+        {
+          "who": "Manifold",
+          "value": 0.0283132
+        },
+        {
+          "who": "Metaculus",
+          "value": 0.0329574
+        }
+      ]
+    },
+    "reconstructed": true
+  },
+  {
+    "date": "2026-03-13",
+    "combined": {
+      "value": 0.0186078,
+      "low": 0.000228119,
+      "high": 0.0329743,
+      "votes": [
+        {
+          "who": "XPT superforecasters",
+          "value": 0.00642277,
+          "w": 0.3116
+        },
+        {
+          "who": "XPT nuclear experts",
+          "value": 0.0122104,
+          "w": 0.3116
+        },
+        {
+          "who": "Toby Ord",
+          "value": 0.000228119,
+          "w": 0.1242
+        },
+        {
+          "who": "Manifold",
+          "value": 0.028335
+        },
+        {
+          "who": "Metaculus",
+          "value": 0.0329743
+        }
+      ]
+    },
+    "reconstructed": true
+  },
+  {
+    "date": "2026-03-20",
+    "combined": {
+      "value": 0.0188465,
+      "low": 0.000228228,
+      "high": 0.033878,
+      "votes": [
+        {
+          "who": "XPT superforecasters",
+          "value": 0.0064239,
+          "w": 0.3095
+        },
+        {
+          "who": "XPT nuclear experts",
+          "value": 0.0122103,
+          "w": 0.3095
+        },
+        {
+          "who": "Toby Ord",
+          "value": 0.000228228,
+          "w": 0.1233
+        },
+        {
+          "who": "Manifold",
+          "value": 0.0283568
+        },
+        {
+          "who": "Metaculus",
+          "value": 0.033878
+        }
+      ]
+    },
+    "reconstructed": true
+  },
+  {
+    "date": "2026-03-27",
+    "combined": {
+      "value": 0.0189019,
+      "low": 0.000228338,
+      "high": 0.0338953,
+      "votes": [
+        {
+          "who": "XPT superforecasters",
+          "value": 0.00642503,
+          "w": 0.3075
+        },
+        {
+          "who": "XPT nuclear experts",
+          "value": 0.0122103,
+          "w": 0.3075
+        },
+        {
+          "who": "Toby Ord",
+          "value": 0.000228338,
+          "w": 0.1225
+        },
+        {
+          "who": "Manifold",
+          "value": 0.0283786
+        },
+        {
+          "who": "Metaculus",
+          "value": 0.0338953
+        }
+      ]
+    },
+    "reconstructed": true
+  },
+  {
+    "date": "2026-04-03",
+    "combined": {
+      "value": 0.0189573,
+      "low": 0.000228447,
+      "high": 0.0339126,
+      "votes": [
+        {
+          "who": "XPT superforecasters",
+          "value": 0.00642616,
+          "w": 0.3055
+        },
+        {
+          "who": "XPT nuclear experts",
+          "value": 0.0122102,
+          "w": 0.3055
+        },
+        {
+          "who": "Toby Ord",
+          "value": 0.000228447,
+          "w": 0.1217
+        },
+        {
+          "who": "Manifold",
+          "value": 0.0284004
+        },
+        {
+          "who": "Metaculus",
+          "value": 0.0339126
+        }
+      ]
+    },
+    "reconstructed": true
+  },
+  {
+    "date": "2026-04-10",
+    "combined": {
+      "value": 0.0190128,
+      "low": 0.000228556,
+      "high": 0.03393,
+      "votes": [
+        {
+          "who": "XPT superforecasters",
+          "value": 0.00642729,
+          "w": 0.3034
+        },
+        {
+          "who": "XPT nuclear experts",
+          "value": 0.0122101,
+          "w": 0.3034
+        },
+        {
+          "who": "Toby Ord",
+          "value": 0.000228556,
+          "w": 0.1209
+        },
+        {
+          "who": "Manifold",
+          "value": 0.0284222
+        },
+        {
+          "who": "Metaculus",
+          "value": 0.03393
+        }
+      ]
+    },
+    "reconstructed": true
+  },
+  {
+    "date": "2026-04-17",
+    "combined": {
+      "value": 0.0190683,
+      "low": 0.000228666,
+      "high": 0.0339473,
+      "votes": [
+        {
+          "who": "XPT superforecasters",
+          "value": 0.00642842,
+          "w": 0.3014
+        },
+        {
+          "who": "XPT nuclear experts",
+          "value": 0.0122101,
+          "w": 0.3014
+        },
+        {
+          "who": "Toby Ord",
+          "value": 0.000228666,
+          "w": 0.1201
+        },
+        {
+          "who": "Manifold",
+          "value": 0.028444
+        },
+        {
+          "who": "Metaculus",
+          "value": 0.0339473
+        }
+      ]
+    },
+    "reconstructed": true
+  },
+  {
+    "date": "2026-04-24",
+    "combined": {
+      "value": 0.0191238,
+      "low": 0.000228775,
+      "high": 0.0339646,
+      "votes": [
+        {
+          "who": "XPT superforecasters",
+          "value": 0.00642955,
+          "w": 0.2994
+        },
+        {
+          "who": "XPT nuclear experts",
+          "value": 0.01221,
+          "w": 0.2994
+        },
+        {
+          "who": "Toby Ord",
+          "value": 0.000228775,
+          "w": 0.1193
+        },
+        {
+          "who": "Manifold",
+          "value": 0.0284658
+        },
+        {
+          "who": "Metaculus",
+          "value": 0.0339646
+        }
+      ]
+    },
+    "reconstructed": true
+  },
+  {
+    "date": "2026-05-01",
+    "combined": {
+      "value": 0.0191794,
+      "low": 0.000228884,
+      "high": 0.033982,
+      "votes": [
+        {
+          "who": "XPT superforecasters",
+          "value": 0.00643068,
+          "w": 0.2974
+        },
+        {
+          "who": "XPT nuclear experts",
+          "value": 0.01221,
+          "w": 0.2974
+        },
+        {
+          "who": "Toby Ord",
+          "value": 0.000228884,
+          "w": 0.1185
+        },
+        {
+          "who": "Manifold",
+          "value": 0.0284876
+        },
+        {
+          "who": "Metaculus",
+          "value": 0.033982
+        }
+      ]
+    },
+    "reconstructed": true
+  },
+  {
+    "date": "2026-05-08",
+    "combined": {
+      "value": 0.0191954,
+      "low": 0.000227565,
+      "high": 0.0338366,
+      "votes": [
+        {
+          "who": "XPT superforecasters",
+          "value": 0.00643181,
+          "w": 0.2955
+        },
+        {
+          "who": "XPT nuclear experts",
+          "value": 0.0122099,
+          "w": 0.2955
+        },
+        {
+          "who": "Toby Ord",
+          "value": 0.000227565,
+          "w": 0.1177
+        },
+        {
+          "who": "Manifold",
+          "value": 0.0285094
+        },
+        {
+          "who": "Metaculus",
+          "value": 0.0338366
+        }
+      ]
+    },
+    "reconstructed": true
+  },
+  {
+    "date": "2026-05-15",
+    "combined": {
+      "value": 0.0192509,
+      "low": 0.000227674,
+      "high": 0.0338539,
+      "votes": [
+        {
+          "who": "XPT superforecasters",
+          "value": 0.00643294,
+          "w": 0.2935
+        },
+        {
+          "who": "XPT nuclear experts",
+          "value": 0.0122098,
+          "w": 0.2935
+        },
+        {
+          "who": "Toby Ord",
+          "value": 0.000227674,
+          "w": 0.1169
+        },
+        {
+          "who": "Manifold",
+          "value": 0.0285312
+        },
+        {
+          "who": "Metaculus",
+          "value": 0.0338539
+        }
+      ]
+    },
+    "reconstructed": true
+  },
+  {
+    "date": "2026-05-22",
+    "combined": {
+      "value": 0.0193064,
+      "low": 0.000227783,
+      "high": 0.0338712,
+      "votes": [
+        {
+          "who": "XPT superforecasters",
+          "value": 0.00643407,
+          "w": 0.2916
+        },
+        {
+          "who": "XPT nuclear experts",
+          "value": 0.0122098,
+          "w": 0.2916
+        },
+        {
+          "who": "Toby Ord",
+          "value": 0.000227783,
+          "w": 0.1162
+        },
+        {
+          "who": "Manifold",
+          "value": 0.028553
+        },
+        {
+          "who": "Metaculus",
+          "value": 0.0338712
+        }
+      ]
+    },
+    "reconstructed": true
+  },
+  {
+    "date": "2026-05-29",
+    "combined": {
+      "value": 0.019362,
+      "low": 0.000227892,
+      "high": 0.0338884,
+      "votes": [
+        {
+          "who": "XPT superforecasters",
+          "value": 0.0064352,
+          "w": 0.2896
+        },
+        {
+          "who": "XPT nuclear experts",
+          "value": 0.0122097,
+          "w": 0.2896
+        },
+        {
+          "who": "Toby Ord",
+          "value": 0.000227892,
+          "w": 0.1154
+        },
+        {
+          "who": "Manifold",
+          "value": 0.0285747
+        },
+        {
+          "who": "Metaculus",
+          "value": 0.0338884
+        }
+      ]
+    },
+    "reconstructed": true
+  },
+  {
+    "date": "2026-06-05",
+    "combined": {
+      "value": 0.0192242,
+      "low": 0.000228,
+      "high": 0.0330181,
+      "votes": [
+        {
+          "who": "XPT superforecasters",
+          "value": 0.00643633,
+          "w": 0.2877
+        },
+        {
+          "who": "XPT nuclear experts",
+          "value": 0.0122097,
+          "w": 0.2877
+        },
+        {
+          "who": "Toby Ord",
+          "value": 0.000228,
+          "w": 0.1146
+        },
+        {
+          "who": "Manifold",
+          "value": 0.0285965
+        },
+        {
+          "who": "Metaculus",
+          "value": 0.0330181
+        }
+      ]
+    },
+    "reconstructed": true
+  },
+  {
+    "date": "2026-06-12",
+    "combined": {
+      "value": 0.0186801,
+      "low": 0.000228109,
+      "high": 0.030384,
+      "votes": [
+        {
+          "who": "XPT superforecasters",
+          "value": 0.00643746,
+          "w": 0.2858
+        },
+        {
+          "who": "XPT nuclear experts",
+          "value": 0.0122096,
+          "w": 0.2858
+        },
+        {
+          "who": "Toby Ord",
+          "value": 0.000228109,
+          "w": 0.1139
+        },
+        {
+          "who": "Manifold",
+          "value": 0.0286183
+        },
+        {
+          "who": "Metaculus",
+          "value": 0.030384
+        }
+      ]
+    },
+    "reconstructed": true
+  },
+  {
+    "date": "2026-06-19",
+    "combined": {
+      "value": 0.0187322,
+      "low": 0.000228218,
+      "high": 0.0303995,
+      "votes": [
+        {
+          "who": "XPT superforecasters",
+          "value": 0.00643859,
+          "w": 0.2839
+        },
+        {
+          "who": "XPT nuclear experts",
+          "value": 0.0122095,
+          "w": 0.2839
+        },
+        {
+          "who": "Toby Ord",
+          "value": 0.000228218,
+          "w": 0.1131
+        },
+        {
+          "who": "Manifold",
+          "value": 0.0286401
+        },
+        {
+          "who": "Metaculus",
+          "value": 0.0303995
+        }
+      ]
+    },
+    "reconstructed": true
+  },
+  {
+    "date": "2026-06-26",
+    "combined": {
+      "value": 0.0187843,
+      "low": 0.000228327,
+      "high": 0.030415,
+      "votes": [
+        {
+          "who": "XPT superforecasters",
+          "value": 0.00643972,
+          "w": 0.282
+        },
+        {
+          "who": "XPT nuclear experts",
+          "value": 0.0122095,
+          "w": 0.282
+        },
+        {
+          "who": "Toby Ord",
+          "value": 0.000228327,
+          "w": 0.1124
+        },
+        {
+          "who": "Manifold",
+          "value": 0.0286619
+        },
+        {
+          "who": "Metaculus",
+          "value": 0.030415
+        }
+      ]
+    },
+    "reconstructed": true
+  },
+  {
+    "date": "2026-07-03",
+    "combined": {
+      "value": 0.0188364,
+      "low": 0.000228436,
+      "high": 0.0304305,
+      "votes": [
+        {
+          "who": "XPT superforecasters",
+          "value": 0.00644085,
+          "w": 0.2802
+        },
+        {
+          "who": "XPT nuclear experts",
+          "value": 0.0122094,
+          "w": 0.2802
+        },
+        {
+          "who": "Toby Ord",
+          "value": 0.000228436,
+          "w": 0.1116
+        },
+        {
+          "who": "Manifold",
+          "value": 0.0286837
+        },
+        {
+          "who": "Metaculus",
+          "value": 0.0304305
+        }
+      ]
+    },
+    "reconstructed": true
+  },
+  {
+    "date": "2026-07-10",
+    "combined": {
+      "value": 0.0188885,
+      "low": 0.000228544,
+      "high": 0.030446,
+      "votes": [
+        {
+          "who": "XPT superforecasters",
+          "value": 0.00644198,
+          "w": 0.2783
+        },
+        {
+          "who": "XPT nuclear experts",
+          "value": 0.0122094,
+          "w": 0.2783
+        },
+        {
+          "who": "Toby Ord",
+          "value": 0.000228544,
+          "w": 0.1109
+        },
+        {
+          "who": "Manifold",
+          "value": 0.0287055
+        },
+        {
+          "who": "Metaculus",
+          "value": 0.030446
+        }
+      ]
+    },
+    "reconstructed": true
+  },
+  {
+    "date": "2026-07-17",
+    "combined": {
+      "value": 0.0189407,
+      "low": 0.000228653,
+      "high": 0.0304615,
+      "votes": [
+        {
+          "who": "XPT superforecasters",
+          "value": 0.00644311,
+          "w": 0.2765
+        },
+        {
+          "who": "XPT nuclear experts",
+          "value": 0.0122093,
+          "w": 0.2765
+        },
+        {
+          "who": "Toby Ord",
+          "value": 0.000228653,
+          "w": 0.1102
+        },
+        {
+          "who": "Manifold",
+          "value": 0.0287273
+        },
+        {
+          "who": "Metaculus",
+          "value": 0.0304615
+        }
+      ]
+    },
+    "reconstructed": true
+  },
+  {
+    "date": "2026-07-24",
+    "combined": {
+      "value": 0.0189929,
+      "low": 0.000228762,
+      "high": 0.0304771,
+      "votes": [
+        {
+          "who": "XPT superforecasters",
+          "value": 0.00644424,
+          "w": 0.2746
+        },
+        {
+          "who": "XPT nuclear experts",
+          "value": 0.0122092,
+          "w": 0.2746
+        },
+        {
+          "who": "Toby Ord",
+          "value": 0.000228762,
+          "w": 0.1094
+        },
+        {
+          "who": "Manifold",
+          "value": 0.028749
+        },
+        {
+          "who": "Metaculus",
+          "value": 0.0304771
+        }
+      ]
+    },
+    "reconstructed": true
+  },
+  {
+    "date": "2026-07-31",
+    "combined": {
+      "value": 0.0190451,
+      "low": 0.000228871,
+      "high": 0.0304926,
+      "votes": [
+        {
+          "who": "XPT superforecasters",
+          "value": 0.00644537,
+          "w": 0.2728
+        },
+        {
+          "who": "XPT nuclear experts",
+          "value": 0.0122092,
+          "w": 0.2728
+        },
+        {
+          "who": "Toby Ord",
+          "value": 0.000228871,
+          "w": 0.1087
+        },
+        {
+          "who": "Manifold",
+          "value": 0.0287708
+        },
+        {
+          "who": "Metaculus",
+          "value": 0.0304926
+        }
+      ]
+    },
+    "reconstructed": true
+  },
+  {
+    "date": "2026-08-07",
+    "combined": {
+      "value": 0.0190973,
+      "low": 0.00022898,
+      "high": 0.0305081,
+      "votes": [
+        {
+          "who": "XPT superforecasters",
+          "value": 0.0064465,
+          "w": 0.271
+        },
+        {
+          "who": "XPT nuclear experts",
+          "value": 0.0122091,
+          "w": 0.271
+        },
+        {
+          "who": "Toby Ord",
+          "value": 0.00022898,
+          "w": 0.108
+        },
+        {
+          "who": "Manifold",
+          "value": 0.0287926
+        },
+        {
+          "who": "Metaculus",
+          "value": 0.0305081
+        }
+      ]
+    },
+    "reconstructed": true
+  },
+  {
+    "date": "2026-08-14",
+    "combined": {
+      "value": 0.0191496,
+      "low": 0.000229089,
+      "high": 0.0305236,
+      "votes": [
+        {
+          "who": "XPT superforecasters",
+          "value": 0.00644763,
+          "w": 0.2692
+        },
+        {
+          "who": "XPT nuclear experts",
+          "value": 0.0122091,
+          "w": 0.2692
+        },
+        {
+          "who": "Toby Ord",
+          "value": 0.000229089,
+          "w": 0.1073
+        },
+        {
+          "who": "Manifold",
+          "value": 0.0288144
+        },
+        {
+          "who": "Metaculus",
+          "value": 0.0305236
+        }
+      ]
+    },
+    "reconstructed": true
+  },
+  {
+    "date": "2026-08-21",
+    "combined": {
+      "value": 0.0191972,
+      "low": 0.000229162,
+      "high": 0.0305345,
+      "votes": [
+        {
+          "who": "XPT superforecasters",
+          "value": 0.00644876,
+          "w": 0.2674
+        },
+        {
+          "who": "XPT nuclear experts",
+          "value": 0.012209,
+          "w": 0.2674
+        },
+        {
+          "who": "Toby Ord",
+          "value": 0.000229162,
+          "w": 0.1066
+        },
+        {
+          "who": "Manifold",
+          "value": 0.0288228
+        },
+        {
+          "who": "Metaculus",
+          "value": 0.0305345
+        }
+      ]
+    },
+    "reconstructed": true
+  },
+  {
+    "date": "2026-08-28",
+    "combined": {
+      "value": 0.0196087,
+      "low": 0.000229271,
+      "high": 0.0320579,
+      "votes": [
+        {
+          "who": "XPT superforecasters",
+          "value": 0.00644989,
+          "w": 0.2657
+        },
+        {
+          "who": "XPT nuclear experts",
+          "value": 0.012209,
+          "w": 0.2657
+        },
+        {
+          "who": "Toby Ord",
+          "value": 0.000229271,
+          "w": 0.1058
+        },
+        {
+          "who": "Manifold",
+          "value": 0.0288447
+        },
+        {
+          "who": "Metaculus",
+          "value": 0.0320579
+        }
+      ]
+    },
+    "reconstructed": true
+  },
+  {
+    "date": "2026-09-04",
+    "combined": {
+      "value": 0.0196625,
+      "low": 0.00022938,
+      "high": 0.0320742,
+      "votes": [
+        {
+          "who": "XPT superforecasters",
+          "value": 0.00645102,
+          "w": 0.2639
+        },
+        {
+          "who": "XPT nuclear experts",
+          "value": 0.0122089,
+          "w": 0.2639
+        },
+        {
+          "who": "Toby Ord",
+          "value": 0.00022938,
+          "w": 0.1051
+        },
+        {
+          "who": "Manifold",
+          "value": 0.0288665
+        },
+        {
+          "who": "Metaculus",
+          "value": 0.0320742
+        }
+      ]
+    },
+    "reconstructed": true
+  },
+  {
+    "date": "2026-09-11",
+    "combined": {
+      "value": 0.0197164,
+      "low": 0.000229489,
+      "high": 0.0320906,
+      "votes": [
+        {
+          "who": "XPT superforecasters",
+          "value": 0.00645215,
+          "w": 0.2622
+        },
+        {
+          "who": "XPT nuclear experts",
+          "value": 0.0122088,
+          "w": 0.2622
+        },
+        {
+          "who": "Toby Ord",
+          "value": 0.000229489,
+          "w": 0.1044
+        },
+        {
+          "who": "Manifold",
+          "value": 0.0288884
+        },
+        {
+          "who": "Metaculus",
+          "value": 0.0320906
+        }
+      ]
+    },
+    "reconstructed": true
+  },
+  {
+    "date": "2026-09-18",
+    "combined": {
+      "value": 0.0197702,
+      "low": 0.000229598,
+      "high": 0.0321069,
+      "votes": [
+        {
+          "who": "XPT superforecasters",
+          "value": 0.00645328,
+          "w": 0.2604
+        },
+        {
+          "who": "XPT nuclear experts",
+          "value": 0.0122088,
+          "w": 0.2604
+        },
+        {
+          "who": "Toby Ord",
+          "value": 0.000229598,
+          "w": 0.1038
+        },
+        {
+          "who": "Manifold",
+          "value": 0.0289103
+        },
+        {
+          "who": "Metaculus",
+          "value": 0.0321069
+        }
+      ]
+    },
+    "reconstructed": true
+  },
+  {
+    "date": "2026-09-25",
+    "combined": {
+      "value": 0.0201486,
+      "low": 0.00022617,
+      "high": 0.0330073,
+      "votes": [
+        {
+          "who": "XPT superforecasters",
+          "value": 0.00645441,
+          "w": 0.2587
+        },
+        {
+          "who": "XPT nuclear experts",
+          "value": 0.0122087,
+          "w": 0.2587
+        },
+        {
+          "who": "Toby Ord",
+          "value": 0.00022617,
+          "w": 0.1031
+        },
+        {
+          "who": "Manifold",
+          "value": 0.0294124
+        },
+        {
+          "who": "Metaculus",
+          "value": 0.0330073
+        }
+      ]
+    },
+    "reconstructed": true
+  },
+  {
+    "date": "2026-10-02",
+    "combined": {
+      "value": 0.0201985,
+      "low": 0.000226238,
+      "high": 0.0330185,
+      "votes": [
+        {
+          "who": "XPT superforecasters",
+          "value": 0.00645554,
+          "w": 0.257
+        },
+        {
+          "who": "XPT nuclear experts",
+          "value": 0.0122087,
+          "w": 0.257
+        },
+        {
+          "who": "Toby Ord",
+          "value": 0.000226238,
+          "w": 0.1024
+        },
+        {
+          "who": "Manifold",
+          "value": 0.0294196
+        },
+        {
+          "who": "Metaculus",
+          "value": 0.0330185
+        }
+      ]
+    },
+    "reconstructed": true
+  },
+  {
+    "date": "2026-10-09",
+    "combined": {
+      "value": 0.0202484,
+      "low": 0.000226307,
+      "high": 0.0330296,
+      "votes": [
+        {
+          "who": "XPT superforecasters",
+          "value": 0.00645667,
+          "w": 0.2553
+        },
+        {
+          "who": "XPT nuclear experts",
+          "value": 0.0122086,
+          "w": 0.2553
+        },
+        {
+          "who": "Toby Ord",
+          "value": 0.000226307,
+          "w": 0.1017
+        },
+        {
+          "who": "Manifold",
+          "value": 0.0294267
+        },
+        {
+          "who": "Metaculus",
+          "value": 0.0330296
+        }
+      ]
+    },
+    "reconstructed": true
+  },
+  {
+    "date": "2026-10-16",
+    "combined": {
+      "value": 0.0202982,
+      "low": 0.000226375,
+      "high": 0.0330408,
+      "votes": [
+        {
+          "who": "XPT superforecasters",
+          "value": 0.0064578,
+          "w": 0.2536
+        },
+        {
+          "who": "XPT nuclear experts",
+          "value": 0.0122085,
+          "w": 0.2536
+        },
+        {
+          "who": "Toby Ord",
+          "value": 0.000226375,
+          "w": 0.101
+        },
+        {
+          "who": "Manifold",
+          "value": 0.0294339
+        },
+        {
+          "who": "Metaculus",
+          "value": 0.0330408
+        }
+      ]
+    },
+    "reconstructed": true
+  },
+  {
+    "date": "2026-10-23",
+    "combined": {
+      "value": 0.020348,
+      "low": 0.000226444,
+      "high": 0.033052,
+      "votes": [
+        {
+          "who": "XPT superforecasters",
+          "value": 0.00645893,
+          "w": 0.2519
+        },
+        {
+          "who": "XPT nuclear experts",
+          "value": 0.0122085,
+          "w": 0.2519
+        },
+        {
+          "who": "Toby Ord",
+          "value": 0.000226444,
+          "w": 0.1004
+        },
+        {
+          "who": "Manifold",
+          "value": 0.029441
+        },
+        {
+          "who": "Metaculus",
+          "value": 0.033052
+        }
+      ]
+    },
+    "reconstructed": true
+  },
+  {
+    "date": "2026-10-30",
+    "combined": {
+      "value": 0.0203977,
+      "low": 0.000226512,
+      "high": 0.0330632,
+      "votes": [
+        {
+          "who": "XPT superforecasters",
+          "value": 0.00646006,
+          "w": 0.2502
+        },
+        {
+          "who": "XPT nuclear experts",
+          "value": 0.0122084,
+          "w": 0.2502
+        },
+        {
+          "who": "Toby Ord",
+          "value": 0.000226512,
+          "w": 0.0997
+        },
+        {
+          "who": "Manifold",
+          "value": 0.0294482
+        },
+        {
+          "who": "Metaculus",
+          "value": 0.0330632
+        }
+      ]
+    },
+    "reconstructed": true
+  },
+  {
+    "date": "2026-11-06",
+    "combined": {
+      "value": 0.0204451,
+      "low": 0.000226564,
+      "high": 0.033072,
+      "votes": [
+        {
+          "who": "XPT superforecasters",
+          "value": 0.00646119,
+          "w": 0.2486
+        },
+        {
+          "who": "XPT nuclear experts",
+          "value": 0.0122084,
+          "w": 0.2486
+        },
+        {
+          "who": "Toby Ord",
+          "value": 0.000226564,
+          "w": 0.099
+        },
+        {
+          "who": "Manifold",
+          "value": 0.029449
+        },
+        {
+          "who": "Metaculus",
+          "value": 0.033072
+        }
+      ]
+    },
+    "reconstructed": true
+  },
+  {
+    "date": "2026-11-13",
+    "combined": {
+      "value": 0.0204948,
+      "low": 0.000226633,
+      "high": 0.0330832,
+      "votes": [
+        {
+          "who": "XPT superforecasters",
+          "value": 0.00646232,
+          "w": 0.2469
+        },
+        {
+          "who": "XPT nuclear experts",
+          "value": 0.0122083,
+          "w": 0.2469
+        },
+        {
+          "who": "Toby Ord",
+          "value": 0.000226633,
+          "w": 0.0984
+        },
+        {
+          "who": "Manifold",
+          "value": 0.0294562
+        },
+        {
+          "who": "Metaculus",
+          "value": 0.0330832
+        }
+      ]
+    },
+    "reconstructed": true
+  },
+  {
+    "date": "2026-11-20",
+    "combined": {
+      "value": 0.0212016,
+      "low": 0.000226701,
+      "high": 0.0358638,
+      "votes": [
+        {
+          "who": "XPT superforecasters",
+          "value": 0.00646345,
+          "w": 0.2453
+        },
+        {
+          "who": "XPT nuclear experts",
+          "value": 0.0122082,
+          "w": 0.2453
+        },
+        {
+          "who": "Toby Ord",
+          "value": 0.000226701,
+          "w": 0.0977
+        },
+        {
+          "who": "Manifold",
+          "value": 0.0294634
+        },
+        {
+          "who": "Metaculus",
+          "value": 0.0358638
+        }
+      ]
+    },
+    "reconstructed": true
+  },
+  {
+    "date": "2026-11-27",
+    "combined": {
+      "value": 0.0205941,
+      "low": 0.00022677,
+      "high": 0.0331056,
+      "votes": [
+        {
+          "who": "XPT superforecasters",
+          "value": 0.00646458,
+          "w": 0.2437
+        },
+        {
+          "who": "XPT nuclear experts",
+          "value": 0.0122082,
+          "w": 0.2437
+        },
+        {
+          "who": "Toby Ord",
+          "value": 0.00022677,
+          "w": 0.0971
+        },
+        {
+          "who": "Manifold",
+          "value": 0.0294706
+        },
+        {
+          "who": "Metaculus",
+          "value": 0.0331056
+        }
+      ]
+    },
+    "reconstructed": true
+  },
+  {
+    "date": "2026-12-04",
+    "combined": {
+      "value": 0.0206437,
+      "low": 0.000226838,
+      "high": 0.0331168,
+      "votes": [
+        {
+          "who": "XPT superforecasters",
+          "value": 0.00646571,
+          "w": 0.2421
+        },
+        {
+          "who": "XPT nuclear experts",
+          "value": 0.0122081,
+          "w": 0.2421
+        },
+        {
+          "who": "Toby Ord",
+          "value": 0.000226838,
+          "w": 0.0964
+        },
+        {
+          "who": "Manifold",
+          "value": 0.0294778
+        },
+        {
+          "who": "Metaculus",
+          "value": 0.0331168
+        }
+      ]
+    },
+    "reconstructed": true
+  },
+  {
+    "date": "2026-12-11",
+    "combined": {
+      "value": 0.0206932,
+      "low": 0.000226907,
+      "high": 0.0331281,
+      "votes": [
+        {
+          "who": "XPT superforecasters",
+          "value": 0.00646684,
+          "w": 0.2405
+        },
+        {
+          "who": "XPT nuclear experts",
+          "value": 0.0122081,
+          "w": 0.2405
+        },
+        {
+          "who": "Toby Ord",
+          "value": 0.000226907,
+          "w": 0.0958
+        },
+        {
+          "who": "Manifold",
+          "value": 0.029485
+        },
+        {
+          "who": "Metaculus",
+          "value": 0.0331281
+        }
+      ]
+    },
+    "reconstructed": true
+  },
+  {
+    "date": "2026-12-12",
+    "combined": {
+      "value": 0.0207003,
+      "low": 0.000226917,
+      "high": 0.0331297,
+      "votes": [
+        {
+          "who": "XPT superforecasters",
+          "value": 0.006467,
+          "w": 0.2402
+        },
+        {
+          "who": "XPT nuclear experts",
+          "value": 0.0122081,
+          "w": 0.2402
+        },
+        {
+          "who": "Toby Ord",
+          "value": 0.000226917,
+          "w": 0.0957
+        },
+        {
+          "who": "Manifold",
+          "value": 0.029486
+        },
+        {
+          "who": "Metaculus",
+          "value": 0.0331297
+        }
+      ]
+    }
+  }
+]

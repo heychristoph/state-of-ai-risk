@@ -3,16 +3,17 @@ import '../styles/site.css';
 import archivo from '@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2?url';
 import martian from '@fontsource-variable/martian-mono/files/martian-mono-latin-wght-normal.woff2?url';
 import Consent from '../components/Consent.astro';
-import { trace } from '../components/mark';
+import { trace, trefoil } from '../components/mark';
 import { load } from '../lib/model';
 import { longDate } from '../lib/format';
 import { repo, site } from '../lib/site';
-interface Props { title: string; description: string; current?: string; noindex?: boolean; family?: string }
-const { title, description, current, noindex = false, family } = Astro.props;
+interface Props { title: string; description: string; current?: string; noindex?: boolean; family?: string; /** The Nuclear page: its own accent, and the name with AI struck out for the nuclear mark. */ nuclear?: boolean }
+const { title, description, current, noindex = false, family, nuclear = false } = Astro.props;
 const { meta, history } = load();
 const nav = [
   { path: '/', label: 'Report' },
   { path: '/model', label: 'Your model' },
+  { path: '/nuclear', label: 'Nuclear' },
   { path: '/bias', label: 'Bias' },
   { path: '/method', label: 'Method' },
   { path: '/fix-it', label: 'Fix it' },
@@ -49,13 +50,13 @@ const latest = history.at(-1);
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="theme-color" content="#f4f7f2" />
   </head>
-  <body data-track-family={family}>
+  <body data-track-family={family} class:list={[{ nuclear }]}>
     <a class="skip" href="#main">Skip to content</a>
     <header class="top">
       <div class="wrap">
         <a class="brand" href="/">
           <svg viewBox="0 0 92 44" aria-hidden="true"><path d={trace} fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /></svg>
-          {site.name}
+          {nuclear ? <span>State of <s>AI</s><svg class="trefoil" viewBox="0 0 24 24" role="img" aria-label="Nuclear"><circle cx="12" cy="12" r="2.2" /><path d={trefoil} /></svg> Risk</span> : site.name}
         </a>
         <button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav" onclick="const n=document.getElementById('nav').classList.toggle('open');this.setAttribute('aria-expanded',n)">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>

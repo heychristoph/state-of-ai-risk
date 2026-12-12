@@ -1,0 +1,245 @@
+[
+  {
+    "id": "nuc-xpt-supers-2030",
+    "source": "panel",
+    "who": "XPT superforecasters",
+    "title": "Nuclear catastrophic risk (>10% of humans die within 5 years) by 2030",
+    "url": "https://forecastingresearch.org/pdf/existential-risk-persuasion-tournament.pdf",
+    "value": 0.005,
+    "n": "88 superforecasters",
+    "read": "2022-10-31",
+    "maps": [
+      "headline"
+    ],
+    "trust": "fair",
+    "note": "Existential Risk Persuasion Tournament, Forecasting Research Institute, 2022. Stage 4 median of superforecasters, report p. 282.",
+    "by": 2030,
+    "pool": [
+      "headline"
+    ],
+    "event": "Nuclear weapons kill more than 10% of people within 5 years"
+  },
+  {
+    "id": "nuc-xpt-supers-2050",
+    "source": "panel",
+    "who": "XPT superforecasters",
+    "title": "Nuclear catastrophic risk (>10% of humans die within 5 years) by 2050",
+    "url": "https://forecastingresearch.org/pdf/existential-risk-persuasion-tournament.pdf",
+    "value": 0.0183,
+    "n": "88 superforecasters",
+    "read": "2022-10-31",
+    "maps": [
+      "headline"
+    ],
+    "trust": "fair",
+    "note": "Existential Risk Persuasion Tournament, Forecasting Research Institute, 2022. Stage 4 median of superforecasters, report p. 282.",
+    "by": 2050,
+    "pool": [
+      "headline"
+    ],
+    "event": "Nuclear weapons kill more than 10% of people within 5 years"
+  },
+  {
+    "id": "nuc-xpt-supers-2100",
+    "source": "panel",
+    "who": "XPT superforecasters",
+    "title": "Nuclear catastrophic risk (>10% of humans die within 5 years) by 2100",
+    "url": "https://forecastingresearch.org/pdf/existential-risk-persuasion-tournament.pdf",
+    "value": 0.04,
+    "n": "88 superforecasters",
+    "read": "2022-10-31",
+    "maps": [
+      "headline"
+    ],
+    "trust": "fair",
+    "note": "Existential Risk Persuasion Tournament, Forecasting Research Institute, 2022. Stage 4 median of superforecasters, report p. 282.",
+    "by": 2100,
+    "pool": [
+      "headline"
+    ],
+    "event": "Nuclear weapons kill more than 10% of people within 5 years"
+  },
+  {
+    "id": "nuc-xpt-experts-2030",
+    "source": "panel",
+    "who": "XPT nuclear experts",
+    "title": "Nuclear catastrophic risk (>10% of humans die within 5 years) by 2030",
+    "url": "https://forecastingresearch.org/pdf/existential-risk-persuasion-tournament.pdf",
+    "value": 0.01,
+    "n": "13 nuclear experts",
+    "read": "2022-10-31",
+    "maps": [
+      "headline"
+    ],
+    "trust": "fair",
+    "note": "Existential Risk Persuasion Tournament, Forecasting Research Institute, 2022. Stage 4 median of nuclear domain experts, report p. 282.",
+    "by": 2030,
+    "pool": [
+      "headline"
+    ],
+    "event": "Nuclear weapons kill more than 10% of people within 5 years"
+  },
+  {
+    "id": "nuc-xpt-experts-2050",
+    "source": "panel",
+    "who": "XPT nuclear experts",
+    "title": "Nuclear catastrophic risk (>10% of humans die within 5 years) by 2050",
+    "url": "https://forecastingresearch.org/pdf/existential-risk-persuasion-tournament.pdf",
+    "value": 0.034,
+    "n": "13 nuclear experts",
+    "read": "2022-10-31",
+    "maps": [
+      "headline"
+    ],
+    "trust": "fair",
+    "note": "Existential Risk Persuasion Tournament, Forecasting Research Institute, 2022. Stage 4 median of nuclear domain experts, report p. 282.",
+    "by": 2050,
+    "pool": [
+      "headline"
+    ],
+    "event": "Nuclear weapons kill more than 10% of people within 5 years"
+  },
+  {
+    "id": "nuc-xpt-experts-2100",
+    "source": "panel",
+    "who": "XPT nuclear experts",
+    "title": "Nuclear catastrophic risk (>10% of humans die within 5 years) by 2100",
+    "url": "https://forecastingresearch.org/pdf/existential-risk-persuasion-tournament.pdf",
+    "value": 0.08,
+    "n": "13 nuclear experts",
+    "read": "2022-10-31",
+    "maps": [
+      "headline"
+    ],
+    "trust": "fair",
+    "note": "Existential Risk Persuasion Tournament, Forecasting Research Institute, 2022. Stage 4 median of nuclear domain experts, report p. 282.",
+    "by": 2100,
+    "pool": [
+      "headline"
+    ],
+    "event": "Nuclear weapons kill more than 10% of people within 5 years"
+  },
+  {
+    "id": "nuc-ord-2120",
+    "source": "panel",
+    "who": "Toby Ord",
+    "title": "Existential catastrophe via nuclear war within the next 100 years",
+    "url": "https://theprecipice.com/",
+    "value": 0.001,
+    "n": "one author",
+    "read": "2020-03-05",
+    "maps": [
+      "headline"
+    ],
+    "trust": "fair",
+    "note": "The Precipice, 2020, table 6.1: about 1 in 1,000 over the next 100 years.",
+    "by": 2120,
+    "pool": [
+      "headline"
+    ],
+    "event": "Nuclear war causes an existential catastrophe"
+  },
+  {
+    "id": "nuc-manifold-2030",
+    "source": "manifold",
+    "who": "Manifold",
+    "title": "Will a nuclear war wipe out humanity by 2030?",
+    "url": "https://manifold.markets/PlasmaBallin/will-a-nuclear-war-wipe-out-humanit-80eb7515b74e",
+    "ref": "will-a-nuclear-war-wipe-out-humanit-80eb7515b74e",
+    "value": 0.02688,
+    "n": "73 traders",
+    "read": "2026-12-12",
+    "maps": [
+      "headline"
+    ],
+    "trust": "thin",
+    "note": "Play-money prediction market. Resolves no if humanity is still around in 2030.",
+    "by": 2029,
+    "pool": [
+      "headline"
+    ],
+    "event": "A nuclear war wipes out humanity",
+    "volume": 27126
+  },
+  {
+    "id": "nuc-manifold-2040",
+    "source": "manifold",
+    "who": "Manifold",
+    "title": "Will a nuclear war wipe out humanity by 2040?",
+    "url": "https://manifold.markets/PlasmaBallin/will-a-nuclear-war-wipe-out-humanit-f54807a23b0f",
+    "ref": "will-a-nuclear-war-wipe-out-humanit-f54807a23b0f",
+    "value": 0.03063,
+    "n": "7 traders",
+    "read": "2026-12-12",
+    "maps": [
+      "headline"
+    ],
+    "trust": "thin",
+    "note": "Play-money prediction market. Resolves no if humanity is still around in 2040.",
+    "by": 2039,
+    "pool": [
+      "headline"
+    ],
+    "event": "A nuclear war wipes out humanity",
+    "volume": 730
+  },
+  {
+    "id": "nuc-manifold-2100",
+    "source": "manifold",
+    "who": "Manifold",
+    "title": "Will a nuclear war wipe out humanity by 2100?",
+    "url": "https://manifold.markets/PlasmaBallin/will-a-nuclear-war-wipe-out-humanit",
+    "ref": "will-a-nuclear-war-wipe-out-humanit",
+    "value": 0.04,
+    "n": "24 traders",
+    "read": "2026-12-12",
+    "maps": [
+      "headline"
+    ],
+    "trust": "thin",
+    "note": "Play-money prediction market. Resolves no if humanity is still around in 2100.",
+    "by": 2099,
+    "pool": [
+      "headline"
+    ],
+    "event": "A nuclear war wipes out humanity",
+    "volume": 1265
+  },
+  {
+    "id": "nuc-metaculus-1493x1494",
+    "source": "metaculus",
+    "who": "Metaculus",
+    "title": "By 2100, will the human population decrease by at least 10% during any period of 5 years? × If a global catastrophe occurs, will it be due to nuclear war?",
+    "url": "https://www.metaculus.com/questions/1494/",
+    "ref": "1493*1494",
+    "value": 0.1168,
+    "n": "385 and 241 forecasters",
+    "read": "2026-12-12",
+    "maps": [
+      "headline"
+    ],
+    "trust": "fair",
+    "note": "Community predictions of two Metaculus questions. Their product is ours.",
+    "by": 2099,
+    "pool": [
+      "headline"
+    ],
+    "event": "World population falls at least 10% within 5 years, due to nuclear war",
+    "parts": [
+      {
+        "ref": "1493",
+        "url": "https://www.metaculus.com/questions/1493/",
+        "text": "a fall of at least 10% in world population within 5 years",
+        "value": 0.4,
+        "n": 385
+      },
+      {
+        "ref": "1494",
+        "url": "https://www.metaculus.com/questions/1494/",
+        "text": "that nuclear war causes it, if it happens",
+        "value": 0.292,
+        "n": 241
+      }
+    ]
+  }
+]

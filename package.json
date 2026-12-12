@@ -12,6 +12,7 @@
     "dev": "astro dev",
     "check": "tsx scripts/check.ts",
     "compute": "tsx scripts/compute.ts",
+    "nuclear": "tsx scripts/nuclear.ts",
     "forecasts": "tsx scripts/fetch-forecasts.ts",
     "backfill": "tsx scripts/backfill.ts",
     "build": "astro build",

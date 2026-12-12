@@ -1,0 +1,83 @@
+---
+// The same exercise for nuclear war, for comparison: published forecasts only, pooled exactly as on
+// the report page. No step model and no bias correction: the bias factors were measured for the AI
+// sources.
+import { logoOf } from '../lib/logos';
+import Base from '../layouts/Base.astro';
+import Row from '../components/Row.astro';
+import Trace from '../components/Trace.astro';
+import { conversion, read, voteDetail } from '../lib/model';
+import { loadNuclear } from '../lib/nuclear';
+import { FAMILY_TICKS, familyX, pct, tick } from '../lib/format';
+import { likeText, nearest, type Comparison } from '../lib/compare';
+
+const { meta, forecasts, history, combined: c, model: m } = loadNuclear();
+const comparisons = read<Comparison[]>('data/comparisons.json');
+const now = history.at(-1)!;
+const votes = [...c.votes].sort((a, b) => b.value - a.value);
+const [whole, frac] = (c.value * 100).toPrecision(2).split('.');
+const years = `${meta.windowYears} years`;
+const own = (v: (typeof votes)[number]) => v.from.map((id) => forecasts.find((f) => f.id === id)!).filter(Boolean).sort((a, b) => (a.by ?? 0) - (b.by ?? 0));
+const yearOf = (v: (typeof votes)[number]) => { const f = own(v)[0]; return f?.source === 'panel' && f.read.slice(0, 4) < now.date.slice(0, 4) ? f.read.slice(0, 4) : null; };
+const like = likeText(nearest(comparisons, c.value));
+const market = (f: { source: string }) => ['manifold', 'metaculus'].includes(f.source);
+const yr = (f: { source: string; by?: number }) => `${market(f) ? 'before' : 'by'} ${f.by! + (market(f) ? 1 : 0)}`;
+const basis = (v: (typeof votes)[number]) => {
+  const k = conversion(m, v);
+  if (!k) return '';
+  if (k.kind === 'share') return `Our ${meta.windowYears}-year estimate from ${own(v)[0].parts ? 'two of their figures' : 'their one figure'}, ${yr(k.at)}`;
+  return `Our ${meta.windowYears}-year estimate from their figures ${k.from ? `${yr(k.from)} and ${yr(k.to).replace(/^(before|by) /, '')}` : yr(k.to)}`;
+};
+const how = (v: (typeof votes)[number]) => {
+  const k = conversion(m, v);
+  if (!k) return '';
+  const parts = own(v)[0].parts;
+  if (k.kind === 'share' && parts) return `Their forecasts: ${pct(parts[0].value!)} for ${parts[0].text} ${yr(k.at)}, and ${pct(parts[1].value!)} ${parts[1].text}. The product, ${pct(k.at.value!)}, is ours. We take ${Math.round(k.share * 100)}% of it for ${years}.`;
+  if (k.kind === 'share') return `Their forecast: ${pct(k.at.value!)} ${yr(k.at)}. We take ${Math.round(k.share * 100)}% of it for ${years}.`;
+  return `Their forecast: ${k.from ? `${pct(k.from.value!)} ${yr(k.from)}, ${pct(k.to.value!)} ${yr(k.to)}` : `${pct(k.to.value!)} ${yr(k.to)}`}.`;
+};
+const big = (n: number) => (n >= 1e6 ? `${(n / 1e6).toPrecision(2)} million` : n.toLocaleString('en-US'));
+const cred = (v: (typeof votes)[number]) => {
+  const fs = own(v), vol = fs.reduce((a, f) => a + (f.volume ?? 0), 0);
+  const n = fs.map((f) => f.n).filter(Boolean).sort((a, b) => parseInt(b.replace(/,/g, '')) - parseInt(a.replace(/,/g, '')))[0];
+  return [n, vol > 0 && `${big(vol)} play-money traded`, (v.weight ?? 1) < 0.95 && `counts as ${Number((v.weight ?? 1).toFixed(2))} of a vote, by age`].filter(Boolean).join(' · ');
+};
+const links = (v: (typeof votes)[number]) => { const f = own(v)[0]; return f.parts ? f.parts.map((p) => ({ href: p.url, text: `See question ${p.ref}` })) : [{ href: voteDetail(m, v)!.url, text: 'See source' }]; };
+---
+<Base title="Nuclear" description={`${pct(c.value)}: the chance that nuclear war causes an existential catastrophe within ${years}. The average of ${c.votes.length} sources.`} current="/nuclear" nuclear>
+  <div class="paper">
+    <div class="wrap reading">
+      <div>
+        <h1>Chance that nuclear war causes an existential catastrophe within {years}</h1>
+        <p class="value">{whole}{frac && <>.{frac}</>}<small>%</small></p>
+        <p class="meta">{like && `${like}. `}AI can cause a nuclear war, but is unlikely to be the main driver.</p>
+      </div>
+      <Trace halfLife={meta.halfLifeYears} history={history} once={[...new Map(forecasts.filter((f) => f.source === 'panel' && f.pool?.includes('headline')).map((f) => [f.who, { who: f.who, read: f.read }])).values()]} />
+    </div>
+  </div>
+  <section id="sources" style="padding-top:var(--s6)">
+    <div class="wrap">
+      <div class="scale">
+        <div class="ticks" aria-hidden="true">{FAMILY_TICKS.map((t) => <span style={`left:${(familyX(t) * 100).toFixed(2)}%`}>{tick(t)}</span>)}</div>
+      </div>
+      <ul class="rows votes">
+        {votes.map((v) => {
+          const d = voteDetail(m, v), logo = logoOf(v.who);
+          return (
+            <li>
+              <Row value={v.value}>
+                <div class="src">{logo && <img src={logo.src} alt={logo.alt} width={logo.w} height={logo.h} />}{!logo?.alt && <h3>{v.who}{yearOf(v) && <span class="pill">{yearOf(v)}</span>}</h3>}{logo?.alt && yearOf(v) && <span class="pill">{yearOf(v)}</span>}</div>
+                <p>{d!.event}. {basis(v)}.</p>
+                <div class="explain" slot="explain">
+                  <p>{how(v)}</p>
+                  <p class="mono">{cred(v)}</p>
+                  <div style="display:flex;flex-wrap:wrap;gap:var(--s3)">{links(v).map((l) => <a class="btn" href={l.href}>{l.text}</a>)}</div>
+                </div>
+              </Row>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  </section>
+</Base>
