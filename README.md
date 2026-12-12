@@ -10,7 +10,7 @@ updates daily.
 - **The step model** lets you work out your own number from the eight known ways it could happen.
   It is not part of the headline. Each step has one default with its reasoning and the date it was last updated.
 
-Status: draft. Preview at https://state-of-ai-risk.christophartmann.workers.dev.
+Live at https://stateofairisk.org.
 
 ## Where things are
 

@@ -16,7 +16,8 @@
   // three months.
   "analytics_engine_datasets": [{ "binding": "EVENTS", "dataset": "stateofairisk_events" }],
   "limits": { "cpu_ms": 50 },
-  // Preview address only, until the domains are attached. Then add:
-  // "routes": [{ "pattern": "stateofairisk.org", "custom_domain": true }, { "pattern": "www.stateofairisk.org", "custom_domain": true }]
+  // The site's addresses. The workers.dev address stays as a preview; every page's canonical points
+  // at stateofairisk.org.
+  "routes": [{ "pattern": "stateofairisk.org", "custom_domain": true }, { "pattern": "www.stateofairisk.org", "custom_domain": true }],
   "workers_dev": true
 }
