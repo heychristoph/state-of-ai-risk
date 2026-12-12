@@ -45,12 +45,12 @@ function chart(s: BiasSource, kind: Kind, raw: number) {
   // The curve across the range the data covers, and where this source's own forecast sits on it. Where
   // the forecast lies outside that range nothing is corrected, so the chart shows the record alone.
   const at = (p: number) => factorAt(lo, p) * (kind === 'ai' ? factorAt(ai, p) : 1);
-  if (part.applied === false) return { bins, factors: undefined, caption: `${caption.split('. Hollow')[0].split('. Faint')[0]}. Not applied: on held-out questions it did not predict better than no correction.`, curve: [] as [number, number][], mark: undefined };
+  if (part.applied === false) return { bins, factors: undefined, caption: `${caption.split('. Hollow')[0].split('. Faint')[0]}. Not applied: on held-out questions it did not predict better than ${kind === 'ai' ? 'the long-shot factor alone' : 'no correction'}.`, curve: [] as [number, number][], mark: undefined };
   if (plain || !part.support) return { bins, factors: plain ? undefined : bins.map(k), caption, curve: [] as [number, number][], mark: undefined };
   const mark = { p: raw, k: at(raw), outside: !inRange(part, raw) };
   if (mark.outside) return { bins, factors: undefined, caption: `${caption.split('. Faint')[0].split('. Data covers')[0].replace(/\.$/, '')}. Its ${pct(raw)} forecast is ${raw < part.support[0] ? 'below' : 'above'} this data, so no correction.`, curve: [] as [number, number][], mark };
   const curve: [number, number][] = Array.from({ length: 41 }, (_, i) => { const a = Math.max(part.support![0], 0.001), b = Math.min(part.support![1], 0.999), p = Math.min(b, Math.exp(Math.log(a) + (i / 40) * Math.log(b / a))); return [p, at(p)]; });
-  return { bins, factors: bins.map(k), caption: `${caption} Line: fitted curve${kind === 'ai' ? ', both factors' : ''}. Purple: its forecast here; hollow: corrected${kind === 'ai' ? '' : ' by this factor'}.`, curve, mark };
+  return { bins, factors: bins.map(k), caption: `${caption} Line: ${kind === 'ai' ? 'long shots and AI combined; the slider sets only the AI part on top' : 'fitted curve'}. Purple: its forecast here; hollow: corrected${kind === 'ai' ? ' by both' : ' by this factor'}.`, curve, mark };
 }
 /** One plain sentence per slider: which way the record points at this source's own forecast. The chart carries the numbers. */
 const short = (m: BiasSource) => m.label.split(' (')[0].replace(/ Ask$/, '');
