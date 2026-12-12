@@ -3,7 +3,11 @@
 import { expit, logit } from '../engine/model';
 
 /** Every source that can be corrected, in a fixed order: a share link names a source by its place here. Only ever add to the end. */
-export const SOURCES = ['manifold', 'metaculus', 'airo', 'futuresearch', 'xpt-supers', 'xpt-experts', 'leap', 'metaculus-autocast', 'prophet-arena-ask'];
+const IDS = ['manifold', 'metaculus', 'airo', 'futuresearch', 'xpt-supers', 'xpt-experts', 'leap', 'metaculus-autocast', 'prophet-arena-ask'];
+/** A source has two factors: its id is the one for low forecasts, its id + "+ai" the one for AI questions. */
+export const SOURCES = [...IDS, ...IDS.map((id) => `${id}+ai`)];
+/** A source's whole factor: both of its factors multiplied, each the visitor's or the default. */
+export const factorOf = (id: string, f: Record<string, number>, defaults: Record<string, number>) => toF(f[id] ?? defaults[id] ?? ONE) * toF(f[`${id}+ai`] ?? defaults[`${id}+ai`] ?? ONE);
 
 // A factor is stored as a whole number: 2000 is x1, every 1000 is a factor of ten.
 export const ONE = 2000, MIN_I = 1000, MAX_I = 3000;
@@ -20,7 +24,7 @@ export function poolOf(values: number[], weights?: number[]): number {
 export const times = (f: number) => `×${Number(f.toPrecision(2))}`;
 
 const KEY = 'stateofairisk:bias';
-export interface Settings { /** "Correct for bias" is switched on. */ on: boolean; /** Source id -> the visitor's factor, only where they moved it. */ f: Record<string, number> }
+export interface Settings { /** "Correct for bias" is switched on. */ on: boolean; /** Factor key -> the visitor's setting, only where they moved it. */ f: Record<string, number> }
 export function settings(): Settings {
   try {
     const s = JSON.parse(localStorage.getItem(KEY) ?? '{}') as Partial<Settings>;

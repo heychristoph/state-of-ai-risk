@@ -1,11 +1,11 @@
-// The sliders that set a source's bias correction, on the Bias page and on Your model. The same
-// settings as the "Correct for bias" switch: kept in this browser and in the link.
+// The sliders that set a source's bias correction, on the Bias page. The same settings as the
+// "Correct for bias" switch: kept in this browser and in the link.
 import { pct } from '../engine/model';
-import { adj, keep, pack, poolOf, settings, times, toF, unpack } from '../lib/adjust';
+import { adj, factorOf, keep, pack, poolOf, settings, times, toF, unpack } from '../lib/adjust';
 
-type Data = { sources: { who: string; id: string; raw: number; def: number }[] };
+type Data = { sources: { who: string; id: string; raw: number; def: number; defAi: number }[] };
 const data = JSON.parse(document.getElementById('bias-data')!.textContent!) as Data;
-const defaults = Object.fromEntries(data.sources.map((s) => [s.id, s.def]));
+const defaults = Object.fromEntries(data.sources.flatMap((s) => [[s.id, s.def], [`${s.id}+ai`, s.defAi]]));
 const linked = unpack(location.hash, defaults);
 if (linked) { keep(linked); if (!document.getElementById('model-data')) history.replaceState(null, '', location.pathname); }
 let s = settings();
@@ -13,22 +13,32 @@ const reset = document.querySelector<HTMLButtonElement>('#bias-reset'), copy = d
 
 function render() {
   for (const row of document.querySelectorAll<HTMLElement>('[data-bias-edit]')) {
-    const id = row.dataset.biasEdit!, i = s.f[id] ?? defaults[id], slider = row.querySelector<HTMLInputElement>('input')!;
-    row.classList.toggle('changed', id in s.f);
+    const key = row.dataset.biasEdit!, i = s.f[key] ?? defaults[key], slider = row.querySelector<HTMLInputElement>('input')!;
+    row.classList.toggle('changed', key in s.f);
     if (document.activeElement !== slider) slider.value = String(i);
-    row.querySelector('[data-bias-f]')!.textContent = times(toF(i));
-    row.querySelector('.num')!.textContent = pct(adj(Number(row.dataset.raw), toF(i)));
+    row.querySelector('.num')!.textContent = times(toF(i));
   }
-  const mine = poolOf(data.sources.map((x) => adj(x.raw, toF(s.f[x.id] ?? x.def)))), changed = Object.keys(s.f).length > 0;
+  for (const el of document.querySelectorAll<HTMLElement>('[data-bias-fig]')) {
+    const x = data.sources.find((k) => k.id === el.dataset.biasFig)!;
+    el.textContent = pct(adj(x.raw, factorOf(x.id, s.f, defaults)));
+    el.classList.toggle('mine', x.id in s.f || `${x.id}+ai` in s.f);
+  }
+  // On the charts, each hollow dot is its forecast times the factor for low forecasts.
+  for (const fig of document.querySelectorAll<HTMLElement>('[data-calib]')) {
+    const k = JSON.parse(fig.dataset.scale!) as { L: number; R: number; W: number; MIN: number; MAX: number }, id = fig.dataset.calib!, f = toF(s.f[id] ?? defaults[id]);
+    const x = (p: number) => k.L + ((Math.log(Math.min(Math.max(p, k.MIN), k.MAX)) - Math.log(k.MIN)) / (Math.log(k.MAX) - Math.log(k.MIN))) * (k.W - k.L - k.R);
+    for (const el of fig.querySelectorAll<SVGElement>('.to')) el.setAttribute(el instanceof SVGCircleElement ? 'cx' : 'x2', x(Number(el.dataset.p) * f).toFixed(1));
+  }
+  const mine = poolOf(data.sources.map((x) => adj(x.raw, factorOf(x.id, s.f, defaults)))), changed = Object.keys(s.f).length > 0;
   for (const el of document.querySelectorAll<HTMLElement>('[data-bias-avg]')) { el.textContent = pct(mine); el.classList.toggle('mine', changed); }
   if (reset) reset.disabled = !changed;
 }
 for (const row of document.querySelectorAll<HTMLElement>('[data-bias-edit]')) {
-  const id = row.dataset.biasEdit!, slider = row.querySelector<HTMLInputElement>('input')!;
+  const key = row.dataset.biasEdit!, slider = row.querySelector<HTMLInputElement>('input')!;
   slider.addEventListener('input', () => {
     const i = Number(slider.value);
     s = settings();
-    if (i === defaults[id]) delete s.f[id]; else s.f[id] = i;
+    if (i === defaults[key]) delete s.f[key]; else s.f[key] = i;
     keep(s);
     render();
   });

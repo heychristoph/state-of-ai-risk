@@ -1,14 +1,17 @@
 ---
-// How each source's low forecasts have turned out, and the correction the main page can apply.
+// How each source's low forecasts have turned out, the two factors that follow for it, and the
+// sliders to set them yourself.
 import Base from '../layouts/Base.astro';
 import BiasRow from '../components/BiasRow.astro';
 import Calib from '../components/Calib.astro';
 import { load } from '../lib/model';
-import { biasData, biasId, biasOf, byDefault } from '../lib/bias';
+import { biasData, biasOf, byDefault, type Part } from '../lib/bias';
+import { times } from '../lib/adjust';
 import { pct } from '../lib/format';
 import { repo } from '../lib/site';
 const m = load();
-const votes = [...m.combined.votes].sort((a, b) => b.value - a.value);
+const data = biasData();
+const sources = [...data.sources].sort((a, b) => b.raw - a.raw);
 const UNIT: Record<string, string> = { manifold: 'markets', metaculus: 'questions', futuresearch: 'questions', airo: 'questions', 'prophet-arena-ask': 'forecasts' };
 const WHEN: Record<string, string> = {
   manifold: 'the price a week after a market opened, on resolved markets with 15 or more traders',
@@ -16,22 +19,16 @@ const WHEN: Record<string, string> = {
   futuresearch: "FutureSearch's own published results on questions 30 to 60 days out",
   'prophet-arena-ask': "each model's first forecast per event on the Prophet Arena benchmark. Ask itself is not scored",
 };
-const NONE: Record<string, string> = {
-  airo: 'Published for questions set in simulated worlds, without counts or intervals.',
-  'xpt-supers': 'Its accuracy report gives no record by probability.',
-  'xpt-experts': 'Its accuracy report gives no record by probability.',
-  leap: 'Three of its questions have resolved. None was a low forecast.',
-  'metaculus-autocast': 'We found no published record of how its low forecasts turned out.',
-};
-const data = biasData();
 const n = (v: number) => v.toLocaleString('en-US');
 const r2 = (v: number) => v.toFixed(2);
+const range = (p: Part) => (p.interval ? `, range ${times(p.interval[0])} to ${times(p.interval[1])}` : '');
+const cites = (ps: Part[], own: { title: string; url: string }[]) => [...new Map([...own, ...ps.flatMap((p) => p.citations ?? [])].map((k) => [k.url, k])).values()];
 ---
 <Base title="Bias" description="How each source's low forecasts have turned out, and the correction that follows." current="/">
   <div class="wrap prose">
-  <h1>Bias</h1>
-  <p>Forecasts of rare events tend to run high. For each source we compare what it forecast below 10% with how often those things happened. On the charts, a dot on the dashed line means the forecasts were right, and a dot below it means they were too high. The bars are 95% intervals.</p>
-  <p>A source is corrected only if the 95% interval on its record below 10% excludes a perfect score, at least 30 of those forecasts came true, and a curve can be fitted to its own questions. These records come from questions that resolved within about a year. Using them on a {m.meta.windowYears}-year forecast is an extrapolation. Every correction can be changed with its slider.</p>
+    <h1>Bias</h1>
+    <p>Forecasts of rare events tend to run high. Each source gets two factors on its odds: one for how its forecasts below 10% have turned out, one for how its AI questions turned out against its other questions. A measured factor is pulled toward ×1, further the less data is behind it. Where a source has no record of its own, the factor is inferred from the literature or from similar forecasters, and is marked as inferred.</p>
+    <p>The records come from questions that resolved within about a year. Using them on a {m.meta.windowYears}-year forecast is an extrapolation. On the charts, a dot on the dashed line means the forecasts were right, a dot below it means they were too high, and the bars are 95% intervals. A hollow dot is the same forecast after the correction for low forecasts.</p>
   </div>
   <div class="bench" style="margin-top:var(--s5)">
     <div class="wrap">
@@ -45,25 +42,27 @@ const r2 = (v: number) => v.toFixed(2);
     </div>
   </div>
   <div class="wrap prose" style="padding-top:0">
-  {votes.map((v) => {
-    const id = biasId(v.who), s = biasOf(v.who);
-    if (!s) return null;
-    const lt = s.low_prob.lt10, c = s.correction, yes = lt?.yes ?? 0;
-    return (
-      <>
-        <h2 id={id}>{v.who}</h2>
-        {lt && <p>Below 10%, its average forecast was {pct(lt.mean_pred)} and {pct(lt.obs)} came true: {r2(lt.ratio)} of what was forecast (95% interval {r2(lt.ratio_ci[0])} to {r2(lt.ratio_ci[1])}, {n(yes)} of {n(lt.n!)} {UNIT[id]}). Measured on {WHEN[id]}.</p>}
-        {s.low_prob.bins.length > 0 && <Calib bins={s.low_prob.bins} curve={c} name={v.who} unit={UNIT[id]} />}
-        {c
-          ? <p><strong>Corrected.</strong> The line is the curve fitted to {n(c.fit_on.n)} forecasts below 20%. </p>
-          : <p><strong>Not corrected.</strong> {lt ? (yes < 30 ? `${n(yes)} came true, and the rule needs 30.` : 'We have its totals but not its single forecasts, so no curve can be fitted.') : NONE[id]}</p>}
-        <ul class="rows votes one"><BiasRow s={data.sources.find((x) => x.id === id)!} title="Correction" /></ul>
-        <p class="mono">{s.citations.map((k, i) => <>{i > 0 && ' · '}<a href={k.url.replace('/{slug}/forecasts', '')}>{k.title}</a></>)}</p>
-      </>
-    );
-  })}
-  <h2>Check it yourself</h2>
-  <p>The data, the code and every number on this page are in <a href={`${repo}/tree/main/data/calibration`}>data/calibration</a>.</p>
+    {sources.map((v) => {
+      const s = biasOf(v.who)!, lt = s.low_prob.lt10, lo = s.adjustment.low_prob, ai = s.adjustment.ai_domain;
+      const why = (p: Part, measured: string | null) => (p.basis === 'measured' ? measured : p.basis === 'none' ? 'No record.' : p.basis.includes('pooled') ? 'Inferred. It has no record of its own and gets the pooled factor of the AI forecasters that do.' : `Inferred. ${p.reasoning!.join(' ')}`);
+      return (
+        <>
+          <div class="steps-head" style="margin-top:var(--s7)">
+            <h2 id={v.id} style="margin-top:0">{v.who}</h2>
+            <p class="fv"><s>{pct(v.raw)}</s> <span data-bias-fig={v.id}>{pct(byDefault(v.who, v.raw))}</span></p>
+          </div>
+          {lt && <p>Below 10%, its average forecast was {pct(lt.mean_pred)} and {pct(lt.obs)} came true: {r2(lt.ratio)} of what was forecast (95% interval {r2(lt.ratio_ci[0])} to {r2(lt.ratio_ci[1])}, {n(lt.yes ?? 0)} of {n(lt.n!)} {UNIT[v.id]}). Measured on {WHEN[v.id]}.</p>}
+          {s.low_prob.bins.length > 0 && <Calib bins={s.low_prob.bins} factor={lo.multiplier} id={v.id} name={v.who} unit={UNIT[v.id]} />}
+          <div class="bctls">
+            <BiasRow k={v.id} title="Low forecasts" def={v.def} label={`${v.who}, low forecasts`}>{why(lo, `Measured ${times(lo.measured?.value ?? 1)}, pulled toward ×1.`)} Default {times(lo.multiplier)}{range(lo)}.</BiasRow>
+            <BiasRow k={`${v.id}+ai`} title="AI questions" def={v.defAi} label={`${v.who}, AI questions`}>{why(ai, ai.measured ? `Its AI questions below 10% came true ${times(ai.measured.value)} as often, against their forecasts, as its other questions (${n(ai.measured.yes_ai ?? 0)} of ${n(ai.measured.n_ai ?? 0)} came true). Pulled toward ×1.` : null)} Default {times(ai.multiplier)}{range(ai)}.</BiasRow>
+          </div>
+          <p class="mono">{cites([lo, ai], s.citations).map((k, i) => <>{i > 0 && ' · '}<a href={k.url.replace('/{slug}/forecasts', '')}>{k.title}</a></>)}</p>
+        </>
+      );
+    })}
+    <h2>Check it yourself</h2>
+    <p>The data, the code and every number on this page are in <a href={`${repo}/tree/main/data/calibration`}>data/calibration</a>.</p>
   </div>
   <script type="application/json" id="bias-data" set:html={JSON.stringify(data)} />
 </Base>

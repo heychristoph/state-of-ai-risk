@@ -2,20 +2,20 @@
 // with each source's factor: the default from the Bias page, or the visitor's own. The choice is
 // kept in this browser, so it holds across pages.
 import { pct } from '../engine/model';
-import { adj, keep, poolOf, settings, toF, unpack } from '../lib/adjust';
+import { adj, factorOf, keep, poolOf, settings, unpack } from '../lib/adjust';
 import { likeText, nearest, type Comparison } from '../lib/compare';
 import { familyX } from '../lib/format';
 
-type Data = { sources: { who: string; id: string; raw: number; def: number }[]; comparisons: Comparison[] };
+type Data = { sources: { who: string; id: string; raw: number; def: number; defAi: number }[]; comparisons: Comparison[] };
 const data = JSON.parse(document.getElementById('bias-data')!.textContent!) as Data;
-const defaults = Object.fromEntries(data.sources.map((s) => [s.id, s.def]));
+const defaults = Object.fromEntries(data.sources.flatMap((s) => [[s.id, s.def], [`${s.id}+ai`, s.defAi]]));
 // A shared link's settings win over what is stored.
 const linked = unpack(location.hash, defaults);
 if (linked) { keep(linked); if (!document.getElementById('model-data')) history.replaceState(null, '', location.pathname); }
 const s = settings();
 const box = document.getElementById('bias') as HTMLInputElement;
 box.checked = s.on;
-const factor = (id: string) => (s.on ? toF(s.f[id] ?? defaults[id] ?? 2000) : 1);
+const factor = (id: string) => (s.on ? factorOf(id, s.f, defaults) : 1);
 
 function apply() {
   for (const row of document.querySelectorAll<HTMLElement>('[data-bias-row]')) {

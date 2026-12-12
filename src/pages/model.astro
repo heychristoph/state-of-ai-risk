@@ -6,11 +6,10 @@ import Steps from '../components/Steps.astro';
 import { load } from '../lib/model';
 import { pct } from '../lib/format';
 import { review } from '../lib/site';
-import BiasRow from '../components/BiasRow.astro';
-import { biasData } from '../lib/bias';
+import { biasData, biasDefaults } from '../lib/bias';
 const m = load();
 const bias = biasData();
-const data = { rows: m.engineRows, defaults: m.result, comparisons: m.comparisons, bias: Object.fromEntries(bias.sources.map((s) => [s.id, s.def])) };
+const data = { rows: m.engineRows, defaults: m.result, comparisons: m.comparisons, bias: biasDefaults() };
 ---
 <Base title="Your model" description="Change any step of the model and see what it does to the total. Your numbers stay in your browser and in the link you share." current="/model">
   <section style="padding-top:var(--s7)">
@@ -47,7 +46,7 @@ const data = { rows: m.engineRows, defaults: m.result, comparisons: m.comparison
         <h2>Average of the sources, corrected for <a href="/bias" style="text-decoration:underline">bias</a></h2>
         <p class="fv" data-bias-avg>{pct(m.combined.value)}</p>
       </div>
-      <ul class="rows votes">{[...bias.sources].sort((a, b) => b.raw - a.raw).map((s) => <BiasRow s={s} />)}</ul>
+      <p class="own-line" style="margin-top:0">Set each source's correction on the <a href="/bias">Bias page</a>. Your settings travel in the link from this page.</p>
     </div>
   </div>
   <script type="application/json" id="bias-data" set:html={JSON.stringify(bias)} />

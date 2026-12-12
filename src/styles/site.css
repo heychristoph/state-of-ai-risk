@@ -541,3 +541,18 @@ h1.with-logo img { flex: none; }
 .steps-head .fv.mine { color: var(--pen-2); }
 .prose .rows.one { margin-top: var(--s3); padding-left: 0; max-width: none; }
 .prose .rows.one li + li { margin-top: 0; }
+.steps-head .fv s { font: 500 14px/1 var(--mono); color: var(--ink-3); vertical-align: 0.5em; margin-right: 6px; }
+.steps-head .fv [data-bias-fig]:not(.mine) { color: var(--ink); }
+.prose .steps-head + p { margin-top: 0; }
+.prose .rows.one .row p { max-width: 60ch; }
+/* bias controls: one factor each, as wide as the text */
+.prose .steps-head, .bctls, .calib { max-width: var(--measure); }
+.bctls { display: grid; gap: var(--s5); margin-top: var(--s4); padding: var(--s4) 0; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--grid-strong); }
+.bctl .bh { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s4); }
+.bctl h3 { margin: 0; font-size: 17px; }
+.bctl .num { font: 800 26px/1 var(--sans); font-stretch: 70%; }
+.bctl input[type='range'] { display: block; width: 100%; margin: var(--s2) 0; accent-color: var(--ink); }
+.bctl.changed .num { color: var(--pen-2); }
+.bctl.changed input[type='range'] { accent-color: var(--pen-2); }
+.prose .bctl p { margin: 0; font-size: 15px; color: var(--ink-2); max-width: none; }
+.prose .bctls + p.mono { margin-top: var(--s3); }
