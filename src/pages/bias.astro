@@ -9,7 +9,6 @@ import { load } from '../lib/model';
 import { biasData, biasOf, byDefault, factorAt, inRange, sourceById, type Bin, type BiasSource, type Part } from '../lib/bias';
 import { times, toF } from '../lib/adjust';
 import { pct } from '../lib/format';
-import { repo } from '../lib/site';
 const m = load();
 const data = biasData();
 const sources = [...data.sources].sort((a, b) => b.raw - a.raw);
@@ -97,8 +96,6 @@ const cites = (ps: Part[], own: { title: string; url: string }[]) => [...new Map
         </>
       );
     })}
-    <h2>Check it yourself</h2>
-    <p>The data, the code and every number on this page are in <a href={`${repo}/tree/main/data/calibration`}>data/calibration</a>.</p>
   </div>
   <script type="application/json" id="bias-data" set:html={JSON.stringify(data)} />
 </Base>
