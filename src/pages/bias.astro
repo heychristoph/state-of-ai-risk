@@ -20,29 +20,36 @@ const group = (kind: Kind) => (kind === 'low' ? 'non_ai' : 'ai');
 const range = (p: Part) => (p.support ? `${pct(p.support[0])} to ${pct(p.support[1])}` : '');
 const one = (q: { forecast: number; outcome: number }): Bin => ({ lo: q.forecast, hi: q.forecast, n: 1, yes: q.outcome, mean_pred: q.forecast, obs: q.outcome, ci_lo: null, ci_hi: null, ratio: 0, ratio_ci: null });
 /** The dots behind a part, and each dot's default factor (null = outside the data's range). AI dots carry both parts. */
-function chart(s: BiasSource, kind: Kind) {
+function chart(s: BiasSource, kind: Kind, raw: number) {
   const lo = s.adjustment.low_prob, ai = s.adjustment.ai_domain, part = partOf(s, kind);
   const k = (b: Bin) => (inRange(part, b.mean_pred) ? factorAt(lo, b.mean_pred) * (kind === 'ai' ? factorAt(ai, b.mean_pred) : 1) : null);
   let bins: Bin[] = [], caption = '', plain = false;
   const rq = s.adjustment.resolved_questions, members = part.pool_members?.map(([m]) => sourceById(m)!) ?? [];
   if (s.low_prob.points?.length) {
     bins = s.low_prob.points.filter((b) => b.group === group(kind));
-    caption = `${kind === 'low' ? 'Non-AI' : 'AI'} questions. Hollow: corrected by the fitted curve at that dot's own forecast${kind === 'ai' ? ', both factors' : ''}. Faint: outside the ${range(part)} range the data covers, not corrected.`;
+    caption = `${kind === 'low' ? 'Non-AI' : 'AI'} questions. Hollow: corrected${kind === 'ai' ? ', both factors' : ''}.${part.support && (part.support[0] > 0.001 || part.support[1] < 0.999) ? ` Faint: outside the ${range(part)} range of the data.` : ''}`;
   } else if (rq) {
     bins = rq.filter((q) => q.ai === (kind === 'ai')).map(one);
-    caption = `Each dot is one resolved question: forecast against what happened (100% = it happened). Hollow: corrected${kind === 'ai' ? ', both factors' : ''}. The factor applies from ${range(part)}.`;
+    caption = `One dot per resolved question, at 100% if it happened. Hollow: corrected${kind === 'ai' ? ', both factors' : ''}. Data covers ${range(part)}.`;
   } else if (members.length && kind === 'low' && s.low_prob.bins.length) {
     bins = s.low_prob.bins;
-    caption = `Its own published points, from simulated-world questions, without counts. Hollow: the pooled curve at that dot's forecast. Faint: outside ${range(part)}.`;
+    caption = `Its own published points, from simulated-world questions, without counts. Hollow: corrected. Faint: outside ${range(part)}.`;
   } else if (members.length) {
     bins = members.flatMap((m) => (m.low_prob.points ?? []).filter((b) => b.group === group(kind)));
-    caption = `No data of its own. Dots: ${members.map((m) => m.label).join(' and ')} ${kind === 'low' ? 'non-AI' : 'AI'} questions, which the pooled curve comes from. Hollow: the pooled curve at that dot's forecast.`;
+    caption = `No data of its own. Dots: ${members.map((m) => m.label).join(' and ')}, ${kind === 'low' ? 'non-AI' : 'AI'} questions. Hollow: corrected.`;
   } else if (kind === 'ai' && s.adjustment.resolved_amounts) {
     bins = s.adjustment.resolved_amounts.map((q) => ({ ...one({ forecast: q.forecast, outcome: q.actual }), n: null, yes: null }));
-    caption = 'Amounts, not yes/no: forecast value (across) against the actual value (up). Above the diagonal = more AI progress than forecast. Not turned into a factor.';
+    caption = 'Amounts, not yes/no: forecast against actual. Above the diagonal is more AI progress than forecast. Not turned into a factor.';
     plain = true;
   }
-  return { bins, factors: plain ? undefined : bins.map(k), caption };
+  // The curve across the range the data covers, and where this source's own forecast sits on it. Where
+  // the forecast lies outside that range nothing is corrected, so the chart shows the record alone.
+  const at = (p: number) => factorAt(lo, p) * (kind === 'ai' ? factorAt(ai, p) : 1);
+  if (plain || !part.support) return { bins, factors: plain ? undefined : bins.map(k), caption, curve: [] as [number, number][], mark: undefined };
+  const mark = { p: raw, k: at(raw), outside: !inRange(part, raw) };
+  if (mark.outside) return { bins, factors: undefined, caption: `${caption.split('. Hollow')[0].split('. Faint')[0]}. Its ${pct(raw)} forecast is ${raw < part.support[0] ? 'below' : 'above'} this data, so no correction.`, curve: [] as [number, number][], mark };
+  const curve: [number, number][] = Array.from({ length: 41 }, (_, i) => { const a = Math.max(part.support![0], 0.001), b = Math.min(part.support![1], 0.999), p = Math.min(b, Math.exp(Math.log(a) + (i / 40) * Math.log(b / a))); return [p, at(p)]; });
+  return { bins, factors: bins.map(k), caption: `${caption} Line: fitted curve. Purple dot: its forecast here.`, curve, mark };
 }
 /** One plain sentence on the value at this source's own forecast, after the evidence sentence from bias.json. */
 function level(s: BiasSource, kind: Kind, raw: number, defI: number) {
@@ -78,7 +85,7 @@ const cites = (ps: Part[], own: { title: string; url: string }[]) => [...new Map
   <div class="wrap prose bias-page" style="padding-top:0">
     {sources.map((v) => {
       const s = biasOf(v.who)!, lo = s.adjustment.low_prob, ai = s.adjustment.ai_domain;
-      const cl = chart(s, 'low'), ca = chart(s, 'ai');
+      const cl = chart(s, 'low', v.raw), ca = chart(s, 'ai', v.raw);
       const logo = logoOf(v.who);
       return (
         <>
@@ -90,13 +97,13 @@ const cites = (ps: Part[], own: { title: string; url: string }[]) => [...new Map
             <div>
               <BiasRow k={v.id} title="Long shots" def={v.def} label={`${v.who}, long shots`} mark={lo.basis.startsWith('measured') ? 'fitted' : 'inferred'}>{say(s, 'low', v.raw, v.def)}</BiasRow>
             </div>
-            {cl.bins.length > 0 && <Calib bins={cl.bins} factors={cl.factors} keys={[v.id]} def={toF(v.def)} name={v.who} unit={UNIT[v.id] ?? 'questions'} caption={cl.caption} />}
+            {cl.bins.length > 0 && <Calib bins={cl.bins} factors={cl.factors} curve={cl.curve} mark={cl.mark} keys={[v.id]} def={toF(v.def)} name={v.who} unit={UNIT[v.id] ?? 'questions'} caption={cl.caption} />}
           </div>
           <div class="bpair">
             <div>
               <BiasRow k={`${v.id}+ai`} title="AI questions" def={v.defAi} label={`${v.who}, AI questions`} mark={ai.basis.startsWith('measured') ? 'fitted' : 'inferred'}>{say(s, 'ai', v.raw, v.defAi)}</BiasRow>
             </div>
-            {ca.bins.length > 0 && <Calib bins={ca.bins} factors={ca.factors} keys={[v.id, `${v.id}+ai`]} def={toF(v.def) * toF(v.defAi)} name={`${v.who}, AI questions`} unit={UNIT[v.id] ?? 'questions'} caption={ca.caption} />}
+            {ca.bins.length > 0 && <Calib bins={ca.bins} factors={ca.factors} curve={ca.curve} mark={ca.mark} keys={[v.id, `${v.id}+ai`]} def={toF(v.def) * toF(v.defAi)} name={`${v.who}, AI questions`} unit={UNIT[v.id] ?? 'questions'} caption={ca.caption} />}
           </div>
           <p class="mono">{cites([lo, ai], s.citations).map((k, i) => <>{i > 0 && ' · '}<a href={k.url.replace('/{slug}/forecasts', '')}>{k.title}</a></>)}</p>
         </>
