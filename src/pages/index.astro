@@ -80,7 +80,7 @@ const cred = (v: (typeof votes)[number]) => {
                   {how(v) && <p>{how(v)}</p>}
                   {run?.summary && <p>{run.summary}</p>}
                   {!bot && <p class="mono">{cred(v)}</p>}
-                  {conversion(m, v) ? <a class="btn" href={d!.url}>See source</a> : <a class="btn" href={bot ? `/forecasters/${bot.id}` : '/method#question'}>See full model</a>}
+                  {conversion(m, v) ? <a class="btn" href={d!.url}>See source</a> : <a class="btn" href={bot ? `/forecasters/${bot.id}` : '/method#question'}>See the write-up</a>}
                 </div>
               </Row>
             </li>

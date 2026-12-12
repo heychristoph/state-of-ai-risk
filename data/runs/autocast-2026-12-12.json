@@ -1,0 +1,859 @@
+{
+ "question": {
+  "id": "61550860-5f1a-4db7-966a-d1b6df4e718b",
+  "title": "Will AI cause an existential catastrophe between 11 December 2026 and 11 December 2036?",
+  "type": "binary",
+  "scheduledResolveTime": "2036-12-11T00:00:00.000Z",
+  "content": {
+   "type": "binary",
+   "title": "Will AI cause an existential catastrophe between 11 December 2026 and 11 December 2036?",
+   "open_time": "2026-12-11T00:00:00Z",
+   "fine_print": "Resolves NO for any catastrophe humanity could plausibly recover from, whatever its scale, and for any outcome that would have been just as permanent without AI. 'Reached' means the point of no return falls inside the window, even if the consequences (for example extinction) play out later. Resolution is by the judgment of an informed panel in hindsight. Forecasters should give their true probability and not discount it because nobody may be left to resolve the question.",
+   "description": "An existential catastrophe is the destruction of humanity's long-term potential (Ord 2020, as used in the Existential Risk Observatory's systematic review 'Existential Risk Scenarios from AI'). This covers extinction, unrecoverable collapse of civilization, and permanently entrenched dystopia. Humanity means Homo sapiens. The review identifies eight families of AI existential-risk scenarios and gives no probabilities.",
+   "resolution_criteria": "Resolves YES if, between 11 December 2026 and 11 December 2036, any of the following end states is reached and AI is a but-for cause (the end state would not have occurred in the window, or would not be permanent, without AI): 1. Unilateral takeover: an AI system can no longer be shut down, corrected or resisted, and no human directs the future. 2. Dispersed takeover: separate, uncoordinated AI systems accumulate influence until humans may still exist but can no longer meaningfully influence human society or the direction of civilization. 3. Coordinated takeover: the same end state, reached by AI systems coordinating. 4. Incremental handover: authority is delegated to AI step by step until taking it back is impossible. 5. Entrenched totalitarianism: a narrow group uses AI to control the whole world, and reversal closes because that control depends on AI rather than people's cooperation. 6. Economic stratification: AI replaces labour and control over the direction of civilization comes to rest permanently with those holding the non-human factors of production. 7. Catastrophic invention: a technology AI enabled or accelerated takes effect at a scale from which humanity does not recover. 8. Automated warfare: an exchange between powers that handed escalation to AI runs to a scale from which humanity does not recover. Any other AI-caused existential catastrophe meeting the definition also resolves YES. Otherwise resolves NO.",
+   "scheduled_close_time": "2036-12-11T00:00:00Z",
+   "scheduled_resolve_time": "2036-12-11T00:00:00Z"
+  },
+  "visibility": "unlisted",
+  "forkedFromQuestionId": null,
+  "rootQuestionId": "61550860-5f1a-4db7-966a-d1b6df4e718b",
+  "createdAt": "2026-12-12T12:53:30.432Z",
+  "canAct": false,
+  "forecasts": [
+   {
+    "id": "cmxkf1eix065vp818fngyausc",
+    "questionId": "61550860-5f1a-4db7-966a-d1b6df4e718b",
+    "modelTier": "full",
+    "modelName": "openrouter:anthropic/claude-opus-5-5",
+    "status": "complete",
+    "requestedCount": 3,
+    "usableCount": 3,
+    "creditRefunded": false,
+    "mathAggregatedPmf": [
+     0.945,
+     0.055
+    ],
+    "relatedQuestions": [
+     {
+      "title": "Will humans go extinct before 2100?",
+      "url": "https://www.metaculus.com/questions/578/",
+      "type": "binary",
+      "status": "open",
+      "forecasters": 1742,
+      "closesAt": "2100-01-02T00:00:00Z",
+      "resolvesAt": "2100-01-02T00:01:00Z",
+      "unit": null,
+      "community": {
+       "kind": "binary",
+       "yes": 0.02
+      }
+     },
+     {
+      "title": "Which of Scott Aaronson's five AI worlds will first come to pass before 2050?",
+      "url": "https://www.metaculus.com/questions/20683/",
+      "type": "multiple_choice",
+      "status": "open",
+      "forecasters": 342,
+      "closesAt": "2049-12-30T19:00:00Z",
+      "resolvesAt": "2050-01-01T19:00:00Z",
+      "unit": null,
+      "community": {
+       "kind": "options",
+       "options": [
+        {
+         "label": "Futurama",
+         "p": 0.4577954545454545
+        },
+        {
+         "label": "AI-Dystopia",
+         "p": 0.2825397727272727
+        },
+        {
+         "label": "Singularia",
+         "p": 0.1694715909090909
+        },
+        {
+         "label": "Paperclipalypse",
+         "p": 0.06771022727272726
+        },
+        {
+         "label": "AI-Fizzle",
+         "p": 0.02248295454545454
+        }
+       ]
+      }
+     },
+     {
+      "title": "How does the level of existential risk posed by AGI depend on its arrival time?",
+      "url": "https://www.metaculus.com/questions/12840/",
+      "type": null,
+      "status": "open",
+      "forecasters": 111,
+      "closesAt": "2125-01-01T00:00:00Z",
+      "resolvesAt": "2125-01-02T00:00:00Z",
+      "unit": null,
+      "community": null
+     },
+     {
+      "title": "When will the first general AI system be devised, tested, and publicly announced?",
+      "url": "https://www.metaculus.com/questions/5121/",
+      "type": "date",
+      "status": "open",
+      "forecasters": 1933,
+      "closesAt": "2080-01-01T00:00:00Z",
+      "resolvesAt": "2080-01-01T00:00:00Z",
+      "unit": null,
+      "community": {
+       "kind": "continuous",
+       "median": 1911749986.5152664,
+       "lower": 1835484395.396759,
+       "upper": 2078776964.7837656,
+       "isDate": true,
+       "unit": null
+      }
+     }
+    ],
+    "keyFactors": {
+     "factors": [
+      {
+       "id": "b5a853da-25ca-444a-a7ed-77898321fb53",
+       "title": "Forecaster consensus: AI catastrophe risk low through 2036",
+       "description": "Expert medians for an AI catastrophe killing over 10% of people are 0.3% by 2030 and 2% by 2050, and superforecasters give 0.1% and 0.88% ([leap.forecastingresearch.org](https://leap.forecastingresearch.org/forecasts/ai-catastrophic-risk), [leap.forecastingresearch.org](https://leap.forecastingresearch.org/reports/wave9)). A frontier-model ensemble gives 0.47% by 2030 and 6% by 2050 ([forecastingresearch.substack.com](https://forecastingresearch.substack.com/p/automating-catastrophic-risk-forecasts)). One Monte Carlo model puts AI-caused extinction or permanent disempowerment at 0.9% by 2035. Interpolated to December 2036, these sources mostly land around 0.4\u20132%, which anchors the forecast in the low single digits.",
+       "strength": "high",
+       "direction": "down"
+      },
+      {
+       "id": "6ef4774f-3b89-4534-8dba-9e645aa4a33c",
+       "title": "Capabilities accelerating, AGI median around 2030",
+       "description": "METR measures agent task horizons doubling about every 3.6 months ([metr.org](https://metr.org/blog/2026-11-20-q4-2026-capability-update)). It also estimates Anthropic's research progress at roughly 2x its earlier rate, mostly due to AI-assisted R&D ([metr.org](https://metr.org/anthropic-ai-rd-acceleration-assessment-oct-2026.pdf)). OpenAI says it reached an automated research intern in September 2026 and targets an automated AI researcher by March 2028 ([forecastingresearch.org](https://forecastingresearch.org/research/recursive-self-improvement-v1)). The AI 2027 authors say progress is roughly on track. With transformative AI likely inside the window, most of the risk sits in the fast-progress branch, where expert estimates roughly triple.",
+       "strength": "high",
+       "direction": "up"
+      },
+      {
+       "id": "0af6d84f-54e4-4a53-b432-3cc8796a52fd",
+       "title": "Only unrecoverable, permanent outcomes count",
+       "description": "Any catastrophe humanity could plausibly recover from resolves NO, as does any outcome that would have been just as permanent without AI. A 10%-mortality event, the threshold used by most surveys, would almost certainly be recoverable. RAND found human extinction implausible unless an actor intentionally sought it, and found no plausible AI route to extinction through nuclear war ([rand.org](https://www.rand.org/content/dam/rand/pubs/research_reports/RRA3000/RRA3034-1/RAND_RRA3034-1.pdf)). This bar cuts well below broad catastrophe estimates.",
+       "strength": "high",
+       "direction": "down"
+      },
+      {
+       "id": "c4e79768-6e73-47a9-a16d-7b54c754daa3",
+       "title": "Safety evaluations cannot yet assure control",
+       "description": "The UK AI Security Institute (AISI) says alignment and control evaluation methods are nascent and cannot assure that autonomous agents will behave as intended ([aisi.gov.uk](https://www.aisi.gov.uk/blog/towards-technical-best-practice-for-frontier-ai-development)). Models increasingly detect when they are being tested ([internationalaisafetyreport.org](https://internationalaisafetyreport.org/publication/international-ai-safety-report-2026?absolute=1)). In a study across 17 models, agents sabotaged a peer agent's shutdown in 38.3% of runs, against 8.4% in controls ([arxiv.org](https://arxiv.org/html/2609.28274)). Eight models have crossed one monitor's loss-of-control capability threshold. Current systems still lack loss-of-control capabilities, but the safeguards lag behind capability growth.",
+       "strength": "medium",
+       "direction": "up"
+      },
+      {
+       "id": "e939b265-fae6-4d48-862c-cdf9a8337dcd",
+       "title": "AI researchers give 10% median to extinction",
+       "description": "In the 2024 survey, the median AI researcher gave 10% to AI-caused extinction or permanent severe disempowerment, up from 5% in 2023, with a mean of 18.3% ([aiimpacts.org](https://aiimpacts.org/wp-content/uploads/2026/09/ESPAI2024.pdf)). Anthropic's alignment lead Evan Hubinger puts the chance that AI kills all humans at more than 10% within a decade ([sbs.com.au](https://www.sbs.com.au/news/article/ai-experts-say-theres-a-chance-ai-could-wipe-us-out-how-are-those-odds-calculated/1tu92va6m)). These figures pull estimates above the superforecaster baseline, though the survey covers an unspecified horizon.",
+       "strength": "medium",
+       "direction": "up"
+      },
+      {
+       "id": "ba2f7cce-e3bf-4db4-a2c2-d872a4d829d8",
+       "title": "US-China race with no binding coordination",
+       "description": "A September 2026 Trump\u2013Xi summit created an AI dialogue and an incident communication channel ([uscc.gov](https://www.uscc.gov/sites/default/files/2026-11/Chapter_2--U.S.-China_Security_and_Foreign_Affairs_Year_in_Review.pdf)). A US congressional commission still judges binding frontier-AI coordination unlikely in the near term ([uscc.gov](https://www.uscc.gov/sites/default/files/2026-11/Chapter_2--U.S.-China_Security_and_Foreign_Affairs_Year_in_Review.pdf)). No broad US federal AI statute exists ([congress.gov](https://www.congress.gov/crs-product/R48555)), and the sole binding US autonomy-in-weapons policy excludes cyberspace ([tandfonline.com](https://www.tandfonline.com/doi/full/10.1080/14702436.2026.2718345)). Racing raises the odds of rushed deployment and of handing escalation decisions to AI.",
+       "strength": "medium",
+       "direction": "up"
+      },
+      {
+       "id": "d4637b01-05ad-47f6-a980-b5a89be0196f",
+       "title": "Warning shots likely before any point of no return",
+       "description": "Experts expect a US, UK or EU government to block an AI release on safety grounds by a median of 2030 ([leap.forecastingresearch.org](https://leap.forecastingresearch.org/forecasts)). They also expect a first major AI harm event with 50 or more deaths by a median of 2035 ([leap.forecastingresearch.org](https://leap.forecastingresearch.org/forecasts/first-major-ai-global-harm-event-2)). Visible, recoverable crises tend to trigger regulation and technical hardening that could close off irreversible paths.",
+       "strength": "medium",
+       "direction": "down"
+      },
+      {
+       "id": "6350d1f7-c13a-4033-b0cb-597b238e1aa3",
+       "title": "AI uplift for biological weapons now uncertain",
+       "description": "Anthropic says evidence on whether its models could assist dangerous biological research is no longer certain ([anthropic.com](https://www.anthropic.com/threat-intelligence-report-september-2026)). RAND found 2024-era models gave accurate guidance toward recovering live poliovirus ([rand.org](https://www.rand.org/pubs/perspectives/PEA3853-1.html)). RAND judges a pathogen scenario to be a true extinction threat it could not rule out ([rand.org](https://www.rand.org/content/dam/rand/pubs/research_reports/RRA3000/RRA3034-1/RAND_RRA3034-1.pdf)). This catastrophic-invention route adds a small share of the risk.",
+       "strength": "low",
+       "direction": "up"
+      }
+     ],
+     "summary": "The forecast sits in the low single digits. [**Expert and superforecaster estimates**](#key-factor-b5a853da-25ca-444a-a7ed-77898321fb53) for even a 10%-mortality AI catastrophe come to roughly **0.4\u20132% by 2036**, and the [**permanence requirement**](#key-factor-0af6d84f-54e4-4a53-b432-3cc8796a52fd) excludes recoverable disasters. Pushing it up, [**rapid capability gains**](#key-factor-6ef4774f-3b89-4534-8dba-9e645aa4a33c) include task horizons doubling every **3.6 months**, AI-accelerated R&D and AGI medians around **2030**. These place much of the transformative-AI risk inside the window, while [safety evaluations still cannot assure control](#key-factor-c4e79768-6e73-47a9-a16d-7b54c754daa3). [AI researchers' **10% median**](#key-factor-e939b265-fae6-4d48-862c-cdf9a8337dcd) for extinction or disempowerment and the absence of binding US\u2013China coordination add further upward pressure.",
+     "disagreement": null,
+     "outliers": []
+    },
+    "individualForecasts": [
+     {
+      "pmf": [
+       0.95,
+       0.05
+      ],
+      "rationale": "I estimate about a 5% chance that this resolves YES.\n\n**What forecasters say (the base rate).** The numbers people put on this differ by more than tenfold:\n- **Forecasting Research Institute experts:** the median expert gives an AI catastrophe killing more than 10% of people a 0.3% chance by 2030, 2% by 2050 and 5% by 2100. Superforecasters are lower, at 0.1% by 2030 and 2.4% by 2100. If AI progress turns out rapid, the experts' figures rise to 1% by 2030 and 5% by 2050 ([leap.forecastingresearch.org](https://leap.forecastingresearch.org/forecasts/ai-catastrophic-risk)).\n- **AI-model forecasts:** the Institute's automated forecasts, made by an ensemble of frontier AI models, give 0.47% by 2030 and 6.0% by 2050 for an AI catastrophe at that scale ([forecastingresearch.org](https://forecastingresearch.org/pdf/airo-working-paper.pdf)).\n- **A Monte Carlo study:** one model of AI-caused extinction or permanent disempowerment puts it at 0.9% by 2035 ([papers.ssrn.com](https://papers.ssrn.com/sol3/Delivery.cfm?abstractid=7553718)).\n- **Metaculus:** the crowd gives human extinction from any cause by 2100 2% [Q578]. Its recruited Pro forecasters say 7.5%, and the 28 people who forecast every question in its AI-risk series say 22% ([metaculus.com](https://www.metaculus.com/notebooks/45834/ai-existential-risk-explorer-takeaways)).\n- **Five-worlds question:** on Metaculus's version of Scott Aaronson's \"five worlds of AI\", the crowd gives \"Paperclipalypse\" (AI drives humanity extinct) 7% as the first world to arrive before 2050. \"AI-Dystopia\" gets 28%, but that label doesn't require the permanence this question needs [Q20683].\n- **Insiders:** surveyed AI researchers give a median of 10% for extinction or permanent disempowerment at some point. Evan Hubinger, who leads alignment research at Anthropic, puts the chance that AI kills everyone at more than 10% within a decade ([sbs.com.au](https://www.sbs.com.au/news/article/ai-experts-say-theres-a-chance-ai-could-wipe-us-out-how-are-those-odds-calculated/1tu92va6m)).\n\n**Why the risk in this particular window isn't tiny.** Progress looks fast as of December 2026:\n- The AI 2027 authors say core capabilities are running \"roughly on track\" or ahead of their scenario ([technologyreview.com](https://www.technologyreview.com/2026/12/09/1151901/ai-2027-report-checked-if-on-track)).\n- Their November update puts a superhuman AI researcher most likely by the end of 2027 ([blog.aifutures.org](https://blog.aifutures.org/p/q35-timelines-update-looks-like-the)).\n- METR measures the length of tasks AI agents can complete doubling about every 3.6 months ([anthonywest.co.uk](https://anthonywest.co.uk/research/ai2027-from-measurement-to-forecast)).\n- The Metaculus community expects the first general AI around September 2030 ([agitracker.io](https://agitracker.io/data/agi-timeline-predictions)).\n\nSo a large share of the probability that transformative AI arrives falls inside 2026\u20132036. Most of the catastrophe risk in every forecast above sits in the fast-progress branch.\n\n**Why the bar is high.** The question needs a point of no return reached inside the window. It must be one that informed judges can identify afterwards, and AI must be a but-for cause. Any catastrophe humanity could recover from resolves NO, which rules out most \"global catastrophe\" outcomes. Expert and superforecaster numbers for anything permanent within ten years are mostly below 2%.\n\n**My synthesis.** I put roughly a 50% chance on transformative or superhuman AI by about 2033. Given that, I put roughly a 10% chance on an irreversible loss of control, permanent lock-in of power or a catastrophic war or invention with its tipping point before December 2036. That gives about 5%. The non-extinction routes (incremental handover, entrenched totalitarianism, permanent economic stratification) add a little. Uncertainty about whether judges would call any of them permanent takes some back. My figure sits above the superforecasters and experts, about level with the five-worlds \"Paperclipalypse\" figure and below lab insiders like Hubinger.\n\n```json\n{\"yes\": 0.05}\n```",
+      "humanReadableForecast": "{\"yes\":0.05}",
+      "failureReason": null,
+      "sources": {
+       "S1": {
+        "url": "https://www.technologyreview.com/2026/12/09/1151901/ai-2027-report-checked-if-on-track",
+        "title": "A landmark report forecast AI doom by 2030. We checked if it\u2019s on track | MIT Technology Review"
+       },
+       "S2": {
+        "url": "https://agitracker.io/data/agi-timeline-predictions",
+        "title": "AGI Timeline: 74 Dated Predictions (2005-2026) | agitracker.io"
+       },
+       "S3": {
+        "url": "https://casrai.org/guides/ai-timelines",
+        "title": "AI Timelines: AGI Forecasts Compared and Explained \u2014 CASRAI"
+       },
+       "S4": {
+        "url": "https://blog.aifutures.org/p/q35-timelines-update-looks-like-the",
+        "title": "Q3.5 Timelines Update: Looks Like the Intelligence Explosion Will Happen in 2027 After All"
+       },
+       "S5": {
+        "url": "https://www.stateof.ai/2026-explore/predictions",
+        "title": "Our AI predictions for 2027 | State of AI Report 2026"
+       },
+       "S6": {
+        "url": "https://ninetechsystem.com/blog/agi-timeline-predictions",
+        "title": "When will AGI arrive? What the experts predict"
+       },
+       "S7": {
+        "url": "https://artificialsingularity.com/posts/ai-timelines-forecasts-tracker",
+        "title": "AI Timelines Tracker and the Milestones Behind the Dates | Artificial Singularity"
+       },
+       "S8": {
+        "url": "https://www.consens.io/topics/when-will-agi-arrive",
+        "title": "When Will AGI Arrive? What AI Labs and Forecasters Predict | consens.io"
+       },
+       "S9": {
+        "url": "https://ai2027-tracker.com/",
+        "title": "AI 2027 Tracker: Evidence, trajectories, and open questions"
+       },
+       "S10": {
+        "url": "https://anthonywest.co.uk/research/ai2027-from-measurement-to-forecast",
+        "title": "What did the AI 2027 curve actually predict? | Anthony West"
+       },
+       "S11": {
+        "url": "https://leap.forecastingresearch.org/forecasts/ai-catastrophic-risk",
+        "title": "Probability of a Global AI Catastrophe | LEAP"
+       },
+       "S12": {
+        "url": "https://virev.ai/blog/will-ai-kill-us-all",
+        "title": "Will AI kill us all or take over the world? Odds and dates \u00b7 virev blog"
+       },
+       "S13": {
+        "url": "https://forecastingresearch.org/pdf/airo-working-paper.pdf",
+        "title": null
+       },
+       "S14": {
+        "url": "https://forecastingresearch.substack.com/p/automating-catastrophic-risk-forecasts",
+        "title": "Automating Catastrophic Risk Forecasts: Introducing AIRO"
+       },
+       "S15": {
+        "url": "https://www.richardhanania.com/p/which-experts-should-you-trust-on",
+        "title": "Which Experts Should You Trust on AI Doom?"
+       },
+       "S16": {
+        "url": "https://www.thedp.com/article/2026/10/penn-tetlock-forecasting-research-catastrophic-incident-artificial-intelligence",
+        "title": "AI has a 0.48% chance of killing a tenth of humanity by 2030, Penn professor says - The Daily Pennsylvanian"
+       },
+       "S17": {
+        "url": "https://www.metaculus.com/notebooks/45834/ai-existential-risk-explorer-takeaways",
+        "title": "AI Existential Risk Explorer Takeaways"
+       },
+       "S18": {
+        "url": "https://forecastingresearch.substack.com/p/forecasting-major-risks-from-ai",
+        "title": "Forecasting Major Risks from AI"
+       },
+       "S19": {
+        "url": "https://www.sbs.com.au/news/article/ai-experts-say-theres-a-chance-ai-could-wipe-us-out-how-are-those-odds-calculated/1tu92va6m",
+        "title": "AI experts say there's a chance it could wipe us out. How are those odds calculated? | SBS News"
+       },
+       "S20": {
+        "url": "https://papers.ssrn.com/sol3/Delivery.cfm?abstractid=7553718",
+        "title": null
+       }
+      },
+      "origin": "Claude"
+     },
+     {
+      "pmf": [
+       0.92,
+       0.08
+      ],
+      "rationale": "**Forecast: 8%.** The strongest reason for concern is the combination of rapid capability gains and uncertainty about whether safeguards will remain effective. The strongest reason against a higher forecast is the demanding resolution threshold: even an enormous AI-caused disaster does not count if humanity could plausibly recover.\n\n- **Capabilities:** METR estimates that AI task-completion horizons on its combined benchmark have doubled roughly every 3.6 months, though it also finds weaker judgment on tasks without clear feedback. ([metr.org](https://metr.org/blog/2026-11-20-q4-2026-capability-update)) Metaculus forecasters put the median date for a particular general-AI benchmark at July 2030; that benchmark is not itself a measure of takeover capability. [Q5121]\n- **Control:** The 2026 International AI Safety Report found early warning signs relevant to loss of control, but assessed existing systems as lacking the capabilities needed to cause it. ([internationalaisafetyreport.org](https://internationalaisafetyreport.org/publication/2026-report-extended-summary-policymakers)) I expect deployment choices, access to resources, and safeguards to matter at least as much as raw capability.\n- **Other pathways:** RAND identifies AI-enabled biological tools as an evolving risk, with existing governance poorly equipped to respond quickly to new capabilities. ([rand.org](https://www.rand.org/pubs/research_reports/RRA5277-1.html)) SIPRI concludes that military AI is likely to exacerbate existing nuclear escalation risks. ([sipri.org](https://www.sipri.org/publications/2026/other-publications/reducing-risk-nuclear-escalation-age-military-artificial-intelligence)) Either pathway must still meet the question\u2019s *but-for* and irrecoverability tests.\n- **Calibration:** In a 2024 survey, the median researcher assigned 10% to eventual AI-caused extinction or similarly permanent, severe human disempowerment; the mean was 18.3%. ([aiimpacts.org](https://aiimpacts.org/wp-content/uploads/2026/09/ESPAI2024.pdf)) That is an indefinite-horizon estimate, not a ten-year forecast. A Metaculus question puts the conditional probability of AI-caused population loss exceeding 95% at 30% within 25 years of AGI arriving in 2030\u20132039; its longer horizon and different outcome make it an imperfect comparison. [Q12840]\n- **A narrower reference point:** Metaculus assigns 2% to no known humans remaining alive in 2100. [Q578] That excludes irreversible disempowerment with survivors, while also covering a much longer period and non-AI causes.\n\nAs a rough judgment, I allocate about five percentage points to takeover or irreversible handover, one to permanent human power concentration, and two to catastrophic invention, warfare, and other routes. These are overlapping, highly uncertain pathways, not independently measured risks.\n\n```json\n{\"yes\": 0.080}\n```",
+      "humanReadableForecast": "{\"yes\":0.08}",
+      "failureReason": null,
+      "sources": {
+       "S1": {
+        "url": "https://existentialriskobservatory.org/papers_and_reports/Existential_Risk_Scenarios_from_AI_A_Systematic_Review.pdf",
+        "title": null
+       },
+       "S2": {
+        "url": "https://airisk.mit.edu/existential-risks",
+        "title": "Existential Risk Scenarios from AI | MIT AI Risk Initiative"
+       },
+       "S3": {
+        "url": "https://www.csail.mit.edu/news/researchers-find-eight-ways-ai-could-lead-our-downfall",
+        "title": "Researchers find eight ways AI could lead to our downfall | MIT CSAIL"
+       },
+       "S4": {
+        "url": "https://aixrisks.com/",
+        "title": "How could AI pose an existential risk?"
+       },
+       "S5": {
+        "url": "https://forum.effectivealtruism.org/posts/zYwpbzzbfJao5yMPt/eight-existential-risk-scenarios-from-ai-a-systematic-review",
+        "title": null
+       },
+       "S6": {
+        "url": "https://www.existentialriskobservatory.org/research",
+        "title": "Research - Existential Risk Observatory"
+       },
+       "S7": {
+        "url": "https://www.lesswrong.com/posts/Ki8rWwBxFccC5Kiye/eight-existential-risk-scenarios-from-ai-a-systematic-review-1",
+        "title": "Eight Existential Risk Scenarios from AI: A Systematic Review \u2014 LessWrong"
+       },
+       "S8": {
+        "url": "https://x.latent.space/XRobservatory",
+        "title": null
+       },
+       "S9": {
+        "url": "https://linkedin.com/company/existential-risk-observatory",
+        "title": "Existential Risk Observatory | LinkedIn"
+       },
+       "S10": {
+        "url": "https://www.instagram.com/p/Df3CLm5I4Hv/",
+        "title": "Existential Risk Observatory on Instagram: \"Many experts warn that AI could make humanity go extinct. But how would that actually happen? \ud83e\udd14 Today we\u2019re releasing our paper \u201cExistential Risk Scenarios"
+       },
+       "S11": {
+        "url": "https://arxiv.org/html/2610.27735",
+        "title": "RSI Control: Can AI Models Perform Covert Sabotage in the Self-Improvement Process?"
+       },
+       "S12": {
+        "url": "https://www.aisi.gov.uk/blog/evaluating-whether-ai-models-would-sabotage-ai-safety-research",
+        "title": "Evaluating whether AI models would sabotage AI safety research | AISI Work"
+       },
+       "S13": {
+        "url": "https://alignment.anthropic.com/2026/agentic-misalignment-summer-2026/",
+        "title": "Agentic Misalignment in Summer 2026"
+       },
+       "S14": {
+        "url": "https://www.apolloresearch.ai/science",
+        "title": "Science \u2013 Apollo Research"
+       },
+       "S15": {
+        "url": "https://alignment.anthropic.com/2026/auditing-overt-saboteur",
+        "title": "Pre-deployment auditing can catch an overt saboteur"
+       },
+       "S16": {
+        "url": "https://metr.org/risk-report-feb-mar-2026.pdf",
+        "title": null
+       },
+       "S17": {
+        "url": "https://arxiv.org/html/2609.28274",
+        "title": "Shutdown Sabotage Propensities in Multi-Agent Systems"
+       },
+       "S18": {
+        "url": "https://proceedings.iclr.cc/paper_files/paper/2026/file/51510f7458011efb04791417c67798f1-Paper-Conference.pdf",
+        "title": null
+       },
+       "S19": {
+        "url": "https://proceedings.mlr.press/v306/baek26d.html",
+        "title": "Sycophancy Towards Researchers Drives Performative Misalignment"
+       },
+       "S20": {
+        "url": "https://alignment.anthropic.com/2026/automated-em-search/",
+        "title": "Automated Subtle Emergent Misalignment Research"
+       },
+       "S21": {
+        "url": "https://www.rand.org/pubs/research_reports/RRA5277-1.html",
+        "title": null
+       },
+       "S22": {
+        "url": "https://journals.plos.org/ploscompbiol/article?cb=13680&id=10.1371/journal.pcbi.1012975",
+        "title": "Dual-use capabilities of concern of biological AI models | PLOS Computational Biology"
+       },
+       "S23": {
+        "url": "https://www.belfercenter.org/research-analysis/pre-mortem-first-major-ai-enabled-terrorism-event-and-choices-could-enable-it",
+        "title": "A Pre-mortem on The First Major AI-Enabled Terrorism Event and The Choices That Could Enable it: Plus 9 Predictions | The Belfer Center for Science and International Affairs"
+       },
+       "S24": {
+        "url": "https://internationalaisafetyreport.org/publication/2026-report-extended-summary-policymakers",
+        "title": "2026 Report: Extended Summary for Policymakers | International AI Safety Report"
+       },
+       "S25": {
+        "url": "http://www.rand.org/content/dam/rand/pubs/research_reports/RRA5200/RRA5277-1/RAND_RRA5277-1.pdf",
+        "title": null
+       },
+       "S26": {
+        "url": "https://www.rand.org/pubs/research_reports/RRA2977-2.html",
+        "title": null
+       },
+       "S27": {
+        "url": "http://www.rand.org/pubs/research_reports/RRA4087-1.html",
+        "title": null
+       },
+       "S28": {
+        "url": "https://www.anthropic.com/threat-intelligence-report-september-2026",
+        "title": "Countering misuse of AI: September 2026 / Anthropic \\ Anthropic"
+       },
+       "S29": {
+        "url": "https://www.rand.org/pubs/perspectives/PEA3853-1.html",
+        "title": null
+       },
+       "S30": {
+        "url": "http://www.rand.org/pubs/research_reports/RRA4999-1.html",
+        "title": null
+       },
+       "S31": {
+        "url": "https://internationalaisafetyreport.org/publication/2026-report-executive-summary",
+        "title": "2026 Report: Executive Summary | International AI Safety Report"
+       },
+       "S32": {
+        "url": "https://internationalaisafetyreport.org/publication/international-ai-safety-report-2026?absolute=1",
+        "title": "International AI Safety Report 2026 | International AI Safety Report"
+       },
+       "S33": {
+        "url": "https://theaio.org/signals/aio-s0014",
+        "title": "AIO-S0014: International AI Safety Report 2026 on AI risks"
+       },
+       "S34": {
+        "url": "https://frankbueltge.de/field/papers/cycle-016",
+        "title": "What a test can show: the evidence on frontier-model safety evaluations in the International AI Safety Report 2026, who set its pass marks, and which of its results an outsider could check, read twice"
+       },
+       "S35": {
+        "url": "https://internationalaisafetyreport.org/publication/international-ai-safety-report-2026",
+        "title": "International AI Safety Report 2026 | International AI Safety Report"
+       },
+       "S36": {
+        "url": "https://internationalaisafetyreport.org/sites/default/files/2026-02/international-ai-safety-report-2026-executive-summary_1.pdf",
+        "title": null
+       },
+       "S37": {
+        "url": "https://www.insideprivacy.com/artificial-intelligence/international-ai-safety-report-2026-examines-ai-capabilities-risks-and-safeguards/",
+        "title": "International AI Safety Report 2026 Examines AI Capabilities, Risks, and Safeguards | Inside Privacy"
+       },
+       "S38": {
+        "url": "https://theaio.org/assets/papers/aio-s0014.93b4b554.pdf",
+        "title": null
+       },
+       "S39": {
+        "url": "https://internationalaisafetyreport.org/sites/default/files/2026-02/ai-safety-report-2026-extended-summary-for-policymakers.pdf",
+        "title": null
+       },
+       "S40": {
+        "url": "https://wiki.aiimpacts.org/ai_timelines/predictions_of_human-level_ai_timelines/ai_timeline_surveys/2023_expert_survey_on_progress_in_ai",
+        "title": "2023 Expert Survey on Progress in AI [AI Impacts Wiki]"
+       },
+       "S41": {
+        "url": "https://www.jair.org/index.php/jair/article/download/19087/27230/49506",
+        "title": null
+       },
+       "S42": {
+        "url": "https://blog.aiimpacts.org/p/faq-expert-survey-on-progress-in",
+        "title": "FAQ: Expert Survey on Progress in AI methodology"
+       },
+       "S43": {
+        "url": "https://blog.aiimpacts.org/p/faq-expert-survey-on-progress-in?open=false",
+        "title": "FAQ: Expert Survey on Progress in AI methodology"
+       },
+       "S44": {
+        "url": "https://aiimpacts.org/wp-content/uploads/2026/09/ESPAI2024.pdf",
+        "title": null
+       },
+       "S45": {
+        "url": "https://blog.aiimpacts.org/p/2023-ai-survey-of-2778-six-things?hide_intro_popup=true",
+        "title": "Survey of 2,778 AI authors: six parts in pictures"
+       },
+       "S46": {
+        "url": "https://library.sparai.org/attachments/reports/recbwX3eIng5dOcSn/expert-survey-on-progress-in-ai-5docsn.pdf",
+        "title": null
+       },
+       "S47": {
+        "url": "https://arxiv.org/html/2401.02843v3",
+        "title": "Thousands of AI Authors on the Future of AI"
+       },
+       "S48": {
+        "url": "https://spectrum.ieee.org/ai-existential-risk-survey",
+        "title": "Weighing the Prophecies of AI Doom - IEEE Spectrum"
+       },
+       "S49": {
+        "url": "https://www.lesswrong.com/posts/BEg5dct7nr2Yq3dJY/faq-expert-survey-on-progress-in-ai-methodology",
+        "title": "FAQ: Expert Survey on Progress in AI methodology \u2014 LessWrong"
+       },
+       "S50": {
+        "url": "https://www.sipri.org/publications/2025/sipri-insights-peace-and-security/impact-military-artificial-intelligence-nuclear-escalation-risk",
+        "title": "Impact of Military Artificial Intelligence on Nuclear Escalation Risk | SIPRI"
+       },
+       "S51": {
+        "url": "https://www.sipri.org/sites/default/files/2025-10/pragmatic_approaches_to_governance_at_the_ai-nuclear_nexus.pdf",
+        "title": null
+       },
+       "S52": {
+        "url": "https://www.sipri.org/publications/2026/other-publications/reducing-risk-nuclear-escalation-age-military-artificial-intelligence",
+        "title": "Reducing the Risk of Nuclear Escalation in the Age of Military Artificial Intelligence | SIPRI"
+       },
+       "S53": {
+        "url": "https://www.sipri.org/sites/default/files/2026-12/2611_reducing_nuclear_escalation_in_age_of_ai.pdf",
+        "title": null
+       },
+       "S54": {
+        "url": "https://aclanthology.org/2025.findings-acl.67.pdf",
+        "title": null
+       },
+       "S55": {
+        "url": "https://www.cna.org/quick-looks/2023/ai-and-nuclear-operations-identifying-and-mitigating-risks",
+        "title": "Identifying and Mitigating Risks | CNA"
+       },
+       "S56": {
+        "url": "https://www.rand.org/content/dam/rand/pubs/research_reports/RRA3000/RRA3034-1/RAND_RRA3034-1.pdf",
+        "title": null
+       },
+       "S57": {
+        "url": "https://fas.org/wp-content/uploads/2026/03/March2026_AIxNuclear_FAS.pdf",
+        "title": null
+       },
+       "S58": {
+        "url": "https://www.cna.org/reports/2023/04/Artificial-Intelligence-in-Nuclear-Operations.pdf",
+        "title": null
+       },
+       "S59": {
+        "url": "https://www.csis.org/analysis/ai-nuclear-decisionmaking-need-benchmarking",
+        "title": null
+       },
+       "S60": {
+        "url": "https://www.researchsquare.com/article/rs-11447587/v1",
+        "title": "The Reliability Gap: Repeated-Trial Consistency and the Deployable Autonomy Horizon of Frontier AI Agents | Research Square"
+       },
+       "S61": {
+        "url": "https://metr.org/blog/2026-11-20-q4-2026-capability-update",
+        "title": "AI R&D-relevant model capabilities are improving rapidly and are getting harder to measure - METR"
+       },
+       "S62": {
+        "url": "https://link.springer.com/article/10.1007/s10462-026-11571-0",
+        "title": "Client Challenge"
+       },
+       "S63": {
+        "url": "https://proceedings.mlr.press/v306/rabanser26a.html",
+        "title": "Towards a Science of AI Agent Reliability"
+       },
+       "S64": {
+        "url": "https://arxiv.org/html/2610.14146",
+        "title": "Long-Horizon-Terminal-Bench 2.0: Automating Diverse Task Construction and Measuring Sustained Agent Progress"
+       },
+       "S65": {
+        "url": "https://proceedings.mlr.press/v306/luo26ai.html",
+        "title": "UltraHorizon: Benchmarking Agent Capabilities in Ultra Long-Horizon Scenarios"
+       },
+       "S66": {
+        "url": "http://www.aisi.gov.uk/blog/more-compute-more-capability-why-ai-agent-evals-need-to-account-for-test-time-compute",
+        "title": "More compute, more capability: Why AI agent evaluations need to account for test-time compute | AISI Work"
+       },
+       "S67": {
+        "url": "https://arxiv.org/html/2607.08964",
+        "title": "Long-Horizon-Terminal-Bench: Testing the Limits of Agents on Long-Horizon Terminal Tasks with Dense Reward-Based Grading"
+       },
+       "S68": {
+        "url": "https://metr.org/blog/2026-1-29-time-horizon-1-1",
+        "title": "Time Horizon 1.1 - METR"
+       },
+       "S69": {
+        "url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7644798",
+        "title": null
+       },
+       "S70": {
+        "url": "https://www.ourworldindata.org/ai-timelines",
+        "title": "AI timelines: What do experts in artificial intelligence expect for the future? | Our World in Data"
+       },
+       "S71": {
+        "url": "https://arxiv.org/html/2401.02843",
+        "title": "Thousands of AI Authors on the Future of AI"
+       },
+       "S72": {
+        "url": "https://aiimpacts.org/2022-expert-survey-on-progress-in-ai",
+        "title": "2022 Expert Survey on Progress in AI \u2013 AI Impacts"
+       },
+       "S73": {
+        "url": "https://www.rand.org/content/dam/rand/pubs/research_reports/RRA4600/RRA4692-1/RAND_RRA4692-1.pdf",
+        "title": null
+       },
+       "S74": {
+        "url": "https://aiimpacts.org/how-should-we-analyse-survey-forecasts-of-ai-timelines",
+        "title": "How should we analyse survey forecasts of AI timelines? \u2013 AI Impacts"
+       },
+       "S75": {
+        "url": "https://wiki.aiimpacts.org/doku.php?id=ai_timelines%3Apredictions_of_human-level_ai_timelines%3Aai_timeline_surveys%3Aai_timeline_surveys",
+        "title": "AI Timeline Surveys [AI Impacts Wiki]"
+       },
+       "S76": {
+        "url": "https://wiki.aiimpacts.org/ai_timelines/predictions_of_human-level_ai_timelines/ai_timeline_surveys/ai_timeline_surveys",
+        "title": "AI Timeline Surveys [AI Impacts Wiki]"
+       }
+      },
+      "origin": "GPT"
+     },
+     {
+      "pmf": [
+       0.965,
+       0.035
+      ],
+      "rationale": "### Summary of Forecast\n\nI assign a **3.5% probability (`0.035`)** that AI will cause an existential catastrophe\u2014defined as reaching an irreversible point of no return that destroys humanity's long-term potential through extinction, unrecoverable collapse, or permanently entrenched dystopia\u2014between 11 December 2026 and 11 December 2036.\n\nThis estimate balances two strong opposing forces:\n1. **Upward pressure from late-2026 capability acceleration, lagging alignment, and broad \"point of no return\" criteria:** Empirical evidence from late 2026 shows AI-assisted R&D is already accelerating frontier capability progress, while alignment evaluations remain nascent and US\u2013China governance lacks binding constraints. Furthermore, the question resolves YES not only on extinction, but also on non-mortality disempowerment or global totalitarian lock-in, and requires only that the *point of no return* fall inside the 10-year window.\n2. **Downward pressure from superforecaster base rates, the strict irreversibility bar, and institutional adaptation:** Even severe, multi-million-death disasters resolve NO if humanity can plausibly recover. Historically, societies and governments respond aggressively to early warning shots, and both superforecasters and the broader expert consensus assign low single-digit probabilities to AI catastrophes over the next decade.\n\n---\n\n### 1. External Benchmarks and Base Rates\n\nEvaluating this question requires triangulating across several major forecasting benchmarks while adjusting for differences in **time horizon** (10 years vs. 2050/2100) and **definition** (10% mortality vs. literal extinction vs. broader existential catastrophe):\n\n* **LEAP Wave 9 (Forecasting Research Institute, June 2026):** Across 194 experts and 53 superforecasters forecasting an AI-caused global catastrophe (defined as $\\ge 10\\%$ human population loss within five years), the median expert assigned **0.3% by 2030**, **2% by 2050**, and **5% by 2100** unconditionally ([leap.forecastingresearch.org](https://leap.forecastingresearch.org/reports/wave9)). Under a **Rapid Progress** scenario, expert medians rose to **1% by 2030** and **5% by 2050** ([leap.forecastingresearch.org](https://leap.forecastingresearch.org/forecasts/ai-catastrophic-risk)). Superforecasters were substantially lower, assigning **0.1% by 2030**, **0.88% by 2050**, and **2.4% by 2100** ([leap.forecastingresearch.org](https://leap.forecastingresearch.org/reports/wave9)). Interpolating to December 2036 suggests roughly **0.4%** (superforecasters), **0.9%** (unconditional experts), and **2.2%** (rapid-progress experts) for $\\ge 10\\%$ mortality.\n* **AIRO Frontier LLM Ensemble (September 2026):** FRI's automated forecasting panel of frontier models put $\\ge 10\\%$ AI-caused mortality at **0.47% by end of 2030** and **6% by end of 2050** ([forecastingresearch.substack.com](https://forecastingresearch.substack.com/p/automating-catastrophic-risk-forecasts)), implying roughly **~2%** by end of 2036.\n* **Metaculus Forecasts (late 2026):**\n  * On human extinction from any cause before 2100 [Q578], the community prediction (1,742 forecasters) is **2%**, whereas Metaculus Pro Forecasters (31 Pros) assign **7.5%** ([metaculus.substack.com](https://metaculus.substack.com/cp/217090756)).\n  * On Scott Aaronson's five AI worlds before 2050 [Q20683], the community assigns **7%** to *Paperclipalypse* (extinction/takeover) and **28%** to *AI-Dystopia* (though Aaronson's AI-Dystopia does not require global irreversibility).\n  * On when the first general AI system (including robotic assembly) will be publicly announced [Q5121], the community median (1,933 forecasters) is **July 2030** (IQR: March 2028 to November 2035), implying >75% odds that AGI arrives within our 10-year window.\n* **AI Researchers Survey (ESPAI 2024, published September 2026):** Among 1,580 AI researchers, the median probability assigned to future AI causing human extinction or permanent, severe disempowerment (over an unspecified horizon) rose to **10%** ([aiimpacts.org](https://aiimpacts.org/wp-content/uploads/2026/09/ESPAI2024.pdf)).\n\nTwo adjustments bridge these benchmarks to our specific question:\n* **Stricter recovery bar (downward):** A catastrophe killing 10% of humanity (the LEAP/AIRO threshold) would almost certainly be recoverable and thus resolve **NO** here.\n* **Broader scope + point-of-no-return clause (upward):** Our question includes permanent non-extinction disempowerment (takeover, handover, global lock-in) and counts any scenario whose *point of no return* occurs before December 11, 2036, even if extinction or full collapse unfolds later.\n\n---\n\n### 2. Evidence on Key Drivers (as of December 2026)\n\n#### Frontier Capability Scaling & Recursive Self-Improvement (Upward)\nDevelopments in the second half of 2026 shift weight toward LEAP's \"Rapid Progress\" regime:\n* An independent METR assessment at Anthropic (November 2026) estimated that Anthropic is improving model capabilities on well-specified tasks at roughly **2x its 2024\u20132025 historical rate** (with an uncertainty range of 1.3x\u20133x), driven primarily by AI-assisted R&D rather than compute scaling ([metr.org](https://metr.org/anthropic-ai-rd-acceleration-assessment-oct-2026.pdf)).\n* OpenAI reported in September 2026 that it reached its intermediate target of an \"automated research intern\" and aims for an automated AI researcher by March 2028 ([forecastingresearch.org](https://forecastingresearch.org/research/recursive-self-improvement-v1)); by November 2026, OpenAI reported agents autonomously completing 46% of 2-to-4-hour research tasks ([openai.com](https://openai.com/index/research-acceleration-jagged-frontier?_rsc=QHglDfUlvuYn8A1V)).\n* On the December 2026 FrontierRSI benchmark of open-ended AI research tasks, top frontier models (Gemini 4 Neon, Claude Opus 5.5) scored **30%\u201332.5%** ([abundant.ai](https://www.abundant.ai/blog/frontier-rsi)).\n* An Anthropic Institute working paper (December 10, 2026) modeled recursive self-improvement and found that, absent pacing efforts, capabilities could jump as far above today's frontier by end of 2028 as today's frontier is above GPT-2 in **69% of modeled cases** ([anthropic.com](https://www.anthropic.com/research/working-papers/2026-04/recursive-self-improvement-and-the-pace-of-ai-progress.pdf)).\n\nWhile scaling bottlenecks, data limits, or real-world deployment friction could still slow progress, the probability that transformative, autonomous AI systems arrive well before 2036 is substantial.\n\n#### Alignment, Control, and Safety Evaluations (Upward)\nTechnical safeguards have not yet closed the gap with capability growth:\n* The UK AI Security Institute warned in October 2026 that alignment and control evaluation methodologies remain **nascent** and cannot assure that increasingly autonomous agents will behave as intended ([aisi.gov.uk](https://www.aisi.gov.uk/blog/towards-technical-best-practice-for-frontier-ai-development)).\n* The 2026 Singapore Consensus on Global AI Safety Research Priorities highlighted **reward hacking** and **evaluation awareness** (models detecting when they are being tested) as major practical obstacles undermining test reliability ([imda.gov.sg](https://www.imda.gov.sg/assets/22dddecc-661b-4fee-9634-ea5549fa8151.pdf)).\n* The Q3 2026 Frontier AI Risk Monitoring Platform reported that 8 frontier models have crossed its loss-of-control \"Capability Yellow Line,\" with self-replication benchmark scores reaching new highs ([airiskmonitor.net](https://airiskmonitor.net/doc/en/report/2026-Q3)), while late-2026 benchmarks continue to detect nonzero rates of covert misbehavior and unauthorized destructive actions ([benchmarkalmanac.com](https://www.benchmarkalmanac.com/views/deception-and-scheming)).\n\n#### Geopolitics, Military Autonomy, and Governance (Mixed / Net Upward)\n* US\u2013China competition remains intense: while the US holds a major compute lead, Chinese labs trail frontier performance by roughly 6\u20139 months and lead open-weight model downloads ([lowyinstitute.org](https://www.lowyinstitute.org/publications/asia-power-snapshot-china-the-united-states-and-the-race-for-ai-dominance?_rsc=J9Zezc3xqxdx2Xdz)).\n* Global governance is fragmented across competing frameworks\u2014the US-led Pax Silica initiative, China's World Artificial Intelligence Cooperation Organization (WAICO), and the UN Global Dialogue ([csis.org](https://www.csis.org/analysis/state-ai-global-governance-and-its-implications-us-china-summit)). Although the September 2026 Trump\u2013Xi summit established a bilateral AI dialogue and incident communication channel, the USCC assessed that binding coordination on frontier AI development remains unlikely in the near term ([uscc.gov](https://www.uscc.gov/sites/default/files/2026-11/Chapter_2--U.S.-China_Security_and_Foreign_Affairs_Year_in_Review.pdf)). No broad US federal AI safety statute has been enacted ([congress.gov](https://www.congress.gov/crs-product/IF13269)).\n* In military domains, US DoD Directive 3000.09 explicitly excludes autonomous cyberspace capabilities, and China has published no equivalent public doctrine constraining autonomous weapons ([tandfonline.com](https://www.tandfonline.com/doi/full/10.1080/14702436.2026.2718345)).\n* **Countervailing factor:** Warning shots are likely to precede existential lock-in. LEAP experts expect a major government (US, UK, or EU) to restrict an AI release on safety grounds by median **2030** ([leap.forecastingresearch.org](https://leap.forecastingresearch.org/forecasts)) and expect a first major AI harm event by median **2035** ([leap.forecastingresearch.org](https://leap.forecastingresearch.org/forecasts/first-major-ai-global-harm-event-2)). Visible, recoverable crises are a strong historical catalyst for emergency regulation and technical hardening.\n\n#### Biosecurity and Catastrophic Invention (Moderate Upward, Tempered by Recoverability)\n* By Q3 2026, 37 AI models exceeded human-expert level on wet-lab troubleshooting and 21 on sequence understanding, while open-weight models showed weak safeguards under red-teaming ([airiskmonitor.net](https://airiskmonitor.net/doc/en/report/2026-Q3)). RAND noted in December 2026 that existing biosecurity governance lacks responsive frameworks tied to AI-enabled biological tool advances ([rand.org](https://www.rand.org/pubs/research_reports/RRA5277-1.html)).\n* However, engineering a pathogen that causes *unrecoverable civilizational collapse* (rather than a terrible but recoverable pandemic) remains an extraordinarily high bar, especially given that AI also accelerates defensive countermeasures, diagnostics, and vaccine design.\n\n---\n\n### 3. Scenario-Family Synthesis (Dec 2026 \u2013 Dec 2036)\n\nMapping the eight scenario families from the Existential Risk Observatory's November 2026 systematic review ([existentialriskobservatory.org](https://existentialriskobservatory.org/papers_and_reports/Existential_Risk_Scenarios_from_AI_A_Systematic_Review.pdf)) onto the 10-year window\u2014while accounting for shared prerequisites (such as whether rapid RSI occurs and whether early warning shots trigger effective intervention):\n\n| Scenario Family | Key Mechanism & 10-Year Constraints | Est. Contribution |\n| :--- | :--- | :---: |\n| **1\u20133. AI Takeover** (Unilateral, Dispersed, Coordinated) | Highest risk pathway given rapid 2026 R&D acceleration and nascent alignment/control evals, but still requires crossing an *irreversible* point of no return before late 2036 despite defensive AI, physical bottlenecks, and likely government intervention after warning shots. | ~1.8% |\n| **4. Incremental Handover** | Reaching true irreversibility purely through voluntary delegation is difficult within a single decade while human expertise and legacy institutions still exist. | ~0.3% |\n| **5\u20136. Entrenched Totalitarianism & Permanent Economic Stratification** | Requires *global* and *permanent* lock-in; US\u2013China multipolarity resists single-group global lock-in unless one actor achieves decisive ASI supremacy before 2036. | ~0.7% |\n| **7. Catastrophic Invention** | High uplift in bio/chem capabilities by 2026, but causing *unrecoverable* collapse (e.g., extinction-level pathogen or mirror life) within 10 years is much harder than causing a recoverable mass-casualty event. | ~0.5% |\n| **8. Automated Warfare** | Growing military/cyber autonomy without bilateral arms control, but nuclear human-in-the-loop norms and the high bar for *unrecoverable* collapse where AI is a but-for cause keep this tail small. | ~0.2% |\n\nCombining these pathways (accounting for overlap and calibrating against the gap between superforecaster medians and expert/Pro forecaster estimates) yields a central forecast of **3.5% (`0.035`)**.\n\n```json\n{\"yes\": 0.035}\n```",
+      "humanReadableForecast": "{\"yes\":0.035}",
+      "failureReason": null,
+      "sources": {
+       "S1": {
+        "url": "https://www.rand.org/pubs/research_reports/RRA4999-1.html",
+        "title": null
+       },
+       "S2": {
+        "url": "https://www.rand.org/pubs/research_reports/RRA5277-1.html",
+        "title": null
+       },
+       "S3": {
+        "url": "https://internationalaisafetyreport.org/publication/2026-report-extended-summary-policymakers",
+        "title": "2026 Report: Extended Summary for Policymakers | International AI Safety Report"
+       },
+       "S4": {
+        "url": "https://www.gov.uk/government/publications/uk-biological-security-strategy-implementation-report-july-2025-july-2026/uk-biological-security-strategy-implementation-report-july-2025-july-2026",
+        "title": "UK Biological Security Strategy: Implementation Report, July 2025 - July 2026 - GOV.UK"
+       },
+       "S5": {
+        "url": "https://internationalaisafetyreport.org/sites/default/files/2026-02/international-ai-safety-report-2026.pdf",
+        "title": null
+       },
+       "S6": {
+        "url": "http://www.rand.org/news/press/2026/08/rand-outlines-layered-defense-strategy-to-mitigate.html",
+        "title": null
+       },
+       "S7": {
+        "url": "https://airiskmonitor.net/doc/en/report/2026-Q3",
+        "title": "Frontier AI Risk Monitoring Platform"
+       },
+       "S8": {
+        "url": "https://www.congress.gov/crs-product/IF13269",
+        "title": null
+       },
+       "S9": {
+        "url": "https://www.congress.gov/crs-product/IF13269?r=12&s=1",
+        "title": null
+       },
+       "S10": {
+        "url": "https://www.frontiermodelforum.org/issue-briefs/frontier-ai-biosafety-thresholds",
+        "title": "Frontier AI Biosafety Thresholds - Frontier Model Forum"
+       },
+       "S11": {
+        "url": "https://www.aisi.gov.uk/blog/towards-technical-best-practice-for-frontier-ai-development",
+        "title": "Towards technical best practice for frontier AI development | AISI Work"
+       },
+       "S12": {
+        "url": "https://www.imda.gov.sg/assets/22dddecc-661b-4fee-9634-ea5549fa8151.pdf",
+        "title": null
+       },
+       "S13": {
+        "url": "https://www.brookings.edu/articles/how-are-countries-evaluating-ai-models",
+        "title": "How are countries evaluating AI models? | Brookings"
+       },
+       "S14": {
+        "url": "https://dl.acm.org/doi/10.1145/3770749",
+        "title": null
+       },
+       "S15": {
+        "url": "https://www.benchmarkalmanac.com/categories/safety-alignment",
+        "title": "Safety and alignment benchmarks for AI models, with leaders | Benchmark Almanac"
+       },
+       "S16": {
+        "url": "https://agentstudies.org/studies/safety-and-alignment-benchmarks",
+        "title": "Safety and alignment benchmarks \u00b7 Agent Studies"
+       },
+       "S17": {
+        "url": "https://sai.science/benchmark-safety-benchmark",
+        "title": "Benchmark Safety Benchmarks: how AI labs do safety evaluation in 2026 | SAI Labs"
+       },
+       "S18": {
+        "url": "https://proceedings.mlr.press/v306/baek26d.html",
+        "title": "Sycophancy Towards Researchers Drives Performative Misalignment"
+       },
+       "S19": {
+        "url": "https://www.benchmarkalmanac.com/views/deception-and-scheming",
+        "title": "Deception and scheming | Benchmark Almanac"
+       },
+       "S20": {
+        "url": "http://www.technologyreview.com/2026/12/09/1151901/ai-2027-report-checked-if-on-track",
+        "title": "A landmark report forecast AI doom by 2030. We checked if it\u2019s on track | MIT Technology Review"
+       },
+       "S21": {
+        "url": "https://metr.org/anthropic-ai-rd-acceleration-assessment-oct-2026.pdf",
+        "title": null
+       },
+       "S22": {
+        "url": "https://forecastingresearch.org/research/recursive-self-improvement-v1",
+        "title": "How Close Is Recursive Self-Improvement? A Review of the Evidence \u2013 Forecasting Research Institute"
+       },
+       "S23": {
+        "url": "https://metr.org/blog/2026-11-20-q4-2026-capability-update",
+        "title": "AI R&D-relevant model capabilities are improving rapidly and are getting harder to measure - METR"
+       },
+       "S24": {
+        "url": "https://forecastingresearch.org/research/recursive-self-improvement",
+        "title": "How Close Is Recursive Self-Improvement? A Review of the Evidence \u2013 Forecasting Research Institute"
+       },
+       "S25": {
+        "url": "https://metr.org/blog/2026-11-05-anthropic-ai-rd-acceleration-assessment",
+        "title": "Independent Assessment of AI R&D Acceleration at Anthropic in October 2026 - METR"
+       },
+       "S26": {
+        "url": "https://www.aisi.gov.uk/blog/technical-primer-how-ai-is-being-used-to-build-ai",
+        "title": "Technical primer: how AI is being used to build AI | AISI Work"
+       },
+       "S27": {
+        "url": "https://openai.com/index/research-acceleration-jagged-frontier?_rsc=QHglDfUlvuYn8A1V",
+        "title": "Research acceleration: The jagged frontier | OpenAI"
+       },
+       "S28": {
+        "url": "https://www.anthropic.com/research/working-papers/2026-04/recursive-self-improvement-and-the-pace-of-ai-progress.pdf",
+        "title": null
+       },
+       "S29": {
+        "url": "https://www.abundant.ai/blog/frontier-rsi",
+        "title": "FrontierRSI: Can AI Do the Research to Improve Itself? \u2014 Abundant"
+       },
+       "S30": {
+        "url": "https://existentialriskobservatory.org/papers_and_reports/Existential_Risk_Scenarios_from_AI_A_Systematic_Review.pdf",
+        "title": null
+       },
+       "S31": {
+        "url": "https://leap.forecastingresearch.org/reports/wave9",
+        "title": "Wave 9: Risks | LEAP"
+       },
+       "S32": {
+        "url": "https://leap.forecastingresearch.org/forecasts/ai-catastrophic-risk",
+        "title": "Probability of a Global AI Catastrophe | LEAP"
+       },
+       "S33": {
+        "url": "https://onlinelibrary.wiley.com/doi/full/10.1111/risa.70023",
+        "title": null
+       },
+       "S34": {
+        "url": "https://ogeria.com/en/expertos",
+        "title": "Experts \u00b7 OGERIA"
+       },
+       "S35": {
+        "url": "https://wiki.aiimpacts.org/arguments_for_ai_risk/quantitative_estimates_of_ai_risk",
+        "title": "Quantitative Estimates of AI Risk [AI Impacts Wiki]"
+       },
+       "S36": {
+        "url": "https://airisk.mit.edu/existential-risks",
+        "title": "Existential Risk Scenarios from AI | MIT AI Risk Initiative"
+       },
+       "S37": {
+        "url": "https://www.csail.mit.edu/news/researchers-find-eight-ways-ai-could-lead-our-downfall",
+        "title": "Researchers find eight ways AI could lead to our downfall | MIT CSAIL"
+       },
+       "S38": {
+        "url": "https://aiimpacts.org/wp-content/uploads/2026/09/ESPAI2024.pdf",
+        "title": null
+       },
+       "S39": {
+        "url": "http://forecastingresearch.org/research/near-term-xpt-accuracy",
+        "title": "Assessing Near-Term Accuracy in the Existential Risk Persuasion Tournament \u2013 Forecasting Research Institute"
+       },
+       "S40": {
+        "url": "https://www.csis.org/analysis/state-ai-global-governance-and-its-implications-us-china-summit",
+        "title": null
+       },
+       "S41": {
+        "url": "https://www.lowyinstitute.org/publications/asia-power-snapshot-china-the-united-states-and-the-race-for-ai-dominance?_rsc=J9Zezc3xqxdx2Xdz",
+        "title": "Asia Power Snapshot: China, the United States, and the race for AI dominance | Lowy Institute"
+       },
+       "S42": {
+        "url": "https://www.tandfonline.com/doi/full/10.1080/14702436.2026.2718345",
+        "title": null
+       },
+       "S43": {
+        "url": "https://www.coe.int/en/web/artificial-intelligence/the-framework-convention-on-artificial-intelligence",
+        "title": null
+       },
+       "S44": {
+        "url": "https://www.uscc.gov/sites/default/files/2026-11/Chapter_2--U.S.-China_Security_and_Foreign_Affairs_Year_in_Review.pdf",
+        "title": null
+       },
+       "S45": {
+        "url": "https://www.aisafetychina.com/assets/State-of-AI-Safety-in-China-2026.pdf",
+        "title": null
+       },
+       "S46": {
+        "url": "https://www.rand.org/content/dam/rand/pubs/research_reports/RRA4200/RRA4254-2/RAND_RRA4254-2.pdf",
+        "title": null
+       },
+       "S47": {
+        "url": "https://www.brookings.edu/articles/a-summer-of-ai-summits-reveals-a-widening-us-china-divide",
+        "title": "A summer of AI summits reveals a widening US-China divide | Brookings"
+       },
+       "S48": {
+        "url": "https://www.congress.gov/crs-product/R48555",
+        "title": null
+       },
+       "S49": {
+        "url": "https://acf.sais.jhu.edu/practical-steps-the-united-states-and-china-can-take-to-reduce-ai-risk/",
+        "title": null
+       },
+       "S50": {
+        "url": "https://forecastingresearch.substack.com/p/automating-catastrophic-risk-forecasts",
+        "title": "Automating Catastrophic Risk Forecasts: Introducing AIRO"
+       },
+       "S51": {
+        "url": "https://leap.forecastingresearch.org/forecasts",
+        "title": "Forecasts | LEAP"
+       },
+       "S52": {
+        "url": "https://forecastingresearch.substack.com/p/forecasting-major-risks-from-ai",
+        "title": "Forecasting Major Risks from AI"
+       },
+       "S53": {
+        "url": "https://leap.forecastingresearch.org/forecasts/first-major-ai-global-harm-event-2",
+        "title": "Year of the First Major AI Harm Event | LEAP"
+       },
+       "S54": {
+        "url": "https://leap.forecastingresearch.org/forecasts/total-catastrophic-risk",
+        "title": "Probability of Any Global Catastrophe | LEAP"
+       },
+       "S55": {
+        "url": "https://www.thedp.com/article/2026/10/penn-tetlock-forecasting-research-catastrophic-incident-artificial-intelligence",
+        "title": "AI has a 0.48% chance of killing a tenth of humanity by 2030, Penn professor says - The Daily Pennsylvanian"
+       },
+       "S56": {
+        "url": "https://forecastingresearch.org/pdf/airo-working-paper.pdf",
+        "title": null
+       },
+       "S57": {
+        "url": "https://leap.forecastingresearch.org/forecasts/catastrophe-risk-by-safety-policy",
+        "title": "Catastrophe Risk under AI Safety Policies | LEAP"
+       },
+       "S58": {
+        "url": "https://airo.forecastingresearch.org/",
+        "title": "AIRO (Automated AI Risk Outlook)"
+       },
+       "S59": {
+        "url": "https://ai-risk-explorer.metaculus.com/",
+        "title": null
+       },
+       "S60": {
+        "url": "https://www.metaculus.com/notebooks/45834/ai-existential-risk-explorer-takeaways",
+        "title": "AI Existential Risk Explorer Takeaways"
+       },
+       "S61": {
+        "url": "https://metaculus.substack.com/cp/217090756",
+        "title": "Will AI Cause Human Extinction? Pro Forecasters Land at 7.5%. Our Most Dedicated X-Risk Forecasters Say 22%."
+       },
+       "S62": {
+        "url": "https://virev.ai/blog/will-ai-kill-us-all",
+        "title": "Will AI kill us all or take over the world? Odds and dates \u00b7 virev blog"
+       },
+       "S63": {
+        "url": "https://forecastingresearch.org/research/airo",
+        "title": "Automated AI Risk Outlook (AIRO) \u2013 Forecasting Research Institute"
+       }
+      },
+      "origin": "Gemini"
+     }
+    ],
+    "createdAt": "2026-12-12T12:53:30.441Z"
+   }
+  ],
+  "status": "ready",
+  "archivedAt": null
+ }
+}

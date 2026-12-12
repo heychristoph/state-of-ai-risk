@@ -52,7 +52,7 @@
       "headline"
     ],
     "trust": "fair",
-    "note": "Existential Risk Persuasion Tournament, Forecasting Research Institute, 2022. Stage 4 median of superforecasters, report p. 282.",
+    "note": "Existential Risk Persuasion Tournament, Forecasting Research Institute, 2022. Stage 4 median of superforecasters, report p. 283.",
     "by": 2100,
     "pool": [
       "headline"
@@ -72,7 +72,7 @@
       "headline"
     ],
     "trust": "fair",
-    "note": "Existential Risk Persuasion Tournament, Forecasting Research Institute, 2022. Stage 4 median of nuclear domain experts, report p. 282.",
+    "note": "Existential Risk Persuasion Tournament, Forecasting Research Institute, 2022. Stage 4 median of nuclear domain experts, report p. 283.",
     "by": 2030,
     "pool": [
       "headline"
@@ -92,7 +92,7 @@
       "headline"
     ],
     "trust": "fair",
-    "note": "Existential Risk Persuasion Tournament, Forecasting Research Institute, 2022. Stage 4 median of nuclear domain experts, report p. 282.",
+    "note": "Existential Risk Persuasion Tournament, Forecasting Research Institute, 2022. Stage 4 median of nuclear domain experts, report p. 283.",
     "by": 2050,
     "pool": [
       "headline"
@@ -112,7 +112,7 @@
       "headline"
     ],
     "trust": "fair",
-    "note": "Existential Risk Persuasion Tournament, Forecasting Research Institute, 2022. Stage 4 median of nuclear domain experts, report p. 282.",
+    "note": "Existential Risk Persuasion Tournament, Forecasting Research Institute, 2022. Stage 4 median of nuclear domain experts, report p. 283.",
     "by": 2100,
     "pool": [
       "headline"
@@ -247,7 +247,7 @@
     "who": "Metaculus Autocast",
     "url": "https://autocast.metaculus.com/questions/bdf1724f-7e20-43c7-a1ed-7733f78386a8",
     "value": 0.001,
-    "n": "Claude, GPT and Gemini, averaged · 147 sources",
+    "n": "Claude, GPT and Gemini, averaged · 117 sources",
     "source": "bot",
     "title": "Will nuclear war cause an existential catastrophe between December 11, 2026 and December 11, 2036?",
     "read": "2026-12-12",
