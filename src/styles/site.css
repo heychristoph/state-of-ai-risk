@@ -582,3 +582,8 @@ h1.with-logo img { flex: none; }
 .bctls { max-width: var(--measure); padding: var(--s4) 0; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--grid-strong); }
 /* The comparison under the headline changes with the bias switch; on a phone it keeps room for its longest wrap. */
 @media (max-width: 520px) { [data-headline-like] { min-height: 3lh; } }
+/* Touch: sliders and their marks get a taller target. */
+@media (pointer: coarse) {
+  .bctl input[type='range'], .row.step input[type='range'] { height: 32px; }
+  .bctl .marks, .bctl .marks button { height: 28px; }
+}
