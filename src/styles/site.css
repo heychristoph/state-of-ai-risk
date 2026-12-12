@@ -587,3 +587,8 @@ h1.with-logo img { flex: none; }
   .bctl input[type='range'], .row.step input[type='range'] { height: 32px; }
   .bctl .marks, .bctl .marks button { height: 28px; }
 }
+
+/* The Nuclear page: the same instrument in another pen. Amber replaces plum for the published reading. */
+body.nuclear { --pen: #a8490b; --pen-soft: #a8490b33; }
+.brand s { text-decoration-thickness: 2.5px; text-decoration-color: var(--pen); color: var(--ink-3); }
+.brand .trefoil { width: 18px; height: 18px; fill: var(--pen); vertical-align: -2px; margin-left: 5px; }
