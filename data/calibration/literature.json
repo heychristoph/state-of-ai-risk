@@ -513,5 +513,180 @@
     "Computed by us from the public API (scripts/calibration/fetch_prophetarena.py, analyze_prophetarena.py)."
    ]
   }
+ },
+ "inferred": {
+  "_about": "Labelled judgements for sources without their own measurement. Each value is reasoning from the cited literature, not a fit. Multipliers apply to odds: below 1 = the source's forecasts are too high, above 1 = too low.",
+  "airo": {
+   "low_prob_from": "llm_pool",
+   "low_prob_reasoning": [
+    "AIRO's own simulated tail benchmark (16 models, 20,111 questions): stated 5-10% forecasts resolved 3.6% (mean stated 7.1%); stated 2-5% resolved 2.5% (3.2%); stated <2% about right (0.8% vs 0.7%). No per-bin counts, so not used as a measurement.",
+    "ForecastBench-Sim: 'Every model overestimates the probability of rare events.'"
+   ],
+   "citations": [
+    {
+     "title": "AIRO",
+     "url": "https://airo.forecastingresearch.org/"
+    },
+    {
+     "title": "ForecastBench-Sim (arXiv 2611.35160)",
+     "url": "https://arxiv.org/html/2611.35160"
+    }
+   ]
+  },
+  "metaculus-autocast": {
+   "low_prob_from": "llm_pool",
+   "low_prob_reasoning": [
+    "Autocast is an LLM forecasting agent with no published calibration data.",
+    "A different Metaculus system (the 2024 template bots) stayed closer to 50% than Pros: bottom-quintile forecasts averaged 7% vs 2% for Pros."
+   ],
+   "citations": [
+    {
+     "title": "Introducing Autocast",
+     "url": "https://www.metaculus.com/notebooks/46909/introducing-autocast/"
+    },
+    {
+     "title": "Metaculus Q4 2024 AI benchmarking",
+     "url": "https://www.lesswrong.com/posts/P8YwCvHoF2FHQoHjF/metaculus-q4-ai-benchmarking-bots-are-closing-the-gap"
+    }
+   ]
+  },
+  "xpt-supers": {
+   "low_prob": {
+    "multiplier": 1.0,
+    "range": [
+     0.8,
+     1.25
+    ],
+    "direction": "none",
+    "reasoning": [
+     "Good Judgment: superforecaster miscalibration 0.014 vs 0.068 for GJ Open; GJ Open's near-zero bin (0.4% forecast, 6.5% true) pattern is 'notably absent' for superforecasters (self-published, short-horizon geopolitics).",
+     "XPT individual superforecasters' 90% intervals contained the outcome 68% of the time (tails too narrow); group medians were not distinguishable from calibrated.",
+     "Default = no correction; range = a 25% error either way, a judgement."
+    ],
+    "citations": [
+     {
+      "title": "Superforecasters: A Decade of Stochastic Dominance",
+      "url": "https://goodjudgment.com/wp-content/uploads/2021/10/Superforecasters-A-Decade-of-Stochastic-Dominance.pdf"
+     },
+     {
+      "title": "XPT near-term accuracy report",
+      "url": "https://forecastingresearch.org/pdf/near-term-xpt-accuracy.pdf"
+     }
+    ]
+   },
+   "ai_domain": {
+    "multiplier": 1.59,
+    "range": [
+     1.0,
+     2.54
+    ],
+    "direction": "under",
+    "reasoning": [
+     "On the XPT AI-progress questions that resolved, superforecasters gave 9.7% on average to the outcomes that happened, experts 24.6% (2.54x); IMO gold 2.3% vs 8.6%. FRI: experts were 'more calibrated to trends in AI progress than superforecasters'.",
+     "Default 1.59 = geometric midpoint between no correction and the full expert/superforecaster gap; max 2.54 = the full gap. A judgement anchored on one tournament's capability questions, not on catastrophe questions."
+    ],
+    "citations": [
+     {
+      "title": "XPT near-term accuracy report",
+      "url": "https://forecastingresearch.org/pdf/near-term-xpt-accuracy.pdf"
+     },
+     {
+      "title": "FRI summary",
+      "url": "https://forecastingresearch.substack.com/p/what-did-forecasters-get-right-and"
+     }
+    ]
+   }
+  },
+  "xpt-experts": {
+   "low_prob": {
+    "multiplier": 1.0,
+    "range": [
+     0.5,
+     2.0
+    ],
+    "direction": "unknown",
+    "reasoning": [
+     "Pushes high: experts were recruited via x-risk organisations; 42% had attended an EA meetup (superforecasters 9%).",
+     "Pushes either way: individual experts' 90% intervals covered 77.5% (tails too narrow). AI Impacts 2023: extinction medians were 5% or 10% depending on wording, a 2x swing from framing alone.",
+     "Default = no correction because the pushes conflict; range = the 2x framing swing either way."
+    ],
+    "citations": [
+     {
+      "title": "XPT report",
+      "url": "https://forecastingresearch.org/wp-content/uploads/pdf/existential-risk-persuasion-tournament.pdf"
+     },
+     {
+      "title": "XPT near-term accuracy report",
+      "url": "https://forecastingresearch.org/pdf/near-term-xpt-accuracy.pdf"
+     },
+     {
+      "title": "AI Impacts 2023 survey",
+      "url": "https://arxiv.org/pdf/2401.02843"
+     }
+    ]
+   },
+   "ai_domain": {
+    "multiplier": 1.0,
+    "range": [
+     1.0,
+     2.0
+    ],
+    "direction": "under",
+    "reasoning": [
+     "Experts underestimated AI progress too (24.6% on average to outcomes that happened), but less than superforecasters; no calibrated benchmark exists to size it.",
+     "Default = no correction because the size is unknown; the range only allows upward correction, matching the measured direction."
+    ],
+    "citations": [
+     {
+      "title": "XPT near-term accuracy report",
+      "url": "https://forecastingresearch.org/pdf/near-term-xpt-accuracy.pdf"
+     }
+    ]
+   }
+  },
+  "leap": {
+   "low_prob": {
+    "multiplier": 1.0,
+    "range": [
+     0.5,
+     2.0
+    ],
+    "direction": "unknown",
+    "reasoning": [
+     "Pushes high: 28% of LEAP expert respondents had EA ties vs 14% of invitees (FRI says reweighting leaves headline results unchanged).",
+     "No low-probability calibration data; same framing sensitivity as other expert surveys (AI Impacts: 2x swing from wording).",
+     "Default = no correction; range = 2x either way."
+    ],
+    "citations": [
+     {
+      "title": "LEAP working paper",
+      "url": "https://forecastingresearch.org/research/longitudinal-expert-ai-panel-leap-working-paper"
+     },
+     {
+      "title": "AI Impacts 2023 survey",
+      "url": "https://arxiv.org/pdf/2401.02843"
+     }
+    ]
+   },
+   "ai_domain": {
+    "multiplier": 1.0,
+    "range": [
+     1.0,
+     2.0
+    ],
+    "direction": "under",
+    "reasoning": [
+     "All three resolved LEAP questions came in above expert forecasts: FrontierMath 31% forecast vs 40.7% actual; AI-assisted work hours 4% vs 5.7%; data-centre ballot measures 75% vs 39 of 39.",
+     "FRI notes its method is biased toward finding underestimates, and there is a counter-example (biorisk uplift trial: experts 22.5%, actual 5.2%).",
+     "Default = no correction because the size is unknown; range allows upward correction only."
+    ],
+    "citations": [
+     {
+      "title": "FRI AI progress accuracy update",
+      "url": "https://forecastingresearch.org/research/ai-progress-accuracy-update"
+     }
+    ]
+   }
+  }
  }
 }

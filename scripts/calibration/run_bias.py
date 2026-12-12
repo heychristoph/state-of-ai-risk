@@ -27,6 +27,7 @@ sys.path.insert(0, HERE)  # -I drops the script directory from sys.path
 sys.dont_write_bytecode = True
 import analyze as A  # noqa: E402  shared: EDGES, AI_REGEX, wilson(), clip range
 import bias_charts  # noqa: E402
+import adjust  # noqa: E402  shrinkage + inferred multipliers (the slider values)
 
 ROOT = os.path.dirname(os.path.dirname(HERE))
 DATA = os.path.join(ROOT, "data", "calibration")
@@ -678,9 +679,10 @@ def main():
             "Polymarket's 'earliest' value (%.2f) has the first kind of selection."
             % (e["ratio"], c["ratio"], pm["low_prob"]["lt10"]["ratio"])]
     out_sources.update(literature())
+    adjustment_method = adjust.compute(out_sources, json.load(open(LITERATURE)).get("inferred", {}))
 
     out = {
-        "version": 1, "run_date": run_date,
+        "version": 2, "run_date": run_date,
         "generated_by": "python3 -I scripts/calibration/run_bias.py",
         "method": {
             "bins": "Fixed bins [lo, hi) on the forecast, edges %s. One forecast per question per horizon. "
@@ -704,7 +706,9 @@ def main():
             "ai_domain": "AI and non-AI questions are compared inside the same bins and below 10%. "
                          "ratio_of_ratios_lt10 = (AI obs/pred) / (non-AI obs/pred) with a bootstrap interval. The "
                          "interaction model adds an AI indicator and AI x logit(p) to the recalibration model.",
-            "correction_rule": CORRECTION_RULE,
+            "adjustment": adjustment_method,
+            "correction_rule": CORRECTION_RULE + " Superseded for display by 'adjustment' (shrinkage, no event "
+                               "cut-off); 'correction' is kept as the strict curve-based reference.",
             "extrapolation": EXTRAPOLATION,
         },
         "bin_edges": EDGES, "correction_points_raw": POINTS,

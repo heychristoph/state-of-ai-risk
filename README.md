@@ -74,6 +74,15 @@ Otherwise `correction` is `null` and `correction_reason` says why. Literature so
 rows to fit. The curves are fitted on questions that resolved within days to about a year, so applying one to a
 10-year forecast is an extrapolation, and `bias.json` says so on every curve.
 
+**Adjustments and sliders.** Each source in `bias.json` also has an `adjustment` block with two separate
+multipliers on the forecast's odds: `low_prob` (forecasts below 10%, all questions) and `ai_domain` (AI questions
+relative to non-AI questions at the same probabilities). Measured values are shrunk toward 1 (no correction) by
+partial pooling, weighted by each source's own uncertainty, so there is no minimum event count: a source with few
+events is pulled most of the way to 1. Sources without a measurement get a labelled `inferred` value and range from
+the cited reasoning in `literature.json` (`inferred` block), or, for LLM forecasters, the pool of measured LLM
+forecasters. Every multiplier carries a `slider` (default, min, max) for the site. Method details are in
+`bias.json` under `method.adjustment` and in `scripts/calibration/adjust.py`.
+
 ## Credits
 
 The eight scenario families and their step structure come from the Existential Risk Observatory and

@@ -1,5 +1,5 @@
 {
- "version": 1,
+ "version": 2,
  "run_date": "2026-12-12",
  "generated_by": "python3 -I scripts/calibration/run_bias.py",
  "method": {
@@ -9,7 +9,29 @@
   "evidence_strength": "By YES outcomes below 10% at the primary horizon: none = no data, weak = fewer than 30, moderate = 30-99, strong = 100+. Literature entries are graded by hand with the reason given in the entry.",
   "recalibration": "logit(P(YES)) = a + b * logit(forecast), forecast clipped to [0.001, 0.999], fitted by maximum likelihood at the primary horizon on forecasts below 20% (lt20) and on all forecasts (all_p). Covariance is a robust sandwich, clustered on the platform's question groups where they exist. Point intervals use the delta method on the logit scale. within_fit_support is false where fewer than 30 fitted forecasts are at or below the raw value.",
   "ai_domain": "AI and non-AI questions are compared inside the same bins and below 10%. ratio_of_ratios_lt10 = (AI obs/pred) / (non-AI obs/pred) with a bootstrap interval. The interaction model adds an AI indicator and AI x logit(p) to the recalibration model.",
-  "correction_rule": "A correction is emitted for a source only if, at its primary horizon, (1) the 95% interval on observed/predicted for all forecasts below 10% excludes 1, (2) at least 30 of those forecasts resolved YES, and (3) the logistic curve fitted on forecasts below 20% converged with a positive slope. Where a platform has a second primary horizon, it must meet (1) and (2) too and agree in direction. Otherwise correction is null with reason 'insufficient data'. (4) The primary horizon must not carry a known sample-selection effect that pushes the same way as the measured bias (Polymarket's 'earliest' reading does: it drops markets that resolved within 30 days, which are mostly YES). The interval in (1) is an event-cluster bootstrap where the platform groups questions into events (Polymarket events, Metaculus question groups), else the Wilson interval on the observed rate divided by the mean forecast. Literature sources have no question-level rows, so no curve can be fitted and their correction is always null.",
+  "adjustment": {
+   "form": "corrected odds = raw odds x low_prob.multiplier x ai_domain.multiplier (forecasts below 10%: odds ~ probability). Each multiplier has its own slider; combined_default is the product of the defaults.",
+   "shrinkage": "Measured log-ratios are pulled toward 0 (no correction): posterior mean = w x log(ratio), w = tau^2 / (tau^2 + se^2), se from the ratio's 95% interval (upper half only where the lower bound is 0). tau^2 is estimated across all measured sources per component: max(0.01, mean(log(ratio)^2 - se^2)). No minimum event count.",
+   "tau_low_prob": 0.4478,
+   "tau_ai_domain": 0.5967,
+   "n_measured_low_prob": 5,
+   "n_measured_ai_domain": 4,
+   "inferred": "basis 'inferred' = no measurement for this source; the value and range are a labelled judgement from the cited literature in data/calibration/literature.json, not a fit.",
+   "llm_pool": {
+    "multiplier": 0.7737,
+    "range": [
+     0.5695,
+     1.0
+    ],
+    "members": [
+     "futuresearch",
+     "prophet-arena-ask"
+    ]
+   },
+   "slider": "default = posterior mean (measured) or the inferred value; min/max = 95% posterior interval or the inferred range, clamped to [0.1, 10].",
+   "extrapolation": "All measured values come from questions resolving within days to about a year; applying them to 10-year forecasts is an extrapolation."
+  },
+  "correction_rule": "A correction is emitted for a source only if, at its primary horizon, (1) the 95% interval on observed/predicted for all forecasts below 10% excludes 1, (2) at least 30 of those forecasts resolved YES, and (3) the logistic curve fitted on forecasts below 20% converged with a positive slope. Where a platform has a second primary horizon, it must meet (1) and (2) too and agree in direction. Otherwise correction is null with reason 'insufficient data'. (4) The primary horizon must not carry a known sample-selection effect that pushes the same way as the measured bias (Polymarket's 'earliest' reading does: it drops markets that resolved within 30 days, which are mostly YES). The interval in (1) is an event-cluster bootstrap where the platform groups questions into events (Polymarket events, Metaculus question groups), else the Wilson interval on the observed rate divided by the mean forecast. Literature sources have no question-level rows, so no curve can be fitted and their correction is always null. Superseded for display by 'adjustment' (shrinkage, no event cut-off); 'correction' is kept as the strict curve-based reference.",
   "extrapolation": "The curve is fitted on forecasts that resolved within days to about a year (the questions' own horizons). Applying it to 10-year forecasts is an extrapolation: nothing in this data tests calibration at 10 years."
  },
  "bin_edges": [
@@ -2761,7 +2783,60 @@
     "Only markets already resolved are in the sample; long-dated markets that are present tend to be ones that resolved early, which for 'by date' questions means YES. This inflates observed YES rates somewhat.",
     "The curve is fitted on forecasts that resolved within days to about a year (the questions' own horizons). Applying it to 10-year forecasts is an extrapolation: nothing in this data tests calibration at 10 years."
    ],
-   "analysed_on": "2026-12-12"
+   "analysed_on": "2026-12-12",
+   "adjustment": {
+    "low_prob": {
+     "basis": "measured",
+     "multiplier": 0.748,
+     "interval": [
+      0.6402,
+      0.874
+     ],
+     "measured": {
+      "value": 0.741,
+      "ci": [
+       0.6323,
+       0.8675
+      ],
+      "se_log": 0.0807,
+      "n": 3609,
+      "yes": 147,
+      "what": "observed / predicted, forecasts below 10%, all questions"
+     },
+     "shrinkage_weight": 0.9686,
+     "slider": {
+      "default": 0.75,
+      "min": 0.64,
+      "max": 0.87
+     }
+    },
+    "ai_domain": {
+     "basis": "measured",
+     "multiplier": 0.6805,
+     "interval": [
+      0.3728,
+      1.2422
+     ],
+     "measured": {
+      "value": 0.5924,
+      "ci": [
+       0.2485,
+       1.0115
+      ],
+      "se_log": 0.3581,
+      "n_ai": 341,
+      "yes_ai": 9,
+      "what": "(AI obs/pred) / (non-AI obs/pred), forecasts below 10%"
+     },
+     "shrinkage_weight": 0.7352,
+     "slider": {
+      "default": 0.68,
+      "min": 0.37,
+      "max": 1.24
+     }
+    },
+    "combined_default": 0.509
+   }
   },
   "metaculus": {
    "label": "Metaculus",
@@ -5096,7 +5171,60 @@
     "About a third of rows are sub-questions of question groups; the interval used for the rule resamples whole groups.",
     "The curve is fitted on forecasts that resolved within days to about a year (the questions' own horizons). Applying it to 10-year forecasts is an extrapolation: nothing in this data tests calibration at 10 years."
    ],
-   "analysed_on": "2026-12-12"
+   "analysed_on": "2026-12-12",
+   "adjustment": {
+    "low_prob": {
+     "basis": "measured",
+     "multiplier": 0.6811,
+     "interval": [
+      0.4197,
+      1.1053
+     ],
+     "measured": {
+      "value": 0.5758,
+      "ci": [
+       0.2823,
+       0.9014
+      ],
+      "se_log": 0.2962,
+      "n": 429,
+      "yes": 13,
+      "what": "observed / predicted, forecasts below 10%, all questions"
+     },
+     "shrinkage_weight": 0.6957,
+     "slider": {
+      "default": 0.68,
+      "min": 0.42,
+      "max": 1.11
+     }
+    },
+    "ai_domain": {
+     "basis": "measured",
+     "multiplier": 1.5334,
+     "interval": [
+      0.6535,
+      3.5982
+     ],
+     "measured": {
+      "value": 2.4925,
+      "ci": [
+       0.0,
+       8.6707
+      ],
+      "se_log": 0.6361,
+      "n_ai": 32,
+      "yes_ai": 2,
+      "what": "(AI obs/pred) / (non-AI obs/pred), forecasts below 10%"
+     },
+     "shrinkage_weight": 0.4681,
+     "slider": {
+      "default": 1.53,
+      "min": 0.65,
+      "max": 3.6
+     }
+    },
+    "combined_default": 1.0444
+   }
   },
   "polymarket": {
    "label": "Polymarket",
@@ -7588,7 +7716,60 @@
     "The curve is fitted on forecasts that resolved within days to about a year (the questions' own horizons). Applying it to 10-year forecasts is an extrapolation: nothing in this data tests calibration at 10 years.",
     "Size of the 30-day selection effect where it can be measured: on Manifold, observed/predicted below 10% is 0.60 at 'earliest' (markets that lived 30+ days) and 0.74 at 7 days after creation for all markets. Polymarket's 'earliest' value (0.88) has the first kind of selection."
    ],
-   "analysed_on": "2026-12-12"
+   "analysed_on": "2026-12-12",
+   "adjustment": {
+    "low_prob": {
+     "basis": "measured",
+     "multiplier": 0.8839,
+     "interval": [
+      0.7982,
+      0.9788
+     ],
+     "measured": {
+      "value": 0.8824,
+      "ci": [
+       0.7921,
+       0.9727
+      ],
+      "se_log": 0.0524,
+      "n": 11840,
+      "yes": 386,
+      "what": "observed / predicted, forecasts below 10%, all questions"
+     },
+     "shrinkage_weight": 0.9865,
+     "slider": {
+      "default": 0.88,
+      "min": 0.8,
+      "max": 0.98
+     }
+    },
+    "ai_domain": {
+     "basis": "measured",
+     "multiplier": 1.9474,
+     "interval": [
+      1.4275,
+      2.6566
+     ],
+     "measured": {
+      "value": 2.0484,
+      "ci": [
+       1.4524,
+       2.7662
+      ],
+      "se_log": 0.1644,
+      "n_ai": 663,
+      "yes_ai": 34,
+      "what": "(AI obs/pred) / (non-AI obs/pred), forecasts below 10%"
+     },
+     "shrinkage_weight": 0.9295,
+     "slider": {
+      "default": 1.95,
+      "min": 1.43,
+      "max": 2.66
+     }
+    },
+    "combined_default": 1.7213
+   }
   },
   "airo": {
    "label": "AIRO (FRI AI forecasters)",
@@ -7694,7 +7875,50 @@
    ],
    "kind": "literature",
    "correction": null,
-   "correction_reason": "insufficient data: no published per-bin counts and no question-level rows"
+   "correction_reason": "insufficient data: no published per-bin counts and no question-level rows",
+   "adjustment": {
+    "low_prob": {
+     "basis": "inferred: pooled LLM forecasters",
+     "multiplier": 0.7737,
+     "interval": [
+      0.5695,
+      1.0
+     ],
+     "direction": "over",
+     "reasoning": [
+      "AIRO's own simulated tail benchmark (16 models, 20,111 questions): stated 5-10% forecasts resolved 3.6% (mean stated 7.1%); stated 2-5% resolved 2.5% (3.2%); stated <2% about right (0.8% vs 0.7%). No per-bin counts, so not used as a measurement.",
+      "ForecastBench-Sim: 'Every model overestimates the probability of rare events.'",
+      "Value = precision-weighted pool (log scale) of the shrunk measured low-probability multipliers of futuresearch, prophet-arena-ask; the range is widened to cover each member and 1."
+     ],
+     "citations": [
+      {
+       "title": "AIRO",
+       "url": "https://airo.forecastingresearch.org/"
+      },
+      {
+       "title": "ForecastBench-Sim (arXiv 2611.35160)",
+       "url": "https://arxiv.org/html/2611.35160"
+      }
+     ],
+     "slider": {
+      "default": 0.77,
+      "min": 0.57,
+      "max": 1.0
+     }
+    },
+    "ai_domain": {
+     "basis": "none",
+     "multiplier": 1.0,
+     "interval": null,
+     "reason": "no AI vs non-AI data and no inferred value",
+     "slider": {
+      "default": 1.0,
+      "min": 0.5,
+      "max": 2.0
+     }
+    },
+    "combined_default": 0.7737
+   }
   },
   "futuresearch": {
    "label": "FutureSearch",
@@ -7818,7 +8042,46 @@
    ],
    "kind": "literature",
    "correction": null,
-   "correction_reason": "insufficient data: 9 YES outcomes below 10% (rule needs 30), and no question-level rows to fit a curve"
+   "correction_reason": "insufficient data: 9 YES outcomes below 10% (rule needs 30), and no question-level rows to fit a curve",
+   "adjustment": {
+    "low_prob": {
+     "basis": "measured",
+     "multiplier": 0.5695,
+     "interval": [
+      0.3386,
+      0.9579
+     ],
+     "measured": {
+      "value": 0.42,
+      "ci": [
+       0.22,
+       0.8
+      ],
+      "se_log": 0.3293,
+      "n": 419,
+      "yes": 9,
+      "what": "observed / predicted, forecasts below 10%, all questions"
+     },
+     "shrinkage_weight": 0.649,
+     "slider": {
+      "default": 0.57,
+      "min": 0.34,
+      "max": 0.96
+     }
+    },
+    "ai_domain": {
+     "basis": "none",
+     "multiplier": 1.0,
+     "interval": null,
+     "reason": "no AI vs non-AI data and no inferred value",
+     "slider": {
+      "default": 1.0,
+      "min": 0.5,
+      "max": 2.0
+     }
+    },
+    "combined_default": 0.5695
+   }
   },
   "xpt-supers": {
    "label": "XPT superforecasters",
@@ -7861,7 +8124,67 @@
    ],
    "kind": "literature",
    "correction": null,
-   "correction_reason": "insufficient data: no published per-bin counts and no question-level rows"
+   "correction_reason": "insufficient data: no published per-bin counts and no question-level rows",
+   "adjustment": {
+    "low_prob": {
+     "basis": "inferred",
+     "multiplier": 1.0,
+     "interval": [
+      0.8,
+      1.25
+     ],
+     "direction": "none",
+     "reasoning": [
+      "Good Judgment: superforecaster miscalibration 0.014 vs 0.068 for GJ Open; GJ Open's near-zero bin (0.4% forecast, 6.5% true) pattern is 'notably absent' for superforecasters (self-published, short-horizon geopolitics).",
+      "XPT individual superforecasters' 90% intervals contained the outcome 68% of the time (tails too narrow); group medians were not distinguishable from calibrated.",
+      "Default = no correction; range = a 25% error either way, a judgement."
+     ],
+     "citations": [
+      {
+       "title": "Superforecasters: A Decade of Stochastic Dominance",
+       "url": "https://goodjudgment.com/wp-content/uploads/2021/10/Superforecasters-A-Decade-of-Stochastic-Dominance.pdf"
+      },
+      {
+       "title": "XPT near-term accuracy report",
+       "url": "https://forecastingresearch.org/pdf/near-term-xpt-accuracy.pdf"
+      }
+     ],
+     "slider": {
+      "default": 1.0,
+      "min": 0.8,
+      "max": 1.25
+     }
+    },
+    "ai_domain": {
+     "basis": "inferred",
+     "multiplier": 1.59,
+     "interval": [
+      1.0,
+      2.54
+     ],
+     "direction": "under",
+     "reasoning": [
+      "On the XPT AI-progress questions that resolved, superforecasters gave 9.7% on average to the outcomes that happened, experts 24.6% (2.54x); IMO gold 2.3% vs 8.6%. FRI: experts were 'more calibrated to trends in AI progress than superforecasters'.",
+      "Default 1.59 = geometric midpoint between no correction and the full expert/superforecaster gap; max 2.54 = the full gap. A judgement anchored on one tournament's capability questions, not on catastrophe questions."
+     ],
+     "citations": [
+      {
+       "title": "XPT near-term accuracy report",
+       "url": "https://forecastingresearch.org/pdf/near-term-xpt-accuracy.pdf"
+      },
+      {
+       "title": "FRI summary",
+       "url": "https://forecastingresearch.substack.com/p/what-did-forecasters-get-right-and"
+      }
+     ],
+     "slider": {
+      "default": 1.59,
+      "min": 1.0,
+      "max": 2.54
+     }
+    },
+    "combined_default": 1.59
+   }
   },
   "xpt-experts": {
    "label": "XPT experts",
@@ -7904,7 +8227,67 @@
    ],
    "kind": "literature",
    "correction": null,
-   "correction_reason": "insufficient data: no published per-bin counts and no question-level rows"
+   "correction_reason": "insufficient data: no published per-bin counts and no question-level rows",
+   "adjustment": {
+    "low_prob": {
+     "basis": "inferred",
+     "multiplier": 1.0,
+     "interval": [
+      0.5,
+      2.0
+     ],
+     "direction": "unknown",
+     "reasoning": [
+      "Pushes high: experts were recruited via x-risk organisations; 42% had attended an EA meetup (superforecasters 9%).",
+      "Pushes either way: individual experts' 90% intervals covered 77.5% (tails too narrow). AI Impacts 2023: extinction medians were 5% or 10% depending on wording, a 2x swing from framing alone.",
+      "Default = no correction because the pushes conflict; range = the 2x framing swing either way."
+     ],
+     "citations": [
+      {
+       "title": "XPT report",
+       "url": "https://forecastingresearch.org/wp-content/uploads/pdf/existential-risk-persuasion-tournament.pdf"
+      },
+      {
+       "title": "XPT near-term accuracy report",
+       "url": "https://forecastingresearch.org/pdf/near-term-xpt-accuracy.pdf"
+      },
+      {
+       "title": "AI Impacts 2023 survey",
+       "url": "https://arxiv.org/pdf/2401.02843"
+      }
+     ],
+     "slider": {
+      "default": 1.0,
+      "min": 0.5,
+      "max": 2.0
+     }
+    },
+    "ai_domain": {
+     "basis": "inferred",
+     "multiplier": 1.0,
+     "interval": [
+      1.0,
+      2.0
+     ],
+     "direction": "under",
+     "reasoning": [
+      "Experts underestimated AI progress too (24.6% on average to outcomes that happened), but less than superforecasters; no calibrated benchmark exists to size it.",
+      "Default = no correction because the size is unknown; the range only allows upward correction, matching the measured direction."
+     ],
+     "citations": [
+      {
+       "title": "XPT near-term accuracy report",
+       "url": "https://forecastingresearch.org/pdf/near-term-xpt-accuracy.pdf"
+      }
+     ],
+     "slider": {
+      "default": 1.0,
+      "min": 1.0,
+      "max": 2.0
+     }
+    },
+    "combined_default": 1.0
+   }
   },
   "leap": {
    "label": "LEAP panel",
@@ -7961,7 +8344,64 @@
    ],
    "kind": "literature",
    "correction": null,
-   "correction_reason": "insufficient data: no published per-bin counts and no question-level rows"
+   "correction_reason": "insufficient data: no published per-bin counts and no question-level rows",
+   "adjustment": {
+    "low_prob": {
+     "basis": "inferred",
+     "multiplier": 1.0,
+     "interval": [
+      0.5,
+      2.0
+     ],
+     "direction": "unknown",
+     "reasoning": [
+      "Pushes high: 28% of LEAP expert respondents had EA ties vs 14% of invitees (FRI says reweighting leaves headline results unchanged).",
+      "No low-probability calibration data; same framing sensitivity as other expert surveys (AI Impacts: 2x swing from wording).",
+      "Default = no correction; range = 2x either way."
+     ],
+     "citations": [
+      {
+       "title": "LEAP working paper",
+       "url": "https://forecastingresearch.org/research/longitudinal-expert-ai-panel-leap-working-paper"
+      },
+      {
+       "title": "AI Impacts 2023 survey",
+       "url": "https://arxiv.org/pdf/2401.02843"
+      }
+     ],
+     "slider": {
+      "default": 1.0,
+      "min": 0.5,
+      "max": 2.0
+     }
+    },
+    "ai_domain": {
+     "basis": "inferred",
+     "multiplier": 1.0,
+     "interval": [
+      1.0,
+      2.0
+     ],
+     "direction": "under",
+     "reasoning": [
+      "All three resolved LEAP questions came in above expert forecasts: FrontierMath 31% forecast vs 40.7% actual; AI-assisted work hours 4% vs 5.7%; data-centre ballot measures 75% vs 39 of 39.",
+      "FRI notes its method is biased toward finding underestimates, and there is a counter-example (biorisk uplift trial: experts 22.5%, actual 5.2%).",
+      "Default = no correction because the size is unknown; range allows upward correction only."
+     ],
+     "citations": [
+      {
+       "title": "FRI AI progress accuracy update",
+       "url": "https://forecastingresearch.org/research/ai-progress-accuracy-update"
+      }
+     ],
+     "slider": {
+      "default": 1.0,
+      "min": 1.0,
+      "max": 2.0
+     }
+    },
+    "combined_default": 1.0
+   }
   },
   "metaculus-autocast": {
    "label": "Metaculus Autocast",
@@ -8012,7 +8452,50 @@
    ],
    "kind": "literature",
    "correction": null,
-   "correction_reason": "insufficient data: no published per-bin counts and no question-level rows"
+   "correction_reason": "insufficient data: no published per-bin counts and no question-level rows",
+   "adjustment": {
+    "low_prob": {
+     "basis": "inferred: pooled LLM forecasters",
+     "multiplier": 0.7737,
+     "interval": [
+      0.5695,
+      1.0
+     ],
+     "direction": "over",
+     "reasoning": [
+      "Autocast is an LLM forecasting agent with no published calibration data.",
+      "A different Metaculus system (the 2024 template bots) stayed closer to 50% than Pros: bottom-quintile forecasts averaged 7% vs 2% for Pros.",
+      "Value = precision-weighted pool (log scale) of the shrunk measured low-probability multipliers of futuresearch, prophet-arena-ask; the range is widened to cover each member and 1."
+     ],
+     "citations": [
+      {
+       "title": "Introducing Autocast",
+       "url": "https://www.metaculus.com/notebooks/46909/introducing-autocast/"
+      },
+      {
+       "title": "Metaculus Q4 2024 AI benchmarking",
+       "url": "https://www.lesswrong.com/posts/P8YwCvHoF2FHQoHjF/metaculus-q4-ai-benchmarking-bots-are-closing-the-gap"
+      }
+     ],
+     "slider": {
+      "default": 0.77,
+      "min": 0.57,
+      "max": 1.0
+     }
+    },
+    "ai_domain": {
+     "basis": "none",
+     "multiplier": 1.0,
+     "interval": null,
+     "reason": "no AI vs non-AI data and no inferred value",
+     "slider": {
+      "default": 1.0,
+      "min": 0.5,
+      "max": 2.0
+     }
+    },
+    "combined_default": 0.7737
+   }
   },
   "prophet-arena-ask": {
    "label": "Prophet Arena Ask",
@@ -8187,7 +8670,60 @@
    ],
    "kind": "literature",
    "correction": null,
-   "correction_reason": "not fitted: 120 YES outcomes below 10% meets the count rule, but the curve fit runs only on platform rows in this pipeline"
+   "correction_reason": "not fitted: 120 YES outcomes below 10% meets the count rule, but the curve fit runs only on platform rows in this pipeline",
+   "adjustment": {
+    "low_prob": {
+     "basis": "measured",
+     "multiplier": 0.8006,
+     "interval": [
+      0.6731,
+      0.9523
+     ],
+     "measured": {
+      "value": 0.7934,
+      "ci": [
+       0.6612,
+       0.9421
+      ],
+      "se_log": 0.0903,
+      "n": 12545,
+      "yes": 120,
+      "what": "observed / predicted, forecasts below 10%, all questions"
+     },
+     "shrinkage_weight": 0.9609,
+     "slider": {
+      "default": 0.8,
+      "min": 0.67,
+      "max": 0.95
+     }
+    },
+    "ai_domain": {
+     "basis": "measured",
+     "multiplier": 0.6705,
+     "interval": [
+      0.2807,
+      1.6018
+     ],
+     "measured": {
+      "value": 0.4078,
+      "ci": [
+       0.1106,
+       1.5032
+      ],
+      "se_log": 0.6656,
+      "n_ai": 421,
+      "yes_ai": 2,
+      "what": "(AI obs/pred) / (non-AI obs/pred), forecasts below 10%; interval from the two published intervals, treated as independent"
+     },
+     "shrinkage_weight": 0.4456,
+     "slider": {
+      "default": 0.67,
+      "min": 0.28,
+      "max": 1.6
+     }
+    },
+    "combined_default": 0.5368
+   }
   }
  }
 }
