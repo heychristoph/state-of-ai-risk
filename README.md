@@ -41,7 +41,7 @@ Every push to `main` runs the checks and deploys.
 
 ## Bias analysis
 
-How far off are the forecast sources at low probabilities, and on AI questions? One command rebuilds it:
+How well calibrated is each forecast source, especially at low probabilities? One command rebuilds it:
 
 ```
 python3 -I scripts/calibration/run_bias.py                          # from the cached rows (about 30 s)
@@ -53,18 +53,16 @@ python3 -I scripts/calibration/run_bias.py --sources manifold       # re-analyse
 Python standard library only. PNGs need headless Chrome/Chromium (or `rsvg-convert`); without one, only SVGs are written.
 
 ```
-data/calibration/bias.json        the one file the site reads: per source, low-probability bias, AI-domain bias, correction
+data/calibration/bias.json        the one file the site reads: per source, calibration bins, the fitted correction and its held-out test
 data/calibration/literature.json  cited findings for sources with no question-level data (AIRO, FutureSearch, XPT, LEAP, ...); edit by hand
-data/calibration/charts/          calibration curves (x = observed, y = predicted), AI vs non-AI and by-horizon charts, SVG + PNG
+data/calibration/charts/          calibration curves (x = observed, y = predicted) and by-horizon charts, SVG + PNG
 data/calibration/*.jsonl.gz       cached rows per platform, one resolved question per line, committed gzipped;
                                   run_bias.py reads them directly. To resume a fetch, gunzip -k them first.
 scripts/calibration/              fetchers, analyze.py (shared statistics and the AI keyword regex), run_bias.py, bias_charts.py
 ```
 
 What it measures, for Manifold, Metaculus and Polymarket: resolved yes/no questions in fixed forecast bins, one
-forecast per question per horizon, Wilson 95% intervals; observed/predicted below 10% and below 2%; the same for AI
-and non-AI questions (AI = the platform's "Artificial Intelligence" category where it has one, or the shared keyword
-regex in `analyze.py`); a logistic fit with an AI indicator and an AI x logit(p) interaction; and a recalibration
+forecast per question per horizon, Wilson 95% intervals; observed/predicted below 10% and below 2%; and a recalibration
 curve `logit(corrected) = a + b * logit(raw)` at each platform's primary horizon.
 
 **The correction rule.** A source gets a `correction` only if, at its primary horizon, the 95% interval on
@@ -74,15 +72,17 @@ Otherwise `correction` is `null` and `correction_reason` says why. Literature so
 rows to fit. The curves are fitted on questions that resolved within days to about a year, so applying one to a
 10-year forecast is an extrapolation, and `bias.json` says so on every curve.
 
-**Adjustments and sliders.** Each source in `bias.json` also has an `adjustment` block with two separate
-multipliers on the forecast's odds: `low_prob` (forecasts below 10%, all questions) and `ai_domain` (AI questions
-relative to non-AI questions at the same forecast, fitted on all probability levels with an AI intercept
-and slope, read off at a 2% forecast). Measured values are shrunk toward 1 (no correction) by
-partial pooling, weighted by each source's own uncertainty, so there is no minimum event count: a source with few
-events is pulled most of the way to 1. Sources without a measurement get a labelled `inferred` value and range from
-the cited reasoning in `literature.json` (`inferred` block), or, for LLM forecasters, the pool of measured LLM
-forecasters. Every multiplier carries a `slider` (default, min, max) for the site. Method details are in
-`bias.json` under `method.adjustment` and in `scripts/calibration/adjust.py`.
+**The correction (adjustments and sliders).** One correction per source, the standard linear-in-log-odds
+recalibration `logit(P(YES)) = a + b * logit(forecast)` (Platt 1999; Turner et al. 2014, *Machine Learning*
+95:261-289; Satopaa et al. 2014, *International Journal of Forecasting* 30:344-356), fitted on all of a source's
+resolved questions. Both parameters are shrunk toward no correction (a = 0, b = 1) by partial pooling across sources,
+weighted by each source's own uncertainty. It is applied only inside the forecast range the source's data covers,
+and only if it predicts better than no correction on questions held out of the fit (5 folds by question group;
+leave-one-out for XPT's handful of questions). Otherwise the default is x1. LLM forecasters with no record of their
+own (AIRO, Autocast) use the pooled line of FutureSearch and Prophet Arena. Each source's `adjustment.low_prob`
+carries the line as a log-odds shift at fixed knots, its data range, the held-out test and a slider (default, min,
+max). Method details: `bias.json` under `method.adjustment` and `scripts/calibration/adjust.py`. There is no
+separate AI-question factor (`adjustment.ai_domain` is a x1 stub kept for compatibility).
 
 ## Credits
 

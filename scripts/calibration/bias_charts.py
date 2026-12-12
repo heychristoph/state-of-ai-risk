@@ -255,21 +255,6 @@ def render_all(bias, outdir):
              ticks=tk)
     for k in plats:
         s = S[k]
-        ad = s["ai_domain"]
-        h = ad["horizon"]
-        # 3. AI vs non-AI
-        emit("ai-vs-non-ai-" + k, "%s: AI questions vs all other questions" % s["label"],
-             "%s. AI = %s." % (HORIZON_NAME[h].capitalize(), s["ai_classification_method"]),
-             [{"title": "", "series": [
-                 {"name": "Non-AI questions (%s)" % format(ad["non_ai"]["n_questions"], ","), "color": NEUTRAL,
-                  "shape": "square", "labels": False, "points": points(ad["non_ai"]["bins"], min_n=5)},
-                 {"name": "AI questions (%s)" % format(ad["ai"]["n_questions"], ","), "color": COLORS[k],
-                  "shape": "circle", "labels": True, "points": points(ad["ai"]["bins"], min_n=5, label_max_lo=0.40)}]}],
-             *LOG, legend=[("AI questions (%s)" % format(ad["ai"]["n_questions"], ","), COLORS[k], "circle", False),
-                           ("Non-AI questions (%s)" % format(ad["non_ai"]["n_questions"], ","), NEUTRAL, "square", False)],
-             footnotes=[ci_note, "Labels: AI questions in the bin (bins above 40% unlabelled). Bins with fewer than 5 "
-                                 "questions are not drawn.",
-                        zero_note])
         # 4. horizons
         series, legend = [], []
         prim = s["low_prob"]["primary_horizon"]

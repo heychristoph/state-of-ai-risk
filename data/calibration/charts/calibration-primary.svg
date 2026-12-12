@@ -50,8 +50,8 @@
 <text x="254.0" y="520.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">Observed: share that resolved YES</text>
 <text x="0.0" y="0.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400" transform="translate(20.0 294.0) rotate(-90)">Predicted probability (mean forecast in bin)</text>
 </g>
-<path d="M76.2 445.9 L83.1 439.2 L90.0 432.6 L96.9 426.0 L103.8 419.4 L110.7 412.8 L117.6 406.2 L124.5 399.6 L131.3 392.9 L138.2 386.3 L145.1 379.8 L152.0 373.2 L158.8 366.6 L165.7 360.0 L172.5 353.4 L179.4 346.9 L186.2 340.3 L193.1 333.8 L199.9 327.2 L206.7 320.7 L213.5 314.2 L220.3 307.7 L227.1 301.3 L233.8 294.8 L240.6 288.4 L247.3 282.0 L254.0 275.7 L260.6 269.3 L267.3 263.1 L273.9 256.8 L280.5 250.6 L287.0 244.5 L293.5 238.4 L299.9 232.3 L306.3 226.4 L312.6 220.5 L318.8 214.7 L324.9 209.0 L331.0 203.4 L337.0 197.9 L342.8 192.5" fill="none" stroke="#257de0" stroke-width="2" stroke-dasharray="6 4"/>
-<text x="334.8" y="185.5" font-size="10" fill="#666666" text-anchor="end" font-weight="400">fit on forecasts below 20%</text>
+<path d="M73.1 445.9 L80.1 439.2 L87.0 432.6 L94.0 426.0 L100.9 419.4 L107.8 412.8 L114.8 406.2 L121.7 399.6 L128.6 392.9 L135.5 386.3 L142.5 379.8 L149.4 373.2 L156.3 366.6 L163.2 360.0 L170.1 353.4 L177.0 346.9 L183.9 340.3 L190.8 333.8 L197.6 327.2 L204.5 320.7 L211.4 314.2 L218.2 307.7 L225.0 301.3 L231.8 294.8 L238.6 288.4 L245.4 282.0 L252.1 275.7 L258.9 269.3 L265.6 263.1 L272.2 256.8 L278.8 250.6 L285.4 244.5 L292.0 238.4 L298.4 232.3 L304.9 226.4 L311.2 220.5 L317.5 214.7 L323.7 209.0 L329.8 203.4 L335.9 197.9 L341.8 192.5" fill="none" stroke="#257de0" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="333.8" y="185.5" font-size="10" fill="#666666" text-anchor="end" font-weight="400">fit on forecasts below 20%</text>
 <g>
 <line x1="75.7" x2="264.9" y1="378.0" y2="378.0" stroke="#257de0" stroke-width="1.5" stroke-opacity="0.9"/>
 <line x1="75.7" x2="75.7" y1="375.0" y2="381.0" stroke="#257de0" stroke-width="1.5" stroke-opacity="0.9"/>
@@ -197,8 +197,8 @@
 <text x="720.0" y="520.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">Observed: share that resolved YES</text>
 <text x="0.0" y="0.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400" transform="translate(486.0 294.0) rotate(-90)">Predicted probability (mean forecast in bin)</text>
 </g>
-<path d="M530.0 445.9 L530.0 439.2 L530.0 432.6 L530.0 426.0 L532.4 419.4 L539.8 412.8 L547.3 406.2 L554.7 399.6 L562.1 392.9 L569.5 386.3 L576.9 379.8 L584.3 373.2 L591.7 366.6 L599.0 360.0 L606.4 353.4 L613.8 346.9 L621.2 340.3 L628.6 333.8 L635.9 327.2 L643.3 320.7 L650.6 314.2 L658.0 307.7 L665.3 301.3 L672.6 294.8 L680.0 288.4 L687.3 282.0 L694.5 275.7 L701.8 269.3 L709.0 263.1 L716.2 256.8 L723.4 250.6 L730.6 244.5 L737.7 238.4 L744.7 232.3 L751.8 226.4 L758.7 220.5 L765.6 214.7 L772.5 209.0 L779.3 203.4 L785.9 197.9 L792.5 192.5" fill="none" stroke="#f47230" stroke-width="2" stroke-dasharray="6 4"/>
-<text x="784.5" y="185.5" font-size="10" fill="#666666" text-anchor="end" font-weight="400">fit on forecasts below 20%</text>
+<path d="M554.3 445.9 L560.2 439.2 L566.1 432.6 L572.0 426.0 L578.0 419.4 L583.9 412.8 L589.8 406.2 L595.7 399.6 L601.6 392.9 L607.5 386.3 L613.4 379.8 L619.3 373.2 L625.2 366.6 L631.1 360.0 L637.0 353.4 L642.9 346.9 L648.8 340.3 L654.7 333.8 L660.5 327.2 L666.4 320.7 L672.3 314.2 L678.1 307.7 L683.9 301.3 L689.8 294.8 L695.6 288.4 L701.4 282.0 L707.2 275.7 L713.0 269.3 L718.7 263.1 L724.5 256.8 L730.2 250.6 L735.9 244.5 L741.5 238.4 L747.2 232.3 L752.8 226.4 L758.4 220.5 L763.9 214.7 L769.4 209.0 L774.8 203.4 L780.2 197.9 L785.6 192.5" fill="none" stroke="#f47230" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="777.6" y="185.5" font-size="10" fill="#666666" text-anchor="end" font-weight="400">fit on forecasts below 20%</text>
 <g>
 <line x1="530.0" x2="852.9" y1="371.6" y2="371.6" stroke="#f47230" stroke-width="1.5" stroke-opacity="0.9"/>
 <line x1="530.0" x2="530.0" y1="368.6" y2="374.6" stroke="#f47230" stroke-width="1.5" stroke-opacity="0.9"/>
@@ -330,8 +330,8 @@
 <text x="1186.0" y="520.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">Observed: share that resolved YES</text>
 <text x="0.0" y="0.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400" transform="translate(952.0 294.0) rotate(-90)">Predicted probability (mean forecast in bin)</text>
 </g>
-<path d="M1039.1 445.9 L1045.2 439.2 L1051.3 432.6 L1057.4 426.0 L1063.5 419.4 L1069.6 412.8 L1075.7 406.2 L1081.7 399.6 L1087.8 392.9 L1093.9 386.3 L1100.0 379.8 L1106.0 373.2 L1112.1 366.6 L1118.2 360.0 L1124.2 353.4 L1130.3 346.9 L1136.3 340.3 L1142.3 333.8 L1148.4 327.2 L1154.4 320.7 L1160.4 314.2 L1166.4 307.7 L1172.3 301.3 L1178.3 294.8 L1184.2 288.4 L1190.1 282.0 L1196.0 275.7 L1201.9 269.3 L1207.7 263.1 L1213.5 256.8 L1219.3 250.6 L1225.1 244.5 L1230.8 238.4 L1236.4 232.3 L1242.0 226.4 L1247.6 220.5 L1253.1 214.7 L1258.5 209.0 L1263.8 203.4 L1269.1 197.9 L1274.3 192.5" fill="none" stroke="#00b894" stroke-width="2" stroke-dasharray="6 4"/>
-<text x="1266.3" y="185.5" font-size="10" fill="#666666" text-anchor="end" font-weight="400">fit on forecasts below 20%</text>
+<path d="M1045.7 445.9 L1051.6 439.2 L1057.5 432.6 L1063.5 426.0 L1069.4 419.4 L1075.3 412.8 L1081.3 406.2 L1087.2 399.6 L1093.1 392.9 L1099.1 386.3 L1105.0 379.8 L1110.9 373.2 L1116.8 366.6 L1122.7 360.0 L1128.6 353.4 L1134.5 346.9 L1140.3 340.3 L1146.2 333.8 L1152.1 327.2 L1157.9 320.7 L1163.8 314.2 L1169.6 307.7 L1175.4 301.3 L1181.2 294.8 L1187.0 288.4 L1192.7 282.0 L1198.5 275.7 L1204.2 269.3 L1209.8 263.1 L1215.5 256.8 L1221.1 250.6 L1226.7 244.5 L1232.2 238.4 L1237.7 232.3 L1243.2 226.4 L1248.6 220.5 L1253.9 214.7 L1259.2 209.0 L1264.4 203.4 L1269.6 197.9 L1274.6 192.5" fill="none" stroke="#00b894" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="1266.6" y="185.5" font-size="10" fill="#666666" text-anchor="end" font-weight="400">fit on forecasts below 20%</text>
 <g>
 <line x1="1065.2" x2="1118.4" y1="400.8" y2="400.8" stroke="#00b894" stroke-width="1.5" stroke-opacity="0.9"/>
 <line x1="1065.2" x2="1065.2" y1="397.8" y2="403.8" stroke="#00b894" stroke-width="1.5" stroke-opacity="0.9"/>
@@ -477,8 +477,8 @@
 <text x="1652.0" y="520.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">Observed: share that resolved YES</text>
 <text x="0.0" y="0.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400" transform="translate(1418.0 294.0) rotate(-90)">Predicted probability (mean forecast in bin)</text>
 </g>
-<path d="M1462.0 445.9 L1462.0 439.2 L1462.0 432.6 L1462.0 426.0 L1462.0 419.4 L1462.0 412.8 L1462.0 406.2 L1462.0 399.6 L1462.0 392.9 L1462.0 386.3 L1462.0 379.8 L1462.0 373.2 L1462.0 366.6 L1462.0 360.0 L1462.0 353.4 L1464.0 346.9 L1477.0 340.3 L1489.9 333.8 L1502.8 327.2 L1515.7 320.7 L1528.7 314.2 L1541.6 307.7 L1554.5 301.3 L1567.3 294.8 L1580.2 288.4 L1593.0 282.0 L1605.8 275.7 L1618.6 269.3 L1631.3 263.1 L1643.9 256.8 L1656.5 250.6 L1668.9 244.5 L1681.2 238.4 L1693.4 232.3 L1705.4 226.4 L1717.2 220.5 L1728.6 214.7 L1739.7 209.0 L1750.5 203.4 L1760.7 197.9 L1770.4 192.5" fill="none" stroke="#008a17" stroke-width="2" stroke-dasharray="6 4"/>
-<text x="1762.4" y="185.5" font-size="10" fill="#666666" text-anchor="end" font-weight="400">fit on forecasts below 20%</text>
+<path d="M1462.0 445.9 L1462.0 439.2 L1462.0 432.6 L1462.0 426.0 L1462.0 419.4 L1462.0 412.8 L1462.0 406.2 L1462.0 399.6 L1462.0 392.9 L1462.0 386.3 L1462.0 379.8 L1462.0 373.2 L1462.0 366.6 L1462.0 360.0 L1462.0 353.4 L1468.2 346.9 L1481.1 340.3 L1493.9 333.8 L1506.8 327.2 L1519.6 320.7 L1532.5 314.2 L1545.3 307.7 L1558.1 301.3 L1570.9 294.8 L1583.7 288.4 L1596.4 282.0 L1609.1 275.7 L1621.8 269.3 L1634.4 263.1 L1647.0 256.8 L1659.4 250.6 L1671.8 244.5 L1684.0 238.4 L1696.1 232.3 L1707.9 226.4 L1719.6 220.5 L1730.9 214.7 L1741.9 209.0 L1752.4 203.4 L1762.5 197.9 L1772.1 192.5" fill="none" stroke="#008a17" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="1764.1" y="185.5" font-size="10" fill="#666666" text-anchor="end" font-weight="400">fit on forecasts below 20%</text>
 <g>
 <line x1="1462.0" x2="1818.9" y1="484.0" y2="484.0" stroke="#008a17" stroke-width="1.5" stroke-opacity="0.9"/>
 <line x1="1462.0" x2="1462.0" y1="481.0" y2="487.0" stroke="#008a17" stroke-width="1.5" stroke-opacity="0.9"/>
@@ -624,8 +624,8 @@
 <text x="2118.0" y="520.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">Observed: share that resolved YES</text>
 <text x="0.0" y="0.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400" transform="translate(1884.0 294.0) rotate(-90)">Predicted probability (mean forecast in bin)</text>
 </g>
-<path d="M1939.3 445.9 L1946.5 439.2 L1953.7 432.6 L1960.9 426.0 L1968.1 419.4 L1975.3 412.8 L1982.5 406.2 L1989.6 399.6 L1996.8 392.9 L2004.0 386.3 L2011.2 379.8 L2018.3 373.2 L2025.5 366.6 L2032.7 360.0 L2039.8 353.4 L2046.9 346.9 L2054.1 340.3 L2061.2 333.8 L2068.3 327.2 L2075.4 320.7 L2082.5 314.2 L2089.6 307.7 L2096.6 301.3 L2103.7 294.8 L2110.7 288.4 L2117.7 282.0 L2124.7 275.7 L2131.6 269.3 L2138.5 263.1 L2145.3 256.8 L2152.1 250.6 L2158.9 244.5 L2165.6 238.4 L2172.2 232.3 L2178.8 226.4 L2185.2 220.5 L2191.6 214.7 L2197.9 209.0 L2204.1 203.4 L2210.1 197.9 L2216.0 192.5" fill="none" stroke="#c2185b" stroke-width="2" stroke-dasharray="6 4"/>
-<text x="2208.0" y="185.5" font-size="10" fill="#666666" text-anchor="end" font-weight="400">fit on forecasts below 20%</text>
+<path d="M1935.9 445.9 L1943.2 439.2 L1950.5 432.6 L1957.8 426.0 L1965.1 419.4 L1972.4 412.8 L1979.7 406.2 L1987.0 399.6 L1994.3 392.9 L2001.6 386.3 L2008.8 379.8 L2016.1 373.2 L2023.4 366.6 L2030.7 360.0 L2037.9 353.4 L2045.2 346.9 L2052.4 340.3 L2059.7 333.8 L2066.9 327.2 L2074.1 320.7 L2081.3 314.2 L2088.5 307.7 L2095.7 301.3 L2102.8 294.8 L2110.0 288.4 L2117.1 282.0 L2124.1 275.7 L2131.2 269.3 L2138.2 263.1 L2145.1 256.8 L2152.0 250.6 L2158.9 244.5 L2165.7 238.4 L2172.4 232.3 L2179.1 226.4 L2185.6 220.5 L2192.1 214.7 L2198.5 209.0 L2204.7 203.4 L2210.9 197.9 L2216.9 192.5" fill="none" stroke="#c2185b" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="2208.9" y="185.5" font-size="10" fill="#666666" text-anchor="end" font-weight="400">fit on forecasts below 20%</text>
 <g>
 <line x1="1928.0" x2="1965.9" y1="462.0" y2="462.0" stroke="#c2185b" stroke-width="1.5" stroke-opacity="0.9"/>
 <line x1="1928.0" x2="1928.0" y1="459.0" y2="465.0" stroke="#c2185b" stroke-width="1.5" stroke-opacity="0.9"/>

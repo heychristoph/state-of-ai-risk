@@ -16,7 +16,7 @@ const sources = [...data.sources].sort((a, b) => b.raw - a.raw);
 const UNIT: Record<string, string> = { manifold: 'markets', metaculus: 'questions', futuresearch: 'questions', airo: 'questions', 'prophet-arena-ask': 'forecasts', 'xpt-supers': 'question', 'xpt-experts': 'question' };
 type Kind = 'low' | 'ai';
 const partOf = (s: BiasSource, kind: Kind) => (kind === 'low' ? s.adjustment.low_prob : s.adjustment.ai_domain);
-const group = (kind: Kind) => (kind === 'low' ? 'non_ai' : 'ai');
+const group = (kind: Kind) => (kind === 'low' ? 'all' : 'ai');
 const range = (p: Part) => (p.support ? `${pct(p.support[0])} to ${pct(p.support[1])}` : '');
 const one = (q: { forecast: number; outcome: number }): Bin => ({ lo: q.forecast, hi: q.forecast, n: 1, yes: q.outcome, mean_pred: q.forecast, obs: q.outcome, ci_lo: null, ci_hi: null, ratio: 0, ratio_ci: null });
 /** The dots behind a part, and each dot's default factor (null = outside the data's range). AI dots carry both parts. */
@@ -27,16 +27,16 @@ function chart(s: BiasSource, kind: Kind, raw: number) {
   const rq = s.adjustment.resolved_questions, members = part.pool_members?.map(([m]) => sourceById(m)!) ?? [];
   if (s.low_prob.points?.length) {
     bins = s.low_prob.points.filter((b) => b.group === group(kind));
-    caption = `${kind === 'low' ? 'Non-AI' : 'AI'} questions.${part.support && (part.support[0] > 0.001 || part.support[1] < 0.999) ? ` Faint: outside the ${range(part)} range of the data.` : ''}`;
+    caption = `${kind === 'low' ? 'All resolved' : 'AI'} questions.${part.support && (part.support[0] > 0.001 || part.support[1] < 0.999) ? ` Faint: outside the ${range(part)} range of the data.` : ''}`;
   } else if (rq) {
-    bins = rq.filter((q) => q.ai === (kind === 'ai')).map(one);
+    bins = rq.filter((q) => kind === 'low' || q.ai).map(one);
     caption = `One dot per resolved question, at 100% if it happened. Data covers ${range(part)}.`;
   } else if (members.length && kind === 'low' && s.low_prob.bins.length) {
     bins = s.low_prob.bins;
     caption = `Its own published points, from simulated-world questions, without counts. Faint: outside ${range(part)}.`;
   } else if (members.length) {
     bins = members.flatMap((m) => (m.low_prob.points ?? []).filter((b) => b.group === group(kind)));
-    caption = `No data of its own. Dots: ${members.map((m) => m.label).join(' and ')}, ${kind === 'low' ? 'non-AI' : 'AI'} questions.`;
+    caption = `No data of its own. Dots: ${members.map((m) => m.label).join(' and ')}, ${kind === 'low' ? 'all resolved' : 'AI'} questions.`;
   } else if (kind === 'ai' && s.adjustment.resolved_amounts) {
     bins = s.adjustment.resolved_amounts.map((q) => ({ ...one({ forecast: q.forecast, outcome: q.actual }), n: null, yes: null }));
     caption = 'Amounts, not yes/no: forecast against actual. Above the diagonal is more AI progress than forecast. Not turned into a factor.';
