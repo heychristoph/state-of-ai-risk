@@ -9,7 +9,7 @@
     "link": "https://autocast.metaculus.com/questions/61550860-5f1a-4db7-966a-d1b6df4e718b",
     "research": "",
     "answer": "",
-    "summary": "Autocast's page shows 6%. We use its unrounded average, 5.5%. The three factors Autocast rates strongest, of 8: forecaster consensus puts the risk low through 2036 (lowers it), capabilities are accelerating with an AGI median around 2030 (raises it), and only unrecoverable, permanent outcomes count (lowers it). Four of the other five raise it.",
+    "summary": "The three factors Autocast rates strongest, of 8: forecaster consensus puts the risk low through 2036 (lowers it), capabilities are accelerating with an AGI median around 2030 (raises it), and only unrecoverable, permanent outcomes count (lowers it). Four of the other five raise it.",
     "parts": [
       {
         "name": "Claude",

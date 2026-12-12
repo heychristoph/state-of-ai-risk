@@ -173,7 +173,7 @@ const split = (ps: { date: string; v: number }[]) => ({ old: ps.filter((p) => p.
         lines.forEach((r, k) => { const y = r.ys[at]; circles[k].setAttribute('visibility', y === null ? 'hidden' : 'inherit'); if (y !== null) { circles[k].setAttribute('cx', String(x)); circles[k].setAttribute('cy', String(y)); } });
         // Your model exists only today: it joins the readout on the latest date.
         const own = at === h.xs.length - 1 && fig.dataset.own ? [{ name: 'Your model', kind: 'own', v: Number(fig.dataset.own) }] : [];
-        const rows = [...h.rows.flatMap((r) => (r.vals[at] === null ? [] : [{ name: r.dot >= 0 && at < h.xs.length - 1 ? `${r.name}, as counted today` : r.name, kind: r.kind, v: r.vals[at]! }])), ...own].sort((a, b) => b.v - a.v);
+        const rows = [...h.rows.flatMap((r) => (r.vals[at] === null ? [] : [{ name: r.name, kind: r.kind, v: r.vals[at]! }])), ...own].sort((a, b) => b.v - a.v);
         tt.replaceChildren();
         const when = document.createElement('p'); when.className = 'when'; when.textContent = h.dates[at]; tt.append(when);
         for (const r of rows) {
