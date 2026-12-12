@@ -496,7 +496,7 @@
       "headline"
     ],
     "trust": "not-a-level",
-    "note": "Play-money prediction market. One market per horizon.",
+    "note": "Play-money prediction markets.",
     "by": 2029,
     "pool": [
       "headline"
@@ -518,7 +518,7 @@
       "headline"
     ],
     "trust": "not-a-level",
-    "note": "Play-money prediction market. One market per horizon.",
+    "note": "Play-money prediction markets.",
     "by": 2039,
     "pool": [
       "headline"
@@ -625,7 +625,7 @@
       "headline"
     ],
     "trust": "not-a-level",
-    "note": "Play-money prediction market. One market per horizon.",
+    "note": "Play-money prediction markets.",
     "by": 2059,
     "pool": [
       "headline"
@@ -647,7 +647,7 @@
       "headline"
     ],
     "trust": "not-a-level",
-    "note": "Play-money prediction market. One market per horizon.",
+    "note": "Play-money prediction markets.",
     "by": 2099,
     "pool": [
       "headline"
@@ -669,7 +669,7 @@
       "headline"
     ],
     "trust": "fair",
-    "note": "Community prediction of Metaculus forecasters on one question.",
+    "note": "Community prediction of Metaculus forecasters. Their question runs to 2100; this is its 10-year share.",
     "by": 2099,
     "pool": [
       "headline"

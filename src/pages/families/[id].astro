@@ -23,6 +23,16 @@ const forecastsFor = (key: string) => m.forecasts.filter((o) => o.maps.includes(
 const driverOf = (id?: string) => m.drivers.find((d) => d.id === id);
 const evidenceFor = (key: string) => [...m.backfill, ...m.log.filter((e) => e.status === 'applied' && e.kind === 'evidence')].filter((e) => e.step === key).sort((a, b) => (a.published ?? a.date) < (b.published ?? b.date) ? 1 : -1);
 const like = (p: number, span?: string) => likeText(nearest(m.comparisons, p, span));
+const CHANCE: Record<string, string> = {
+  'unilateral-takeover': 'a unilateral AI takeover',
+  'dispersed-takeover': 'a dispersed AI takeover',
+  'coordinated-takeover': 'a coordinated AI takeover',
+  'incremental-handover': 'an incremental handover to AI',
+  'entrenched-totalitarianism': 'AI-entrenched totalitarianism',
+  'economic-stratification': 'AI-driven economic stratification',
+  'catastrophic-invention': 'a catastrophic invention through AI',
+  'automated-warfare': 'catastrophe through automated warfare',
+};
 const famHistory = m.history.filter((h) => h.families?.[f.id]).map((h) => ({ ...h, mean: h.families[f.id].mean, combined: undefined }));
 const famEvents = [...m.backfill, ...m.log.filter((e) => e.status === 'applied')].filter((e) => e.step.startsWith(f.id + '.')).map((e) => ({ date: e.kind === 'evidence' ? (e.published ?? e.date) : e.date, title: e.title, url: e.url, step: f.steps.find((r) => r.key === e.step)?.name ?? '', up: e.direction !== 'down' }));
 const product = f.steps.map((r) => pct(r.range.best)).join(' × ');
@@ -38,7 +48,7 @@ const data = {
   <div class="paper">
     <div class="wrap reading fam">
       <div>
-        <h1>{f.name}</h1>
+        <h1>Chance of {CHANCE[f.id] ?? f.name.toLowerCase()} within {m.meta.windowYears} years</h1>
         <p class="value" data-fam-figure>{pct(s.mean)}</p>
         <p class="meta">{like(s.mean) && <>{like(s.mean)}. </>}{longDate(m.history.at(-1)!.date)}.</p>
       </div>
