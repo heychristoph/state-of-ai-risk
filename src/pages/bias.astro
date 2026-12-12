@@ -52,18 +52,18 @@ const cites = (ps: Part[], own: { title: string; url: string }[]) => [...new Map
             <h2 id={v.id} style="margin-top:0">{v.who}</h2>
             <p class="fv"><s>{pct(v.raw)}</s> <span data-bias-fig={v.id}>{pct(byDefault(v.who, v.raw))}</span></p>
           </div>
-          <div class:list={['bpair', { solo: !s.low_prob.bins.length }]}>
-            {s.low_prob.bins.length > 0 && <Calib bins={s.low_prob.bins} factor={lo.multiplier} keys={[v.id]} name={v.who} unit={UNIT[v.id]} caption="All questions" />}
+          <div class="bpair">
             <div>
               <BiasRow k={v.id} title="Low forecasts" def={v.def} label={`${v.who}, low forecasts`}>{why(lo, `Measured ${times(lo.measured?.value ?? 1)}, pulled toward ×1.`)} Default {times(lo.multiplier)}{range(lo)}.</BiasRow>
               {lt && <p>Below 10%, its average forecast was {pct(lt.mean_pred)} and {pct(lt.obs)} came true: {r2(lt.ratio)} of what was forecast (95% interval {r2(lt.ratio_ci[0])} to {r2(lt.ratio_ci[1])}, {n(lt.yes ?? 0)} of {n(lt.n!)} {UNIT[v.id]}). Measured on {WHEN[v.id]}.</p>}
             </div>
+            {s.low_prob.bins.length > 0 && <Calib bins={s.low_prob.bins} factor={lo.multiplier} keys={[v.id]} name={v.who} unit={UNIT[v.id]} caption="All questions" />}
           </div>
-          <div class:list={['bpair', { solo: !aiBins.length }]}>
-            {aiBins.length > 0 && <Calib bins={aiBins} factor={lo.multiplier * ai.multiplier} keys={[v.id, `${v.id}+ai`]} name={`${v.who}, AI questions`} unit={UNIT[v.id]} caption="AI questions only. The hollow dots carry both factors." />}
+          <div class="bpair">
             <div>
-              <BiasRow k={`${v.id}+ai`} title="AI questions" def={v.defAi} label={`${v.who}, AI questions`}>{why(ai, ai.measured ? `Its AI questions below 10% came true ${times(ai.measured.value)} as often, against their forecasts, as its other questions (${n(ai.measured.yes_ai ?? 0)} of ${n(ai.measured.n_ai ?? 0)} came true). Pulled toward ×1.` : null)} Default {times(ai.multiplier)}{range(ai)}.</BiasRow>
+              <BiasRow k={`${v.id}+ai`} title="AI questions" def={v.defAi} label={`${v.who}, AI questions`}>{why(ai, ai.measured ? `A curve fitted to all its forecasts puts the odds on its AI questions at ${times(ai.measured.value)} those on its other questions, read at a 2% forecast (${n(ai.measured.n_ai ?? 0)} AI questions, ${n(ai.measured.yes_ai ?? 0)} came true). Pulled toward ×1.` : null)} Default {times(ai.multiplier)}{range(ai)}.</BiasRow>
             </div>
+            {aiBins.length > 0 && <Calib bins={aiBins} factor={lo.multiplier * ai.multiplier} keys={[v.id, `${v.id}+ai`]} name={`${v.who}, AI questions`} unit={UNIT[v.id]} max={1} caption="AI questions only, at every forecast level. The hollow dots carry both factors." />}
           </div>
           <p class="mono">{cites([lo, ai], s.citations).map((k, i) => <>{i > 0 && ' · '}<a href={k.url.replace('/{slug}/forecasts', '')}>{k.title}</a></>)}</p>
         </>

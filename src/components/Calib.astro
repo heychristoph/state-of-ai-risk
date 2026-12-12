@@ -3,10 +3,10 @@
 // were right; below it they were too high.
 import { pct } from '../lib/format';
 import type { Bin } from '../lib/bias';
-interface Props { bins: Bin[]; /** The default factor for low forecasts: each dot gets a hollow twin with its forecast multiplied by it. */ factor: number; /** The factor keys whose sliders the twins follow, multiplied. */ keys: string[]; name: string; unit: string; caption: string }
-const { bins, factor, keys, name, unit, caption } = Astro.props;
-const W = 400, H = 320, L = 52, R = 14, T = 12, B = 44, MIN = 0.001, MAX = 0.3;
-const ticks = [0.001, 0.003, 0.01, 0.03, 0.1, 0.3];
+interface Props { bins: Bin[]; /** The default factor for low forecasts: each dot gets a hollow twin with its forecast multiplied by it. */ factor: number; /** The factor keys whose sliders the twins follow, multiplied. */ keys: string[]; name: string; unit: string; caption: string; /** The top of both axes: 0.3 by default, 1 for a chart of every forecast. */ max?: number }
+const { bins, factor, keys, name, unit, caption, max = 0.3 } = Astro.props;
+const W = 400, H = 320, L = 52, R = 14, T = 12, B = 44, MIN = 0.001, MAX = max;
+const ticks = [0.001, 0.003, 0.01, 0.03, 0.1, 0.3, 1].filter((t) => t <= MAX);
 const f = (p: number) => (Math.log(Math.min(Math.max(p, MIN), MAX)) - Math.log(MIN)) / (Math.log(MAX) - Math.log(MIN));
 const x = (p: number) => L + f(p) * (W - L - R), y = (p: number) => H - B - f(p) * (H - T - B);
 const shown = bins.filter((b) => b.mean_pred > 0 && b.mean_pred <= MAX && b.n !== 0);
