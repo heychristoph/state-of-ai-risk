@@ -58,7 +58,7 @@ const data = {
       </div>
       <div class="chain">
         {f.steps.map((r) => {
-          const q = r.question, outside = forecastsFor(r.source), d = driverOf(m.rows.find((x) => x.key === r.source)?.driver);
+          const outside = forecastsFor(r.source), d = driverOf(m.rows.find((x) => x.key === r.source)?.driver);
           return (
             <article class="stage" id={r.id}>
               <div class="head">
@@ -80,15 +80,6 @@ const data = {
                   <dt>Why this number</dt>
                   <dd>{r.why}{r.sameAs && <> <a href={`/families/${r.sameAs.split('.')[0]}#${r.sameAs.split('.')[1]}`}>See it there</a>.</>}</dd>
                   {!r.sameAs && <><dt>Evidence that counts</dt><dd>{r.evidence}</dd></>}
-                  {q && (
-                    <>
-                      <dt>Question, resolves by {longDate(q.resolves)}</dt>
-                      <dd class="ask">
-                        {q.text}
-                        <span class="ifs">Our chance of yes <b>{pct(q.chance)}</b>. If yes, our estimate goes to <b>{pct(q.ifYes)}</b>. If no, to <b>{pct(r.ifNo!)}</b>.{q.ref && <> Shared with {famName(q.ref)}.</>}</span>
-                      </dd>
-                    </>
-                  )}
                   {d && <><dt>Moves together with</dt><dd>{d.name}. {d.text}</dd></>}
                   {outside.length > 0 && (
                     <>

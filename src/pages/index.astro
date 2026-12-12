@@ -16,13 +16,6 @@ const rowOf = (key: string) => m.rows.find((r) => r.key === key)!;
 const famOf = (id: string) => m.families.find((f) => f.id === id)!;
 const top = m.sensitivity.slice(0, 5);
 const recent = m.log.filter((e) => e.status === 'applied').slice(-5).reverse();
-// The open questions whose answer would move their row the most, in log-odds terms.
-const lo = (p: number) => Math.log(p / (1 - p));
-const open = m.rows
-  .filter((r) => r.question && !r.question.ref && !r.resolved)
-  .map((r) => ({ r, pull: Math.abs(lo(r.question!.ifYes) - lo(r.ours.best)) * r.question!.chance }))
-  .sort((a, b) => b.pull - a.pull)
-  .slice(0, 5);
 const [whole, frac] = (c.value * 100).toPrecision(2).split('.');
 const outside = c.votes.filter((v) => !v.ours);
 const votes = [...c.votes].sort((a, b) => b.value - a.value);
