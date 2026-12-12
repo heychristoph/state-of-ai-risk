@@ -1,0 +1,57 @@
+---
+// One path of the nuclear step model: the same page as an AI path page, over data/nuclear/families.
+import Base from '../../../layouts/Base.astro';
+import Steps from '../../../components/Steps.astro';
+import { read } from '../../../lib/model';
+import { loadNuclear } from '../../../lib/nuclear';
+import { pct } from '../../../lib/format';
+import type { Comparison } from '../../../lib/compare';
+
+export function getStaticPaths() {
+  return loadNuclear().steps.families.map((f) => ({ params: { id: f.id } }));
+}
+const { meta, steps: m } = loadNuclear();
+const f = m.families.find((x) => x.id === Astro.params.id)!;
+const s = m.result.families[f.id];
+const i = m.families.indexOf(f);
+const prev = m.families[i - 1], next = m.families[i + 1];
+const CHANCE: Record<string, string> = {
+  war: 'catastrophe through a war that goes nuclear',
+  crisis: 'catastrophe through a crisis that goes nuclear',
+  'false-alarm': 'catastrophe through a nuclear false alarm',
+  detonation: 'catastrophe through a detonation outside war',
+};
+const data = { rows: m.engineRows, defaults: m.result, family: f.id, comparisons: read<Comparison[]>('data/comparisons.json'), store: 'stateofairisk:nuclear-mine' };
+---
+<Base title={f.name} description={`${f.summary} A step model you can change. Default: ${pct(s)} within ${meta.windowYears} years.`} current="/nuclear" nuclear>
+  <div class="paper">
+    <div class="wrap reading fam">
+      <div>
+        <h1>Chance of {CHANCE[f.id] ?? f.name.toLowerCase()} within {meta.windowYears} years</h1>
+        <p class="value" data-fam-figure>{pct(s)}</p>
+      </div>
+    </div>
+  </div>
+  <div class="wrap">
+    <p class="dek" style="padding-top:var(--s6)">{f.summary}</p>
+    <section style="padding-top:var(--s6)">
+      <div class="steps-head">
+        <h2>Steps</h2>
+        <span class="acts">
+          <button type="button" class="btn" id="reset" disabled>Reset</button>
+          <button type="button" class="btn" id="copy">Copy link</button>
+        </span>
+      </div>
+      <Steps f={f} />
+      <nav class="pager" aria-label="Paths">
+        <span>{prev && <a href={`/nuclear/families/${prev.id}`}>Previous: {prev.name}</a>}</span>
+        <span>{next && <a href={`/nuclear/families/${next.id}`}>Next: {next.name}</a>}</span>
+      </nav>
+    </section>
+  </div>
+  <script type="application/json" id="model-data" set:html={JSON.stringify(data)} />
+</Base>
+
+<script>
+  import '../../../scripts/edit';
+</script>

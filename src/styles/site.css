@@ -373,7 +373,6 @@ h2.src img { flex: none; display: block; mix-blend-mode: multiply; }
 .own-line { margin-top: var(--s3); font-size: 15px; color: var(--ink-2); max-width: none; }
 
 /* steps as a timeline: a rail down the left with a node per step and the chance so far */
-.rail-head { font: 400 12px/1 var(--mono); color: var(--ink-3); margin: 0 0 var(--s2); padding-left: 22px; }
 .steps > li { position: relative; padding-left: 92px; }
 .steps > li::before { content: ''; position: absolute; left: 5px; top: 0; bottom: -1px; width: 2px; background: var(--ink); }
 .steps > li:first-child::before { top: 28px; }

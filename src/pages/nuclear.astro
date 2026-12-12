@@ -65,9 +65,9 @@ const links = (v: (typeof votes)[number]) => { const f = own(v)[0], run = runOf(
       <div>
         <h1>Chance that nuclear war causes an existential catastrophe within {years}</h1>
         <p class="value" data-headline>{whole}{frac && <>.{frac}</>}<small>%</small></p>
-        <p class="meta"><span data-headline-like>{like && `${like}.`}</span></p>
+        <p class="meta" data-headline-like>{like && `${like}.`}</p>
       </div>
-      <Trace halfLife={meta.halfLifeYears} history={history} once={[...new Map(forecasts.filter((f) => f.source === 'panel' && f.pool?.includes('headline')).map((f) => [f.who, { who: f.who, read: f.read }])).values()]} />
+      <Trace halfLife={meta.halfLifeYears} history={history} own={steps.result.total} once={[...new Map(forecasts.filter((f) => f.source === 'panel' && f.pool?.includes('headline')).map((f) => [f.who, { who: f.who, read: f.read }])).values()]} />
     </div>
   </div>
   <section id="sources" style="padding-top:var(--s6)">
@@ -102,7 +102,7 @@ const links = (v: (typeof votes)[number]) => { const f = own(v)[0], run = runOf(
             <Fragment slot="explain">
               <div class="explain wide"><p>Between <span data-live-low>{pct(steps.result.low)}</span> and <span data-live-high>{pct(steps.result.high)}</span>, depending on how the paths overlap. We show the geometric midpoint.</p></div>
               <ul class="rows sub">
-                {steps.families.map((f) => <li><Row value={steps.result.families[f.id]} mine live={f.id}><h4>{f.name}</h4></Row></li>)}
+                {steps.families.map((f) => <li><Row value={steps.result.families[f.id]} mine href={`/nuclear/families/${f.id}`} live={f.id}><h4>{f.name}</h4></Row></li>)}
               </ul>
               <div class="explain"><a class="btn" href="/nuclear/model">Change the numbers</a></div>
             </Fragment>
@@ -114,30 +114,8 @@ const links = (v: (typeof votes)[number]) => { const f = own(v)[0], run = runOf(
 </Base>
 
 <script type="application/json" id="nuclear-bias-data" set:html={JSON.stringify({ sources: biasSources, ages, comparisons, halfLife: meta.halfLifeYears })} />
-<script type="application/json" id="own-data" set:html={JSON.stringify({ rows: steps.engineRows })} />
+<script type="application/json" id="own-data" set:html={JSON.stringify({ rows: steps.engineRows, store: 'stateofairisk:nuclear-mine' })} />
 <script>
   import '../scripts/nuclear-bias';
-  // A visitor who changed steps of the nuclear model sees their own total here.
-  import { run, pct, type Row as R } from '../engine/model';
-  import { familyX } from '../lib/format';
-  const { rows } = JSON.parse(document.getElementById('own-data')!.textContent!) as { rows: R[] };
-  let mine: Record<string, number> = {};
-  try { mine = JSON.parse(localStorage.getItem('stateofairisk:nuclear-mine') ?? '{}'); } catch { /* nothing stored */ }
-  const ok = (r: R) => !r.sameAs && mine[r.key] > 0 && mine[r.key] < 1;
-  if (rows.some(ok)) {
-    const res = run(rows.map((r) => (ok(r) ? { ...r, value: mine[r.key] } : r)));
-    const x = (p: number) => `${(familyX(p) * 100).toFixed(2)}%`;
-    const live = (key: string, v: number, low = v, high = v) => {
-      document.querySelectorAll(`[data-live="${key}"]`).forEach((el) => (el.textContent = pct(v)));
-      for (const lane of document.querySelectorAll<HTMLElement>(`[data-live-lane="${key}"]`)) {
-        lane.querySelector<HTMLElement>('.at')!.style.left = x(v);
-        const r = lane.querySelector<HTMLElement>('.r90')!;
-        r.style.left = x(low); r.style.width = `${((familyX(high) - familyX(low)) * 100).toFixed(2)}%`;
-      }
-    };
-    live('total', res.total, res.low, res.high);
-    for (const [id, v] of Object.entries(res.families)) live(id, v);
-    document.querySelectorAll('[data-live-low]').forEach((el) => (el.textContent = pct(res.low)));
-    document.querySelectorAll('[data-live-high]').forEach((el) => (el.textContent = pct(res.high)));
-  }
+  import '../scripts/own-live';
 </script>
