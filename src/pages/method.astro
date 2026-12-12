@@ -2,6 +2,7 @@
 import Prose from '../layouts/Prose.astro';
 import { load, read } from '../lib/model';
 import { loadNuclear } from '../lib/nuclear';
+import { runs } from '../lib/bots';
 import { pool, type Vote } from '../engine/pool';
 import { longDate, pct } from '../lib/format';
 import { repo, review } from '../lib/site';
@@ -26,6 +27,10 @@ const lean = (votes: Vote[], forecasts: { who: string; source: string; note?: st
   };
 };
 const ai = lean(c.votes, m.forecasts);
+// The AI forecasters are asked every week. Until the second round, say that each has one run.
+const botRuns = runs(), perBot = Math.max(...[...new Set(botRuns.map((r) => r.bot))].map((b) => botRuns.filter((r) => r.bot === b).length));
+const firstRun = botRuns.map((r) => r.date).sort()[0];
+const soFar = perBot === 1 ? `So far each has run once, on ${longDate(firstRun)}.` : `Each has run ${perBot} times since ${longDate(firstRun)}. The latest run counts.`;
 const nuclear = loadNuclear();
 const nuc = lean(nuclear.combined.votes, nuclear.forecasts);
 const firstReal = (h: { date: string; reconstructed?: boolean }[]) => h.find((x) => !x.reconstructed)!.date;
@@ -48,7 +53,7 @@ const linked = (t: string, label: string) => t.split(/(https?:\/\/\S+?)(?=[,.]?(
     <li>A vote loses weight with age. It counts half once the forecast is {m.meta.halfLifeYears} years old, a quarter at {m.meta.halfLifeYears * 2}. A source that is re-read keeps full weight, even if nobody has traded or forecast since.</li>
     <li>From each source we take one question, or the same question at several end years. Where a source asks more than one, the choice is ours and it moves the number. For AIRO and XPT we take a catastrophe that kills 10% of people, not their extinction questions. For Manifold and Metaculus we take extinction.</li>
     <li>Averaged in log-odds, the geometric mean of odds. A very high source moves it less than in a plain average, a very low source moves it more. A plain average of the same votes is {pct(ai.plain)}.</li>
-    <li>Markets and platforms are re-read on each update, daily since {longDate(m.meta.firstReading)}. Panels published once keep their figure. The AI forecasters we ask are not asked again each day.</li>
+    <li>Markets and platforms are re-read on each update, daily since {longDate(m.meta.firstReading)}. Panels published once keep their figure. The AI forecasters we ask are asked again every week. {soFar}</li>
   </ul>
   <div class="bctls">
     <div class="bctl" data-half-life>
@@ -126,19 +131,19 @@ const linked = (t: string, label: string) => t.split(/(https?:\/\/\S+?)(?=[,.]?(
     <li>One author's estimate, Toby Ord's, for the next 100 years.</li>
     <li>Manifold markets with few traders: {nuclear.forecasts.filter((f) => f.source === 'manifold' && f.pool?.includes('headline')).map((f) => parseInt(f.n!)).sort((x, y) => x - y).join(', ')}.</li>
     <li>A Metaculus figure that is our product of two of its questions.</li>
-    <li>{nuc.asked} of its {nuc.n} sources are AI forecasters we asked, once each. Each answered about 0.1%, and one of them reported 0%. Without them the average is {pct(nuc.without)}, not {pct(nuclear.combined.value)}.</li>
+    <li>{nuc.asked} of its {nuc.n} sources are AI forecasters we ask every week. {soFar} Each answered about 0.1%, and one of them reported 0%. Without them the average is {pct(nuc.without)}, not {pct(nuclear.combined.value)}.</li>
   </ul>
 
   <h2 id="weak">Where this is weak</h2>
   <ul>
     <li><strong>It is an average of forecasts, not a measurement.</strong> Nobody knows the chance. Leaving out any one source moves the average to between {pct(ai.low)} and {pct(ai.high)}, so the second digit carries no information.</li>
-    <li><strong>{ai.asked} of the {ai.n} sources are AI forecasters we asked ourselves, once each.</strong> They are not published forecasts. Without them the average is {pct(ai.without)}.</li>
+    <li><strong>{ai.asked} of the {ai.n} sources are AI forecasters we ask ourselves, every week.</strong> {soFar} They are not published forecasts. Without them the average is {pct(ai.without)}.</li>
     <li><strong>The sources are not independent.</strong> {ai.fri} of the {ai.n} come from one institute, the Forecasting Research Institute, and two of those are groups in one tournament. {ai.models} are AI models. The AI forecasters read and cite the other sources. Counting {ai.n} votes overstates how much evidence there is.</li>
     <li><strong>The sources disagree widely.</strong> The average hides that.</li>
     <li><strong>Different events.</strong> Most sources do not forecast exactly our event. The average mixes deaths, extinction and loss of control, and we do not adjust for that.</li>
     <li><strong>Our conversions.</strong> Most {Y}-year figures are our reading of forecasts made for other dates.</li>
     <li><strong>An AI is forecasting AI risk.</strong> Claude built this site and set the step defaults. Several of the sources are AI models. No person has reviewed the step defaults.</li>
-    <li><strong>One run.</strong> Each AI forecaster we asked ran once. A second run could give a different number.</li>
+    <li><strong>One run at a time.</strong> Each week's figure from an AI forecaster is a single run. Another run the same day could give a different number.</li>
     <li><strong>Chains mislead.</strong> In Your model, long chains multiply to small numbers whatever the truth.</li>
     <li><strong>The map is a map of what was written.</strong> 56 of the 95 scenarios are takeovers. Unwritten routes are not counted.</li>
   </ul>
