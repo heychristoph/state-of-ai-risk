@@ -539,13 +539,14 @@ h1.with-logo img { flex: none; }
 .row .num s[hidden] { display: none; }
 .row.step > div > p [data-bias-f] { font-weight: 600; color: var(--ink); }
 .row.step.changed [data-bias-f] { color: var(--pen-2); }
-.bench .v.mine, .steps-head .fv:not(.mine)[data-bias-avg] { color: var(--ink); }
+/* A corrected figure wears the purple of the corrected points; a visitor's own setting is green. */
+.bench .v[data-bias-avg], .steps-head .fv:not(.mine)[data-bias-avg] { color: var(--pen); }
 .bench .v.mine { color: var(--pen-2); }
 .steps-head .fv.mine { color: var(--pen-2); }
 .prose .rows.one { margin-top: var(--s3); padding-left: 0; max-width: none; }
 .prose .rows.one li + li { margin-top: 0; }
 .steps-head .fv s { font: 500 14px/1 var(--mono); color: var(--ink-3); vertical-align: 0.5em; margin-right: 6px; }
-.steps-head .fv [data-bias-fig]:not(.mine) { color: var(--ink); }
+.steps-head .fv [data-bias-fig]:not(.mine) { color: var(--pen); }
 .prose .steps-head + p { margin-top: 0; }
 .prose .rows.one .row p { max-width: 60ch; }
 /* bias page: each factor is a pair, its evidence on the left, its slider and reasoning on the right */
@@ -555,8 +556,8 @@ h1.with-logo img { flex: none; }
 .calib figcaption { font: 400 12px/1.5 var(--mono); color: var(--ink-2); margin-top: var(--s2); }
 .bctl .bh { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s4); }
 .bctl h3 { margin: 0; font-size: 19px; }
-.bctl .num { font: 800 34px/1 var(--sans); font-stretch: 70%; }
-.bctl input[type='range'] { display: block; width: 100%; margin: var(--s3) 0; accent-color: var(--ink); }
+.bctl .num { font: 800 34px/1 var(--sans); font-stretch: 70%; color: var(--pen); }
+.bctl input[type='range'] { display: block; width: 100%; margin: var(--s3) 0; accent-color: var(--pen); }
 .bctl input[type='range']:has(+ .marks) { margin-bottom: 0; }
 .bctl .marks { position: relative; height: 20px; margin-bottom: var(--s3); }
 .bctl .marks button { position: absolute; top: 0; left: calc(8px + (100% - 16px) * var(--at)); height: 20px; padding: 6px 5px 0; border: 0; background: none; font: 500 11px/1 var(--mono); color: var(--ink-2); white-space: nowrap; cursor: pointer; }
@@ -581,3 +582,8 @@ h1.with-logo img { flex: none; }
 .bctls { max-width: var(--measure); padding: var(--s4) 0; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--grid-strong); }
 /* The comparison under the headline changes with the bias switch; on a phone it keeps room for its longest wrap. */
 @media (max-width: 520px) { [data-headline-like] { min-height: 3lh; } }
+/* Touch: sliders and their marks get a taller target. */
+@media (pointer: coarse) {
+  .bctl input[type='range'], .row.step input[type='range'] { height: 32px; }
+  .bctl .marks, .bctl .marks button { height: 28px; }
+}

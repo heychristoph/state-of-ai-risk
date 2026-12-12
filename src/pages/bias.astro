@@ -62,7 +62,7 @@ const cites = (ps: Part[], own: { title: string; url: string }[]) => [...new Map
 <Base title="Bias" description="How each source's low forecasts have turned out, and the correction that follows." current="/bias">
   <div class="wrap prose">
     <h1>Bias</h1>
-    <p>Two corrections on each source's odds: how its forecasts have turned out at each level, and how much further off its AI questions were. Each is a curve, read off at the source's own forecast; outside the range its data covers there is no correction.</p>
+    <p>How each source's past forecasts turned out, and the correction that follows.</p>
   </div>
   <div class="bench" style="margin-top:var(--s5)">
     <div class="wrap">
@@ -88,13 +88,13 @@ const cites = (ps: Part[], own: { title: string; url: string }[]) => [...new Map
           </div>
           <div class="bpair">
             <div>
-              <BiasRow k={v.id} title="Calibration" def={v.def} label={`${v.who}, calibration`}>{say(s, 'low', v.raw, v.def)}</BiasRow>
+              <BiasRow k={v.id} title="Long shots" def={v.def} label={`${v.who}, long shots`} mark={lo.basis.startsWith('measured') ? 'fitted' : 'inferred'}>{say(s, 'low', v.raw, v.def)}</BiasRow>
             </div>
             {cl.bins.length > 0 && <Calib bins={cl.bins} factors={cl.factors} keys={[v.id]} def={toF(v.def)} name={v.who} unit={UNIT[v.id] ?? 'questions'} caption={cl.caption} />}
           </div>
           <div class="bpair">
             <div>
-              <BiasRow k={`${v.id}+ai`} title="AI questions" def={v.defAi} label={`${v.who}, AI questions`}>{say(s, 'ai', v.raw, v.defAi)}</BiasRow>
+              <BiasRow k={`${v.id}+ai`} title="AI questions" def={v.defAi} label={`${v.who}, AI questions`} mark={ai.basis.startsWith('measured') ? 'fitted' : 'inferred'}>{say(s, 'ai', v.raw, v.defAi)}</BiasRow>
             </div>
             {ca.bins.length > 0 && <Calib bins={ca.bins} factors={ca.factors} keys={[v.id, `${v.id}+ai`]} def={toF(v.def) * toF(v.defAi)} name={`${v.who}, AI questions`} unit={UNIT[v.id] ?? 'questions'} caption={ca.caption} />}
           </div>
