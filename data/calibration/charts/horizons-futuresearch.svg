@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="814" height="615" viewBox="0 0 814 615" font-family="Inter, 'DejaVu Sans', Arial, sans-serif">
 <rect width="814" height="615" fill="#ffffff"/>
-<text x="20.0" y="28.0" font-size="16" fill="#191919" text-anchor="start" font-weight="600">FutureSearch: calibration by forecast horizon</text>
+<text x="20.0" y="28.0" font-size="16" fill="#191919" text-anchor="start" font-weight="600">FutureSearch (published benchmark forecaster): calibration by forecast horizon</text>
 <text x="20.0" y="48.0" font-size="12" fill="#666666" text-anchor="start" font-weight="400">Look-back horizons depend on when the question resolved; the fixed readings do not.</text>
 <g>
 <line x1="64.0" x2="64.0" y1="104" y2="484" stroke="#e7e7e7"/>

@@ -79,7 +79,10 @@ resolved questions. Both parameters are shrunk toward no correction (a = 0, b = 
 weighted by each source's own uncertainty. It is applied only inside the forecast range the source's data covers,
 and only if it predicts better than no correction on questions held out of the fit (5 folds by question group;
 leave-one-out for XPT's handful of questions). Otherwise the default is x1. LLM forecasters with no record of their
-own (AIRO, Autocast) use the pooled line of FutureSearch and Prophet Arena. Each source's `adjustment.low_prob`
+own (AIRO, Autocast) use the pooled line of FutureSearch and Prophet Arena. Records are matched to the forecaster
+we ran where one exists: Prophet Arena uses only Gemini 4 Argon's benchmark forecasts (the model our Ask run used);
+FutureSearch uses its published BTF-3 forecaster, since the public agent we ran has no published record. Each
+source's `record` field says whose forecasts its line comes from. Each source's `adjustment.low_prob`
 carries the line as a log-odds shift at fixed knots, its data range, the held-out test and a slider (default, min,
 max). Method details: `bias.json` under `method.adjustment` and `scripts/calibration/adjust.py`. There is no
 separate AI-question factor (`adjustment.ai_domain` is a x1 stub kept for compatibility).
