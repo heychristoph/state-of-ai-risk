@@ -17,7 +17,12 @@ const UNIT: Record<string, string> = { manifold: 'markets', metaculus: 'question
 const range = (p: Part) => (p.support ? `${pct(p.support[0])} to ${pct(p.support[1])}` : '');
 const one = (q: { forecast: number; outcome: number }): Bin => ({ lo: q.forecast, hi: q.forecast, n: 1, yes: q.outcome, mean_pred: q.forecast, obs: q.outcome, ci_lo: null, ci_hi: null, ratio: 0, ratio_ci: null });
 const logit = (p: number) => Math.log(p / (1 - p)), expit = (x: number) => 1 / (1 + Math.exp(-x));
-/** A source's chart: its record, the fitted line, and its own forecast with what the slider applies to it. */
+/** The line in log-odds a source is corrected by, or would be: its own, or the average of the sources it is pooled from. */
+function line(s: BiasSource): { a: number; b: number } | undefined {
+  const part = s.adjustment.low_prob, ms = (part.pool_members ?? []).map(([m]) => sourceById(m)!.adjustment.low_prob.llo).filter((l) => !!l) as { a: number; b: number }[];
+  return part.llo ?? (ms.length ? { a: ms.reduce((t, l) => t + l.a, 0) / ms.length, b: ms.reduce((t, l) => t + l.b, 0) / ms.length } : undefined);
+}
+/** A source's chart: its record, the fitted line, its own forecast on that line, and what the correction does to every dot. */
 function chart(s: BiasSource, raw: number) {
   const part = s.adjustment.low_prob, members = part.pool_members?.map(([m]) => sourceById(m)!) ?? [];
   let bins: Bin[] = [], caption = '';
@@ -27,17 +32,14 @@ function chart(s: BiasSource, raw: number) {
   else if (members.length) { bins = members.flatMap((m) => (m.low_prob.points ?? []).filter((b) => b.group === 'all')); caption = `No data of its own. Dots: ${members.map(short).join(' and ')}.`; }
   else if (s.adjustment.resolved_amounts) {
     bins = s.adjustment.resolved_amounts.map((q) => ({ ...one({ forecast: q.forecast, outcome: q.actual }), n: null, yes: null }));
-    return { bins, faint: bins.map(() => false), caption: 'Amounts, not yes/no: forecast against actual. Above the diagonal is more AI progress than forecast. Not turned into a factor.', curve: [] as [number, number][], fit: [] as [number, number][], mark: undefined };
+    return { bins, faint: [] as boolean[], factors: undefined, caption: 'Amounts, not yes/no: forecast against actual. Above the diagonal is more AI progress than forecast. Not turned into a factor.', fit: [] as [number, number][], mark: undefined };
   }
-  if (!part.support) return { bins, faint: bins.map(() => false), caption, curve: [] as [number, number][], fit: [] as [number, number][], mark: undefined };
-  const lo = Math.max(part.support[0], 0.001), hi = Math.min(part.support[1], 0.999);
-  const across = <T,>(f: (p: number) => T) => Array.from({ length: 41 }, (_, i) => { const p = Math.min(hi, Math.exp(Math.log(lo) + (i / 40) * Math.log(hi / lo))); return [p, f(p)] as [number, T]; });
-  const applied = part.applied !== false, outside = !inRange(part, raw);
-  // Applied: the line the slider scales. Not applied: the fit itself, drawn faint, which nothing follows.
-  const curve = applied ? across((p) => factorAt(part, p)) : [];
-  const fit = !applied && part.llo ? across((p) => expit(part.llo!.a + part.llo!.b * logit(p))) : [];
-  const why = !applied ? (fit.length ? ' Faint line: the fit, not applied.' : '') : outside ? ` Line: the fit. Its ${pct(raw)} forecast is ${raw < part.support[0] ? 'below' : 'above'} the data.` : ' Line: the fit.';
-  return { bins, faint: bins.map((b) => !inRange(part, b.mean_pred)), caption: `${caption}${why} Purple: its forecast here, hollow after correction.`, curve, fit, mark: { p: raw, k: factorAt(part, raw), outside } };
+  if (!part.support) return { bins, faint: [] as boolean[], factors: undefined, caption, fit: [] as [number, number][], mark: undefined };
+  const lo = Math.max(part.support[0], 0.001), hi = Math.min(part.support[1], 0.999), l = line(s), on = (p: number) => expit(l!.a + l!.b * logit(p));
+  const fit: [number, number][] = l ? Array.from({ length: 41 }, (_, i) => { const p = Math.min(hi, Math.exp(Math.log(lo) + (i / 40) * Math.log(hi / lo))); return [p, on(p)]; }) : [];
+  // A forecast outside the range the record covers gets no correction, so by default nothing on its chart moves.
+  const outside = !inRange(part, raw);
+  return { bins, faint: bins.map((b) => !inRange(part, b.mean_pred)), factors: bins.map((b) => (outside ? 1 : factorAt(part, b.mean_pred))), caption: `${caption}${l ? ' Line: the fit.' : ''} Purple: its forecast here. Hollow: each dot after correction.`, fit, mark: { p: raw, y: l && !outside ? on(raw) : raw, k: factorAt(part, raw), outside } };
 }
 /** One plain sentence per slider: which way the record points at this source's own forecast. The chart carries the numbers. */
 function short(m: BiasSource) { return m.label.split(' (')[0].replace(/ Ask$/, ''); }
@@ -57,7 +59,7 @@ const cites = (ps: Part[], own: { title: string; url: string }[]) => [...new Map
 <Base title="Bias" description="How each source's low forecasts have turned out, and the correction that follows." current="/bias">
   <div class="wrap prose">
     <h1>Bias</h1>
-    <p>How each source's past forecasts turned out, and the correction that follows.</p>
+    <p>Do unlikely events happen as often as each source predicted?</p>
   </div>
   <div class="bench" style="margin-top:var(--s5)">
     <div class="wrap">
@@ -85,7 +87,7 @@ const cites = (ps: Part[], own: { title: string; url: string }[]) => [...new Map
             <div>
               <BiasRow k={v.id} title="Correction" def={v.def} label={`${v.who}, correction`} mark={lo.basis.startsWith('measured') ? 'fitted' : 'inferred'}>{say(s, v.raw, v.def)}</BiasRow>
             </div>
-            {cl.bins.length > 0 && <Calib bins={cl.bins} faint={cl.faint} curve={cl.curve} fit={cl.fit} mark={cl.mark} keys={[v.id]} def={toF(v.def)} name={v.who} unit={UNIT[v.id] ?? 'questions'} caption={cl.caption} />}
+            {cl.bins.length > 0 && <Calib bins={cl.bins} faint={cl.faint} factors={cl.factors} fit={cl.fit} mark={cl.mark} keys={[v.id]} def={toF(v.def)} name={v.who} unit={UNIT[v.id] ?? 'questions'} caption={cl.caption} />}
           </div>
           <p class="mono">{cites([lo], s.citations).map((k, i) => <>{i > 0 && ' · '}<a href={k.url.replace('/{slug}/forecasts', '')}>{k.title}</a></>)}</p>
         </>
