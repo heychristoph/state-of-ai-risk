@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 // Validates everything under data/ and the rules that keep the figures consistent and auditable.
 // Fails loudly: a build never ships on data that breaks a rule.
 import { z } from 'zod';
@@ -74,6 +75,10 @@ if (!errors.length) {
   if (!latest) fail('history: no reading yet, run npm run compute');
   else if (JSON.stringify(latest.combined) !== JSON.stringify(stored(m.combined))) fail(`history: the latest reading (${latest.date}) does not match the forecasts, run npm run compute`);
 }
+
+// A comparison sits under the headline and swaps with the bias switch: past 72 characters it wraps
+// to another line and shifts the page.
+for (const c of JSON.parse(readFileSync('data/comparisons.json', 'utf8')) as { text: string }[]) if (c.text.length > 72) fail(`comparisons: "${c.text}" is over 72 characters`);
 
 if (errors.length) {
   console.error(errors.map((e) => '✗ ' + e).join('\n'));

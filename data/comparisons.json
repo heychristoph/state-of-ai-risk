@@ -153,7 +153,7 @@
  },
  {
   "p": 0.008,
-  "text": "a full-time US private-sector worker missing work days through a work injury or illness in a year",
+  "text": "a US private-sector worker with a lost-time injury or illness in a year",
   "span": "1 year",
   "source": "US Bureau of Labor Statistics, Employer-Reported Workplace Injuries and Illnesses, 2025 (0.8 cases per 100 full-time equivalent workers)",
   "url": "https://www.bls.gov/news.release/osh.nr0.htm",
@@ -225,7 +225,7 @@
  },
  {
   "p": 0.023,
-  "text": "a full-time US private-sector worker having a recordable work injury or illness in a year",
+  "text": "a US private-sector worker with a recorded injury or illness in a year",
   "span": "1 year",
   "source": "US Bureau of Labor Statistics, Employer-Reported Workplace Injuries and Illnesses, 2025 (2.3 cases per 100 full-time equivalent workers)",
   "url": "https://www.bls.gov/news.release/osh.nr0.htm",
