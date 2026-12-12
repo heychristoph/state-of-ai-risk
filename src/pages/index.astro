@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import Lane from '../components/Lane.astro';
 import LaneScale from '../components/LaneScale.astro';
 import Trace from '../components/Trace.astro';
-import { load, voteDetail, voteSpread } from '../lib/model';
+import { conversion, load, voteDetail, voteSpread } from '../lib/model';
 import { GROUPS, longDate, oneIn, pct, shortDate } from '../lib/format';
 import { likeText, nearest } from '../lib/compare';
 import { site } from '../lib/site';
@@ -24,6 +24,24 @@ const yearOf = (v: (typeof c.votes)[number]) => { const f = own(v)[0]; return f?
 const like = (p: number, span?: string) => likeText(nearest(m.comparisons, p, span));
 const years = `${m.meta.windowYears} years`;
 const own = (v: (typeof votes)[number]) => v.from.map((id) => m.forecasts.find((f) => f.id === id)!).filter(Boolean).sort((a, b) => (a.by ?? 0) - (b.by ?? 0));
+// What a source really forecasts and how its 10-year figure is made from that. Markets ask
+// "before 2030", panels "by 2030"; no source asks about the next ten years.
+const market = (f: { source: string }) => ['manifold', 'metaculus'].includes(f.source);
+const yr = (f: { source: string; by?: number }) => `${market(f) ? 'before' : 'by'} ${f.by! + (market(f) ? 1 : 0)}`;
+const endMonth = (t: number) => { const y = Math.floor(t), mo = Math.min(11, Math.floor((t - y) * 12)); return `${['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][mo]} ${y}`; };
+const basis = (v: (typeof votes)[number]) => {
+  const k = conversion(m, v);
+  if (!k) return '';
+  if (k.kind === 'share') return `Our ${m.meta.windowYears}-year estimate from their one figure, ${yr(k.at)}`;
+  return `Our ${m.meta.windowYears}-year estimate from their figures ${k.from ? `${yr(k.from)} and ${yr(k.to).replace(/^(before|by) /, '')}` : yr(k.to)}`;
+};
+const how = (v: (typeof votes)[number]) => {
+  const k = conversion(m, v);
+  if (!k) return '';
+  if (k.kind === 'share') return `Their forecast: ${pct(k.at.value!)} ${yr(k.at)}. That is one figure for the whole period, with nothing on when. We take ${Math.round(k.share * 100)}% of it, the share of risk up to then that the other sources place in the next ${years}: ${pct(v.value)}. This is the weakest conversion on the page.`;
+  const ends = k.from ? `${pct(k.from.value!)} ${yr(k.from)} and ${pct(k.to.value!)} ${yr(k.to)}` : `${pct(k.to.value!)} ${yr(k.to)}`;
+  return `Their forecast: ${ends}, not the next ${years}. We ${k.from ? 'join the two' : 'join today and that figure'} with a straight line in cumulative risk and read it at ${endMonth(k.end)}${k.extended ? ', extending the line past their last year' : ''}${k.stale ? ', leaving out the part of that risk that fell before today' : ''}: ${pct(v.value)}.`;
+};
 const big = (n: number) => (n >= 1e6 ? `${(n / 1e6).toPrecision(2)} million` : n.toLocaleString('en-US'));
 const cred = (v: (typeof votes)[number]) => {
   const fs = own(v), vol = fs.reduce((a, f) => a + (f.volume ?? 0), 0);
@@ -81,11 +99,12 @@ const LOGO: Record<string, { src: string; alt: string; w: number; h: number }> =
             <li>
               <details class="fold">
                 <summary class="row">
-                  <div><div class="src">{logo && <img src={logo.src} alt={logo.alt} width={logo.w} height={logo.h} />}{!logo?.alt && <h3>{v.who}{yearOf(v) && <span class="pill">{yearOf(v)}</span>}</h3>}{logo?.alt && yearOf(v) && <span class="pill">{yearOf(v)}</span>}</div><p>{d!.event} within {years}</p></div>
+                  <div><div class="src">{logo && <img src={logo.src} alt={logo.alt} width={logo.w} height={logo.h} />}{!logo?.alt && <h3>{v.who}{yearOf(v) && <span class="pill">{yearOf(v)}</span>}</h3>}{logo?.alt && yearOf(v) && <span class="pill">{yearOf(v)}</span>}</div><p>{d!.event}. {basis(v)}.</p></div>
                   <Lane stat={{ mean: v.value, p5: sp?.low ?? v.value, p95: sp?.high ?? v.value }} />
                   <div class="num"><b>{pct(v.value)}</b></div>
                 </summary>
                 <div class="explain">
+                  <p>{how(v)}</p>
                   <p>{own(v)[0].note}</p>
                   <p class="mono">{cred(v)}</p>
                   <a class="btn" href={d!.url}>See full model</a>

@@ -158,3 +158,22 @@ export function voteSpread(m: Model, v: Vote): { low: number; high: number } | n
   const read = (k: 'low' | 'high') => windowChance({ who: v.who, made, points: fs.map((f) => ({ t: f.by! + 1, p: f[k]! })), from: [] }, now, now + m.meta.windowYears);
   return { low: read('low'), high: read('high') };
 }
+
+/**
+ * How a source's own figures become its vote over the window, for saying so in words. Mirrors
+ * readCurves in engine/pool.ts: several end years are joined by straight lines in cumulative
+ * hazard and read at the window's end, less whatever hazard fell between the forecast date and
+ * today; a single end year is scaled by the share of hazard the other sources put in the window.
+ */
+export function conversion(m: Model, v: Vote) {
+  const fs = v.from.map((id) => m.forecasts.find((f) => f.id === id)!).filter((f) => f && f.by && f.value !== null).sort((a, b) => a.by! - b.by!);
+  if (!fs.length) return null;
+  const date = m.history.at(-1)!.date, now = decimalYear(date), end = now + m.meta.windowYears;
+  const made = decimalYear(fs.map((f) => f.read).sort()[0]);
+  const H = (p: number) => -Math.log(1 - p);
+  if (fs.length === 1) return { kind: 'share' as const, at: fs[0], share: H(v.value) / H(fs[0].value!), end };
+  const i = fs.findIndex((f) => end <= f.by! + 1);
+  // Before the first end year: from the forecast date to it. Past the last: the last two, extended.
+  const pair = i === 0 ? [null, fs[0]] as const : i < 0 ? [fs.at(-2)!, fs.at(-1)!] as const : [fs[i - 1], fs[i]] as const;
+  return { kind: 'line' as const, from: pair[0], to: pair[1], extended: i < 0, stale: now - made > 0.25, end };
+}

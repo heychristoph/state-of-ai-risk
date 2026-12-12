@@ -20,16 +20,24 @@ const rebuilt = m.history.filter((h) => h.reconstructed).length;
     <li>One vote per source, whatever its size.</li>
     <li>From each source, the single question closest to our event.</li>
     <li>Averaged in log-odds, the geometric mean of odds.</li>
-    <li>Sources forecast to 2030, 2050 and 2100. Their figures are joined by straight lines in cumulative risk and read at the end of our window. A source with one end year, such as Metaculus (2100), takes the time shape of the others.</li>
     <li>Market and platform figures are re-read every day.</li>
   </ul>
-  <p>Each source and what it forecasts is on the <a href="/#sources">main page</a>.</p>
+
+  <h2 id="ten-years">From their dates to our {m.meta.windowYears} years</h2>
+  <p>No source forecasts the next {m.meta.windowYears} years. Each forecasts to fixed years: 2030, 2040, 2050, 2060 or 2100. Every {m.meta.windowYears}-year figure on this site is our estimate from those, not the source's own number.</p>
+  <ul>
+    <li><strong>Several end years.</strong> We turn each figure into cumulative risk, join neighbouring years with straight lines, and read the line at the end of our window. That assumes risk arrives at an even rate between two of their years. If it is back-loaded, our figure is too high.</li>
+    <li><strong>Old forecasts.</strong> For a forecast made in the past, the risk the line places before today is left out. A 2022 panel is still treated as what its members would say now.</li>
+    <li><strong>One end year.</strong> Metaculus gives one figure, for before 2100. We scale it by the share of risk up to 2100 that the other sources place in our window. Its timing is borrowed entirely from the others. This is the weakest conversion.</li>
+    <li><strong>Different events.</strong> The sources do not ask the same question. Some ask about extinction, some about 10% of people dying. We do not adjust for that.</li>
+  </ul>
+  <p>Each row on the <a href="/#sources">main page</a> states the figures used and the result.</p>
 
   <h2>Our step model</h2>
   <p>The eight families and their steps come from <a href={review.url}>{review.title}</a> by the {review.authors} ({review.year}), used under <a href={review.licenceUrl}>{review.licence}</a>.</p>
   <ul>
     <li>Each step has a best guess, a low and a high: the chance it holds within the window, given every step above it. Low to high is a 90% range.</li>
-    <li>Where an independent forecast of the same thing exists, the step is the average of that and our guess. That is true of {covered} of {steps.length} steps. The rest are our judgment and are labelled so.</li>
+    <li>Where an independent forecast of the same thing exists, the step is the average of that and our guess. That is true of {covered} of {steps.length} steps. The rest are our judgment.</li>
     <li>A family's chance is the product of its steps. The model's total is the chance that at least one family completes.</li>
     <li>Every step is drawn from its range {DRAWS.toLocaleString('en-US')} times. The total is the mean, {pct(t.mean)}, with a 90% range of {pct(t.p5)} to {pct(t.p95)}.</li>
     <li>Steps that depend on the same thing are drawn together, correlation {RHO}.</li>
