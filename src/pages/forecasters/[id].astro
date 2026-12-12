@@ -33,7 +33,7 @@ const mine = runs().filter((r) => r.bot === bot.id).sort((a, b) => b.date.locale
             <div class="explain writeup" slot="explain">
               {r.summary && <p>{r.summary}</p>}
               {r.research && <><h4 class="part">Research</h4><Fragment set:html={md(r.research)} /></>}
-              <h4 class="part">Forecast</h4>
+              <h4 class="part">Write-up</h4>
               <Fragment set:html={md(r.answer)} />
               {r.link && <a class="btn" href={r.link}>Record on {bot.link}</a>}
             </div>

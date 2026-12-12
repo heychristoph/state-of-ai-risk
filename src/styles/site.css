@@ -501,3 +501,7 @@ h1.with-logo img { flex: none; }
 /* the forecaster question, quoted in full */
 .prose blockquote.question { margin: var(--s4) 0 0; padding: var(--s2) 0 var(--s2) var(--s5); border-left: 3px solid var(--ink); max-width: calc(var(--measure) + var(--s5)); }
 .prose blockquote.question > * + * { margin-top: var(--s3); }
+
+.writeup table { border-collapse: collapse; font-size: 15px; color: var(--ink-2); }
+.writeup th, .writeup td { padding: 6px var(--s4) 6px 0; }
+.writeup p, .writeup li { overflow-wrap: anywhere; }
