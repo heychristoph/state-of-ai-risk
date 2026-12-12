@@ -135,6 +135,25 @@
    },
    "support": "Each part has 'support' = the forecast range its data covers: the bins holding the middle 95% of that question type's forecasts (at least 30 forecasts) (XPT: lowest to highest resolved forecast; pooled: the overlap of the members' ranges). Outside it the part applies no correction (x1). Inferred parts have no range.",
    "few_questions": "Sources with only a handful of resolved yes/no questions (XPT): one log-odds shift per factor, fitted by maximum a posteriori with prior Normal(0, tau^2) at the 2%% knot, the same pull toward no correction as the platforms. General shift from non-AI questions; AI shift from AI questions on top of it. Flat curve.",
+   "out_of_sample": "Each measured term is tested on questions held out of its fit (5 folds by question group for platforms, fitted with the same shrinkage as applied; leave-one-out for XPT). Gain = log-score improvement over no correction (long-shot term, on non-AI questions) or over the long-shot curve alone (AI term, on AI questions). A term is applied only if its total gain is positive and more than 1 standard error, with at least 5 held-out questions; otherwise the default is x1 and the fitted value stays in 'fitted' for the slider. Pooled sources use their members' summed tests.",
+   "pooled_tests": {
+    "low_prob": {
+     "n": 83327,
+     "gain_per_1000": 9.392,
+     "se_per_1000": 0.568,
+     "z": 16.54,
+     "total_gain": 782.5882,
+     "total_se": 47.3145
+    },
+    "ai_domain": {
+     "n": 5603,
+     "gain_per_1000": 4.33,
+     "se_per_1000": 1.658,
+     "z": 2.612,
+     "total_gain": 24.2623,
+     "total_se": 9.2905
+    }
+   },
    "explain": "adjustment.explain: one plain sentence per slider with the numbers behind its value.",
    "check": "adjustment.check: after the default correction, how many of the source's measured points (low_prob.points) still sit outside their bin's 95% interval, against the raw forecasts.",
    "slider": "default = shrunk value at 2% (measured) or the inferred value; min/max = its 95% interval or the inferred range, clamped to [0.1, 10].",
@@ -4138,7 +4157,16 @@
      "support": [
       0.02,
       0.95
-     ]
+     ],
+     "test": {
+      "n": 30425,
+      "gain_per_1000": 17.345,
+      "se_per_1000": 1.087,
+      "z": 15.949,
+      "total_gain": 527.7069,
+      "total_se": 33.0872
+     },
+     "applied": true
     },
     "ai_domain": {
      "basis": "measured",
@@ -4237,11 +4265,20 @@
      "support": [
       0.02,
       0.95
-     ]
+     ],
+     "test": {
+      "n": 3298,
+      "gain_per_1000": 4.575,
+      "se_per_1000": 1.725,
+      "z": 2.651,
+      "total_gain": 15.0872,
+      "total_se": 5.6904
+     },
+     "applied": true
     },
     "explain": {
-     "low_prob": "Fitted on its 30,425 non-AI questions (10,986 came true): at each forecast level, how often they came true against what was forecast, smoothed across neighbouring levels. Levels with little data are pulled toward ×1.",
-     "ai_domain": "Fitted on its 3,298 AI questions (1,069 came true) against its non-AI questions at the same forecast, smoothed across neighbouring levels. Levels with little data are pulled toward ×1."
+     "low_prob": "Fitted on its 30,425 non-AI questions (10,986 came true): at each forecast level, how often they came true against what was forecast, smoothed across neighbouring levels. Levels with little data are pulled toward ×1. Tested on questions held out of the fit, it predicted better than no correction (log score +17.3 per 1,000 questions, give or take 1.1).",
+     "ai_domain": "Fitted on its 3,298 AI questions (1,069 came true) against its non-AI questions at the same forecast, smoothed across neighbouring levels. Levels with little data are pulled toward ×1. Tested on questions held out of the fit, it predicted better than the long-shot correction alone (log score +4.6 per 1,000 questions, give or take 1.7)."
     },
     "combined_default": 0.4008,
     "check": {
@@ -4250,6 +4287,37 @@
      "corrected_outside_ci": 0,
      "outside": [],
      "what": "points = low_prob.points (non-AI and AI bins); a point is outside when its bin's Wilson 95% interval on the observed rate does not contain the (corrected) mean forecast"
+    }
+   },
+   "cv": {
+    "folds": 5,
+    "fold_unit": "question",
+    "long_shot": {
+     "n": 30425,
+     "gain_per_1000": 17.345,
+     "se_per_1000": 1.087,
+     "z": 15.949,
+     "total_gain": 527.7069,
+     "total_se": 33.0872
+    },
+    "ai": {
+     "n": 3298,
+     "gain_per_1000": 4.575,
+     "se_per_1000": 1.725,
+     "z": 2.651,
+     "total_gain": 15.0872,
+     "total_se": 5.6904
+    },
+    "prior_sd": {
+     "low": 0.496,
+     "ai": 0.7862
+    },
+    "lr_ai": {
+     "deviance_drop": 32.609,
+     "df": 6,
+     "p": 1.25e-05,
+     "aic_change": -20.609,
+     "note": "aic_change < 0 favours keeping the AI terms; general-only model refitted on all questions"
     }
    }
   },
@@ -5199,7 +5267,7 @@
        "low_prob",
        "ai_domain"
       ],
-      "corrected_default": 0.016705,
+      "corrected_default": 0.009841,
       "in_support": true,
       "corrected_within_ci": false
      },
@@ -5222,7 +5290,7 @@
        "low_prob",
        "ai_domain"
       ],
-      "corrected_default": 0.032891,
+      "corrected_default": 0.025658,
       "in_support": true,
       "corrected_within_ci": true
      },
@@ -5245,7 +5313,7 @@
        "low_prob",
        "ai_domain"
       ],
-      "corrected_default": 0.041322,
+      "corrected_default": 0.046504,
       "in_support": true,
       "corrected_within_ci": true
      },
@@ -5268,7 +5336,7 @@
        "low_prob",
        "ai_domain"
       ],
-      "corrected_default": 0.074293,
+      "corrected_default": 0.085288,
       "in_support": true,
       "corrected_within_ci": true
      },
@@ -5291,7 +5359,7 @@
        "low_prob",
        "ai_domain"
       ],
-      "corrected_default": 0.180565,
+      "corrected_default": 0.16058,
       "in_support": true,
       "corrected_within_ci": true
      },
@@ -5314,9 +5382,9 @@
        "low_prob",
        "ai_domain"
       ],
-      "corrected_default": 0.270636,
+      "corrected_default": 0.349952,
       "in_support": true,
-      "corrected_within_ci": true
+      "corrected_within_ci": false
      },
      {
       "lo": 0.6,
@@ -5337,7 +5405,7 @@
        "low_prob",
        "ai_domain"
       ],
-      "corrected_default": 0.474336,
+      "corrected_default": 0.602691,
       "in_support": true,
       "corrected_within_ci": true
      },
@@ -7625,11 +7693,20 @@
      "support": [
       0.01,
       0.9
-     ]
+     ],
+     "test": {
+      "n": 2130,
+      "gain_per_1000": 27.635,
+      "se_per_1000": 5.03,
+      "z": 5.494,
+      "total_gain": 58.8618,
+      "total_se": 10.7146
+     },
+     "applied": true
     },
     "ai_domain": {
      "basis": "measured",
-     "multiplier": 1.7094,
+     "multiplier": 1.0,
      "interval": [
       0.4721,
       6.1894
@@ -7644,19 +7721,19 @@
        0.98
       ],
       "delta": [
-       0.53613,
-       -0.29788,
-       0.15859,
-       -0.68542,
-       0.05669,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
        0.0
       ],
       "multiplier": [
-       1.7094,
-       0.7424,
-       1.1719,
-       0.5039,
-       1.0583,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
        1.0
       ],
       "interval": [
@@ -7685,31 +7762,7 @@
         1.0
        ]
       ],
-      "shrinkage_weight": [
-       0.3027,
-       0.4383,
-       0.7451,
-       0.8101,
-       0.4542,
-       1.0
-      ],
-      "measured_delta": [
-       1.77124,
-       -0.6797,
-       0.21285,
-       -0.84614,
-       0.12483,
-       0.0
-      ],
-      "measured_se": [
-       1.19327,
-       0.89008,
-       0.45988,
-       0.38069,
-       0.86187,
-       0.0
-      ],
-      "flat": false
+      "flat": true
      },
      "measured": {
       "n_ai": 196,
@@ -7717,24 +7770,117 @@
       "what": "AI curve: extra log-odds shift of AI questions over non-AI at each knot"
      },
      "slider": {
-      "default": 1.71,
+      "default": 1.0,
       "min": 0.47,
       "max": 6.19
      },
      "support": [
       0.01,
       0.8
-     ]
+     ],
+     "applied": false,
+     "fitted": {
+      "multiplier": 1.7094,
+      "interval": [
+       0.4721,
+       6.1894
+      ],
+      "curve": {
+       "knots": [
+        0.02,
+        0.1,
+        0.3,
+        0.6,
+        0.9,
+        0.98
+       ],
+       "delta": [
+        0.53613,
+        -0.29788,
+        0.15859,
+        -0.68542,
+        0.05669,
+        0.0
+       ],
+       "multiplier": [
+        1.7094,
+        0.7424,
+        1.1719,
+        0.5039,
+        1.0583,
+        1.0
+       ],
+       "interval": [
+        [
+         0.4721,
+         6.1894
+        ],
+        [
+         0.2339,
+         2.3561
+        ],
+        [
+         0.5383,
+         2.5513
+        ],
+        [
+         0.2574,
+         0.9862
+        ],
+        [
+         0.339,
+         3.3039
+        ],
+        [
+         1.0,
+         1.0
+        ]
+       ],
+       "shrinkage_weight": [
+        0.3027,
+        0.4383,
+        0.7451,
+        0.8101,
+        0.4542,
+        1.0
+       ],
+       "measured_delta": [
+        1.77124,
+        -0.6797,
+        0.21285,
+        -0.84614,
+        0.12483,
+        0.0
+       ],
+       "measured_se": [
+        1.19327,
+        0.89008,
+        0.45988,
+        0.38069,
+        0.86187,
+        0.0
+       ],
+       "flat": false
+      }
+     },
+     "test": {
+      "n": 196,
+      "gain_per_1000": 8.062,
+      "se_per_1000": 11.454,
+      "z": 0.704,
+      "total_gain": 1.5802,
+      "total_se": 2.2451
+     }
     },
     "explain": {
-     "low_prob": "Fitted on its 2,130 non-AI questions (532 came true): at each forecast level, how often they came true against what was forecast, smoothed across neighbouring levels. Levels with little data are pulled toward ×1.",
-     "ai_domain": "Fitted on its 196 AI questions (41 came true) against its non-AI questions at the same forecast, smoothed across neighbouring levels. Levels with little data are pulled toward ×1."
+     "low_prob": "Fitted on its 2,130 non-AI questions (532 came true): at each forecast level, how often they came true against what was forecast, smoothed across neighbouring levels. Levels with little data are pulled toward ×1. Tested on questions held out of the fit, it predicted better than no correction (log score +27.6 per 1,000 questions, give or take 5.0).",
+     "ai_domain": "Fitted on its 196 AI questions (41 came true) against its non-AI questions at the same forecast, smoothed across neighbouring levels. Levels with little data are pulled toward ×1. Tested on questions held out of the fit, it did not predict better than the long-shot correction alone (log score +8.1 per 1,000 questions, give or take 11.5), so it is not applied: default ×1."
     },
-    "combined_default": 1.3988,
+    "combined_default": 0.8183,
     "check": {
      "n_points": 20,
      "raw_outside_ci": 8,
-     "corrected_outside_ci": 1,
+     "corrected_outside_ci": 2,
      "outside": [
       {
        "group": "ai",
@@ -7749,10 +7895,56 @@
         0.624465
        ],
        "raw": 0.012,
-       "corrected": 0.016705
+       "corrected": 0.009841
+      },
+      {
+       "group": "ai",
+       "bin": [
+        0.4,
+        0.6
+       ],
+       "n": 49,
+       "obs": 0.183673,
+       "ci": [
+        0.099763,
+        0.313576
+       ],
+       "raw": 0.485122,
+       "corrected": 0.349952
       }
      ],
      "what": "points = low_prob.points (non-AI and AI bins); a point is outside when its bin's Wilson 95% interval on the observed rate does not contain the (corrected) mean forecast"
+    }
+   },
+   "cv": {
+    "folds": 5,
+    "fold_unit": "post_id",
+    "long_shot": {
+     "n": 2130,
+     "gain_per_1000": 27.635,
+     "se_per_1000": 5.03,
+     "z": 5.494,
+     "total_gain": 58.8618,
+     "total_se": 10.7146
+    },
+    "ai": {
+     "n": 196,
+     "gain_per_1000": 8.062,
+     "se_per_1000": 11.454,
+     "z": 0.704,
+     "total_gain": 1.5802,
+     "total_se": 2.2451
+    },
+    "prior_sd": {
+     "low": 0.496,
+     "ai": 0.7862
+    },
+    "lr_ai": {
+     "deviance_drop": 8.513,
+     "df": 6,
+     "p": 0.203,
+     "aic_change": 3.487,
+     "note": "aic_change < 0 favours keeping the AI terms; general-only model refitted on all questions"
     }
    }
   },
@@ -11479,7 +11671,16 @@
      "support": [
       0,
       0.95
-     ]
+     ],
+     "test": {
+      "n": 26610,
+      "gain_per_1000": 7.248,
+      "se_per_1000": 0.988,
+      "z": 7.337,
+      "total_gain": 192.8699,
+      "total_se": 26.2864
+     },
+     "applied": true
     },
     "ai_domain": {
      "basis": "measured",
@@ -11578,11 +11779,20 @@
      "support": [
       0,
       0.9
-     ]
+     ],
+     "test": {
+      "n": 1398,
+      "gain_per_1000": 4.825,
+      "se_per_1000": 2.943,
+      "z": 1.639,
+      "total_gain": 6.7457,
+      "total_se": 4.1146
+     },
+     "applied": true
     },
     "explain": {
-     "low_prob": "Fitted on its 26,610 non-AI questions (5,419 came true): at each forecast level, how often they came true against what was forecast, smoothed across neighbouring levels. Levels with little data are pulled toward ×1.",
-     "ai_domain": "Fitted on its 1,398 AI questions (303 came true) against its non-AI questions at the same forecast, smoothed across neighbouring levels. Levels with little data are pulled toward ×1."
+     "low_prob": "Fitted on its 26,610 non-AI questions (5,419 came true): at each forecast level, how often they came true against what was forecast, smoothed across neighbouring levels. Levels with little data are pulled toward ×1. Tested on questions held out of the fit, it predicted better than no correction (log score +7.2 per 1,000 questions, give or take 1.0).",
+     "ai_domain": "Fitted on its 1,398 AI questions (303 came true) against its non-AI questions at the same forecast, smoothed across neighbouring levels. Levels with little data are pulled toward ×1. Tested on questions held out of the fit, it predicted better than the long-shot correction alone (log score +4.8 per 1,000 questions, give or take 2.9)."
     },
     "combined_default": 1.9538,
     "check": {
@@ -11591,6 +11801,37 @@
      "corrected_outside_ci": 0,
      "outside": [],
      "what": "points = low_prob.points (non-AI and AI bins); a point is outside when its bin's Wilson 95% interval on the observed rate does not contain the (corrected) mean forecast"
+    }
+   },
+   "cv": {
+    "folds": 5,
+    "fold_unit": "event_id",
+    "long_shot": {
+     "n": 26610,
+     "gain_per_1000": 7.248,
+     "se_per_1000": 0.988,
+     "z": 7.337,
+     "total_gain": 192.8699,
+     "total_se": 26.2864
+    },
+    "ai": {
+     "n": 1398,
+     "gain_per_1000": 4.825,
+     "se_per_1000": 2.943,
+     "z": 1.639,
+     "total_gain": 6.7457,
+     "total_se": 4.1146
+    },
+    "prior_sd": {
+     "low": 0.496,
+     "ai": 0.7862
+    },
+    "lr_ai": {
+     "deviance_drop": 26.448,
+     "df": 6,
+     "p": 0.000184,
+     "aic_change": -14.448,
+     "note": "aic_change < 0 favours keeping the AI terms; general-only model refitted on all questions"
     }
    }
   },
@@ -12301,7 +12542,7 @@
       "apply": [
        "low_prob"
       ],
-      "corrected_default": 0.020426,
+      "corrected_default": 0.029843,
       "in_support": true,
       "corrected_within_ci": true
      },
@@ -12323,9 +12564,9 @@
       "apply": [
        "low_prob"
       ],
-      "corrected_default": 0.051858,
+      "corrected_default": 0.065902,
       "in_support": true,
-      "corrected_within_ci": true
+      "corrected_within_ci": false
      },
      {
       "lo": 0.1,
@@ -12345,7 +12586,7 @@
       "apply": [
        "low_prob"
       ],
-      "corrected_default": 0.117442,
+      "corrected_default": 0.132969,
       "in_support": true,
       "corrected_within_ci": true
      },
@@ -12367,7 +12608,7 @@
       "apply": [
        "low_prob"
       ],
-      "corrected_default": 0.284861,
+      "corrected_default": 0.289555,
       "in_support": true,
       "corrected_within_ci": true
      },
@@ -12389,7 +12630,7 @@
       "apply": [
        "low_prob"
       ],
-      "corrected_default": 0.521463,
+      "corrected_default": 0.482642,
       "in_support": true,
       "corrected_within_ci": true
      },
@@ -12411,7 +12652,7 @@
       "apply": [
        "low_prob"
       ],
-      "corrected_default": 0.730388,
+      "corrected_default": 0.694964,
       "in_support": true,
       "corrected_within_ci": true
      },
@@ -12433,7 +12674,7 @@
       "apply": [
        "low_prob"
       ],
-      "corrected_default": 0.84306,
+      "corrected_default": 0.84407,
       "in_support": true,
       "corrected_within_ci": true
      },
@@ -12455,7 +12696,7 @@
       "apply": [
        "low_prob"
       ],
-      "corrected_default": 0.919561,
+      "corrected_default": 0.919583,
       "in_support": true,
       "corrected_within_ci": true
      },
@@ -12477,7 +12718,7 @@
       "apply": [
        "low_prob"
       ],
-      "corrected_default": 0.967564,
+      "corrected_default": 0.956364,
       "in_support": true,
       "corrected_within_ci": true
      },
@@ -12499,7 +12740,7 @@
       "apply": [
        "low_prob"
       ],
-      "corrected_default": 0.989866,
+      "corrected_default": 0.98,
       "in_support": true,
       "corrected_within_ci": true
      },
@@ -12567,7 +12808,7 @@
        "low_prob",
        "ai_domain"
       ],
-      "corrected_default": 0.016012,
+      "corrected_default": 0.024041,
       "in_support": true,
       "corrected_within_ci": true
      },
@@ -12590,7 +12831,7 @@
        "low_prob",
        "ai_domain"
       ],
-      "corrected_default": 0.067489,
+      "corrected_default": 0.084925,
       "in_support": true,
       "corrected_within_ci": true
      },
@@ -12613,7 +12854,7 @@
        "low_prob",
        "ai_domain"
       ],
-      "corrected_default": 0.156916,
+      "corrected_default": 0.176837,
       "in_support": true,
       "corrected_within_ci": true
      },
@@ -12636,7 +12877,7 @@
        "low_prob",
        "ai_domain"
       ],
-      "corrected_default": 0.340619,
+      "corrected_default": 0.347204,
       "in_support": true,
       "corrected_within_ci": true
      },
@@ -12659,7 +12900,7 @@
        "low_prob",
        "ai_domain"
       ],
-      "corrected_default": 0.643783,
+      "corrected_default": 0.611672,
       "in_support": true,
       "corrected_within_ci": false
      },
@@ -12682,7 +12923,7 @@
        "low_prob",
        "ai_domain"
       ],
-      "corrected_default": 0.810448,
+      "corrected_default": 0.781836,
       "in_support": true,
       "corrected_within_ci": true
      },
@@ -12705,7 +12946,7 @@
        "low_prob",
        "ai_domain"
       ],
-      "corrected_default": 0.789884,
+      "corrected_default": 0.796913,
       "in_support": true,
       "corrected_within_ci": true
      },
@@ -12728,7 +12969,7 @@
        "low_prob",
        "ai_domain"
       ],
-      "corrected_default": 0.855321,
+      "corrected_default": 0.855026,
       "in_support": true,
       "corrected_within_ci": true
      }
@@ -13749,7 +13990,7 @@
    "adjustment": {
     "low_prob": {
      "basis": "measured",
-     "multiplier": 0.6344,
+     "multiplier": 1.0,
      "interval": [
       0.2756,
       1.4602
@@ -13764,20 +14005,20 @@
        0.98
       ],
       "delta": [
-       -0.45514,
-       -0.18115,
-       -0.01681,
-       0.26049,
-       -0.11388,
-       0.68988
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
       ],
       "multiplier": [
-       0.6344,
-       0.8343,
-       0.9833,
-       1.2976,
-       0.8924,
-       1.9935
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
       ],
       "interval": [
        [
@@ -13805,45 +14046,114 @@
         3.8687
        ]
       ],
-      "shrinkage_weight": [
-       0.2643,
-       0.8278,
-       0.9014,
-       0.8606,
-       0.6939,
-       0.5348
-      ],
-      "measured_delta": [
-       -1.72188,
-       -0.21883,
-       -0.01865,
-       0.30268,
-       -0.1641,
-       1.29007
-      ],
-      "measured_se": [
-       0.8274,
-       0.22621,
-       0.16404,
-       0.19961,
-       0.32937,
-       0.4626
-      ],
-      "flat": false
+      "flat": true
      },
      "measured": {
       "n": 1382,
       "what": "general curve: log-odds shift at each knot, non-AI questions, all forecasts (0-100%)"
      },
      "slider": {
-      "default": 0.63,
+      "default": 1.0,
       "min": 0.28,
       "max": 1.46
      },
      "support": [
       0.02,
       0.98
-     ]
+     ],
+     "applied": false,
+     "fitted": {
+      "multiplier": 0.6344,
+      "interval": [
+       0.2756,
+       1.4602
+      ],
+      "curve": {
+       "knots": [
+        0.02,
+        0.1,
+        0.3,
+        0.6,
+        0.9,
+        0.98
+       ],
+       "delta": [
+        -0.45514,
+        -0.18115,
+        -0.01681,
+        0.26049,
+        -0.11388,
+        0.68988
+       ],
+       "multiplier": [
+        0.6344,
+        0.8343,
+        0.9833,
+        1.2976,
+        0.8924,
+        1.9935
+       ],
+       "interval": [
+        [
+         0.2756,
+         1.4602
+        ],
+        [
+         0.5574,
+         1.2489
+        ],
+        [
+         0.7247,
+         1.3343
+        ],
+        [
+         0.9026,
+         1.8653
+        ],
+        [
+         0.5212,
+         1.5279
+        ],
+        [
+         1.0272,
+         3.8687
+        ]
+       ],
+       "shrinkage_weight": [
+        0.2643,
+        0.8278,
+        0.9014,
+        0.8606,
+        0.6939,
+        0.5348
+       ],
+       "measured_delta": [
+        -1.72188,
+        -0.21883,
+        -0.01865,
+        0.30268,
+        -0.1641,
+        1.29007
+       ],
+       "measured_se": [
+        0.8274,
+        0.22621,
+        0.16404,
+        0.19961,
+        0.32937,
+        0.4626
+       ],
+       "flat": false
+      }
+     },
+     "test": {
+      "n": 1303,
+      "gain_per_1000": -1.308,
+      "se_per_1000": 2.042,
+      "z": -0.64,
+      "total_gain": -1.7043,
+      "total_se": 2.6612
+     }
     },
     "ai_domain": {
      "basis": "measured",
@@ -13942,18 +14252,42 @@
      "support": [
       0.01,
       0.95
-     ]
+     ],
+     "test": {
+      "n": 79,
+      "gain_per_1000": 21.392,
+      "se_per_1000": 18.563,
+      "z": 1.152,
+      "total_gain": 1.69,
+      "total_se": 1.4665
+     },
+     "applied": true
     },
     "explain": {
-     "low_prob": "Fitted on its 1,303 non-AI questions (411 came true): at each forecast level, how often they came true against what was forecast, smoothed across neighbouring levels. Levels with little data are pulled toward ×1.",
-     "ai_domain": "Fitted on its 79 AI questions (33 came true) against its non-AI questions at the same forecast, smoothed across neighbouring levels. Levels with little data are pulled toward ×1."
+     "low_prob": "Fitted on its 1,303 non-AI questions (411 came true): at each forecast level, how often they came true against what was forecast, smoothed across neighbouring levels. Levels with little data are pulled toward ×1. Tested on questions held out of the fit, it did not predict better than no correction (log score -1.3 per 1,000 questions, give or take 2.0), so it is not applied: default ×1.",
+     "ai_domain": "Fitted on its 79 AI questions (33 came true) against its non-AI questions at the same forecast, smoothed across neighbouring levels. Levels with little data are pulled toward ×1. Tested on questions held out of the fit, it predicted better than the long-shot correction alone (log score +21.4 per 1,000 questions, give or take 18.6)."
     },
-    "combined_default": 0.5536,
+    "combined_default": 0.8727,
     "check": {
      "n_points": 22,
      "raw_outside_ci": 2,
-     "corrected_outside_ci": 1,
+     "corrected_outside_ci": 2,
      "outside": [
+      {
+       "group": "non_ai",
+       "bin": [
+        0.05,
+        0.1
+       ],
+       "n": 244,
+       "obs": 0.02459,
+       "ci": [
+        0.011318,
+        0.0526
+       ],
+       "raw": 0.065902,
+       "corrected": 0.065902
+      },
       {
        "group": "ai",
        "bin": [
@@ -13967,10 +14301,41 @@
         0.985135
        ],
        "raw": 0.4625,
-       "corrected": 0.643783
+       "corrected": 0.611672
       }
      ],
      "what": "points = low_prob.points (non-AI and AI bins); a point is outside when its bin's Wilson 95% interval on the observed rate does not contain the (corrected) mean forecast"
+    }
+   },
+   "cv": {
+    "folds": 5,
+    "fold_unit": "question",
+    "long_shot": {
+     "n": 1303,
+     "gain_per_1000": -1.308,
+     "se_per_1000": 2.042,
+     "z": -0.64,
+     "total_gain": -1.7043,
+     "total_se": 2.6612
+    },
+    "ai": {
+     "n": 79,
+     "gain_per_1000": 21.392,
+     "se_per_1000": 18.563,
+     "z": 1.152,
+     "total_gain": 1.69,
+     "total_se": 1.4665
+    },
+    "prior_sd": {
+     "low": 0.496,
+     "ai": 0.7862
+    },
+    "lr_ai": {
+     "deviance_drop": 10.099,
+     "df": 6,
+     "p": 0.121,
+     "aic_change": 1.901,
+     "note": "aic_change < 0 favours keeping the AI terms; general-only model refitted on all questions"
     }
    }
   },
@@ -14666,7 +15031,7 @@
       "apply": [
        "low_prob"
       ],
-      "corrected_default": 0.001209,
+      "corrected_default": 0.001459,
       "in_support": true,
       "corrected_within_ci": true
      },
@@ -14688,7 +15053,7 @@
       "apply": [
        "low_prob"
       ],
-      "corrected_default": 0.010208,
+      "corrected_default": 0.012301,
       "in_support": true,
       "corrected_within_ci": true
      },
@@ -14710,7 +15075,7 @@
       "apply": [
        "low_prob"
       ],
-      "corrected_default": 0.025382,
+      "corrected_default": 0.029782,
       "in_support": true,
       "corrected_within_ci": true
      },
@@ -14732,9 +15097,9 @@
       "apply": [
        "low_prob"
       ],
-      "corrected_default": 0.062651,
+      "corrected_default": 0.06954,
       "in_support": true,
-      "corrected_within_ci": true
+      "corrected_within_ci": false
      },
      {
       "lo": 0.1,
@@ -14754,7 +15119,7 @@
       "apply": [
        "low_prob"
       ],
-      "corrected_default": 0.130107,
+      "corrected_default": 0.141973,
       "in_support": true,
       "corrected_within_ci": true
      },
@@ -14776,9 +15141,9 @@
       "apply": [
        "low_prob"
       ],
-      "corrected_default": 0.262144,
+      "corrected_default": 0.288011,
       "in_support": true,
-      "corrected_within_ci": true
+      "corrected_within_ci": false
      },
      {
       "lo": 0.4,
@@ -14798,9 +15163,9 @@
       "apply": [
        "low_prob"
       ],
-      "corrected_default": 0.438514,
+      "corrected_default": 0.490684,
       "in_support": true,
-      "corrected_within_ci": true
+      "corrected_within_ci": false
      },
      {
       "lo": 0.6,
@@ -14820,9 +15185,9 @@
       "apply": [
        "low_prob"
       ],
-      "corrected_default": 0.651884,
+      "corrected_default": 0.692299,
       "in_support": true,
-      "corrected_within_ci": true
+      "corrected_within_ci": false
      },
      {
       "lo": 0.8,
@@ -14842,7 +15207,7 @@
       "apply": [
        "low_prob"
       ],
-      "corrected_default": 0.841135,
+      "corrected_default": 0.845379,
       "in_support": true,
       "corrected_within_ci": true
      },
@@ -14864,7 +15229,7 @@
       "apply": [
        "low_prob"
       ],
-      "corrected_default": 0.930968,
+      "corrected_default": 0.922165,
       "in_support": true,
       "corrected_within_ci": true
      },
@@ -14886,9 +15251,9 @@
       "apply": [
        "low_prob"
       ],
-      "corrected_default": 0.974571,
+      "corrected_default": 0.964046,
       "in_support": true,
-      "corrected_within_ci": true
+      "corrected_within_ci": false
      },
      {
       "lo": 0.98,
@@ -14908,7 +15273,7 @@
       "apply": [
        "low_prob"
       ],
-      "corrected_default": 0.989637,
+      "corrected_default": 0.982601,
       "in_support": true,
       "corrected_within_ci": true
      },
@@ -14930,9 +15295,9 @@
       "apply": [
        "low_prob"
       ],
-      "corrected_default": 0.997449,
+      "corrected_default": 0.995694,
       "in_support": true,
-      "corrected_within_ci": true
+      "corrected_within_ci": false
      },
      {
       "lo": 0,
@@ -14953,7 +15318,7 @@
        "low_prob",
        "ai_domain"
       ],
-      "corrected_default": 0.001311,
+      "corrected_default": 0.002508,
       "in_support": true,
       "corrected_within_ci": true
      },
@@ -14976,7 +15341,7 @@
        "low_prob",
        "ai_domain"
       ],
-      "corrected_default": 0.006185,
+      "corrected_default": 0.011781,
       "in_support": true,
       "corrected_within_ci": true
      },
@@ -14999,7 +15364,7 @@
        "low_prob",
        "ai_domain"
       ],
-      "corrected_default": 0.020012,
+      "corrected_default": 0.030508,
       "in_support": true,
       "corrected_within_ci": true
      },
@@ -15022,7 +15387,7 @@
        "low_prob",
        "ai_domain"
       ],
-      "corrected_default": 0.064424,
+      "corrected_default": 0.066,
       "in_support": true,
       "corrected_within_ci": true
      },
@@ -15045,7 +15410,7 @@
        "low_prob",
        "ai_domain"
       ],
-      "corrected_default": 0.145163,
+      "corrected_default": 0.135227,
       "in_support": true,
       "corrected_within_ci": true
      },
@@ -15068,7 +15433,7 @@
        "low_prob",
        "ai_domain"
       ],
-      "corrected_default": 0.237071,
+      "corrected_default": 0.283385,
       "in_support": true,
       "corrected_within_ci": true
      },
@@ -15091,7 +15456,7 @@
        "low_prob",
        "ai_domain"
       ],
-      "corrected_default": 0.468053,
+      "corrected_default": 0.484185,
       "in_support": true,
       "corrected_within_ci": true
      },
@@ -15114,7 +15479,7 @@
        "low_prob",
        "ai_domain"
       ],
-      "corrected_default": 0.721422,
+      "corrected_default": 0.689167,
       "in_support": true,
       "corrected_within_ci": true
      },
@@ -15137,7 +15502,7 @@
        "low_prob",
        "ai_domain"
       ],
-      "corrected_default": 0.87619,
+      "corrected_default": 0.832071,
       "in_support": true,
       "corrected_within_ci": true
      },
@@ -15160,7 +15525,7 @@
        "low_prob",
        "ai_domain"
       ],
-      "corrected_default": 0.945641,
+      "corrected_default": 0.927583,
       "in_support": true,
       "corrected_within_ci": true
      },
@@ -15183,7 +15548,7 @@
        "low_prob",
        "ai_domain"
       ],
-      "corrected_default": 0.958196,
+      "corrected_default": 0.960273,
       "in_support": true,
       "corrected_within_ci": true
      },
@@ -15206,7 +15571,7 @@
        "low_prob",
        "ai_domain"
       ],
-      "corrected_default": 0.971401,
+      "corrected_default": 0.981625,
       "in_support": true,
       "corrected_within_ci": true
      },
@@ -15229,7 +15594,7 @@
        "low_prob",
        "ai_domain"
       ],
-      "corrected_default": 0.991299,
+      "corrected_default": 0.99445,
       "in_support": true,
       "corrected_within_ci": false
      }
@@ -16407,7 +16772,7 @@
    "adjustment": {
     "low_prob": {
      "basis": "measured",
-     "multiplier": 0.8281,
+     "multiplier": 1.0,
      "interval": [
       0.4776,
       1.4358
@@ -16422,20 +16787,20 @@
        0.98
       ],
       "delta": [
-       -0.18859,
-       -0.0882,
-       -0.13165,
-       -0.25271,
-       0.0529,
-       0.52526
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
       ],
       "multiplier": [
-       0.8281,
-       0.9156,
-       0.8766,
-       0.7767,
-       1.0543,
-       1.6909
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
       ],
       "interval": [
        [
@@ -16463,49 +16828,118 @@
         3.3289
        ]
       ],
-      "shrinkage_weight": [
-       0.6795,
-       0.8862,
-       0.9272,
-       0.9483,
-       0.8038,
-       0.5144
-      ],
-      "measured_delta": [
-       -0.27755,
-       -0.09953,
-       -0.14198,
-       -0.26647,
-       0.06582,
-       1.02108
-      ],
-      "measured_se": [
-       0.34062,
-       0.17776,
-       0.13894,
-       0.11575,
-       0.24506,
-       0.48186
-      ],
-      "flat": false
+      "flat": true
      },
      "measured": {
       "n": 23477,
       "what": "general curve: log-odds shift at each knot, non-AI questions, all forecasts (0-100%)"
      },
      "slider": {
-      "default": 0.83,
+      "default": 1.0,
       "min": 0.48,
       "max": 1.44
      },
      "support": [
       0,
       1.0
-     ]
+     ],
+     "applied": false,
+     "fitted": {
+      "multiplier": 0.8281,
+      "interval": [
+       0.4776,
+       1.4358
+      ],
+      "curve": {
+       "knots": [
+        0.02,
+        0.1,
+        0.3,
+        0.6,
+        0.9,
+        0.98
+       ],
+       "delta": [
+        -0.18859,
+        -0.0882,
+        -0.13165,
+        -0.25271,
+        0.0529,
+        0.52526
+       ],
+       "multiplier": [
+        0.8281,
+        0.9156,
+        0.8766,
+        0.7767,
+        1.0543,
+        1.6909
+       ],
+       "interval": [
+        [
+         0.4776,
+         1.4358
+        ],
+        [
+         0.6596,
+         1.271
+        ],
+        [
+         0.6744,
+         1.1395
+        ],
+        [
+         0.6227,
+         0.9687
+        ],
+        [
+         0.6854,
+         1.6218
+        ],
+        [
+         0.8589,
+         3.3289
+        ]
+       ],
+       "shrinkage_weight": [
+        0.6795,
+        0.8862,
+        0.9272,
+        0.9483,
+        0.8038,
+        0.5144
+       ],
+       "measured_delta": [
+        -0.27755,
+        -0.09953,
+        -0.14198,
+        -0.26647,
+        0.06582,
+        1.02108
+       ],
+       "measured_se": [
+        0.34062,
+        0.17776,
+        0.13894,
+        0.11575,
+        0.24506,
+        0.48186
+       ],
+       "flat": false
+      }
+     },
+     "test": {
+      "n": 22855,
+      "gain_per_1000": 0.212,
+      "se_per_1000": 0.796,
+      "z": 0.267,
+      "total_gain": 4.8499,
+      "total_se": 18.1944
+     }
     },
     "ai_domain": {
      "basis": "measured",
-     "multiplier": 0.6303,
+     "multiplier": 1.0,
      "interval": [
       0.1741,
       2.2817
@@ -16520,20 +16954,20 @@
        0.98
       ],
       "delta": [
-       -0.46149,
-       0.28982,
-       -0.13747,
-       0.31026,
-       0.45286,
-       -0.97811
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
       ],
       "multiplier": [
-       0.6303,
-       1.3362,
-       0.8716,
-       1.3638,
-       1.5728,
-       0.376
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
       ],
       "interval": [
        [
@@ -16561,31 +16995,7 @@
         1.368
        ]
       ],
-      "shrinkage_weight": [
-       0.303,
-       0.4259,
-       0.4775,
-       0.3818,
-       0.3293,
-       0.2975
-      ],
-      "measured_delta": [
-       -1.52297,
-       0.68043,
-       -0.28791,
-       0.81262,
-       1.37511,
-       -3.28758
-      ],
-      "measured_se": [
-       1.19233,
-       0.9127,
-       0.82243,
-       1.00037,
-       1.12192,
-       1.20804
-      ],
-      "flat": false
+      "flat": true
      },
      "measured": {
       "n_ai": 622,
@@ -16593,25 +17003,208 @@
       "what": "AI curve: extra log-odds shift of AI questions over non-AI at each knot"
      },
      "slider": {
-      "default": 0.63,
+      "default": 1.0,
       "min": 0.17,
       "max": 2.28
      },
      "support": [
       0,
       1.0
-     ]
+     ],
+     "applied": false,
+     "fitted": {
+      "multiplier": 0.6303,
+      "interval": [
+       0.1741,
+       2.2817
+      ],
+      "curve": {
+       "knots": [
+        0.02,
+        0.1,
+        0.3,
+        0.6,
+        0.9,
+        0.98
+       ],
+       "delta": [
+        -0.46149,
+        0.28982,
+        -0.13747,
+        0.31026,
+        0.45286,
+        -0.97811
+       ],
+       "multiplier": [
+        0.6303,
+        1.3362,
+        0.8716,
+        1.3638,
+        1.5728,
+        0.376
+       ],
+       "interval": [
+        [
+         0.1741,
+         2.2817
+        ],
+        [
+         0.4158,
+         4.2943
+        ],
+        [
+         0.2861,
+         2.6548
+        ],
+        [
+         0.4061,
+         4.5804
+        ],
+        [
+         0.4453,
+         5.5553
+        ],
+        [
+         0.1034,
+         1.368
+        ]
+       ],
+       "shrinkage_weight": [
+        0.303,
+        0.4259,
+        0.4775,
+        0.3818,
+        0.3293,
+        0.2975
+       ],
+       "measured_delta": [
+        -1.52297,
+        0.68043,
+        -0.28791,
+        0.81262,
+        1.37511,
+        -3.28758
+       ],
+       "measured_se": [
+        1.19233,
+        0.9127,
+        0.82243,
+        1.00037,
+        1.12192,
+        1.20804
+       ],
+       "flat": false
+      }
+     },
+     "test": {
+      "n": 622,
+      "gain_per_1000": -7.112,
+      "se_per_1000": 7.88,
+      "z": -0.903,
+      "total_gain": -4.4237,
+      "total_se": 4.9011
+     }
     },
     "explain": {
-     "low_prob": "Fitted on its 22,855 non-AI questions (7,170 came true): at each forecast level, how often they came true against what was forecast, smoothed across neighbouring levels. Levels with little data are pulled toward ×1.",
-     "ai_domain": "Fitted on its 622 AI questions (101 came true) against its non-AI questions at the same forecast, smoothed across neighbouring levels. Levels with little data are pulled toward ×1."
+     "low_prob": "Fitted on its 22,855 non-AI questions (7,170 came true): at each forecast level, how often they came true against what was forecast, smoothed across neighbouring levels. Levels with little data are pulled toward ×1. Tested on questions held out of the fit, it did not predict better than no correction (log score +0.2 per 1,000 questions, give or take 0.8), so it is not applied: default ×1.",
+     "ai_domain": "Fitted on its 622 AI questions (101 came true) against its non-AI questions at the same forecast, smoothed across neighbouring levels. Levels with little data are pulled toward ×1. Tested on questions held out of the fit, it did not predict better than the long-shot correction alone (log score -7.1 per 1,000 questions, give or take 7.9), so it is not applied: default ×1."
     },
-    "combined_default": 0.522,
+    "combined_default": 1.0,
     "check": {
      "n_points": 26,
      "raw_outside_ci": 7,
-     "corrected_outside_ci": 1,
+     "corrected_outside_ci": 7,
      "outside": [
+      {
+       "group": "non_ai",
+       "bin": [
+        0.05,
+        0.1
+       ],
+       "n": 1061,
+       "obs": 0.053723,
+       "ci": [
+        0.041695,
+        0.068971
+       ],
+       "raw": 0.06954,
+       "corrected": 0.06954
+      },
+      {
+       "group": "non_ai",
+       "bin": [
+        0.2,
+        0.4
+       ],
+       "n": 1665,
+       "obs": 0.26006,
+       "ci": [
+        0.239559,
+        0.281666
+       ],
+       "raw": 0.288011,
+       "corrected": 0.288011
+      },
+      {
+       "group": "non_ai",
+       "bin": [
+        0.4,
+        0.6
+       ],
+       "n": 1229,
+       "obs": 0.454028,
+       "ci": [
+        0.426378,
+        0.481963
+       ],
+       "raw": 0.490684,
+       "corrected": 0.490684
+      },
+      {
+       "group": "non_ai",
+       "bin": [
+        0.6,
+        0.8
+       ],
+       "n": 1346,
+       "obs": 0.632987,
+       "ci": [
+        0.606893,
+        0.658323
+       ],
+       "raw": 0.692299,
+       "corrected": 0.692299
+      },
+      {
+       "group": "non_ai",
+       "bin": [
+        0.95,
+        0.98
+       ],
+       "n": 720,
+       "obs": 0.983333,
+       "ci": [
+        0.971096,
+        0.990441
+       ],
+       "raw": 0.964046,
+       "corrected": 0.964046
+      },
+      {
+       "group": "non_ai",
+       "bin": [
+        0.99,
+        1.0001
+       ],
+       "n": 2701,
+       "obs": 0.99926,
+       "ci": [
+        0.997304,
+        0.999797
+       ],
+       "raw": 0.995694,
+       "corrected": 0.995694
+      },
       {
        "group": "ai",
        "bin": [
@@ -16625,10 +17218,41 @@
         0.947631
        ],
        "raw": 0.99445,
-       "corrected": 0.991299
+       "corrected": 0.99445
       }
      ],
      "what": "points = low_prob.points (non-AI and AI bins); a point is outside when its bin's Wilson 95% interval on the observed rate does not contain the (corrected) mean forecast"
+    }
+   },
+   "cv": {
+    "folds": 5,
+    "fold_unit": "event_id",
+    "long_shot": {
+     "n": 22855,
+     "gain_per_1000": 0.212,
+     "se_per_1000": 0.796,
+     "z": 0.267,
+     "total_gain": 4.8499,
+     "total_se": 18.1944
+    },
+    "ai": {
+     "n": 622,
+     "gain_per_1000": -7.112,
+     "se_per_1000": 7.88,
+     "z": -0.903,
+     "total_gain": -4.4237,
+     "total_se": 4.9011
+    },
+    "prior_sd": {
+     "low": 0.496,
+     "ai": 0.7862
+    },
+    "lr_ai": {
+     "deviance_drop": 24.89,
+     "df": 6,
+     "p": 0.000358,
+     "aic_change": -12.89,
+     "note": "aic_change < 0 favours keeping the AI terms; general-only model refitted on all questions"
     }
    }
   },
@@ -16740,7 +17364,7 @@
    "adjustment": {
     "low_prob": {
      "basis": "inferred: pooled LLM forecasters",
-     "multiplier": 0.7638,
+     "multiplier": 1.0,
      "interval": [
       0.4825,
       1.209
@@ -16762,18 +17386,18 @@
       }
      ],
      "slider": {
-      "default": 0.76,
+      "default": 1.0,
       "min": 0.48,
       "max": 1.21
      },
      "pool_members": [
       [
        "futuresearch",
-       0.6344
+       1.0
       ],
       [
        "prophet-arena-ask",
-       0.8281
+       1.0
       ]
      ],
      "support": [
@@ -16790,20 +17414,20 @@
        0.98
       ],
       "delta": [
-       -0.26949,
-       -0.12519,
-       -0.08287,
-       -0.11395,
-       -0.01227,
-       0.60933
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
       ],
       "multiplier": [
-       0.7638,
-       0.8823,
-       0.9205,
-       0.8923,
-       0.9878,
-       1.8392
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
       ],
       "interval": [
        [
@@ -16831,12 +17455,81 @@
         2.954
        ]
       ],
-      "flat": false
+      "flat": true
+     },
+     "applied": false,
+     "fitted": {
+      "multiplier": 0.7638,
+      "interval": [
+       0.4825,
+       1.209
+      ],
+      "curve": {
+       "knots": [
+        0.02,
+        0.1,
+        0.3,
+        0.6,
+        0.9,
+        0.98
+       ],
+       "delta": [
+        -0.26949,
+        -0.12519,
+        -0.08287,
+        -0.11395,
+        -0.01227,
+        0.60933
+       ],
+       "multiplier": [
+        0.7638,
+        0.8823,
+        0.9205,
+        0.8923,
+        0.9878,
+        1.8392
+       ],
+       "interval": [
+        [
+         0.4825,
+         1.209
+        ],
+        [
+         0.6841,
+         1.138
+        ],
+        [
+         0.7544,
+         1.123
+        ],
+        [
+         0.7388,
+         1.2976
+        ],
+        [
+         0.7058,
+         1.3825
+        ],
+        [
+         1.1451,
+         2.954
+        ]
+       ],
+       "flat": false
+      }
+     },
+     "test": {
+      "n": 24158,
+      "gain_per_1000": 0.13,
+      "se_per_1000": 0.761,
+      "z": 0.171,
+      "total_gain": 3.1456,
+      "total_se": 18.388
      }
     },
     "ai_domain": {
      "basis": "inferred: pooled LLM forecasters",
-     "multiplier": 0.8121,
+     "multiplier": 1.0,
      "interval": [
       0.4435,
       1.4873
@@ -16856,7 +17549,7 @@
       }
      ],
      "slider": {
-      "default": 0.81,
+      "default": 1.0,
       "min": 0.44,
       "max": 1.49
      },
@@ -16867,7 +17560,7 @@
       ],
       [
        "prophet-arena-ask",
-       0.6303
+       1.0
       ]
      ],
      "support": [
@@ -16884,20 +17577,20 @@
        0.98
       ],
       "delta": [
-       -0.20808,
-       0.32787,
-       0.13373,
-       0.61682,
-       -0.25883,
-       -0.07184
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
       ],
       "multiplier": [
-       0.8121,
-       1.388,
-       1.1431,
-       1.853,
-       0.772,
-       0.9307
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
       ],
       "interval": [
        [
@@ -16925,14 +17618,83 @@
         1.594
        ]
       ],
-      "flat": false
+      "flat": true
+     },
+     "applied": false,
+     "fitted": {
+      "multiplier": 0.8121,
+      "interval": [
+       0.4435,
+       1.4873
+      ],
+      "curve": {
+       "knots": [
+        0.02,
+        0.1,
+        0.3,
+        0.6,
+        0.9,
+        0.98
+       ],
+       "delta": [
+        -0.20808,
+        0.32787,
+        0.13373,
+        0.61682,
+        -0.25883,
+        -0.07184
+       ],
+       "multiplier": [
+        0.8121,
+        1.388,
+        1.1431,
+        1.853,
+        0.772,
+        0.9307
+       ],
+       "interval": [
+        [
+         0.4435,
+         1.4873
+        ],
+        [
+         0.6298,
+         3.0588
+        ],
+        [
+         0.5653,
+         2.3113
+        ],
+        [
+         0.8474,
+         4.0522
+        ],
+        [
+         0.3367,
+         1.7697
+        ],
+        [
+         0.376,
+         1.594
+        ]
+       ],
+       "flat": false
+      }
+     },
+     "test": {
+      "n": 701,
+      "gain_per_1000": -3.9,
+      "se_per_1000": 7.298,
+      "z": -0.534,
+      "total_gain": -2.7337,
+      "total_se": 5.1158
      }
     },
     "explain": {
-     "low_prob": "No track record of its own, so it uses the pooled curve of FutureSearch and Prophet Arena Ask (recommended models), the AI forecasters that have one.",
-     "ai_domain": "No track record of its own, so it uses the pooled curve of FutureSearch and Prophet Arena Ask (recommended models), the AI forecasters that have one."
+     "low_prob": "No track record of its own, so it uses the pooled curve of FutureSearch and Prophet Arena Ask (recommended models), the AI forecasters that have one. Tested on questions held out of the fit, it did not predict better than no correction (log score +0.1 per 1,000 questions, give or take 0.8), so it is not applied: default ×1.",
+     "ai_domain": "No track record of its own, so it uses the pooled curve of FutureSearch and Prophet Arena Ask (recommended models), the AI forecasters that have one. Tested on questions held out of the fit, it did not predict better than the long-shot correction alone (log score -3.9 per 1,000 questions, give or take 7.3), so it is not applied: default ×1."
     },
-    "combined_default": 0.6203
+    "combined_default": 1.0
    }
   },
   "xpt-supers": {
@@ -16977,10 +17739,31 @@
    "kind": "literature",
    "correction": null,
    "correction_reason": "insufficient data: no published per-bin counts and no question-level rows",
+   "cv": {
+    "long_shot": {
+     "n": 2,
+     "gain_per_1000": 0.714,
+     "se_per_1000": 0.02,
+     "z": 35.59,
+     "total_gain": 0.0014,
+     "total_se": 0.0,
+     "method": "leave-one-out"
+    },
+    "ai": {
+     "n": 5,
+     "gain_per_1000": 447.123,
+     "se_per_1000": 408.172,
+     "z": 1.095,
+     "total_gain": 2.2356,
+     "total_se": 2.0409,
+     "method": "leave-one-out"
+    },
+    "note": "leave-one-out over the resolved questions; the AI test holds the general shift fixed"
+   },
    "adjustment": {
     "low_prob": {
      "basis": "measured: few resolved questions, prior-shrunk",
-     "multiplier": 0.9505,
+     "multiplier": 1.0,
      "interval": [
       0.3667,
       2.4638
@@ -16991,7 +17774,7 @@
       "prior_sd": 0.496
      },
      "slider": {
-      "default": 0.95,
+      "default": 1.0,
       "min": 0.37,
       "max": 2.46
      },
@@ -17009,20 +17792,20 @@
        0.98
       ],
       "delta": [
-       -0.05077,
-       -0.05077,
-       -0.05077,
-       -0.05077,
-       -0.05077,
-       -0.05077
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
       ],
       "multiplier": [
-       0.9505,
-       0.9505,
-       0.9505,
-       0.9505,
-       0.9505,
-       0.9505
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
       ],
       "interval": [
        [
@@ -17051,6 +17834,76 @@
        ]
       ],
       "flat": true
+     },
+     "applied": false,
+     "fitted": {
+      "multiplier": 0.9505,
+      "interval": [
+       0.3667,
+       2.4638
+      ],
+      "curve": {
+       "knots": [
+        0.02,
+        0.1,
+        0.3,
+        0.6,
+        0.9,
+        0.98
+       ],
+       "delta": [
+        -0.05077,
+        -0.05077,
+        -0.05077,
+        -0.05077,
+        -0.05077,
+        -0.05077
+       ],
+       "multiplier": [
+        0.9505,
+        0.9505,
+        0.9505,
+        0.9505,
+        0.9505,
+        0.9505
+       ],
+       "interval": [
+        [
+         0.3667,
+         2.4638
+        ],
+        [
+         0.3667,
+         2.4638
+        ],
+        [
+         0.3667,
+         2.4638
+        ],
+        [
+         0.3667,
+         2.4638
+        ],
+        [
+         0.3667,
+         2.4638
+        ],
+        [
+         0.3667,
+         2.4638
+        ]
+       ],
+       "flat": true
+      }
+     },
+     "test": {
+      "n": 2,
+      "gain_per_1000": 0.714,
+      "se_per_1000": 0.02,
+      "z": 35.59,
+      "total_gain": 0.0014,
+      "total_se": 0.0,
+      "method": "leave-one-out"
      }
     },
     "ai_domain": {
@@ -17126,11 +17979,21 @@
        ]
       ],
       "flat": true
-     }
+     },
+     "test": {
+      "n": 5,
+      "gain_per_1000": 447.123,
+      "se_per_1000": 408.172,
+      "z": 1.095,
+      "total_gain": 2.2356,
+      "total_se": 2.0409,
+      "method": "leave-one-out"
+     },
+     "applied": true
     },
     "explain": {
-     "low_prob": "Only 2 resolved yes/no questions outside AI, and neither happened: Novel infectious disease surveillance system established by 2024, forecast 20%; Nuclear weapon used by 2024, forecast 1.5%. Fitted the same way as the platforms, with the same pull toward ×1, that gives ×0.95.",
-     "ai_domain": "It gave 9.3%, 7.2%, 20.1%, 2.3% to 4 AI milestones that all happened (MATH, MMLU, QuALITY, AI wins IMO gold by 2025), and 53.5% to GPT revenue reaches $1B, which did not. Fitted the same way as the platforms, with the same pull toward ×1, that gives ×3.8."
+     "low_prob": "Only 2 resolved yes/no questions outside AI, and neither happened: Novel infectious disease surveillance system established by 2024, forecast 20%; Nuclear weapon used by 2024, forecast 1.5%. Fitted the same way as the platforms, with the same pull toward ×1, that gives ×0.95. With only 2 resolved questions it cannot be tested on held-out questions, so it is not applied: default ×1.",
+     "ai_domain": "It gave 9.3%, 7.2%, 20.1%, 2.3% to 4 AI milestones that all happened (MATH, MMLU, QuALITY, AI wins IMO gold by 2025), and 53.5% to GPT revenue reaches $1B, which did not. Fitted the same way as the platforms, with the same pull toward ×1, that gives ×3.8. Tested on questions held out of the fit, it predicted better than the long-shot correction alone (log score +447.1 per 1,000 questions, give or take 408.2)."
     },
     "resolved_questions": [
      {
@@ -17190,7 +18053,7 @@
       "url": "https://forecastingresearch.org/pdf/near-term-xpt-accuracy.pdf"
      }
     ],
-    "combined_default": 3.5978
+    "combined_default": 3.7852
    }
   },
   "xpt-experts": {
@@ -17235,10 +18098,31 @@
    "kind": "literature",
    "correction": null,
    "correction_reason": "insufficient data: no published per-bin counts and no question-level rows",
+   "cv": {
+    "long_shot": {
+     "n": 2,
+     "gain_per_1000": 1.297,
+     "se_per_1000": 0.047,
+     "z": 27.758,
+     "total_gain": 0.0026,
+     "total_se": 0.0001,
+     "method": "leave-one-out"
+    },
+    "ai": {
+     "n": 5,
+     "gain_per_1000": 269.466,
+     "se_per_1000": 254.987,
+     "z": 1.057,
+     "total_gain": 1.3473,
+     "total_se": 1.2749,
+     "method": "leave-one-out"
+    },
+    "note": "leave-one-out over the resolved questions; the AI test holds the general shift fixed"
+   },
    "adjustment": {
     "low_prob": {
      "basis": "measured: few resolved questions, prior-shrunk",
-     "multiplier": 0.9334,
+     "multiplier": 1.0,
      "interval": [
       0.3618,
       2.408
@@ -17249,7 +18133,7 @@
       "prior_sd": 0.496
      },
      "slider": {
-      "default": 0.93,
+      "default": 1.0,
       "min": 0.36,
       "max": 2.41
      },
@@ -17267,20 +18151,20 @@
        0.98
       ],
       "delta": [
-       -0.06892,
-       -0.06892,
-       -0.06892,
-       -0.06892,
-       -0.06892,
-       -0.06892
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
       ],
       "multiplier": [
-       0.9334,
-       0.9334,
-       0.9334,
-       0.9334,
-       0.9334,
-       0.9334
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
       ],
       "interval": [
        [
@@ -17309,6 +18193,76 @@
        ]
       ],
       "flat": true
+     },
+     "applied": false,
+     "fitted": {
+      "multiplier": 0.9334,
+      "interval": [
+       0.3618,
+       2.408
+      ],
+      "curve": {
+       "knots": [
+        0.02,
+        0.1,
+        0.3,
+        0.6,
+        0.9,
+        0.98
+       ],
+       "delta": [
+        -0.06892,
+        -0.06892,
+        -0.06892,
+        -0.06892,
+        -0.06892,
+        -0.06892
+       ],
+       "multiplier": [
+        0.9334,
+        0.9334,
+        0.9334,
+        0.9334,
+        0.9334,
+        0.9334
+       ],
+       "interval": [
+        [
+         0.3618,
+         2.408
+        ],
+        [
+         0.3618,
+         2.408
+        ],
+        [
+         0.3618,
+         2.408
+        ],
+        [
+         0.3618,
+         2.408
+        ],
+        [
+         0.3618,
+         2.408
+        ],
+        [
+         0.3618,
+         2.408
+        ]
+       ],
+       "flat": true
+      }
+     },
+     "test": {
+      "n": 2,
+      "gain_per_1000": 1.297,
+      "se_per_1000": 0.047,
+      "z": 27.758,
+      "total_gain": 0.0026,
+      "total_se": 0.0001,
+      "method": "leave-one-out"
      }
     },
     "ai_domain": {
@@ -17384,11 +18338,21 @@
        ]
       ],
       "flat": true
-     }
+     },
+     "test": {
+      "n": 5,
+      "gain_per_1000": 269.466,
+      "se_per_1000": 254.987,
+      "z": 1.057,
+      "total_gain": 1.3473,
+      "total_se": 1.2749,
+      "method": "leave-one-out"
+     },
+     "applied": true
     },
     "explain": {
-     "low_prob": "Only 2 resolved yes/no questions outside AI, and neither happened: Novel infectious disease surveillance system established by 2024, forecast 27.5%; Nuclear weapon used by 2024, forecast 2%. Fitted the same way as the platforms, with the same pull toward ×1, that gives ×0.93.",
-     "ai_domain": "It gave 21.4%, 25%, 43.5%, 8.6% to 4 AI milestones that all happened (MATH, MMLU, QuALITY, AI wins IMO gold by 2025), and 45% to GPT revenue reaches $1B, which did not. Fitted the same way as the platforms, with the same pull toward ×1, that gives ×2.7."
+     "low_prob": "Only 2 resolved yes/no questions outside AI, and neither happened: Novel infectious disease surveillance system established by 2024, forecast 27.5%; Nuclear weapon used by 2024, forecast 2%. Fitted the same way as the platforms, with the same pull toward ×1, that gives ×0.93. With only 2 resolved questions it cannot be tested on held-out questions, so it is not applied: default ×1.",
+     "ai_domain": "It gave 21.4%, 25%, 43.5%, 8.6% to 4 AI milestones that all happened (MATH, MMLU, QuALITY, AI wins IMO gold by 2025), and 45% to GPT revenue reaches $1B, which did not. Fitted the same way as the platforms, with the same pull toward ×1, that gives ×2.7. Tested on questions held out of the fit, it predicted better than the long-shot correction alone (log score +269.5 per 1,000 questions, give or take 255.0)."
     },
     "resolved_questions": [
      {
@@ -17448,7 +18412,7 @@
       "url": "https://forecastingresearch.org/pdf/near-term-xpt-accuracy.pdf"
      }
     ],
-    "combined_default": 2.5244
+    "combined_default": 2.7045
    }
   },
   "leap": {
@@ -17748,7 +18712,7 @@
    "adjustment": {
     "low_prob": {
      "basis": "inferred: pooled LLM forecasters",
-     "multiplier": 0.7638,
+     "multiplier": 1.0,
      "interval": [
       0.4825,
       1.209
@@ -17770,18 +18734,18 @@
       }
      ],
      "slider": {
-      "default": 0.76,
+      "default": 1.0,
       "min": 0.48,
       "max": 1.21
      },
      "pool_members": [
       [
        "futuresearch",
-       0.6344
+       1.0
       ],
       [
        "prophet-arena-ask",
-       0.8281
+       1.0
       ]
      ],
      "support": [
@@ -17798,20 +18762,20 @@
        0.98
       ],
       "delta": [
-       -0.26949,
-       -0.12519,
-       -0.08287,
-       -0.11395,
-       -0.01227,
-       0.60933
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
       ],
       "multiplier": [
-       0.7638,
-       0.8823,
-       0.9205,
-       0.8923,
-       0.9878,
-       1.8392
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
       ],
       "interval": [
        [
@@ -17839,12 +18803,81 @@
         2.954
        ]
       ],
-      "flat": false
+      "flat": true
+     },
+     "applied": false,
+     "fitted": {
+      "multiplier": 0.7638,
+      "interval": [
+       0.4825,
+       1.209
+      ],
+      "curve": {
+       "knots": [
+        0.02,
+        0.1,
+        0.3,
+        0.6,
+        0.9,
+        0.98
+       ],
+       "delta": [
+        -0.26949,
+        -0.12519,
+        -0.08287,
+        -0.11395,
+        -0.01227,
+        0.60933
+       ],
+       "multiplier": [
+        0.7638,
+        0.8823,
+        0.9205,
+        0.8923,
+        0.9878,
+        1.8392
+       ],
+       "interval": [
+        [
+         0.4825,
+         1.209
+        ],
+        [
+         0.6841,
+         1.138
+        ],
+        [
+         0.7544,
+         1.123
+        ],
+        [
+         0.7388,
+         1.2976
+        ],
+        [
+         0.7058,
+         1.3825
+        ],
+        [
+         1.1451,
+         2.954
+        ]
+       ],
+       "flat": false
+      }
+     },
+     "test": {
+      "n": 24158,
+      "gain_per_1000": 0.13,
+      "se_per_1000": 0.761,
+      "z": 0.171,
+      "total_gain": 3.1456,
+      "total_se": 18.388
      }
     },
     "ai_domain": {
      "basis": "inferred: pooled LLM forecasters",
-     "multiplier": 0.8121,
+     "multiplier": 1.0,
      "interval": [
       0.4435,
       1.4873
@@ -17864,7 +18897,7 @@
       }
      ],
      "slider": {
-      "default": 0.81,
+      "default": 1.0,
       "min": 0.44,
       "max": 1.49
      },
@@ -17875,7 +18908,7 @@
       ],
       [
        "prophet-arena-ask",
-       0.6303
+       1.0
       ]
      ],
      "support": [
@@ -17892,20 +18925,20 @@
        0.98
       ],
       "delta": [
-       -0.20808,
-       0.32787,
-       0.13373,
-       0.61682,
-       -0.25883,
-       -0.07184
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
       ],
       "multiplier": [
-       0.8121,
-       1.388,
-       1.1431,
-       1.853,
-       0.772,
-       0.9307
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
       ],
       "interval": [
        [
@@ -17933,14 +18966,83 @@
         1.594
        ]
       ],
-      "flat": false
+      "flat": true
+     },
+     "applied": false,
+     "fitted": {
+      "multiplier": 0.8121,
+      "interval": [
+       0.4435,
+       1.4873
+      ],
+      "curve": {
+       "knots": [
+        0.02,
+        0.1,
+        0.3,
+        0.6,
+        0.9,
+        0.98
+       ],
+       "delta": [
+        -0.20808,
+        0.32787,
+        0.13373,
+        0.61682,
+        -0.25883,
+        -0.07184
+       ],
+       "multiplier": [
+        0.8121,
+        1.388,
+        1.1431,
+        1.853,
+        0.772,
+        0.9307
+       ],
+       "interval": [
+        [
+         0.4435,
+         1.4873
+        ],
+        [
+         0.6298,
+         3.0588
+        ],
+        [
+         0.5653,
+         2.3113
+        ],
+        [
+         0.8474,
+         4.0522
+        ],
+        [
+         0.3367,
+         1.7697
+        ],
+        [
+         0.376,
+         1.594
+        ]
+       ],
+       "flat": false
+      }
+     },
+     "test": {
+      "n": 701,
+      "gain_per_1000": -3.9,
+      "se_per_1000": 7.298,
+      "z": -0.534,
+      "total_gain": -2.7337,
+      "total_se": 5.1158
      }
     },
     "explain": {
-     "low_prob": "No track record of its own, so it uses the pooled curve of FutureSearch and Prophet Arena Ask (recommended models), the AI forecasters that have one.",
-     "ai_domain": "No track record of its own, so it uses the pooled curve of FutureSearch and Prophet Arena Ask (recommended models), the AI forecasters that have one."
+     "low_prob": "No track record of its own, so it uses the pooled curve of FutureSearch and Prophet Arena Ask (recommended models), the AI forecasters that have one. Tested on questions held out of the fit, it did not predict better than no correction (log score +0.1 per 1,000 questions, give or take 0.8), so it is not applied: default ×1.",
+     "ai_domain": "No track record of its own, so it uses the pooled curve of FutureSearch and Prophet Arena Ask (recommended models), the AI forecasters that have one. Tested on questions held out of the fit, it did not predict better than the long-shot correction alone (log score -3.9 per 1,000 questions, give or take 7.3), so it is not applied: default ×1."
     },
-    "combined_default": 0.6203
+    "combined_default": 1.0
    }
   }
  }

@@ -539,6 +539,94 @@ def curve_fit(ps, cfg):
     return out
 
 
+CV_FOLDS = 5
+PRIMARY_ROWS = {}   # pid -> (forecasts at the primary horizon, cfg), kept for the cross-validation step
+
+
+def _ll(p, y):
+    p = min(max(p, A.CLIP[0]), A.CLIP[1])
+    return math.log(p) if y else math.log(1 - p)
+
+
+def cv_compare(ps, cfg, tau_low, tau_ai):
+    """Out-of-sample test of the two corrections, by question group (cluster) folds.
+    Each fold: general curve fitted on training non-AI questions (prior sd tau_low per knot = the applied shrinkage),
+    AI curve fitted on training AI questions on top of it (prior sd tau_ai). Held-out log score compared:
+    long-shot term = general curve vs no correction, on held-out non-AI questions;
+    AI term = general + AI curve vs general curve alone, on held-out AI questions.
+    gain = mean log-score improvement per question (positive = the term predicts better); se from cluster sums."""
+    import hashlib
+    fold = lambda r: int(hashlib.md5(cluster_key(r, cfg).encode()).hexdigest(), 16) % CV_FOLDS
+    tagged = [(p, y, r, fold(r)) for p, y, r in ps]
+    gl = collections.defaultdict(float)   # cluster -> summed gain, long-shot term
+    ga = collections.defaultdict(float)   # cluster -> summed gain, AI term
+    n_non = n_ai = 0
+    for f in range(CV_FOLDS):
+        tr_non = [(p, y) for p, y, r, k in tagged if k != f and not r["_ai"]]
+        tr_ai = [(p, y) for p, y, r, k in tagged if k != f and r["_ai"]]
+        if not tr_non:
+            continue
+        g, _ = logistic([hats(logit(p)) for p, _ in tr_non], [y for _, y in tr_non], list(range(len(tr_non))),
+                        [logit(p) for p, _ in tr_non], tau_low)
+        if g is None:
+            return {"note": "a fold did not converge"}
+        gsh = lambda p: sum(a * b for a, b in zip(g, hats(logit(p))))
+        e = None
+        if len(tr_ai) >= 30 and 0 < sum(y for _, y in tr_ai) < len(tr_ai):
+            e, _ = logistic([hats(logit(p)) for p, _ in tr_ai], [y for _, y in tr_ai], list(range(len(tr_ai))),
+                            [logit(p) + gsh(p) for p, _ in tr_ai], tau_ai)
+        for p, y, r, k in tagged:
+            if k != f:
+                continue
+            c = cluster_key(r, cfg)
+            x1 = logit(p) + gsh(p)
+            if not r["_ai"]:
+                gl[c] += _ll(expit(x1), y) - _ll(p, y)
+                n_non += 1
+            else:
+                x2 = x1 + (sum(a * b for a, b in zip(e, hats(logit(p)))) if e else 0.0)
+                ga[c] += _ll(expit(x2), y) - _ll(expit(x1), y)
+                n_ai += 1
+
+    def summ(d, n):
+        if not n:
+            return None
+        v = list(d.values())
+        G = len(v)
+        m = sum(v) / G
+        var = sum((x - m) ** 2 for x in v) / (G - 1) if G > 1 else 0.0
+        tot, se = sum(v), math.sqrt(G * var)
+        return {"n": n, "gain_per_1000": rnd(1000 * tot / n, 3), "se_per_1000": rnd(1000 * se / n, 3),
+                "z": rnd(tot / se, 3) if se else None, "total_gain": rnd(tot, 4), "total_se": rnd(se, 4)}
+    return {"folds": CV_FOLDS, "fold_unit": cfg["cluster"] or "question", "long_shot": summ(gl, n_non),
+            "ai": summ(ga, n_ai), "prior_sd": {"low": rnd(tau_low, 4), "ai": rnd(tau_ai, 4)}}
+
+
+def lr_ai(ps, cfg, cc):
+    """Full-data comparison of general-only vs general + AI curves (ridge fits as in correction_curves):
+    deviance drop from the AI terms, its chi-square p (df = number of knots) and the AIC change."""
+    if not cc.get("fitted") or not cc.get("ai_extra"):
+        return None
+    g = cc["general"]["delta"]
+    e = cc["ai_extra"]["delta"]
+    X = [hats(logit(p)) for p, _, _ in ps]
+    off = [logit(p) for p, _, _ in ps]
+    b0, _ = logistic(X, [y for _, y, _ in ps], [cluster_key(r, cfg) for _, _, r in ps], off, RIDGE_SD)
+    if b0 is None:
+        return None
+    d0 = d1 = 0.0
+    for (p, y, r), h, o in zip(ps, X, off):
+        d0 -= 2 * _ll(expit(o + sum(a * b for a, b in zip(b0, h))), y)
+        x = o + sum(a * b for a, b in zip(g, h)) + (sum(a * b for a, b in zip(e, h)) if r["_ai"] else 0.0)
+        d1 -= 2 * _ll(expit(x), y)
+    k = len(KNOTS)
+    lr = d0 - d1
+    # chi-square survival for even df via the Poisson sum
+    pval = math.exp(-lr / 2) * sum((lr / 2) ** i / math.factorial(i) for i in range(k // 2)) if lr > 0 else 1.0
+    return {"deviance_drop": rnd(lr, 3), "df": k, "p": sig(pval), "aic_change": rnd(-lr + 2 * k, 3),
+            "note": "aic_change < 0 favours keeping the AI terms; general-only model refitted on all questions"}
+
+
 def ratio_of_ratios(ps, cfg, label):
     """(AI observed/predicted) / (non-AI observed/predicted) below 10%, with a cluster bootstrap interval."""
     units = collections.OrderedDict()
@@ -599,6 +687,7 @@ def analyse(pid, cfg):
         by_h[h] = {k: summary(v, h, k) for k, v in s.items()}
         by_h[h]["n_forecasts"] = len(s["all"])
     P = subsets(prim)
+    PRIMARY_ROWS[pid] = (P["all"], cfg)
     # The general (low-probability) factor is fitted on NON-AI questions only, so AI questions do not feed both
     # factors; the AI factor is then the extra effect on AI questions relative to that non-AI baseline.
     fit20_ps = [x for x in P["non_ai"] if x[0] < FIT_BELOW]
@@ -802,7 +891,16 @@ def main():
             "Polymarket's 'earliest' value (%.2f) has the first kind of selection."
             % (e["ratio"], c["ratio"], pm["low_prob"]["lt10"]["ratio"])]
     out_sources.update(literature())
-    adjustment_method = adjust.compute(out_sources, json.load(open(LITERATURE)).get("inferred", {}))
+    inferred = json.load(open(LITERATURE)).get("inferred", {})
+    first = adjust.compute(out_sources, inferred)
+    tau_low, tau_ai = first["tau_low_prob"][0], first["tau_ai_domain"][0]
+    for pid in sources:
+        if pid in PRIMARY_ROWS and pid in out_sources:
+            print("cross-validating", pid, file=sys.stderr, flush=True)
+            ps, cfg = PRIMARY_ROWS[pid]
+            out_sources[pid]["cv"] = dict(cv_compare(ps, cfg, tau_low, tau_ai),
+                                          lr_ai=lr_ai(ps, cfg, out_sources[pid].get("correction_curves") or {}))
+    adjustment_method = adjust.compute(out_sources, inferred)
 
     out = {
         "version": 3, "run_date": run_date,

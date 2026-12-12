@@ -45,6 +45,7 @@ function chart(s: BiasSource, kind: Kind, raw: number) {
   // The curve across the range the data covers, and where this source's own forecast sits on it. Where
   // the forecast lies outside that range nothing is corrected, so the chart shows the record alone.
   const at = (p: number) => factorAt(lo, p) * (kind === 'ai' ? factorAt(ai, p) : 1);
+  if (part.applied === false) return { bins, factors: undefined, caption: `${caption.split('. Hollow')[0].split('. Faint')[0]}. Not applied: on held-out questions it did not predict better than no correction.`, curve: [] as [number, number][], mark: undefined };
   if (plain || !part.support) return { bins, factors: plain ? undefined : bins.map(k), caption, curve: [] as [number, number][], mark: undefined };
   const mark = { p: raw, k: at(raw), outside: !inRange(part, raw) };
   if (mark.outside) return { bins, factors: undefined, caption: `${caption.split('. Faint')[0].split('. Data covers')[0].replace(/\.$/, '')}. Its ${pct(raw)} forecast is ${raw < part.support[0] ? 'below' : 'above'} this data, so no correction.`, curve: [] as [number, number][], mark };
@@ -56,6 +57,8 @@ const short = (m: BiasSource) => m.label.split(' (')[0].replace(/ Ask$/, '');
 function say(s: BiasSource, kind: Kind, raw: number, defI: number) {
   const part = partOf(s, kind), f = toF(defI);
   if (!part.support) return kind === 'ai' && s.adjustment.resolved_amounts ? `Its ${s.adjustment.resolved_amounts.length} resolved AI questions are about amounts, not yes or no, so they give no factor.` : 'No resolved yes-or-no questions to measure against, so no correction.';
+  if (part.applied === false && (part.test?.n ?? 0) < 5) return `With only ${part.test?.n} resolved questions it cannot be tested on held-out questions, so no correction.`;
+  if (part.applied === false) return `On questions held out of the fit, it did not predict better than ${kind === 'low' ? 'no correction' : 'the long-shot factor alone'}, so no correction.`;
   if (!inRange(part, raw)) return `Its ${pct(raw)} forecast is ${raw < part.support[0] ? `below its data, which starts at ${pct(part.support[0])}` : `above its data, which ends at ${pct(part.support[1])}`}. No correction.`;
   if (part.pool_members) return `No counted record of its own, so it gets the average of ${part.pool_members.map(([m]) => short(sourceById(m)!)).join(' and ')}.`;
   const way = times(f) === '×1' ? 'about as often as' : f < 1 ? 'less often than' : 'more often than';
