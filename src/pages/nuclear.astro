@@ -62,7 +62,7 @@ const links = (v: (typeof votes)[number]) => { const f = own(v)[0], run = runOf(
       <div>
         <h1>Chance that nuclear war causes an existential catastrophe within {years}</h1>
         <p class="value" data-headline>{whole}{frac && <>.{frac}</>}<small>%</small></p>
-        <p class="meta"><span data-headline-like>{like && `${like}.`}</span> AI can cause a nuclear war, but is unlikely to be the main driver.</p>
+        <p class="meta"><span data-headline-like>{like && `${like}.`}</span></p>
       </div>
       <Trace halfLife={meta.halfLifeYears} history={history} once={[...new Map(forecasts.filter((f) => f.source === 'panel' && f.pool?.includes('headline')).map((f) => [f.who, { who: f.who, read: f.read }])).values()]} />
     </div>
