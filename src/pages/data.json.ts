@@ -1,7 +1,7 @@
 // Everything the site shows, as one JSON file: the headline, its history, the outside forecasts
 // and the step model's defaults. CC BY 4.0.
 import type { APIRoute } from 'astro';
-import { load } from '../lib/model';
+import { load, read } from '../lib/model';
 import { review, site } from '../lib/site';
 
 export const GET: APIRoute = () => {
@@ -13,6 +13,9 @@ export const GET: APIRoute = () => {
     headline: m.combined,
     history: m.history,
     forecasts: m.forecasts,
+    forecasterQuestion: read<unknown[]>('data/bot-questions.json')[0],
+    forecasterReasoning: read<unknown[]>('data/bot-rationales.json'),
+    comparisons: m.comparisons,
     stepModel: {
       note: 'A tool for working out your own number. Not part of the headline.',
       total: m.result.total, low: m.result.low, high: m.result.high,

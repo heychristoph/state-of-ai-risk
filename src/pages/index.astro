@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import Row from '../components/Row.astro';
 import LaneScale from '../components/LaneScale.astro';
 import Trace from '../components/Trace.astro';
-import { conversion, load, voteDetail } from '../lib/model';
+import { conversion, load, read, voteDetail } from '../lib/model';
 import { pct } from '../lib/format';
 import { likeText, nearest } from '../lib/compare';
 import { site } from '../lib/site';
@@ -37,6 +37,7 @@ const how = (v: (typeof votes)[number]) => {
   const ends = k.from ? `${pct(k.from.value!)} ${yr(k.from)}, ${pct(k.to.value!)} ${yr(k.to)}` : `${pct(k.to.value!)} ${yr(k.to)}`;
   return `Their forecast: ${ends}. Our straight-line read at ${years}: ${pct(v.value)}.`;
 };
+const why = new Map(read<{ id: string; rationale: string }[]>('data/bot-rationales.json').map((r) => [r.id, r.rationale]));
 const big = (n: number) => (n >= 1e6 ? `${(n / 1e6).toPrecision(2)} million` : n.toLocaleString('en-US'));
 const cred = (v: (typeof votes)[number]) => {
   const fs = own(v), vol = fs.reduce((a, f) => a + (f.volume ?? 0), 0);
@@ -73,8 +74,9 @@ const LOGO: Record<string, { src: string; alt: string; w: number; h: number }> =
                 <p>{d!.event}. {basis(v)}.</p>
                 <div class="explain" slot="explain">
                   <p>{how(v)}</p>
+                  {v.from.map((id) => why.get(id)).filter(Boolean).map((r) => <p>{r}</p>)}
                   <p class="mono">{cred(v)}</p>
-                  <a class="btn" href={d!.url}>See full model</a>
+                  {conversion(m, v) ? <a class="btn" href={d!.url}>See full model</a> : <a class="btn" href="/method#question">See the question</a>}
                 </div>
               </Row>
             </li>

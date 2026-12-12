@@ -7,8 +7,8 @@ Forecasters, each used only if its secret is set:
                                                  prompted with the Metaculus open-source template bot's
                                                  prompt, median of 3 runs. One vote per model.
 Options (environment):
-  BOT_MODELS          comma list of provider/model ids for the gateway. Claude models are left out by
-                      default because one set our own step estimates.
+  BOT_MODELS          comma list of provider/model ids for the gateway. Claude is asked in a fresh session
+                      without project context instead, and recorded by hand.
   BOT_RESEARCH_MODEL  a gateway model with built-in web search, used to write a research brief first.
 Usage: python3 scripts/ask-bots.py [--dry]
 Standard library only. A forecaster that has already answered is skipped.

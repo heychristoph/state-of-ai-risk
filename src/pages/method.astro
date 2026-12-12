@@ -1,59 +1,102 @@
 ---
 import Prose from '../layouts/Prose.astro';
-import { load } from '../lib/model';
-import { pct } from '../lib/format';
+import { load, read } from '../lib/model';
+import { longDate, pct } from '../lib/format';
 import { repo, review } from '../lib/site';
 const m = load();
 const t = m.result, c = m.combined;
 const rebuilt = m.history.filter((h) => h.reconstructed).length;
+const Y = m.meta.windowYears;
+const votes = [...c.votes].sort((a, b) => b.value - a.value);
+const q = read<{ question: string; background: string; resolution_criteria: string; fine_print: string }[]>('data/bot-questions.json')[0];
+const crit = q.resolution_criteria.split('\n');
+const numbered = crit.filter((l) => /^\d+\. /.test(l)).map((l) => l.replace(/^\d+\. /, ''));
+const lead = crit[0], after = crit.filter((l, i) => i > 0 && !/^\d+\. /.test(l));
+const bots = m.forecasts.filter((f) => f.source === 'bot' && f.pool?.includes('headline'));
+const linked = (t: string) => t.split(/(https?:\/\/\S+?)(?=[,.]?(?:\s|$))/).map((x) => (x.startsWith('http') ? `<a href="${x}">the report</a>` : x)).join('');
 ---
-<Prose title="Method" description="How the number is built: an average of independent forecasts, and a step model for working out your own." current="/method" dek="How the number is built, and where it is weak.">
+<Prose title="Method" description="How the number is built: an average of independent forecasts, each with one vote." current="/method" dek="How the number is built, and where it is weak.">
   <h2>The event</h2>
-  <p>An existential catastrophe: humanity permanently loses control of its future, or does not survive. The number is the chance that AI causes one within {m.meta.windowYears} years of today. The window rolls forward.</p>
+  <p>An existential catastrophe is the destruction of humanity's long-term potential: extinction, an unrecoverable collapse of civilization, or a permanently entrenched dystopia. The definition is Toby Ord's, as used in <a href={review.url}>{review.title}</a> ({review.year}). The number is the chance that AI causes one within {Y} years of today. The window rolls forward.</p>
 
   <h2 id="pool">The headline is an average</h2>
-  <p>The headline, {pct(c.value)}, is the average of {c.votes.length} independent forecaster groups. Our own step model is not in it.</p>
+  <p>The headline, {pct(c.value)}, is the average of {c.votes.length} sources. Every source has one vote.</p>
   <ul>
-    <li>One vote per source, whatever its size.</li>
+    {votes.map((v) => <li>{v.who}: {pct(v.value)}</li>)}
+  </ul>
+  <ul>
+    <li>A panel of hundreds and a single AI forecaster count the same.</li>
     <li>From each source, the single question closest to our event.</li>
-    <li>Averaged in log-odds, the geometric mean of odds.</li>
-    <li>Market and platform figures are re-read every day.</li>
-    <li>AI forecasters we ask ourselves get one question, the {m.meta.windowYears}-year question as written. Each answer counts as one source. None is in yet.</li>
+    <li>Averaged in log-odds, the geometric mean of odds. One extreme source moves it less than in a plain average.</li>
+    <li>Markets and platforms are re-read every day. Panels published once keep their figure.</li>
+    <li>Your model is not in it.</li>
   </ul>
 
-  <h2 id="ten-years">From their dates to our {m.meta.windowYears} years</h2>
-  <p>No source above forecasts the next {m.meta.windowYears} years. Each forecasts to fixed years: 2030, 2040, 2050, 2060 or 2100. Every {m.meta.windowYears}-year figure on this site is our estimate from those, not the source's own number.</p>
+  <h2 id="ten-years">From their dates to our {Y} years</h2>
+  <p>Only the AI forecasters we ask ourselves answer the {Y}-year question. Every other source forecasts to fixed years: 2030, 2040, 2050, 2060 or 2100. Their {Y}-year figures on this site are our estimates, not their own numbers.</p>
   <ul>
     <li><strong>Several end years.</strong> We turn each figure into cumulative risk, join neighbouring years with straight lines, and read the line at the end of our window. That assumes risk arrives at an even rate between two of their years. If it is back-loaded, our figure is too high.</li>
     <li><strong>Old forecasts.</strong> For a forecast made in the past, the risk the line places before today is left out. A 2022 panel is still treated as what its members would say now.</li>
-    <li><strong>One end year.</strong> Metaculus gives one figure, for before 2100. We scale it by the share of risk up to 2100 that the other sources place in our window. Its timing is borrowed entirely from the others. This is the weakest conversion.</li>
+    <li><strong>One end year.</strong> Metaculus gives one figure, for before 2100. We scale it by the share of risk up to 2100 that the other dated sources place in our window. Its timing is borrowed entirely from them. This is the weakest conversion.</li>
     <li><strong>Different events.</strong> The sources do not ask the same question. Some ask about extinction, some about 10% of people dying. We do not adjust for that.</li>
   </ul>
   <p>Each row on the <a href="/#sources">main page</a> states the figures used and the result.</p>
 
-  <h2>Your model</h2>
-  <p>The step model is a tool for working out your own number. It is not part of the headline. Its eight paths and their steps come from <a href={review.url}>{review.title}</a> by the {review.authors} ({review.year}), used under <a href={review.licenceUrl}>{review.licence}</a>. The starting numbers are ours.</p>
+  <h2 id="question">The question we ask AI forecasters</h2>
+  <p>Each AI forecaster gets this one question, word for word, and nothing else from this site.</p>
+  <h3>{q.question}</h3>
+  <p><strong>Background.</strong> <Fragment set:html={linked(q.background)} /></p>
+  <p><strong>Resolution criteria.</strong> {lead}</p>
+  <ol>{numbered.map((l) => <li>{l}</li>)}</ol>
+  {after.map((l) => <p>{l}</p>)}
+  <p><strong>Fine print.</strong></p>
+  <ul>{q.fine_print.split('\n').map((l) => <li>{l}</li>)}</ul>
+
+  <h3>Who has answered</h3>
   <ul>
-    <li>Each step has one default: the chance it holds within the window, given every step above it. Each default comes with its reasoning and the date it was last updated. We do not track them daily.</li>
+    {bots.map((f) => <li>{f.who}: {pct(f.value!)}, {longDate(f.read)}. {f.n}. {f.note}</li>)}
+  </ul>
+  <p>FutureSearch, Lightning Rod and other frontier models are set up and not yet asked.</p>
+
+  <h3>How the question was written</h3>
+  <ul>
+    <li>Definition and the eight end states: <a href={review.url}>{review.title}</a>, which quotes Toby Ord, <a href="https://theprecipice.com/">The Precipice</a> (2020).</li>
+    <li>AI's role: the but-for standard, as in the <a href="https://airo.forecastingresearch.org/">AIRO</a> questions of the Forecasting Research Institute. Without it, a coup or war that merely used AI would count.</li>
+    <li>Criteria that can resolve only one way, absolute dates, and a title that claims no more than the criteria: FutureSearch, <a href="https://futuresearch.ai/docs/forecast-with-resolution-criteria/">Write Resolution Criteria That Hold Up</a>, and the Metaculus <a href="https://www.metaculus.com/question-writing/">question writing guide</a>.</li>
+    <li>Prompt and research step: the Metaculus <a href="https://github.com/Metaculus/metac-bot-template">template bot</a>.</li>
+    <li>Nobody may be left to resolve a YES. Forecasters are told to give the true probability anyway.</li>
+  </ul>
+
+  <h2>Your model</h2>
+  <p><a href="/model">Your model</a> is a tool for working out your own number. It is not part of the headline. Its eight paths and their steps come from the <a href={review.url}>review</a>, used under <a href={review.licenceUrl}>{review.licence}</a>. The starting numbers are ours.</p>
+  <ul>
+    <li>Each step has one default, a point estimate: the chance it holds within the window, given every step above it. Each comes with its reasoning and the date it was last updated. We do not track them daily.</li>
     <li>A path's chance is the product of its steps.</li>
     <li>The total is the chance that at least one path completes. We do not know how the paths depend on each other, so we do not assume. The total cannot be below the largest path, {pct(t.low)}, or above the sum of all of them, {pct(t.high)}. We take the geometric midpoint of those two, {pct(t.total)}.</li>
+    <li>Your changes stay in your browser. A copied link carries every step.</li>
   </ul>
+
+  <h2 id="like">The comparison</h2>
+  <p>The line under a number names a real-life event that happens about as often. It is the nearest of {m.comparisons.length} sourced frequencies, such as birth records, baby names and blood types. The list and its sources are in the <a href="/data.json">data file</a>.</p>
 
   {rebuilt > 0 && (
     <>
       <h2 id="past">The past trace</h2>
-      <p>Readings before {m.meta.firstReading} are rebuilt, one per week. Each uses the outside forecasts as they stood that week. It steps up when a source starts: the LEAP panel in June, AIRO in September.</p>
+      <p>Readings before {longDate(m.meta.firstReading)} are rebuilt, one per week. Each uses the outside forecasts as they stood that week. The line steps when a source starts: the LEAP panel in June, AIRO in September, the first AI forecaster we asked in December.</p>
     </>
   )}
 
   <h2>Where this is weak</h2>
   <ul>
-    <li><strong>Different events.</strong> No outside source forecasts exactly our event. The average mixes deaths, extinction and loss of control.</li>
+    <li><strong>The sources disagree by a factor of {Math.round(votes[0].value / votes.at(-1)!.value)}.</strong> From {pct(votes.at(-1)!.value)} to {pct(votes[0].value)}. The average hides that.</li>
+    <li><strong>Different events.</strong> Most sources do not forecast exactly our event. The average mixes deaths, extinction and loss of control.</li>
+    <li><strong>Our conversions.</strong> Most {Y}-year figures are our reading of forecasts made for other dates.</li>
+    <li><strong>An AI is forecasting AI risk.</strong> Claude built this site, set the step defaults and holds one of the {c.votes.length} votes. AIRO is also a set of AI models. No person has reviewed the step defaults.</li>
+    <li><strong>One run.</strong> An AI forecaster's vote can rest on a single run.</li>
     <li><strong>Chains mislead.</strong> In Your model, long chains multiply to small numbers whatever the truth.</li>
     <li><strong>The map is a map of what was written.</strong> 56 of the 95 scenarios are takeovers. Unwritten routes are not counted.</li>
-    <li><strong>An AI is forecasting AI risk.</strong> The step defaults were set by one AI model and no person has reviewed them. One outside source is also AI.</li>
   </ul>
 
   <h2>Check it yourself</h2>
-  <p>Inputs and code are <a href={repo}>public</a>. Everything is in <a href="/data.json">one data file</a>. Change any step on <a href="/model">Your model</a>.</p>
+  <p>Inputs and code are <a href={repo}>public</a>. Everything is in <a href="/data.json">one data file</a>.</p>
 </Prose>

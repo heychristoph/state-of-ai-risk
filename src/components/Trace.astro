@@ -13,7 +13,7 @@ const SHORT: Record<string, string> = {
   'XPT domain experts': 'XPT experts',
   'XPT superforecasters': 'Superforecasters',
 };
-const short = (w: string) => SHORT[w] ?? w;
+const short = (w: string) => SHORT[w] ?? w.replace(/ \(.*\)$/, '');
 const pts = history.map((h) => ({ date: h.date, v: h.combined.value, rebuilt: !!h.reconstructed, votes: h.combined.votes }));
 const first = pts[0].date, now = pts.at(-1)!;
 const days = daysBetween(first, now.date);
@@ -44,7 +44,7 @@ const draw = ({ cls, W, H, L, R, T, B }: (typeof sizes)[number]) => {
   const x = (d: string) => L + (daysBetween(first, d) / span) * (W - L - R);
   const y = (p: number) => T + (1 - (Math.log(Math.min(Math.max(p, yMin), yMax)) - Math.log(yMin)) / (Math.log(yMax) - Math.log(yMin))) * (H - T - B);
   const line = (ps: { date: string; v: number }[]) => ps.map((p, i) => `${i ? 'L' : 'M'}${x(p.date).toFixed(1)} ${y(p.v).toFixed(1)}`).join('');
-  const name = (who: string) => (cls === 'narrow' ? NARROW[who] : undefined) ?? short(who);
+  const name = (who: string) => (cls === 'narrow' ? NARROW[who] ?? (/\(.*\)$/.test(who) ? short(who).replace(/^Claude /, '') : undefined) : undefined) ?? short(who);
   // Every line is named at its right end. Names are pushed apart so none overlap.
   const labels = [
     { who: 'Combined', v: now.v, kind: 'main' },
@@ -78,7 +78,9 @@ const split = (ps: { date: string; v: number }[]) => ({ old: ps.filter((p) => p.
       dates: pts.map((p) => shortDate(p.date, true)),
       rows: [
         { name: 'Combined', kind: 'main', line: true, vals: pts.map((p) => p.v), ys: pts.map((p) => Number(y(p.v).toFixed(1))) },
-        ...series.map((sr) => { const o = once.find((k) => k.who === sr.who); const vals = pts.map((p) => p.votes.find((v) => v.who === sr.who)?.value ?? null); return { name: short(sr.who) + (o && o.read < first ? `, ${o.read.slice(0, 4)}` : ''), kind: 'src', line: !o, vals, ys: vals.map((v) => (v === null ? null : Number(y(v).toFixed(1)))) }; }),
+        ...series.map((sr) => { const o = once.find((k) => k.who === sr.who); // A source published once is one dot: it is read out only on the date its dot sits on.
+          const dot = !o ? -1 : o.read < first ? 0 : Math.max(0, pts.findIndex((p) => p.date >= o.read && p.votes.some((v) => v.who === sr.who)));
+          const vals = pts.map((p, i) => (o ? (i === dot ? sr.pts.at(-1)!.v : null) : p.votes.find((v) => v.who === sr.who)?.value ?? null)); return { name: short(sr.who) + (o && o.read < first ? `, ${o.read.slice(0, 4)}` : ''), kind: 'src', line: !o, vals, ys: vals.map((v) => (v === null ? null : Number(y(v).toFixed(1)))) }; }),
       ],
     };
     return (
