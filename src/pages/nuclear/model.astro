@@ -35,7 +35,7 @@ const data = { rows: m.engineRows, defaults: m.result, comparisons: read<Compari
     {m.families.map((f) => (
       <div class="edit">
         <div class="steps-head">
-          <h2>{f.name}</h2>
+          <h2><a href={`/nuclear/families/${f.id}`}>{f.name}</a></h2>
           <p class="fv" data-fam-value={f.id}>{pct(m.result.families[f.id])}</p>
         </div>
         <Steps f={f} />

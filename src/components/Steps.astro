@@ -10,7 +10,6 @@ const { f } = Astro.props;
 let p = 1;
 const sofar = f.steps.map((r) => (p *= r.default));
 ---
-<p class="rail-head">So far</p>
 <ul class="rows votes steps" data-steps>
   {f.steps.map((r, i) => <StepRow r={r} sofar={sofar[i]} end={!f.end && i === f.steps.length - 1} />)}
   {f.end && <li class="end"><span class="node" data-sofar>{pct(p)}</span><div class="row"><div><h3>End state</h3>{f.end && <p>{f.end.text}</p>}</div></div></li>}
