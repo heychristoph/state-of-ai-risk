@@ -1,7 +1,6 @@
 ---
 // The same exercise for nuclear war, for comparison: published forecasts only, pooled exactly as on
-// the report page. No step model and no bias correction: the bias factors were measured for the AI
-// sources.
+// the report page. No step model. The bias switch applies each source's low-probability factor only.
 import { logoOf } from '../lib/logos';
 import Base from '../layouts/Base.astro';
 import Row from '../components/Row.astro';
@@ -10,6 +9,8 @@ import { conversion, read, voteDetail } from '../lib/model';
 import { loadNuclear } from '../lib/nuclear';
 import { FAMILY_TICKS, familyX, pct, tick } from '../lib/format';
 import { likeText, nearest, type Comparison } from '../lib/compare';
+import { biasData, biasOf, biasId, factorAt } from '../lib/bias';
+import { toI } from '../lib/adjust';
 
 const { meta, forecasts, history, combined: c, model: m } = loadNuclear();
 const comparisons = read<Comparison[]>('data/comparisons.json');
@@ -42,6 +43,15 @@ const cred = (v: (typeof votes)[number]) => {
   const n = fs.map((f) => f.n).filter(Boolean).sort((a, b) => parseInt(b.replace(/,/g, '')) - parseInt(a.replace(/,/g, '')))[0];
   return [n, vol > 0 && `${big(vol)} play-money traded`, (v.weight ?? 1) < 0.95 && `counts as ${Number((v.weight ?? 1).toFixed(2))} of a vote, by age`].filter(Boolean).join(' · ');
 };
+// Bias: the AI page's source entries, by the name each source has there.
+const BIAS: Record<string, string> = { 'XPT nuclear experts': 'XPT domain experts' };
+const bid = (who: string) => biasId(BIAS[who] ?? who);
+const aiDefaults = biasData().sources;
+const biasSources = c.votes.filter((v) => biasOf(BIAS[v.who] ?? v.who)).map((v) => {
+  const id = bid(v.who), def = toI(factorAt(biasOf(BIAS[v.who] ?? v.who)!.adjustment.low_prob, v.value));
+  return { who: v.who, id, raw: v.value, def, base: aiDefaults.find((a) => a.id === id)?.def ?? def };
+});
+const ages = c.votes.map((v) => ({ who: v.who, id: bid(v.who), raw: v.value, age: -Math.log2(v.weight ?? 1) * meta.halfLifeYears }));
 const links = (v: (typeof votes)[number]) => { const f = own(v)[0]; return f.parts ? f.parts.map((p) => ({ href: p.url, text: `See question ${p.ref}` })) : [{ href: voteDetail(m, v)!.url, text: 'See source' }]; };
 ---
 <Base title="Nuclear" description={`${pct(c.value)}: the chance that nuclear war causes an existential catastrophe within ${years}. The average of ${c.votes.length} sources.`} current="/nuclear" nuclear>
@@ -49,8 +59,8 @@ const links = (v: (typeof votes)[number]) => { const f = own(v)[0]; return f.par
     <div class="wrap reading">
       <div>
         <h1>Chance that nuclear war causes an existential catastrophe within {years}</h1>
-        <p class="value">{whole}{frac && <>.{frac}</>}<small>%</small></p>
-        <p class="meta">{like && `${like}. `}AI can cause a nuclear war, but is unlikely to be the main driver.</p>
+        <p class="value" data-headline>{whole}{frac && <>.{frac}</>}<small>%</small></p>
+        <p class="meta"><span data-headline-like>{like && `${like}.`}</span> AI can cause a nuclear war, but is unlikely to be the main driver.</p>
       </div>
       <Trace halfLife={meta.halfLifeYears} history={history} once={[...new Map(forecasts.filter((f) => f.source === 'panel' && f.pool?.includes('headline')).map((f) => [f.who, { who: f.who, read: f.read }])).values()]} />
     </div>
@@ -58,14 +68,15 @@ const links = (v: (typeof votes)[number]) => { const f = own(v)[0]; return f.par
   <section id="sources" style="padding-top:var(--s6)">
     <div class="wrap">
       <div class="scale">
+        <label class="bias"><input type="checkbox" id="bias" /><span>Correct for <a href="/bias">bias</a></span></label>
         <div class="ticks" aria-hidden="true">{FAMILY_TICKS.map((t) => <span style={`left:${(familyX(t) * 100).toFixed(2)}%`}>{tick(t)}</span>)}</div>
       </div>
-      <ul class="rows votes">
+      <ul class="rows votes" data-bias-sort>
         {votes.map((v) => {
           const d = voteDetail(m, v), logo = logoOf(v.who);
           return (
             <li>
-              <Row value={v.value}>
+              <Row value={v.value} bias={bid(v.who)}>
                 <div class="src">{logo && <img src={logo.src} alt={logo.alt} width={logo.w} height={logo.h} />}{!logo?.alt && <h3>{v.who}{yearOf(v) && <span class="pill">{yearOf(v)}</span>}</h3>}{logo?.alt && yearOf(v) && <span class="pill">{yearOf(v)}</span>}</div>
                 <p>{d!.event}. {basis(v)}.</p>
                 <div class="explain" slot="explain">
@@ -81,3 +92,8 @@ const links = (v: (typeof votes)[number]) => { const f = own(v)[0]; return f.par
     </div>
   </section>
 </Base>
+
+<script type="application/json" id="nuclear-bias-data" set:html={JSON.stringify({ sources: biasSources, ages, comparisons, halfLife: meta.halfLifeYears })} />
+<script>
+  import '../scripts/nuclear-bias';
+</script>
