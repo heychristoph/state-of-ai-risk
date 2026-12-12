@@ -43,5 +43,5 @@ export function md(text: string): string {
   }
   close(0);
   if (table) out.push('</table>');
-  return out.join('\n');
+  return out.join('\n').replace(/<\/a><a /g, '</a> <a ');
 }

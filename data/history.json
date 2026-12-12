@@ -1515,9 +1515,9 @@
   {
     "date": "2026-12-12",
     "combined": {
-      "value": 0.0151096,
+      "value": 0.0203947,
       "low": 0.00219545,
-      "high": 0.0761339,
+      "high": 0.15,
       "votes": [
         {
           "who": "AIRO, frontier AI models",
@@ -1546,6 +1546,10 @@
         {
           "who": "Metaculus Autocast",
           "value": 0.055
+        },
+        {
+          "who": "FutureSearch",
+          "value": 0.15
         }
       ]
     }

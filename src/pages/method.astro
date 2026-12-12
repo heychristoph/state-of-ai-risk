@@ -61,7 +61,7 @@ const linked = (t: string) => t.split(/(https?:\/\/\S+?)(?=[,.]?(?:\s|$))/).map(
       {bots.map((f) => <li>{botOf(f.id) ? <a href={`/forecasters/${botOf(f.id)!.id}`}>{f.who}</a> : f.who}: {pct(f.value!)}, {longDate(f.read)}. The full write-up is on its page.</li>)}
     </ul>
   ) : <p>Nobody yet.</p>}
-  <p><a href="https://futuresearch.ai/">FutureSearch</a> and <a href="https://www.prophetarena.co/ask">Prophet Arena</a> are next.</p>
+  <p><a href="https://www.prophetarena.co/ask">Prophet Arena</a> is next.</p>
 
   <h3>How the question was written</h3>
   <ul>
@@ -95,7 +95,8 @@ const linked = (t: string) => t.split(/(https?:\/\/\S+?)(?=[,.]?(?:\s|$))/).map(
     <li><strong>The sources disagree by a factor of {Math.round(votes[0].value / votes.at(-1)!.value)}.</strong> From {pct(votes.at(-1)!.value)} to {pct(votes[0].value)}. The average hides that.</li>
     <li><strong>Different events.</strong> Most sources do not forecast exactly our event. The average mixes deaths, extinction and loss of control.</li>
     <li><strong>Our conversions.</strong> Most {Y}-year figures are our reading of forecasts made for other dates.</li>
-    <li><strong>An AI is forecasting AI risk.</strong> Claude built this site and set the step defaults. Two of the {c.votes.length} votes, AIRO and Autocast, are AI models. No person has reviewed the step defaults.</li>
+    <li><strong>An AI is forecasting AI risk.</strong> Claude built this site and set the step defaults. Three of the {c.votes.length} votes, AIRO, Autocast and FutureSearch, are AI. No person has reviewed the step defaults.</li>
+    <li><strong>One run.</strong> Each AI forecaster we asked ran once.</li>
     <li><strong>Chains mislead.</strong> In Your model, long chains multiply to small numbers whatever the truth.</li>
     <li><strong>The map is a map of what was written.</strong> 56 of the 95 scenarios are takeovers. Unwritten routes are not counted.</li>
   </ul>

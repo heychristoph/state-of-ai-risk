@@ -74,7 +74,7 @@ const LOGO: Record<string, { src: string; alt: string; w: number; h: number }> =
             <li>
               <Row value={v.value}>
                 <div class="src">{logo && <img src={logo.src} alt={logo.alt} width={logo.w} height={logo.h} />}{!logo?.alt && <h3>{bot?.name ?? v.who}{yearOf(v) && <span class="pill">{yearOf(v)}</span>}</h3>}{logo?.alt && yearOf(v) && <span class="pill">{yearOf(v)}</span>}</div>
-                <p>{d!.event}. {basis(v)}{run && `, ${run.model}`}.</p>
+                <p>{d!.event}. {basis(v)}{run?.model && `, ${run.model}`}.</p>
                 <div class="explain" slot="explain">
                   <p>{how(v)}</p>
                   {run?.summary && <p>{run.summary}</p>}

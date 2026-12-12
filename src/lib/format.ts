@@ -31,8 +31,8 @@ export function oneIn(p: number): string {
 }
 
 // One log scale for the chart's axis and every source row: the same bounds and ticks.
-export const FAMILY_MIN = 0.0001, FAMILY_MAX = 0.1;
+export const FAMILY_MIN = 0.0001, FAMILY_MAX = 0.3;
 export const familyX = (p: number) => clamp01((Math.log10(p) - Math.log10(FAMILY_MIN)) / (Math.log10(FAMILY_MAX) - Math.log10(FAMILY_MIN)));
-export const FAMILY_TICKS = [0.0001, 0.0003, 0.001, 0.003, 0.01, 0.03, 0.1];
+export const FAMILY_TICKS = [0.0001, 0.001, 0.003, 0.01, 0.03, 0.1, 0.3];
 const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
 export const tick = (p: number) => `${Number((p * 100).toPrecision(2))}%`;

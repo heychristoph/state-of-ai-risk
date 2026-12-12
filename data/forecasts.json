@@ -641,5 +641,25 @@
     "pool": [
       "headline"
     ]
+  },
+  {
+    "id": "futuresearch-headline",
+    "source": "bot",
+    "who": "FutureSearch",
+    "title": "Will AI cause an existential catastrophe between December 11, 2026 and December 11, 2036?",
+    "url": "https://futuresearch.ai/",
+    "ref": "headline",
+    "value": 0.15,
+    "n": "AI forecasting agents, 1 run at high effort",
+    "read": "2026-12-12",
+    "maps": [
+      "headline"
+    ],
+    "trust": "fair",
+    "note": "Asked the 10-year question directly, once.",
+    "event": "AI causes an existential catastrophe",
+    "pool": [
+      "headline"
+    ]
   }
 ]

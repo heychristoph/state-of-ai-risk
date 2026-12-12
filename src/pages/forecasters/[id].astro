@@ -29,7 +29,7 @@ const mine = runs().filter((r) => r.bot === bot.id).sort((a, b) => b.date.locale
         <li>
           <Row value={r.value}>
             <h3>{longDate(r.date)}</h3>
-            <p>{r.model}. {r.setup}.</p>
+            <p>{r.model && `${r.model}. `}{r.setup}.</p>
             <div class="explain writeup" slot="explain">
               {r.summary && <p>{r.summary}</p>}
               <h4 class="part">Question asked</h4>
