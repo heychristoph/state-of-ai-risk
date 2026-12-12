@@ -10,12 +10,12 @@ const steps = m.rows.filter((r) => !r.sameAs);
 const covered = steps.filter((r) => r.votes.length > 1).length;
 const rebuilt = m.history.filter((h) => h.reconstructed).length;
 ---
-<Prose title="Method" description="How the number is built: independent forecasts, a step model of the eight families, and the rules for changing either." current="/method" dek="How the number is built, and where it is weak.">
+<Prose title="Method" description="How the number is built: an average of independent forecasts, and a step model for working out your own." current="/method" dek="How the number is built, and where it is weak.">
   <h2>The event</h2>
   <p>An existential catastrophe: humanity permanently loses control of its future, or does not survive. The number is the chance that AI causes one within {m.meta.windowYears} years of today. The window rolls forward.</p>
 
   <h2 id="pool">The headline is an average</h2>
-  <p>The headline, {pct(c.value)}, is the average of {c.votes.length} votes: {c.votes.length - 1} independent forecaster groups and our own step model. Our judgment is one vote.</p>
+  <p>The headline, {pct(c.value)}, is the average of {c.votes.length} independent forecaster groups. Our own step model is not in it.</p>
   <ul>
     <li>One vote per source, whatever its size.</li>
     <li>From each source, the single question closest to our event.</li>
@@ -33,8 +33,8 @@ const rebuilt = m.history.filter((h) => h.reconstructed).length;
   </ul>
   <p>Each row on the <a href="/#sources">main page</a> states the figures used and the result.</p>
 
-  <h2>Our step model</h2>
-  <p>The eight families and their steps come from <a href={review.url}>{review.title}</a> by the {review.authors} ({review.year}), used under <a href={review.licenceUrl}>{review.licence}</a>.</p>
+  <h2>Model your own</h2>
+  <p>The step model is a tool for working out your own number. It is not part of the headline. Its eight families and their steps come from <a href={review.url}>{review.title}</a> by the {review.authors} ({review.year}), used under <a href={review.licenceUrl}>{review.licence}</a>. The starting numbers are ours.</p>
   <ul>
     <li>Each step has a best guess, a low and a high: the chance it holds within the window, given every step above it. Low to high is a 90% range.</li>
     <li>Where an independent forecast of the same thing exists, the step is the average of that and our guess. That is true of {covered} of {steps.length} steps. The rest are our judgment.</li>

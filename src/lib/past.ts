@@ -41,7 +41,7 @@ export function readingAt(date: string): Reading {
     rows.push({ key, family: f.id, range: pooledRange(ours, rowVotes(forecasts, key)).range, driver: s.driver });
   }
   const res = run(rows), t = res.total;
-  const c = combine(t.mean, forecasts, date, meta.windowYears);
+  const c = combine(forecasts, date, meta.windowYears);
   const r6 = (v: number) => Number(v.toPrecision(6));
   return {
     date,

@@ -62,7 +62,7 @@ function render() {
     el.classList.toggle('changed', mine.has(key));
     const s = el.querySelector<HTMLInputElement>('[data-slider]')!, n = el.querySelector<HTMLInputElement>('[data-number]')!;
     if (document.activeElement !== s) s.value = String(toSlider(p));
-    if (document.activeElement !== n) n.value = field(p);
+    if (document.activeElement !== n) { n.value = field(p); fit(n); }
   }
 }
 
@@ -86,6 +86,7 @@ for (const el of document.querySelectorAll<HTMLElement>('[data-row]')) {
   const s = el.querySelector<HTMLInputElement>('[data-slider]')!, n = el.querySelector<HTMLInputElement>('[data-number]')!;
   s.addEventListener('input', () => {
     n.value = field(fromSlider(Number(s.value)));
+    fit(n);
     set(key, Number(n.value) / 100);
   });
   n.addEventListener('input', () => {
@@ -114,3 +115,7 @@ copy.addEventListener('click', async () => {
 });
 load();
 render();
+
+function fit(n: HTMLInputElement) {
+  if (n.closest('.best')) n.style.width = `${n.value.length + 0.2}ch`;
+}

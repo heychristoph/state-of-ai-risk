@@ -52,15 +52,10 @@
     },
     "inputs": "6b322e3bde38",
     "combined": {
-      "value": 0.00845982,
+      "value": 0.00740369,
       "low": 0.00165883,
       "high": 0.0655444,
       "votes": [
-        {
-          "who": "This site's step model",
-          "value": 0.0143964,
-          "ours": true
-        },
         {
           "who": "XPT domain experts",
           "value": 0.013999
@@ -134,15 +129,10 @@
     },
     "inputs": "207977b2c677",
     "combined": {
-      "value": 0.00840942,
+      "value": 0.00734853,
       "low": 0.00165396,
       "high": 0.0635254,
       "votes": [
-        {
-          "who": "This site's step model",
-          "value": 0.0143964,
-          "ours": true
-        },
         {
           "who": "XPT domain experts",
           "value": 0.0140361
@@ -216,15 +206,10 @@
     },
     "inputs": "f441312c4cd7",
     "combined": {
-      "value": 0.00842668,
+      "value": 0.00736742,
       "low": 0.00165923,
       "high": 0.0635798,
       "votes": [
-        {
-          "who": "This site's step model",
-          "value": 0.0143964,
-          "ours": true
-        },
         {
           "who": "XPT domain experts",
           "value": 0.0140732
@@ -298,15 +283,10 @@
     },
     "inputs": "e239f02b5792",
     "combined": {
-      "value": 0.00839956,
+      "value": 0.00733775,
       "low": 0.00165343,
       "high": 0.0624595,
       "votes": [
-        {
-          "who": "This site's step model",
-          "value": 0.0143964,
-          "ours": true
-        },
         {
           "who": "XPT domain experts",
           "value": 0.0141102
@@ -380,15 +360,10 @@
     },
     "inputs": "87ca4e9a3319",
     "combined": {
-      "value": 0.00841475,
+      "value": 0.00735534,
       "low": 0.00165742,
       "high": 0.0625196,
       "votes": [
-        {
-          "who": "This site's step model",
-          "value": 0.0143888,
-          "ours": true
-        },
         {
           "who": "XPT domain experts",
           "value": 0.0141473
@@ -462,15 +437,10 @@
     },
     "inputs": "3c182160ecd5",
     "combined": {
-      "value": 0.00843284,
+      "value": 0.00737513,
       "low": 0.00166191,
       "high": 0.0626333,
       "votes": [
-        {
-          "who": "This site's step model",
-          "value": 0.0143888,
-          "ours": true
-        },
         {
           "who": "XPT domain experts",
           "value": 0.0141843
@@ -544,15 +514,10 @@
     },
     "inputs": "626daaec9556",
     "combined": {
-      "value": 0.00864601,
+      "value": 0.00760916,
       "low": 0.00172872,
       "high": 0.067514,
       "votes": [
-        {
-          "who": "This site's step model",
-          "value": 0.0143888,
-          "ours": true
-        },
         {
           "who": "XPT domain experts",
           "value": 0.0142214
@@ -626,15 +591,10 @@
     },
     "inputs": "e8e67919d16e",
     "combined": {
-      "value": 0.00865834,
+      "value": 0.00762274,
       "low": 0.00173186,
       "high": 0.0674652,
       "votes": [
-        {
-          "who": "This site's step model",
-          "value": 0.0143888,
-          "ours": true
-        },
         {
           "who": "XPT domain experts",
           "value": 0.0142585
@@ -708,15 +668,10 @@
     },
     "inputs": "5d8baa38cc90",
     "combined": {
-      "value": 0.0086491,
+      "value": 0.00761255,
       "low": 0.00171235,
       "high": 0.0674546,
       "votes": [
-        {
-          "who": "This site's step model",
-          "value": 0.0143888,
-          "ours": true
-        },
         {
           "who": "XPT domain experts",
           "value": 0.0142955
@@ -790,15 +745,10 @@
     },
     "inputs": "e78d8406d19f",
     "combined": {
-      "value": 0.00868985,
+      "value": 0.00765692,
       "low": 0.00172021,
       "high": 0.0682598,
       "votes": [
-        {
-          "who": "This site's step model",
-          "value": 0.0143929,
-          "ours": true
-        },
         {
           "who": "XPT domain experts",
           "value": 0.0143326
@@ -872,15 +822,10 @@
     },
     "inputs": "cee2e8e5e19f",
     "combined": {
-      "value": 0.00879241,
+      "value": 0.00777017,
       "low": 0.00174526,
       "high": 0.0707573,
       "votes": [
-        {
-          "who": "This site's step model",
-          "value": 0.0143929,
-          "ours": true
-        },
         {
           "who": "XPT domain experts",
           "value": 0.0143696
@@ -954,15 +899,10 @@
     },
     "inputs": "b7f95df3c6dd",
     "combined": {
-      "value": 0.00879964,
+      "value": 0.00777816,
       "low": 0.0017506,
       "high": 0.0704301,
       "votes": [
-        {
-          "who": "This site's step model",
-          "value": 0.0143929,
-          "ours": true
-        },
         {
           "who": "XPT domain experts",
           "value": 0.0144067
@@ -1036,15 +976,10 @@
     },
     "inputs": "503818f0f25a",
     "combined": {
-      "value": 0.00876527,
+      "value": 0.0077355,
       "low": 0.00175756,
       "high": 0.0683512,
       "votes": [
-        {
-          "who": "This site's step model",
-          "value": 0.0144274,
-          "ours": true
-        },
         {
           "who": "XPT domain experts",
           "value": 0.0144437
@@ -1118,15 +1053,10 @@
     },
     "inputs": "d23dd2a029b5",
     "combined": {
-      "value": 0.00879963,
+      "value": 0.00777347,
       "low": 0.00174086,
       "high": 0.069848,
       "votes": [
-        {
-          "who": "This site's step model",
-          "value": 0.0144274,
-          "ours": true
-        },
         {
           "who": "XPT domain experts",
           "value": 0.0144808
@@ -1200,15 +1130,10 @@
     },
     "inputs": "efa24edbf271",
     "combined": {
-      "value": 0.00877722,
+      "value": 0.0077487,
       "low": 0.00173554,
       "high": 0.0688277,
       "votes": [
-        {
-          "who": "This site's step model",
-          "value": 0.0144274,
-          "ours": true
-        },
         {
           "who": "XPT domain experts",
           "value": 0.0145178
@@ -1282,15 +1207,10 @@
     },
     "inputs": "57fb36740230",
     "combined": {
-      "value": 0.00880178,
+      "value": 0.00777585,
       "low": 0.00174195,
       "high": 0.0691107,
       "votes": [
-        {
-          "who": "This site's step model",
-          "value": 0.0144274,
-          "ours": true
-        },
         {
           "who": "XPT domain experts",
           "value": 0.0145549
@@ -1364,15 +1284,10 @@
     },
     "inputs": "9abebb921f12",
     "combined": {
-      "value": 0.0088173,
+      "value": 0.007793,
       "low": 0.00174584,
       "high": 0.0691542,
       "votes": [
-        {
-          "who": "This site's step model",
-          "value": 0.0144274,
-          "ours": true
-        },
         {
           "who": "XPT domain experts",
           "value": 0.0145919
@@ -1446,15 +1361,10 @@
     },
     "inputs": "48409d8c69c9",
     "combined": {
-      "value": 0.00886774,
+      "value": 0.00784883,
       "low": 0.00175821,
       "high": 0.0701747,
       "votes": [
-        {
-          "who": "This site's step model",
-          "value": 0.0144274,
-          "ours": true
-        },
         {
           "who": "XPT domain experts",
           "value": 0.014629
@@ -1528,15 +1438,10 @@
     },
     "inputs": "7150fe546fd1",
     "combined": {
-      "value": 0.00888309,
+      "value": 0.00786582,
       "low": 0.00176206,
       "high": 0.0702131,
       "votes": [
-        {
-          "who": "This site's step model",
-          "value": 0.0144274,
-          "ours": true
-        },
         {
           "who": "XPT domain experts",
           "value": 0.014666
@@ -1610,15 +1515,10 @@
     },
     "inputs": "91b31aab90b3",
     "combined": {
-      "value": 0.00889841,
+      "value": 0.0078828,
       "low": 0.0017659,
       "high": 0.0702516,
       "votes": [
-        {
-          "who": "This site's step model",
-          "value": 0.0144274,
-          "ours": true
-        },
         {
           "who": "XPT domain experts",
           "value": 0.014703
@@ -1692,15 +1592,10 @@
     },
     "inputs": "c55f2012be80",
     "combined": {
-      "value": 0.00882492,
+      "value": 0.0077942,
       "low": 0.00174656,
       "high": 0.0676554,
       "votes": [
-        {
-          "who": "This site's step model",
-          "value": 0.0144806,
-          "ours": true
-        },
         {
           "who": "XPT domain experts",
           "value": 0.0147401
@@ -1774,15 +1669,10 @@
     },
     "inputs": "023ae3d7fb12",
     "combined": {
-      "value": 0.00885036,
+      "value": 0.00782233,
       "low": 0.00175285,
       "high": 0.0679734,
       "votes": [
-        {
-          "who": "This site's step model",
-          "value": 0.0144806,
-          "ours": true
-        },
         {
           "who": "XPT domain experts",
           "value": 0.0147771
@@ -1856,15 +1746,10 @@
     },
     "inputs": "3a7359205741",
     "combined": {
-      "value": 0.00886609,
+      "value": 0.00783973,
       "low": 0.00175679,
       "high": 0.0680267,
       "votes": [
-        {
-          "who": "This site's step model",
-          "value": 0.0144806,
-          "ours": true
-        },
         {
           "who": "XPT domain experts",
           "value": 0.0148142
@@ -1938,15 +1823,10 @@
     },
     "inputs": "672c90dab994",
     "combined": {
-      "value": 0.00888272,
+      "value": 0.00785813,
       "low": 0.00176163,
       "high": 0.06808,
       "votes": [
-        {
-          "who": "This site's step model",
-          "value": 0.0144806,
-          "ours": true
-        },
         {
           "who": "XPT domain experts",
           "value": 0.0148512
@@ -2020,15 +1900,10 @@
     },
     "inputs": "6e6ca5f391c7",
     "combined": {
-      "value": 0.00871746,
+      "value": 0.0078736,
       "low": 0.001723,
       "high": 0.0714085,
       "votes": [
-        {
-          "who": "This site's step model",
-          "value": 0.0144806,
-          "ours": true
-        },
         {
           "who": "LEAP expert panel",
           "value": 0.00766544
@@ -2106,15 +1981,10 @@
     },
     "inputs": "8c98dadbafb6",
     "combined": {
-      "value": 0.00872879,
+      "value": 0.00788589,
       "low": 0.00172474,
       "high": 0.0714439,
       "votes": [
-        {
-          "who": "This site's step model",
-          "value": 0.0144806,
-          "ours": true
-        },
         {
           "who": "LEAP expert panel",
           "value": 0.00766923
@@ -2192,15 +2062,10 @@
     },
     "inputs": "6303d826f2d9",
     "combined": {
-      "value": 0.00856792,
+      "value": 0.00785397,
       "low": 0.00171809,
       "high": 0.0699413,
       "votes": [
-        {
-          "who": "This site's step model",
-          "value": 0.0132229,
-          "ours": true
-        },
         {
           "who": "LEAP expert panel",
           "value": 0.00767302
@@ -2278,15 +2143,10 @@
     },
     "inputs": "a54ad1385c7e",
     "combined": {
-      "value": 0.00864081,
+      "value": 0.00793427,
       "low": 0.00177537,
       "high": 0.0707344,
       "votes": [
-        {
-          "who": "This site's step model",
-          "value": 0.0132229,
-          "ours": true
-        },
         {
           "who": "LEAP expert panel",
           "value": 0.00767682
@@ -2364,15 +2224,10 @@
     },
     "inputs": "14bce9221a91",
     "combined": {
-      "value": 0.00861263,
+      "value": 0.00790321,
       "low": 0.00176876,
       "high": 0.0692829,
       "votes": [
-        {
-          "who": "This site's step model",
-          "value": 0.0132229,
-          "ours": true
-        },
         {
           "who": "LEAP expert panel",
           "value": 0.00768061
@@ -2450,15 +2305,10 @@
     },
     "inputs": "9f2c77ed18f5",
     "combined": {
-      "value": 0.00862178,
+      "value": 0.00791771,
       "low": 0.00177212,
       "high": 0.069353,
       "votes": [
-        {
-          "who": "This site's step model",
-          "value": 0.0131862,
-          "ours": true
-        },
         {
           "who": "LEAP expert panel",
           "value": 0.0076844
@@ -2536,15 +2386,10 @@
     },
     "inputs": "0ee5b9ef4d91",
     "combined": {
-      "value": 0.00864263,
+      "value": 0.0079322,
       "low": 0.00177548,
       "high": 0.0694231,
       "votes": [
-        {
-          "who": "This site's step model",
-          "value": 0.0132567,
-          "ours": true
-        },
         {
           "who": "LEAP expert panel",
           "value": 0.00768819
@@ -2622,15 +2467,10 @@
     },
     "inputs": "0dcfd3ac5c07",
     "combined": {
-      "value": 0.0086065,
+      "value": 0.0078924,
       "low": 0.00176725,
       "high": 0.0677045,
       "votes": [
-        {
-          "who": "This site's step model",
-          "value": 0.0132567,
-          "ours": true
-        },
         {
           "who": "LEAP expert panel",
           "value": 0.00769199
@@ -2708,15 +2548,10 @@
     },
     "inputs": "a618ed131ace",
     "combined": {
-      "value": 0.00859137,
+      "value": 0.00787574,
       "low": 0.0017356,
       "high": 0.0677839,
       "votes": [
-        {
-          "who": "This site's step model",
-          "value": 0.0132567,
-          "ours": true
-        },
         {
           "who": "LEAP expert panel",
           "value": 0.00769578
@@ -2794,15 +2629,10 @@
     },
     "inputs": "d9b92844aca0",
     "combined": {
-      "value": 0.00858515,
+      "value": 0.00786849,
       "low": 0.00173227,
       "high": 0.0672235,
       "votes": [
-        {
-          "who": "This site's step model",
-          "value": 0.0132601,
-          "ours": true
-        },
         {
           "who": "LEAP expert panel",
           "value": 0.00769957
@@ -2880,15 +2710,10 @@
     },
     "inputs": "847a5bc6a2de",
     "combined": {
-      "value": 0.00865128,
+      "value": 0.00794174,
       "low": 0.00174824,
       "high": 0.069216,
       "votes": [
-        {
-          "who": "This site's step model",
-          "value": 0.0132567,
-          "ours": true
-        },
         {
           "who": "LEAP expert panel",
           "value": 0.00770336
@@ -2966,15 +2791,10 @@
     },
     "inputs": "94a621e9de80",
     "combined": {
-      "value": 0.00892439,
+      "value": 0.0083535,
       "low": 0.00171947,
       "high": 0.0692824,
       "votes": [
-        {
-          "who": "This site's step model",
-          "value": 0.0132567,
-          "ours": true
-        },
         {
           "who": "AIRO, frontier AI models",
           "value": 0.0108528
@@ -3056,15 +2876,10 @@
     },
     "inputs": "f01025cf5776",
     "combined": {
-      "value": 0.009829,
+      "value": 0.00935005,
       "low": 0.00173197,
       "high": 0.0698138,
       "votes": [
-        {
-          "who": "This site's step model",
-          "value": 0.0132567,
-          "ours": true
-        },
         {
           "who": "AIRO, frontier AI models",
           "value": 0.0207999
@@ -3146,15 +2961,10 @@
     },
     "inputs": "a67486457a62",
     "combined": {
-      "value": 0.0110043,
+      "value": 0.0106682,
       "low": 0.00211433,
       "high": 0.06987,
       "votes": [
-        {
-          "who": "This site's step model",
-          "value": 0.0132528,
-          "ours": true
-        },
         {
           "who": "AIRO, frontier AI models",
           "value": 0.0162516
@@ -3236,15 +3046,10 @@
     },
     "inputs": "3dfb77ee4095",
     "combined": {
-      "value": 0.0115077,
+      "value": 0.0112398,
       "low": 0.00212101,
       "high": 0.0742895,
       "votes": [
-        {
-          "who": "This site's step model",
-          "value": 0.0132528,
-          "ours": true
-        },
         {
           "who": "AIRO, frontier AI models",
           "value": 0.0162922
@@ -3326,15 +3131,10 @@
     },
     "inputs": "3ab4034b6043",
     "combined": {
-      "value": 0.0115719,
+      "value": 0.011271,
       "low": 0.00212769,
       "high": 0.0739186,
       "votes": [
-        {
-          "who": "This site's step model",
-          "value": 0.0135508,
-          "ours": true
-        },
         {
           "who": "AIRO, frontier AI models",
           "value": 0.0160571
@@ -3416,15 +3216,10 @@
     },
     "inputs": "acc8dfba5a97",
     "combined": {
-      "value": 0.0115524,
+      "value": 0.011249,
       "low": 0.00213437,
       "high": 0.0740326,
       "votes": [
-        {
-          "who": "This site's step model",
-          "value": 0.0135508,
-          "ours": true
-        },
         {
           "who": "AIRO, frontier AI models",
           "value": 0.018661
@@ -3506,15 +3301,10 @@
     },
     "inputs": "a6eaa98d2f7b",
     "combined": {
-      "value": 0.0117308,
+      "value": 0.0114519,
       "low": 0.00214105,
       "high": 0.0732928,
       "votes": [
-        {
-          "who": "This site's step model",
-          "value": 0.0135508,
-          "ours": true
-        },
         {
           "who": "AIRO, frontier AI models",
           "value": 0.0208694
@@ -3596,15 +3386,10 @@
     },
     "inputs": "616c35937d92",
     "combined": {
-      "value": 0.0123544,
+      "value": 0.0121595,
       "low": 0.00214773,
       "high": 0.0721685,
       "votes": [
-        {
-          "who": "This site's step model",
-          "value": 0.0135898,
-          "ours": true
-        },
         {
           "who": "AIRO, frontier AI models",
           "value": 0.0292788
@@ -3686,15 +3471,10 @@
     },
     "inputs": "88c3d9ac8c7d",
     "combined": {
-      "value": 0.0122452,
+      "value": 0.0120342,
       "low": 0.00215441,
       "high": 0.0767021,
       "votes": [
-        {
-          "who": "This site's step model",
-          "value": 0.0135898,
-          "ours": true
-        },
         {
           "who": "AIRO, frontier AI models",
           "value": 0.0263928
@@ -3776,15 +3556,10 @@
     },
     "inputs": "8fc2e78cd19f",
     "combined": {
-      "value": 0.0122987,
+      "value": 0.0120956,
       "low": 0.0021611,
       "high": 0.076089,
       "votes": [
-        {
-          "who": "This site's step model",
-          "value": 0.0135898,
-          "ours": true
-        },
         {
           "who": "AIRO, frontier AI models",
           "value": 0.0270864
@@ -3866,15 +3641,10 @@
     },
     "inputs": "5d987e1ee771",
     "combined": {
-      "value": 0.0127134,
+      "value": 0.0125632,
       "low": 0.00216778,
       "high": 0.076106,
       "votes": [
-        {
-          "who": "This site's step model",
-          "value": 0.0136529,
-          "ours": true
-        },
         {
           "who": "AIRO, frontier AI models",
           "value": 0.0319794
@@ -3956,15 +3726,10 @@
     },
     "inputs": "676305be6f19",
     "combined": {
-      "value": 0.0115463,
+      "value": 0.0112278,
       "low": 0.00217446,
       "high": 0.0717546,
       "votes": [
-        {
-          "who": "This site's step model",
-          "value": 0.0136529,
-          "ours": true
-        },
         {
           "who": "AIRO, frontier AI models",
           "value": 0.0191404
@@ -4046,15 +3811,10 @@
     },
     "inputs": "7e739d5d067f",
     "combined": {
-      "value": 0.0116365,
+      "value": 0.0113303,
       "low": 0.00218114,
       "high": 0.0717987,
       "votes": [
-        {
-          "who": "This site's step model",
-          "value": 0.0136529,
-          "ours": true
-        },
         {
           "who": "AIRO, frontier AI models",
           "value": 0.0197696
@@ -4136,15 +3896,10 @@
     },
     "inputs": "4106edd2f069",
     "combined": {
-      "value": 0.0119431,
+      "value": 0.0116795,
       "low": 0.00218782,
       "high": 0.0718427,
       "votes": [
-        {
-          "who": "This site's step model",
-          "value": 0.0136529,
-          "ours": true
-        },
         {
           "who": "AIRO, frontier AI models",
           "value": 0.0236838
@@ -4226,18 +3981,13 @@
     },
     "inputs": "b234d5d8ed12",
     "combined": {
-      "value": 0.0122987,
+      "value": 0.0116873,
       "low": 0.0021945,
-      "high": 0.0761314,
+      "high": 0.0715544,
       "votes": [
         {
-          "who": "This site's step model",
-          "value": 0.0134879,
-          "ours": true
-        },
-        {
           "who": "AIRO, frontier AI models",
-          "value": 0.0266628
+          "value": 0.0237136
         },
         {
           "who": "LEAP expert panel",
@@ -4253,11 +4003,11 @@
         },
         {
           "who": "Manifold",
-          "value": 0.0761314
+          "value": 0.0715544
         },
         {
           "who": "Metaculus",
-          "value": 0.00541167
+          "value": 0.00525805
         }
       ]
     }
@@ -4315,15 +4065,10 @@
     },
     "inputs": "d5f21927fb34",
     "combined": {
-      "value": 0.0123145,
+      "value": 0.0121353,
       "low": 0.00219545,
       "high": 0.0761339,
       "votes": [
-        {
-          "who": "This site's step model",
-          "value": 0.0134456,
-          "ours": true
-        },
         {
           "who": "AIRO, frontier AI models",
           "value": 0.0266678

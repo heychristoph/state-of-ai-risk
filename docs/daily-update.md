@@ -108,18 +108,17 @@ If nothing moved and nothing waits, one line.
 - Changing a baseline or a range's width is a person's decision, logged as a `revision`.
 - Nothing outward: no posting questions to markets, no contacting anyone, no domain changes.
 
-## AI forecasters on every step
+## AI forecasters
 
-Outside AI forecasters are asked our steps as written, so every step can have independent votes.
+Each outside AI forecaster is asked one question: will any of the eight end states happen within
+10 years. Its answer is one source in the headline average. No family or step questions.
 
-- `npm run bot-questions` writes each step and each 12-month question as a self-contained question,
-  `data/bot-questions.json`. A step's earlier steps are its condition.
-- `python3 scripts/ask-futuresearch.py [steps|questions|all] [--limit N]` asks FutureSearch and stores
-  each answer in `data/forecasts.json` as source `bot`. A step answer is pooled into that step as one
-  vote. Needs `FUTURESEARCH_API_KEY` and `pip install futuresearch`. It skips what is already answered,
-  so it is not part of the daily run. Re-ask by deleting the entries, at most monthly.
+- `npm run bot-questions` writes that question to `data/bot-questions.json`.
+- `python3 scripts/ask-futuresearch.py` asks FutureSearch. Needs `FUTURESEARCH_API_KEY` and
+  `pip install futuresearch pandas`.
+- `python3 scripts/ask-bots.py [--dry]` asks Lightning Rod (`LIGHTNINGROD_API_KEY`) and frontier models
+  through Cloudflare AI Gateway (`CLOUDFLARE_AI_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`), each with the Metaculus
+  template bot's prompt. Check `BOT_MODELS` against the gateway's model catalog first.
+- Both skip a forecaster that has already answered, so they are not part of the daily run. Re-ask by
+  deleting the entries, at most monthly.
 - Then `npm run compute`, `npm run check`, build as above.
-- `python3 scripts/ask-bots.py [steps|questions|all] [--limit N] [--dry]` does the same with Lightning Rod
-  (`LIGHTNINGROD_API_KEY`) and with frontier models through Cloudflare AI Gateway
-  (`CLOUDFLARE_AI_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`), each prompted with the Metaculus template bot's
-  prompt. One vote per forecaster. Check `BOT_MODELS` against the gateway's model catalog first.

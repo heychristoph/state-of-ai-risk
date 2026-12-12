@@ -31,13 +31,13 @@ const yr = (f: { source: string; by?: number }) => `${market(f) ? 'before' : 'by
 const endMonth = (t: number) => { const y = Math.floor(t), mo = Math.min(11, Math.floor((t - y) * 12)); return `${['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][mo]} ${y}`; };
 const basis = (v: (typeof votes)[number]) => {
   const k = conversion(m, v);
-  if (!k) return '';
+  if (!k) return 'Asked directly';
   if (k.kind === 'share') return `Our ${m.meta.windowYears}-year estimate from their one figure, ${yr(k.at)}`;
   return `Our ${m.meta.windowYears}-year estimate from their figures ${k.from ? `${yr(k.from)} and ${yr(k.to).replace(/^(before|by) /, '')}` : yr(k.to)}`;
 };
 const how = (v: (typeof votes)[number]) => {
   const k = conversion(m, v);
-  if (!k) return '';
+  if (!k) return `Asked the ${m.meta.windowYears}-year question directly: ${pct(v.value)}.`;
   if (k.kind === 'share') return `Their forecast: ${pct(k.at.value!)} ${yr(k.at)}. We take ${Math.round(k.share * 100)}% of it for ${years}: ${pct(v.value)}. Weakest conversion.`;
   const ends = k.from ? `${pct(k.from.value!)} ${yr(k.from)}, ${pct(k.to.value!)} ${yr(k.to)}` : `${pct(k.to.value!)} ${yr(k.to)}`;
   return `Their forecast: ${ends}. Our straight-line read at ${years}: ${pct(v.value)}.`;
@@ -54,7 +54,7 @@ const LOGO: Record<string, { src: string; alt: string; w: number; h: number }> =
   Metaculus: { src: '/logos/metaculus.svg', alt: 'Metaculus', w: 121, h: 22 },
 };
 ---
-<Base title={site.name} description={`${pct(c.value)}: the chance that AI causes an existential catastrophe within ${years}. The average of ${outside.length} independent forecaster groups and a step-by-step model of the eight known ways it could happen.`} current="/">
+<Base title={site.name} description={`${pct(c.value)}: the chance that AI causes an existential catastrophe within ${years}. The average of ${c.votes.length} independent forecaster groups.`} current="/">
   <div class="paper">
     <div class="wrap reading">
       <div>
@@ -62,7 +62,7 @@ const LOGO: Record<string, { src: string; alt: string; w: number; h: number }> =
         <p class="value">{whole}{frac && <>.{frac}</>}<small>%</small></p>
         {like(c.value) && <p class="meta">{like(c.value)}.</p>}
       </div>
-      <Trace history={m.history} once={[...new Map(m.forecasts.filter((f) => f.source === 'panel' && f.pool?.includes('headline')).map((f) => [f.who, { who: f.who, read: f.read }])).values()]} events={[...m.backfill, ...m.log.filter((e) => e.status === 'applied')].map((e) => { const r = m.rows.find((x) => x.key === e.step), f = m.families.find((x) => x.id === e.step.split('.')[0]); return { date: e.kind === 'evidence' ? (e.published ?? e.date) : e.date, title: e.title, url: e.url, step: [f?.name, r?.name].filter(Boolean).join(': '), href: f ? `/families/${f.id}` : undefined, up: e.direction !== 'down' }; })} />
+      <Trace history={m.history} once={[...new Map(m.forecasts.filter((f) => f.source === 'panel' && f.pool?.includes('headline')).map((f) => [f.who, { who: f.who, read: f.read }])).values()]} />
     </div>
   </div>
   <section id="sources" style="padding-top:var(--s6)">
@@ -70,34 +70,8 @@ const LOGO: Record<string, { src: string; alt: string; w: number; h: number }> =
       <LaneScale />
       <ul class="rows votes">
         {votes.map((v) => {
-          const d = voteDetail(m, v), sp = v.ours ? { low: t.p5, high: t.p95 } : voteSpread(m, v), logo = LOGO[v.who] ?? (v.who.startsWith('XPT') || v.who.startsWith('LEAP') || v.who.startsWith('AIRO') ? FRI : null);
-          return v.ours ? (
-            <li>
-              <details class="fold">
-                <summary class="row ours">
-                  <div><div class="src"><h3>Our step model</h3><span class="by">based on <img src="/logos/ero.png" alt="Existential Risk Observatory" width="125" height="30" /></span></div><p>AI causes an existential catastrophe within {years}</p></div>
-                  <Lane stat={{ mean: v.value, p5: sp!.low, p95: sp!.high }} />
-                  <div class="num"><b>{pct(v.value)}</b></div>
-                </summary>
-                <div class="explain wide"><p>Between {pct(t.p5)} and {pct(t.p95)}, depending on how the paths overlap. We show the geometric midpoint.</p></div>
-                <ul class="rows sub">
-                  {m.families.map((f) => {
-                    const s = m.result.families[f.id];
-                    return (
-                      <li>
-                        <a class="row" href={`/families/${f.id}`}>
-                          <div><h4>{f.name}</h4></div>
-                          <Lane stat={s} />
-                          <div class="num"><b>{pct(s.mean)}</b></div>
-                        </a>
-                      </li>
-                    );
-                  })}
-                </ul>
-                <div class="explain"><a class="btn" href="/model">See full model</a></div>
-              </details>
-            </li>
-          ) : (
+          const d = voteDetail(m, v), sp = voteSpread(m, v), logo = LOGO[v.who] ?? (v.who.startsWith('XPT') || v.who.startsWith('LEAP') || v.who.startsWith('AIRO') ? FRI : null);
+          return (
             <li>
               <details class="fold">
                 <summary class="row">
@@ -114,6 +88,33 @@ const LOGO: Record<string, { src: string; alt: string; w: number; h: number }> =
             </li>
           );
         })}
+      </ul>
+      <ul class="rows votes own">
+            <li>
+              <details class="fold">
+                <summary class="row ours">
+                  <div><div class="src"><h3>Model your own</h3><span class="by">based on <img src="/logos/ero.png" alt="Existential Risk Observatory" width="125" height="30" /></span></div><p>A step model of eight paths. Not part of the average.</p></div>
+                  <Lane stat={{ mean: t.mean, p5: t.p5, p95: t.p95 }} mine />
+                  <div class="num"><b>{pct(t.mean)}</b></div>
+                </summary>
+                <div class="explain wide"><p>Between {pct(t.p5)} and {pct(t.p95)}, depending on how the paths overlap. We show the geometric midpoint.</p></div>
+                <ul class="rows sub">
+                  {m.families.map((f) => {
+                    const s = m.result.families[f.id];
+                    return (
+                      <li>
+                        <a class="row" href={`/families/${f.id}`}>
+                          <div><h4>{f.name}</h4></div>
+                          <Lane stat={s} mine />
+                          <div class="num"><b>{pct(s.mean)}</b></div>
+                        </a>
+                      </li>
+                    );
+                  })}
+                </ul>
+                <div class="explain"><a class="btn" href="/model">Change the numbers</a></div>
+              </details>
+            </li>
       </ul>
     </div>
   </section>

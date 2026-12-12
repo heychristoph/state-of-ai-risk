@@ -1,5 +1,5 @@
-"""Asks outside AI forecasters every question in data/bot-questions.json and stores each answer in
-data/forecasts.json as source "bot". Every forecaster is one independent vote on a step.
+"""Asks outside AI forecasters the one headline question in data/bot-questions.json and stores each
+answer in data/forecasts.json as source "bot". Every forecaster is one source in the headline average.
 
 Forecasters, each used only if its secret is set:
   LIGHTNINGROD_API_KEY                           Lightning Rod's forecasting-tuned Foresight model.
@@ -10,8 +10,8 @@ Options (environment):
   BOT_MODELS          comma list of provider/model ids for the gateway. Claude models are left out by
                       default because one set our own step estimates.
   BOT_RESEARCH_MODEL  a gateway model with built-in web search, used to write a research brief first.
-Usage: python3 scripts/ask-bots.py [steps|questions|all] [--limit N] [--dry]
-Standard library only. Questions already answered by a forecaster are skipped.
+Usage: python3 scripts/ask-bots.py [--dry]
+Standard library only. A forecaster that has already answered is skipped.
 """
 import datetime, json, os, re, statistics, sys, urllib.request
 
@@ -22,8 +22,6 @@ CF_BASE = os.environ.get("CLOUDFLARE_AI_BASE", f"https://api.cloudflare.com/clie
 MODELS = [m for m in os.environ.get("BOT_MODELS", "openai/gpt-5.5,google-ai-studio/gemini-3-pro,xai/grok-5").split(",") if m]
 RESEARCH = os.environ.get("BOT_RESEARCH_MODEL", "")
 RUNS = 3
-what = sys.argv[1] if len(sys.argv) > 1 and not sys.argv[1].startswith("-") else "all"
-limit = int(sys.argv[sys.argv.index("--limit") + 1]) if "--limit" in sys.argv else None
 dry = "--dry" in sys.argv
 today = datetime.date.today().isoformat()
 PATH, WHY = "data/forecasts.json", "data/bot-rationales.json"
@@ -39,13 +37,12 @@ def text(res):
     return res["choices"][0]["message"].get("content") or ""
 
 
-# The Metaculus template bot's binary prompt (forecasting-tools, TemplateBot), with the condition added.
+# The Metaculus template bot's binary prompt (forecasting-tools, TemplateBot).
 def prompt(q, research):
     return f"""You are a professional forecaster interviewing for a job.
 
 Your interview question is:
 {q['question']}
-{"Assume for this question that the following is true: " + q['condition'] if q.get('condition') else ""}
 
 Question resolves on: {q['resolves']}
 
@@ -76,7 +73,7 @@ def lightningrod_model():
 
 
 def ask_lightningrod(q, model):
-    body = {"model": model, "answer_type": "binary", "messages": [{"role": "user", "content": q["question"] + (" Assume the following is true: " + q["condition"] if q.get("condition") else "")}]}
+    body = {"model": model, "answer_type": "binary", "messages": [{"role": "user", "content": q["question"]}]}
     msg = call(f"{LR_BASE}/chat/completions", LR_KEY, body)["choices"][0]["message"]
     m = re.search(r"<answer>\s*([0-9.]+)\s*</answer>", msg.get("content") or "")
     return (min(0.999, max(0.001, float(m.group(1)))) if m else None), (msg.get("thinking") or msg.get("content") or "")
@@ -101,9 +98,7 @@ def label(model):
 def main():
     store = json.load(open(PATH))
     have = {f["id"] for f in store}
-    qs = [q for q in json.load(open("data/bot-questions.json")) if what == "all" or q["kind"] == what.rstrip("s")]
-    if limit is not None:
-        qs = qs[:limit]
+    qs = json.load(open("data/bot-questions.json"))
     bots = []
     if LR_KEY:
         mid, name = lightningrod_model()
@@ -135,10 +130,7 @@ def main():
             if p is None:
                 missed += 1
                 continue
-            step = q["kind"] == "step"
-            e = {"id": f"{slug}-{q['key']}", "source": "bot", "who": who, "title": q["question"] + (f" Given: {q['condition']}" if q.get("condition") else ""), "url": url, "ref": q["key"], "value": round(p, 4), "n": n, "read": today, "maps": [q["key"].rstrip("?")], "trust": "fair", "note": "Asked our step as written." if step else "Asked this step's 12-month question."}
-            if step:
-                e["pool"] = [q["key"]]
+            e = {"id": f"{slug}-{q['key']}", "source": "bot", "who": who, "title": q["question"], "url": url, "ref": q["key"], "value": round(p, 4), "n": n, "read": today, "maps": ["headline"], "trust": "fair", "note": "Asked the 10-year question directly.", "event": "AI causes an existential catastrophe", "pool": ["headline"]}
             store.append(e)
             why.append({"id": e["id"], "read": today, "rationale": rationale})
             got += 1

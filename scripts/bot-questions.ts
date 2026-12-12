@@ -1,5 +1,5 @@
-// Writes every step and every 12-month question as a self-contained question an outside
-// AI forecaster can answer: data/bot-questions.json. Usage: npm run bot-questions
+// Writes the one question outside AI forecasters are asked, the headline over our window:
+// data/bot-questions.json. Usage: npm run bot-questions
 import { writeFileSync } from 'node:fs';
 import { load } from '../src/lib/model';
 import { longDate } from '../src/lib/format';
@@ -7,23 +7,11 @@ import { longDate } from '../src/lib/format';
 const m = load();
 const start = m.meta.firstReading;
 const end = `${Number(start.slice(0, 4)) + m.meta.windowYears}${start.slice(4)}`;
-const out: { key: string; kind: 'step' | 'question'; question: string; condition: string | null; resolves: string }[] = [];
-for (const f of m.families) {
-  const before: string[] = [];
-  for (const s of f.steps) {
-    const text = s.endState && !s.text ? f.end : s.text;
-    if (!s.sameAs) {
-      out.push({
-        key: s.key,
-        kind: 'step',
-        question: `Will the following become true at some point between ${longDate(start)} and ${longDate(end)}? "${s.name}: ${text}" Context: this is one step of the scenario "${f.name}" (${f.summary}) by which AI could cause an existential catastrophe.`,
-        condition: before.length ? `All of the following have become true by then: ${before.map((b, i) => `(${i + 1}) ${b}`).join(' ')}` : null,
-        resolves: end,
-      });
-      if (s.question) out.push({ key: `${s.key}?`, kind: 'question', question: `${s.question.text} Resolves yes if this happens between ${longDate(start)} and ${longDate(s.question.resolves)}.`, condition: null, resolves: s.question.resolves });
-    }
-    before.push(`${s.name}: ${text}`);
-  }
-}
+const states = m.families.map((f, i) => `(${i + 1}) ${f.name}: ${f.summary} End state: ${f.end ? f.end.text : f.steps.at(-1)!.text}`).join(' ');
+const out = [{
+  key: 'headline',
+  question: `Will AI cause an existential catastrophe between ${longDate(start)} and ${longDate(end)}? This resolves yes if at least one of the following end states is reached in that period. ${states}`,
+  resolves: end,
+}];
 writeFileSync('data/bot-questions.json', JSON.stringify(out, null, 2) + '\n');
-console.log(`bot questions: ${out.filter((q) => q.kind === 'step').length} steps, ${out.filter((q) => q.kind === 'question').length} 12-month questions`);
+console.log('bot questions: 1 headline question');

@@ -83,7 +83,7 @@ const draw = ({ W, H, L, R, T, B }: (typeof sizes)[number]) => {
 };
 const split = (ps: { date: string; v: number }[]) => ({ old: ps.filter((p) => p.date <= realFrom), cur: ps.filter((p) => p.date >= realFrom) });
 ---
-<figure class="plot" style="margin:0;position:relative">
+<figure class="plot" style={`margin:0;position:relative${single ? ';--pen:var(--pen-2)' : ''}`}>
   {sizes.map((z) => {
     const { W, H, L, R, T, B } = z, { x, y, line, labels, nx } = draw(z);
     const main = split(pts);

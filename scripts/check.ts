@@ -143,7 +143,7 @@ for (const f of read<OutsideForecast[]>('data/forecasts.json')) {
   if (f.source !== 'panel' && !f.ref) fail(`forecasts ${f.id}: no platform ref for the importer`);
   for (const p of f.pool ?? []) {
     if (!f.maps.includes(p)) fail(`forecasts ${f.id}: pooled into ${p} but not mapped to it`);
-    if (p === 'headline' && !f.by) fail(`forecasts ${f.id}: a headline vote needs the year it runs to`);
+    if (p === 'headline' && !f.by && f.source !== 'bot') fail(`forecasts ${f.id}: a headline vote needs the year it runs to`);
     if (f.value === null) fail(`forecasts ${f.id}: a pooled forecast needs a value`);
   }
 }

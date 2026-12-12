@@ -80,19 +80,27 @@ export function pooledRange(ours: Range, outside: Vote[]): { range: Range; votes
   return { range: { best: p.value, low: Math.min(moved.low, p.low), high: Math.max(moved.high, p.high) }, votes };
 }
 
-/** Independent votes on the headline, each source read over the window from `date`. */
+/**
+ * Independent votes on the headline. Sources that forecast to fixed years are read over the window
+ * from `date`. AI forecasters are asked the window question directly (no `by`), so their answer is
+ * the vote as it stands.
+ */
 export function headlineVotes(forecasts: OutsideForecast[], date: string, windowYears: number): Vote[] {
-  const mine = forecasts.filter((f) => f.pool?.includes('headline') && f.value !== null && f.by && f.read <= date);
+  const pooled = forecasts.filter((f) => f.pool?.includes('headline') && f.value !== null && f.read <= date);
+  const mine = pooled.filter((f) => f.by);
   const curves: Curve[] = [...new Set(mine.map((f) => f.who))].map((who) => {
     const own = mine.filter((f) => f.who === who);
     return { who, made: decimalYear(own.map((f) => f.read).sort()[0]), points: own.map((f) => ({ t: f.by! + 1, p: f.value! })), from: own.map((f) => f.id) };
   });
   const now = decimalYear(date);
-  return readCurves(curves, now, now + windowYears);
+  const direct = pooled.filter((f) => !f.by && f.source === 'bot');
+  const asked = [...new Set(direct.map((f) => f.who))].map((who) => sourceVote(who, direct.filter((f) => f.who === who).map((f) => ({ id: f.id, value: f.value! }))));
+  return [...readCurves(curves, now, now + windowYears), ...asked];
 }
 
-export function combine(stepModel: number, forecasts: OutsideForecast[], date: string, windowYears: number): Pooled {
-  return pool([{ who: 'This site\'s step model', value: stepModel, ours: true, from: [] }, ...headlineVotes(forecasts, date, windowYears)]);
+/** The headline: the outside sources only. The step model is a tool for the reader, not a vote. */
+export function combine(forecasts: OutsideForecast[], date: string, windowYears: number): Pooled {
+  return pool(headlineVotes(forecasts, date, windowYears));
 }
 
 let cached: Model | undefined;
@@ -128,7 +136,7 @@ export function load(): Model {
     rows,
     engineRows,
     result,
-    combined: combine(result.total.mean, forecasts, process.env.REPORT_DATE ?? read<Reading[]>('data/history.json').at(-1)?.date ?? today(), meta.windowYears),
+    combined: combine(forecasts, process.env.REPORT_DATE ?? read<Reading[]>('data/history.json').at(-1)?.date ?? today(), meta.windowYears),
     sensitivity: sensitivity(engineRows),
     drivers: read<Driver[]>('data/drivers.json'),
     log,

@@ -4,10 +4,10 @@ The chance that AI causes an existential catastrophe within the next 10 years, a
 updates daily.
 
 - **The headline** is the average of every independent forecast we can find (FRI's AIRO AI
-  forecasters, the LEAP and XPT panels, Metaculus, Manifold) and our own step model. One vote each,
+  forecasters, the LEAP and XPT panels, Metaculus, Manifold). One vote each,
   averaged in log-odds.
-- **The step model** puts a probability on every step of the eight known ways it could happen. A
-  step uses the average of our guess and independent forecasts where those exist.
+- **The step model** lets you work out your own number from the eight known ways it could happen.
+  It is not part of the headline. A step uses the average of our guess and independent forecasts where those exist.
 
 Status: draft. Preview at https://state-of-ai-risk.christophartmann.workers.dev.
 
