@@ -39,6 +39,41 @@ npm run build
 
 Every push to `main` runs the checks and deploys.
 
+## Bias analysis
+
+How far off are the forecast sources at low probabilities, and on AI questions? One command rebuilds it:
+
+```
+python3 -I scripts/calibration/run_bias.py                          # from the cached rows (about 30 s)
+python3 -I scripts/calibration/run_bias.py --fetch                  # top up the rows first (resumable)
+python3 -I scripts/calibration/run_bias.py --fetch --refresh-lists  # also re-list markets to pick up new resolutions
+python3 -I scripts/calibration/run_bias.py --sources manifold       # re-analyse one platform, keep the rest
+```
+
+Python standard library only. PNGs need headless Chrome/Chromium (or `rsvg-convert`); without one, only SVGs are written.
+
+```
+data/calibration/bias.json        the one file the site reads: per source, low-probability bias, AI-domain bias, correction
+data/calibration/literature.json  cited findings for sources with no question-level data (AIRO, FutureSearch, XPT, LEAP, ...); edit by hand
+data/calibration/charts/          calibration curves (x = observed, y = predicted), AI vs non-AI and by-horizon charts, SVG + PNG
+data/calibration/*.jsonl.gz       cached rows per platform, one resolved question per line, committed gzipped;
+                                  run_bias.py reads them directly. To resume a fetch, gunzip -k them first.
+scripts/calibration/              fetchers, analyze.py (shared statistics and the AI keyword regex), run_bias.py, bias_charts.py
+```
+
+What it measures, for Manifold, Metaculus and Polymarket: resolved yes/no questions in fixed forecast bins, one
+forecast per question per horizon, Wilson 95% intervals; observed/predicted below 10% and below 2%; the same for AI
+and non-AI questions (AI = the platform's "Artificial Intelligence" category where it has one, or the shared keyword
+regex in `analyze.py`); a logistic fit with an AI indicator and an AI x logit(p) interaction; and a recalibration
+curve `logit(corrected) = a + b * logit(raw)` at each platform's primary horizon.
+
+**The correction rule.** A source gets a `correction` only if, at its primary horizon, the 95% interval on
+observed/predicted for forecasts below 10% excludes 1, at least 30 of those forecasts resolved YES, the curve fitted
+on forecasts below 20% has a positive slope, and the horizon has no known selection effect pushing the same way.
+Otherwise `correction` is `null` and `correction_reason` says why. Literature sources never get one: there are no
+rows to fit. The curves are fitted on questions that resolved within days to about a year, so applying one to a
+10-year forecast is an extrapolation, and `bias.json` says so on every curve.
+
 ## Credits
 
 The eight scenario families and their step structure come from the Existential Risk Observatory and

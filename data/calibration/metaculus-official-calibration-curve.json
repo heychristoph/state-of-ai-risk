@@ -1,0 +1,174 @@
+{
+ "source": "https://www.metaculus.com/api/metaculus_track_record/",
+ "fetched_note": "Metaculus's own calibration curve for the community prediction (server code: binary questions resolved in the last 5 years, every aggregate forecast weighted by the share of the question lifetime it stood, questions that resolved before scheduled resolve excluded by their filter, bot-aggregate questions excluded).",
+ "calibration_curve": [
+  {
+   "bin_lower": 0,
+   "bin_upper": 0.041666666666666664,
+   "lower_confidence_interval": 0,
+   "average_resolution": 0.010629954590277393,
+   "upper_confidence_interval": 0.05252918287937743,
+   "perfect_calibration": 0.020428015564202335
+  },
+  {
+   "bin_lower": 0.041666666666666664,
+   "bin_upper": 0.08333333333333333,
+   "lower_confidence_interval": 0.024691358024691357,
+   "average_resolution": 0.042945677368776164,
+   "upper_confidence_interval": 0.10802469135802469,
+   "perfect_calibration": 0.06172839506172839
+  },
+  {
+   "bin_lower": 0.08333333333333333,
+   "bin_upper": 0.125,
+   "lower_confidence_interval": 0.05439330543933055,
+   "average_resolution": 0.08815627552994107,
+   "upper_confidence_interval": 0.1589958158995816,
+   "perfect_calibration": 0.10460251046025104
+  },
+  {
+   "bin_lower": 0.125,
+   "bin_upper": 0.175,
+   "lower_confidence_interval": 0.08653846153846154,
+   "average_resolution": 0.11365953307675943,
+   "upper_confidence_interval": 0.22115384615384615,
+   "perfect_calibration": 0.14903846153846154
+  },
+  {
+   "bin_lower": 0.175,
+   "bin_upper": 0.225,
+   "lower_confidence_interval": 0.13170731707317074,
+   "average_resolution": 0.15215200209508498,
+   "upper_confidence_interval": 0.2731707317073171,
+   "perfect_calibration": 0.2
+  },
+  {
+   "bin_lower": 0.225,
+   "bin_upper": 0.275,
+   "lower_confidence_interval": 0.16774193548387098,
+   "average_resolution": 0.18576363321062828,
+   "upper_confidence_interval": 0.33548387096774196,
+   "perfect_calibration": 0.25161290322580643
+  },
+  {
+   "bin_lower": 0.275,
+   "bin_upper": 0.325,
+   "lower_confidence_interval": 0.21052631578947367,
+   "average_resolution": 0.18882402314248342,
+   "upper_confidence_interval": 0.39097744360902253,
+   "perfect_calibration": 0.3007518796992481
+  },
+  {
+   "bin_lower": 0.325,
+   "bin_upper": 0.375,
+   "lower_confidence_interval": 0.25925925925925924,
+   "average_resolution": 0.2349121462980243,
+   "upper_confidence_interval": 0.4444444444444444,
+   "perfect_calibration": 0.34814814814814815
+  },
+  {
+   "bin_lower": 0.375,
+   "bin_upper": 0.425,
+   "lower_confidence_interval": 0.30708661417322836,
+   "average_resolution": 0.30235245431405317,
+   "upper_confidence_interval": 0.49606299212598426,
+   "perfect_calibration": 0.4015748031496063
+  },
+  {
+   "bin_lower": 0.425,
+   "bin_upper": 0.475,
+   "lower_confidence_interval": 0.34513274336283184,
+   "average_resolution": 0.33602719945443255,
+   "upper_confidence_interval": 0.5486725663716814,
+   "perfect_calibration": 0.45132743362831856
+  },
+  {
+   "bin_lower": 0.475,
+   "bin_upper": 0.525,
+   "lower_confidence_interval": 0.41379310344827586,
+   "average_resolution": 0.39994368261696794,
+   "upper_confidence_interval": 0.5862068965517241,
+   "perfect_calibration": 0.5
+  },
+  {
+   "bin_lower": 0.525,
+   "bin_upper": 0.575,
+   "lower_confidence_interval": 0.452991452991453,
+   "average_resolution": 0.45773144825791273,
+   "upper_confidence_interval": 0.6495726495726496,
+   "perfect_calibration": 0.5470085470085471
+  },
+  {
+   "bin_lower": 0.575,
+   "bin_upper": 0.625,
+   "lower_confidence_interval": 0.5100671140939598,
+   "average_resolution": 0.4910383371532055,
+   "upper_confidence_interval": 0.6912751677852349,
+   "perfect_calibration": 0.5973154362416108
+  },
+  {
+   "bin_lower": 0.625,
+   "bin_upper": 0.675,
+   "lower_confidence_interval": 0.5517241379310345,
+   "average_resolution": 0.6156304046309851,
+   "upper_confidence_interval": 0.7413793103448276,
+   "perfect_calibration": 0.646551724137931
+  },
+  {
+   "bin_lower": 0.675,
+   "bin_upper": 0.725,
+   "lower_confidence_interval": 0.59375,
+   "average_resolution": 0.6965358531004229,
+   "upper_confidence_interval": 0.8020833333333334,
+   "perfect_calibration": 0.6979166666666666
+  },
+  {
+   "bin_lower": 0.725,
+   "bin_upper": 0.775,
+   "lower_confidence_interval": 0.6530612244897959,
+   "average_resolution": 0.7156968939386736,
+   "upper_confidence_interval": 0.8469387755102041,
+   "perfect_calibration": 0.7551020408163265
+  },
+  {
+   "bin_lower": 0.775,
+   "bin_upper": 0.825,
+   "lower_confidence_interval": 0.7011494252873564,
+   "average_resolution": 0.8160815313321438,
+   "upper_confidence_interval": 0.8850574712643678,
+   "perfect_calibration": 0.8045977011494253
+  },
+  {
+   "bin_lower": 0.825,
+   "bin_upper": 0.875,
+   "lower_confidence_interval": 0.7457627118644068,
+   "average_resolution": 0.8125550321473627,
+   "upper_confidence_interval": 0.9491525423728814,
+   "perfect_calibration": 0.847457627118644
+  },
+  {
+   "bin_lower": 0.875,
+   "bin_upper": 0.9166666666666666,
+   "lower_confidence_interval": 0.8070175438596491,
+   "average_resolution": 0.8795521216079408,
+   "upper_confidence_interval": 0.9649122807017544,
+   "perfect_calibration": 0.8947368421052632
+  },
+  {
+   "bin_lower": 0.9166666666666666,
+   "bin_upper": 0.9583333333333334,
+   "lower_confidence_interval": 0.8596491228070176,
+   "average_resolution": 0.9224907794370539,
+   "upper_confidence_interval": 1,
+   "perfect_calibration": 0.9473684210526315
+  },
+  {
+   "bin_lower": 0.9583333333333334,
+   "bin_upper": 1,
+   "lower_confidence_interval": 0.9279279279279279,
+   "average_resolution": 0.9806205637784345,
+   "upper_confidence_interval": 1,
+   "perfect_calibration": 0.9819819819819819
+  }
+ ]
+}

@@ -1,0 +1,3754 @@
+{
+ "platform": "Manifold",
+ "generated": "2026-12-12T12:50:47+00:00",
+ "n_questions": 40764,
+ "n_ai_questions": 3604,
+ "method": "Source: Manifold public API (api.manifold.markets/v0), fetched 2026-12-12 by scripts/calibration/fetch_manifold.py and fetch_manifold_c7d.py. Filters: every market listed by /v0/markets with outcomeType BINARY, resolved YES or NO, at least 15 unique traders, play-money (mana) only (130 sweepstakes-cash markets dropped); 40,764 markets created 2021-12-17 onward. N/A (cancelled), MKT/partial resolutions, multiple-choice and numeric markets are excluded. Forecast = probAfter of the last bet before the horizon time (so it is the market price standing at that moment; null if no bet had happened yet). Horizons 1d, 1m, 6m, 1y, 2y are 1, 30, 182, 365, 730 days BEFORE resolutionTime, recorded only if the market lived at least 7 days longer than the horizon. 'earliest' = price 7 days AFTER creation, only for markets that lived at least 30 days. 'c7d' (added) = price 7 days after creation for every market still unresolved at day 7 (equals 'earliest' for markets that lived 30+ days; adds 7,167 markets that lived 7-30 days). One forecast per question per horizon (the p_<horizon> column; questions with no value at a horizon are omitted from that horizon). Bins are [lo, hi) on the forecast probability; mean_pred is the mean forecast in the bin, obs the fraction resolved YES, ci_lo/ci_hi the Wilson 95% score interval on obs (treats questions as independent, which overstates precision where questions are correlated). 'lowprob' gives the same statistics for all forecasts below 10%, 5% and 2%. 'recal' is a logistic regression of outcome on logit(p) with p clipped to [0.001, 0.999] (perfect calibration: intercept 0, slope 1), fitted on all forecasts ('all') and on forecasts below 20% and below 10% only, with Wald standard errors; 'fitted_at' is the fitted YES rate at the stated forecast. AI/tech subset ('ai_bins', 'ai_lowprob', 'ai_recal'): question text matches, case-insensitively, the regex \\bAI\\b|\\bA\\.I\\.|artificial intelligence|GPT|OpenAI|Anthropic|\\bClaude\\b|\\bGemini\\b|\\bLLMs?\\b|\\bAGI\\b|DeepMind|superintelligen|machine learning|chatbot|language model|neural net|\\bASI\\b|\\bxAI\\b|\\bGrok\\b|\\bLlama\\b|Mistral|Midjourney|DALL-?E|Stable Diffusion|\\bSora\\b|Copilot|\\bBard\\b|deep learning",
+ "bins": [
+  {
+   "horizon": "1d",
+   "lo": 0,
+   "hi": 0.01,
+   "n": 1929,
+   "yes": 2,
+   "mean_pred": 0.006989,
+   "obs": 0.001037,
+   "ci_lo": 0.000284,
+   "ci_hi": 0.003773
+  },
+  {
+   "horizon": "1d",
+   "lo": 0.01,
+   "hi": 0.02,
+   "n": 5086,
+   "yes": 15,
+   "mean_pred": 0.013053,
+   "obs": 0.002949,
+   "ci_lo": 0.001788,
+   "ci_hi": 0.004861
+  },
+  {
+   "horizon": "1d",
+   "lo": 0.02,
+   "hi": 0.05,
+   "n": 6095,
+   "yes": 49,
+   "mean_pred": 0.03237,
+   "obs": 0.008039,
+   "ci_lo": 0.006087,
+   "ci_hi": 0.010612
+  },
+  {
+   "horizon": "1d",
+   "lo": 0.05,
+   "hi": 0.1,
+   "n": 3344,
+   "yes": 132,
+   "mean_pred": 0.070237,
+   "obs": 0.039474,
+   "ci_lo": 0.033385,
+   "ci_hi": 0.046619
+  },
+  {
+   "horizon": "1d",
+   "lo": 0.1,
+   "hi": 0.2,
+   "n": 2329,
+   "yes": 352,
+   "mean_pred": 0.142589,
+   "obs": 0.151138,
+   "ci_lo": 0.137166,
+   "ci_hi": 0.166258
+  },
+  {
+   "horizon": "1d",
+   "lo": 0.2,
+   "hi": 0.4,
+   "n": 2075,
+   "yes": 670,
+   "mean_pred": 0.292254,
+   "obs": 0.322892,
+   "ci_lo": 0.303116,
+   "ci_hi": 0.343321
+  },
+  {
+   "horizon": "1d",
+   "lo": 0.4,
+   "hi": 0.6,
+   "n": 1942,
+   "yes": 1100,
+   "mean_pred": 0.499621,
+   "obs": 0.566426,
+   "ci_lo": 0.544276,
+   "ci_hi": 0.588315
+  },
+  {
+   "horizon": "1d",
+   "lo": 0.6,
+   "hi": 0.8,
+   "n": 2086,
+   "yes": 1594,
+   "mean_pred": 0.705388,
+   "obs": 0.764142,
+   "ci_lo": 0.745449,
+   "ci_hi": 0.781864
+  },
+  {
+   "horizon": "1d",
+   "lo": 0.8,
+   "hi": 0.9,
+   "n": 1646,
+   "yes": 1477,
+   "mean_pred": 0.854089,
+   "obs": 0.897327,
+   "ci_lo": 0.881726,
+   "ci_hi": 0.911077
+  },
+  {
+   "horizon": "1d",
+   "lo": 0.9,
+   "hi": 0.95,
+   "n": 1450,
+   "yes": 1405,
+   "mean_pred": 0.928183,
+   "obs": 0.968966,
+   "ci_lo": 0.958727,
+   "ci_hi": 0.976726
+  },
+  {
+   "horizon": "1d",
+   "lo": 0.95,
+   "hi": 0.98,
+   "n": 1986,
+   "yes": 1961,
+   "mean_pred": 0.966715,
+   "obs": 0.987412,
+   "ci_lo": 0.981483,
+   "ci_hi": 0.991459
+  },
+  {
+   "horizon": "1d",
+   "lo": 0.98,
+   "hi": 0.99,
+   "n": 1450,
+   "yes": 1446,
+   "mean_pred": 0.986416,
+   "obs": 0.997241,
+   "ci_lo": 0.992928,
+   "ci_hi": 0.998927
+  },
+  {
+   "horizon": "1d",
+   "lo": 0.99,
+   "hi": 1.0001,
+   "n": 1472,
+   "yes": 1470,
+   "mean_pred": 0.992536,
+   "obs": 0.998641,
+   "ci_lo": 0.995059,
+   "ci_hi": 0.999627
+  },
+  {
+   "horizon": "1m",
+   "lo": 0,
+   "hi": 0.01,
+   "n": 328,
+   "yes": 0,
+   "mean_pred": 0.007313,
+   "obs": 0.0,
+   "ci_lo": 0.0,
+   "ci_hi": 0.011576
+  },
+  {
+   "horizon": "1m",
+   "lo": 0.01,
+   "hi": 0.02,
+   "n": 1421,
+   "yes": 5,
+   "mean_pred": 0.013691,
+   "obs": 0.003519,
+   "ci_lo": 0.001504,
+   "ci_hi": 0.008211
+  },
+  {
+   "horizon": "1m",
+   "lo": 0.02,
+   "hi": 0.05,
+   "n": 3453,
+   "yes": 30,
+   "mean_pred": 0.03437,
+   "obs": 0.008688,
+   "ci_lo": 0.006093,
+   "ci_hi": 0.012376
+  },
+  {
+   "horizon": "1m",
+   "lo": 0.05,
+   "hi": 0.1,
+   "n": 3480,
+   "yes": 110,
+   "mean_pred": 0.072911,
+   "obs": 0.031609,
+   "ci_lo": 0.026293,
+   "ci_hi": 0.037958
+  },
+  {
+   "horizon": "1m",
+   "lo": 0.1,
+   "hi": 0.2,
+   "n": 3664,
+   "yes": 390,
+   "mean_pred": 0.144147,
+   "obs": 0.106441,
+   "ci_lo": 0.096864,
+   "ci_hi": 0.116842
+  },
+  {
+   "horizon": "1m",
+   "lo": 0.2,
+   "hi": 0.4,
+   "n": 3403,
+   "yes": 911,
+   "mean_pred": 0.289208,
+   "obs": 0.267705,
+   "ci_lo": 0.253097,
+   "ci_hi": 0.282837
+  },
+  {
+   "horizon": "1m",
+   "lo": 0.4,
+   "hi": 0.6,
+   "n": 2482,
+   "yes": 1212,
+   "mean_pred": 0.497105,
+   "obs": 0.488316,
+   "ci_lo": 0.468684,
+   "ci_hi": 0.507984
+  },
+  {
+   "horizon": "1m",
+   "lo": 0.6,
+   "hi": 0.8,
+   "n": 2447,
+   "yes": 1624,
+   "mean_pred": 0.702994,
+   "obs": 0.66367,
+   "ci_lo": 0.644707,
+   "ci_hi": 0.68212
+  },
+  {
+   "horizon": "1m",
+   "lo": 0.8,
+   "hi": 0.9,
+   "n": 1579,
+   "yes": 1349,
+   "mean_pred": 0.852776,
+   "obs": 0.854338,
+   "ci_lo": 0.836078,
+   "ci_hi": 0.870878
+  },
+  {
+   "horizon": "1m",
+   "lo": 0.9,
+   "hi": 0.95,
+   "n": 1108,
+   "yes": 1050,
+   "mean_pred": 0.926016,
+   "obs": 0.947653,
+   "ci_lo": 0.932924,
+   "ci_hi": 0.959289
+  },
+  {
+   "horizon": "1m",
+   "lo": 0.95,
+   "hi": 0.98,
+   "n": 920,
+   "yes": 898,
+   "mean_pred": 0.964903,
+   "obs": 0.976087,
+   "ci_lo": 0.964059,
+   "ci_hi": 0.984156
+  },
+  {
+   "horizon": "1m",
+   "lo": 0.98,
+   "hi": 0.99,
+   "n": 327,
+   "yes": 326,
+   "mean_pred": 0.985378,
+   "obs": 0.996942,
+   "ci_lo": 0.982884,
+   "ci_hi": 0.99946
+  },
+  {
+   "horizon": "1m",
+   "lo": 0.99,
+   "hi": 1.0001,
+   "n": 184,
+   "yes": 183,
+   "mean_pred": 0.991815,
+   "obs": 0.994565,
+   "ci_lo": 0.969862,
+   "ci_hi": 0.99904
+  },
+  {
+   "horizon": "6m",
+   "lo": 0,
+   "hi": 0.01,
+   "n": 68,
+   "yes": 0,
+   "mean_pred": 0.007525,
+   "obs": 0.0,
+   "ci_lo": 0.0,
+   "ci_hi": 0.053471
+  },
+  {
+   "horizon": "6m",
+   "lo": 0.01,
+   "hi": 0.02,
+   "n": 328,
+   "yes": 5,
+   "mean_pred": 0.014329,
+   "obs": 0.015244,
+   "ci_lo": 0.006528,
+   "ci_hi": 0.035183
+  },
+  {
+   "horizon": "6m",
+   "lo": 0.02,
+   "hi": 0.05,
+   "n": 1125,
+   "yes": 10,
+   "mean_pred": 0.034977,
+   "obs": 0.008889,
+   "ci_lo": 0.004835,
+   "ci_hi": 0.016285
+  },
+  {
+   "horizon": "6m",
+   "lo": 0.05,
+   "hi": 0.1,
+   "n": 1748,
+   "yes": 50,
+   "mean_pred": 0.074588,
+   "obs": 0.028604,
+   "ci_lo": 0.021764,
+   "ci_hi": 0.037512
+  },
+  {
+   "horizon": "6m",
+   "lo": 0.1,
+   "hi": 0.2,
+   "n": 2489,
+   "yes": 190,
+   "mean_pred": 0.147591,
+   "obs": 0.076336,
+   "ci_lo": 0.066545,
+   "ci_hi": 0.087433
+  },
+  {
+   "horizon": "6m",
+   "lo": 0.2,
+   "hi": 0.4,
+   "n": 3042,
+   "yes": 523,
+   "mean_pred": 0.291371,
+   "obs": 0.171926,
+   "ci_lo": 0.158934,
+   "ci_hi": 0.185746
+  },
+  {
+   "horizon": "6m",
+   "lo": 0.4,
+   "hi": 0.6,
+   "n": 2083,
+   "yes": 825,
+   "mean_pred": 0.494656,
+   "obs": 0.396063,
+   "ci_lo": 0.37527,
+   "ci_hi": 0.417239
+  },
+  {
+   "horizon": "6m",
+   "lo": 0.6,
+   "hi": 0.8,
+   "n": 1975,
+   "yes": 1142,
+   "mean_pred": 0.699378,
+   "obs": 0.578228,
+   "ci_lo": 0.556317,
+   "ci_hi": 0.599835
+  },
+  {
+   "horizon": "6m",
+   "lo": 0.8,
+   "hi": 0.9,
+   "n": 1008,
+   "yes": 782,
+   "mean_pred": 0.849746,
+   "obs": 0.775794,
+   "ci_lo": 0.749028,
+   "ci_hi": 0.800465
+  },
+  {
+   "horizon": "6m",
+   "lo": 0.9,
+   "hi": 0.95,
+   "n": 521,
+   "yes": 456,
+   "mean_pred": 0.924837,
+   "obs": 0.87524,
+   "ci_lo": 0.84409,
+   "ci_hi": 0.900897
+  },
+  {
+   "horizon": "6m",
+   "lo": 0.95,
+   "hi": 0.98,
+   "n": 221,
+   "yes": 217,
+   "mean_pred": 0.96348,
+   "obs": 0.9819,
+   "ci_lo": 0.954395,
+   "ci_hi": 0.992939
+  },
+  {
+   "horizon": "6m",
+   "lo": 0.98,
+   "hi": 0.99,
+   "n": 64,
+   "yes": 64,
+   "mean_pred": 0.984696,
+   "obs": 1.0,
+   "ci_lo": 0.943376,
+   "ci_hi": 1.0
+  },
+  {
+   "horizon": "6m",
+   "lo": 0.99,
+   "hi": 1.0001,
+   "n": 26,
+   "yes": 25,
+   "mean_pred": 0.99147,
+   "obs": 0.961538,
+   "ci_lo": 0.811072,
+   "ci_hi": 0.993178
+  },
+  {
+   "horizon": "1y",
+   "lo": 0,
+   "hi": 0.01,
+   "n": 24,
+   "yes": 0,
+   "mean_pred": 0.007169,
+   "obs": 0.0,
+   "ci_lo": 0.0,
+   "ci_hi": 0.137976
+  },
+  {
+   "horizon": "1y",
+   "lo": 0.01,
+   "hi": 0.02,
+   "n": 92,
+   "yes": 0,
+   "mean_pred": 0.014818,
+   "obs": 0.0,
+   "ci_lo": 0.0,
+   "ci_hi": 0.040081
+  },
+  {
+   "horizon": "1y",
+   "lo": 0.02,
+   "hi": 0.05,
+   "n": 455,
+   "yes": 4,
+   "mean_pred": 0.035365,
+   "obs": 0.008791,
+   "ci_lo": 0.003424,
+   "ci_hi": 0.022383
+  },
+  {
+   "horizon": "1y",
+   "lo": 0.05,
+   "hi": 0.1,
+   "n": 699,
+   "yes": 24,
+   "mean_pred": 0.074698,
+   "obs": 0.034335,
+   "ci_lo": 0.02318,
+   "ci_hi": 0.05058
+  },
+  {
+   "horizon": "1y",
+   "lo": 0.1,
+   "hi": 0.2,
+   "n": 1294,
+   "yes": 93,
+   "mean_pred": 0.148908,
+   "obs": 0.07187,
+   "ci_lo": 0.059029,
+   "ci_hi": 0.087246
+  },
+  {
+   "horizon": "1y",
+   "lo": 0.2,
+   "hi": 0.4,
+   "n": 1722,
+   "yes": 308,
+   "mean_pred": 0.293164,
+   "obs": 0.178862,
+   "ci_lo": 0.161482,
+   "ci_hi": 0.197671
+  },
+  {
+   "horizon": "1y",
+   "lo": 0.4,
+   "hi": 0.6,
+   "n": 1139,
+   "yes": 363,
+   "mean_pred": 0.495552,
+   "obs": 0.318701,
+   "ci_lo": 0.292287,
+   "ci_hi": 0.346333
+  },
+  {
+   "horizon": "1y",
+   "lo": 0.6,
+   "hi": 0.8,
+   "n": 1089,
+   "yes": 563,
+   "mean_pred": 0.70212,
+   "obs": 0.516988,
+   "ci_lo": 0.487301,
+   "ci_hi": 0.546555
+  },
+  {
+   "horizon": "1y",
+   "lo": 0.8,
+   "hi": 0.9,
+   "n": 494,
+   "yes": 357,
+   "mean_pred": 0.849819,
+   "obs": 0.722672,
+   "ci_lo": 0.681591,
+   "ci_hi": 0.760317
+  },
+  {
+   "horizon": "1y",
+   "lo": 0.9,
+   "hi": 0.95,
+   "n": 196,
+   "yes": 167,
+   "mean_pred": 0.923386,
+   "obs": 0.852041,
+   "ci_lo": 0.795583,
+   "ci_hi": 0.894964
+  },
+  {
+   "horizon": "1y",
+   "lo": 0.95,
+   "hi": 0.98,
+   "n": 81,
+   "yes": 76,
+   "mean_pred": 0.964123,
+   "obs": 0.938272,
+   "ci_lo": 0.863508,
+   "ci_hi": 0.973347
+  },
+  {
+   "horizon": "1y",
+   "lo": 0.98,
+   "hi": 0.99,
+   "n": 16,
+   "yes": 15,
+   "mean_pred": 0.984875,
+   "obs": 0.9375,
+   "ci_lo": 0.716713,
+   "ci_hi": 0.988881
+  },
+  {
+   "horizon": "1y",
+   "lo": 0.99,
+   "hi": 1.0001,
+   "n": 3,
+   "yes": 3,
+   "mean_pred": 0.991627,
+   "obs": 1.0,
+   "ci_lo": 0.438503,
+   "ci_hi": 1.0
+  },
+  {
+   "horizon": "2y",
+   "lo": 0,
+   "hi": 0.01,
+   "n": 3,
+   "yes": 0,
+   "mean_pred": 0.009158,
+   "obs": 0.0,
+   "ci_lo": 0.0,
+   "ci_hi": 0.561497
+  },
+  {
+   "horizon": "2y",
+   "lo": 0.01,
+   "hi": 0.02,
+   "n": 10,
+   "yes": 0,
+   "mean_pred": 0.015419,
+   "obs": 0.0,
+   "ci_lo": 0.0,
+   "ci_hi": 0.277533
+  },
+  {
+   "horizon": "2y",
+   "lo": 0.02,
+   "hi": 0.05,
+   "n": 80,
+   "yes": 1,
+   "mean_pred": 0.035291,
+   "obs": 0.0125,
+   "ci_lo": 0.00221,
+   "ci_hi": 0.067463
+  },
+  {
+   "horizon": "2y",
+   "lo": 0.05,
+   "hi": 0.1,
+   "n": 177,
+   "yes": 2,
+   "mean_pred": 0.076083,
+   "obs": 0.011299,
+   "ci_lo": 0.003104,
+   "ci_hi": 0.040257
+  },
+  {
+   "horizon": "2y",
+   "lo": 0.1,
+   "hi": 0.2,
+   "n": 288,
+   "yes": 21,
+   "mean_pred": 0.151665,
+   "obs": 0.072917,
+   "ci_lo": 0.048184,
+   "ci_hi": 0.108893
+  },
+  {
+   "horizon": "2y",
+   "lo": 0.2,
+   "hi": 0.4,
+   "n": 452,
+   "yes": 101,
+   "mean_pred": 0.292906,
+   "obs": 0.223451,
+   "ci_lo": 0.187471,
+   "ci_hi": 0.264093
+  },
+  {
+   "horizon": "2y",
+   "lo": 0.4,
+   "hi": 0.6,
+   "n": 281,
+   "yes": 100,
+   "mean_pred": 0.496554,
+   "obs": 0.355872,
+   "ci_lo": 0.302181,
+   "ci_hi": 0.41345
+  },
+  {
+   "horizon": "2y",
+   "lo": 0.6,
+   "hi": 0.8,
+   "n": 294,
+   "yes": 178,
+   "mean_pred": 0.701007,
+   "obs": 0.605442,
+   "ci_lo": 0.548559,
+   "ci_hi": 0.659606
+  },
+  {
+   "horizon": "2y",
+   "lo": 0.8,
+   "hi": 0.9,
+   "n": 138,
+   "yes": 106,
+   "mean_pred": 0.846576,
+   "obs": 0.768116,
+   "ci_lo": 0.691022,
+   "ci_hi": 0.830687
+  },
+  {
+   "horizon": "2y",
+   "lo": 0.9,
+   "hi": 0.95,
+   "n": 38,
+   "yes": 34,
+   "mean_pred": 0.923263,
+   "obs": 0.894737,
+   "ci_lo": 0.758695,
+   "ci_hi": 0.958297
+  },
+  {
+   "horizon": "2y",
+   "lo": 0.95,
+   "hi": 0.98,
+   "n": 13,
+   "yes": 13,
+   "mean_pred": 0.961654,
+   "obs": 1.0,
+   "ci_lo": 0.771905,
+   "ci_hi": 1.0
+  },
+  {
+   "horizon": "2y",
+   "lo": 0.98,
+   "hi": 0.99,
+   "n": 5,
+   "yes": 5,
+   "mean_pred": 0.986217,
+   "obs": 1.0,
+   "ci_lo": 0.565518,
+   "ci_hi": 1.0
+  },
+  {
+   "horizon": "2y",
+   "lo": 0.99,
+   "hi": 1.0001,
+   "n": 2,
+   "yes": 2,
+   "mean_pred": 0.992282,
+   "obs": 1.0,
+   "ci_lo": 0.34238,
+   "ci_hi": 1.0
+  },
+  {
+   "horizon": "earliest",
+   "lo": 0,
+   "hi": 0.01,
+   "n": 33,
+   "yes": 0,
+   "mean_pred": 0.007527,
+   "obs": 0.0,
+   "ci_lo": 0.0,
+   "ci_hi": 0.10427
+  },
+  {
+   "horizon": "earliest",
+   "lo": 0.01,
+   "hi": 0.02,
+   "n": 137,
+   "yes": 0,
+   "mean_pred": 0.015136,
+   "obs": 0.0,
+   "ci_lo": 0.0,
+   "ci_hi": 0.027275
+  },
+  {
+   "horizon": "earliest",
+   "lo": 0.02,
+   "hi": 0.05,
+   "n": 728,
+   "yes": 13,
+   "mean_pred": 0.03596,
+   "obs": 0.017857,
+   "ci_lo": 0.010465,
+   "ci_hi": 0.030311
+  },
+  {
+   "horizon": "earliest",
+   "lo": 0.05,
+   "hi": 0.1,
+   "n": 1618,
+   "yes": 78,
+   "mean_pred": 0.075663,
+   "obs": 0.048208,
+   "ci_lo": 0.038798,
+   "ci_hi": 0.059757
+  },
+  {
+   "horizon": "earliest",
+   "lo": 0.1,
+   "hi": 0.2,
+   "n": 3646,
+   "yes": 372,
+   "mean_pred": 0.150614,
+   "obs": 0.10203,
+   "ci_lo": 0.09262,
+   "ci_hi": 0.112277
+  },
+  {
+   "horizon": "earliest",
+   "lo": 0.2,
+   "hi": 0.4,
+   "n": 6922,
+   "yes": 1531,
+   "mean_pred": 0.298347,
+   "obs": 0.221179,
+   "ci_lo": 0.211558,
+   "ci_hi": 0.231109
+  },
+  {
+   "horizon": "earliest",
+   "lo": 0.4,
+   "hi": 0.6,
+   "n": 6124,
+   "yes": 2347,
+   "mean_pred": 0.49665,
+   "obs": 0.383246,
+   "ci_lo": 0.371146,
+   "ci_hi": 0.395492
+  },
+  {
+   "horizon": "earliest",
+   "lo": 0.6,
+   "hi": 0.8,
+   "n": 4959,
+   "yes": 2595,
+   "mean_pred": 0.694075,
+   "obs": 0.523291,
+   "ci_lo": 0.509377,
+   "ci_hi": 0.537169
+  },
+  {
+   "horizon": "earliest",
+   "lo": 0.8,
+   "hi": 0.9,
+   "n": 1725,
+   "yes": 1205,
+   "mean_pred": 0.845727,
+   "obs": 0.698551,
+   "ci_lo": 0.676474,
+   "ci_hi": 0.719745
+  },
+  {
+   "horizon": "earliest",
+   "lo": 0.9,
+   "hi": 0.95,
+   "n": 482,
+   "yes": 397,
+   "mean_pred": 0.92225,
+   "obs": 0.823651,
+   "ci_lo": 0.787107,
+   "ci_hi": 0.855078
+  },
+  {
+   "horizon": "earliest",
+   "lo": 0.95,
+   "hi": 0.98,
+   "n": 152,
+   "yes": 142,
+   "mean_pred": 0.962502,
+   "obs": 0.934211,
+   "ci_lo": 0.883139,
+   "ci_hi": 0.963875
+  },
+  {
+   "horizon": "earliest",
+   "lo": 0.98,
+   "hi": 0.99,
+   "n": 44,
+   "yes": 41,
+   "mean_pred": 0.984464,
+   "obs": 0.931818,
+   "ci_lo": 0.81775,
+   "ci_hi": 0.976541
+  },
+  {
+   "horizon": "earliest",
+   "lo": 0.99,
+   "hi": 1.0001,
+   "n": 20,
+   "yes": 18,
+   "mean_pred": 0.993547,
+   "obs": 0.9,
+   "ci_lo": 0.698966,
+   "ci_hi": 0.972134
+  },
+  {
+   "horizon": "c7d",
+   "lo": 0,
+   "hi": 0.01,
+   "n": 143,
+   "yes": 1,
+   "mean_pred": 0.006871,
+   "obs": 0.006993,
+   "ci_lo": 0.001236,
+   "ci_hi": 0.038545
+  },
+  {
+   "horizon": "c7d",
+   "lo": 0.01,
+   "hi": 0.02,
+   "n": 338,
+   "yes": 0,
+   "mean_pred": 0.013998,
+   "obs": 0.0,
+   "ci_lo": 0.0,
+   "ci_hi": 0.011238
+  },
+  {
+   "horizon": "c7d",
+   "lo": 0.02,
+   "hi": 0.05,
+   "n": 1076,
+   "yes": 29,
+   "mean_pred": 0.035406,
+   "obs": 0.026952,
+   "ci_lo": 0.01883,
+   "ci_hi": 0.038439
+  },
+  {
+   "horizon": "c7d",
+   "lo": 0.05,
+   "hi": 0.1,
+   "n": 2052,
+   "yes": 117,
+   "mean_pred": 0.075325,
+   "obs": 0.057018,
+   "ci_lo": 0.047788,
+   "ci_hi": 0.067903
+  },
+  {
+   "horizon": "c7d",
+   "lo": 0.1,
+   "hi": 0.2,
+   "n": 4417,
+   "yes": 499,
+   "mean_pred": 0.150332,
+   "obs": 0.112973,
+   "ci_lo": 0.103971,
+   "ci_hi": 0.122646
+  },
+  {
+   "horizon": "c7d",
+   "lo": 0.2,
+   "hi": 0.4,
+   "n": 8303,
+   "yes": 1984,
+   "mean_pred": 0.298399,
+   "obs": 0.23895,
+   "ci_lo": 0.229899,
+   "ci_hi": 0.248242
+  },
+  {
+   "horizon": "c7d",
+   "lo": 0.4,
+   "hi": 0.6,
+   "n": 7508,
+   "yes": 3041,
+   "mean_pred": 0.497495,
+   "obs": 0.405035,
+   "ci_lo": 0.393982,
+   "ci_hi": 0.416184
+  },
+  {
+   "horizon": "c7d",
+   "lo": 0.6,
+   "hi": 0.8,
+   "n": 6160,
+   "yes": 3407,
+   "mean_pred": 0.69512,
+   "obs": 0.553084,
+   "ci_lo": 0.54064,
+   "ci_hi": 0.565463
+  },
+  {
+   "horizon": "c7d",
+   "lo": 0.8,
+   "hi": 0.9,
+   "n": 2333,
+   "yes": 1712,
+   "mean_pred": 0.846233,
+   "obs": 0.733819,
+   "ci_lo": 0.715512,
+   "ci_hi": 0.751358
+  },
+  {
+   "horizon": "c7d",
+   "lo": 0.9,
+   "hi": 0.95,
+   "n": 788,
+   "yes": 684,
+   "mean_pred": 0.923344,
+   "obs": 0.86802,
+   "ci_lo": 0.842593,
+   "ci_hi": 0.889877
+  },
+  {
+   "horizon": "c7d",
+   "lo": 0.95,
+   "hi": 0.98,
+   "n": 351,
+   "yes": 333,
+   "mean_pred": 0.964201,
+   "obs": 0.948718,
+   "ci_lo": 0.920402,
+   "ci_hi": 0.967319
+  },
+  {
+   "horizon": "c7d",
+   "lo": 0.98,
+   "hi": 0.99,
+   "n": 141,
+   "yes": 138,
+   "mean_pred": 0.985292,
+   "obs": 0.978723,
+   "ci_lo": 0.939316,
+   "ci_hi": 0.992738
+  },
+  {
+   "horizon": "c7d",
+   "lo": 0.99,
+   "hi": 1.0001,
+   "n": 113,
+   "yes": 110,
+   "mean_pred": 0.993043,
+   "obs": 0.973451,
+   "ci_lo": 0.92484,
+   "ci_hi": 0.990931
+  }
+ ],
+ "ai_bins": [
+  {
+   "horizon": "1d",
+   "lo": 0,
+   "hi": 0.01,
+   "n": 125,
+   "yes": 0,
+   "mean_pred": 0.007434,
+   "obs": 0.0,
+   "ci_lo": 0.0,
+   "ci_hi": 0.029815
+  },
+  {
+   "horizon": "1d",
+   "lo": 0.01,
+   "hi": 0.02,
+   "n": 428,
+   "yes": 1,
+   "mean_pred": 0.013496,
+   "obs": 0.002336,
+   "ci_lo": 0.000413,
+   "ci_hi": 0.013114
+  },
+  {
+   "horizon": "1d",
+   "lo": 0.02,
+   "hi": 0.05,
+   "n": 682,
+   "yes": 5,
+   "mean_pred": 0.03353,
+   "obs": 0.007331,
+   "ci_lo": 0.003135,
+   "ci_hi": 0.017046
+  },
+  {
+   "horizon": "1d",
+   "lo": 0.05,
+   "hi": 0.1,
+   "n": 473,
+   "yes": 14,
+   "mean_pred": 0.071312,
+   "obs": 0.029598,
+   "ci_lo": 0.017712,
+   "ci_hi": 0.049064
+  },
+  {
+   "horizon": "1d",
+   "lo": 0.1,
+   "hi": 0.2,
+   "n": 286,
+   "yes": 29,
+   "mean_pred": 0.143124,
+   "obs": 0.101399,
+   "ci_lo": 0.071531,
+   "ci_hi": 0.141832
+  },
+  {
+   "horizon": "1d",
+   "lo": 0.2,
+   "hi": 0.4,
+   "n": 198,
+   "yes": 60,
+   "mean_pred": 0.284733,
+   "obs": 0.30303,
+   "ci_lo": 0.243268,
+   "ci_hi": 0.37029
+  },
+  {
+   "horizon": "1d",
+   "lo": 0.4,
+   "hi": 0.6,
+   "n": 119,
+   "yes": 78,
+   "mean_pred": 0.498559,
+   "obs": 0.655462,
+   "ci_lo": 0.566424,
+   "ci_hi": 0.734778
+  },
+  {
+   "horizon": "1d",
+   "lo": 0.6,
+   "hi": 0.8,
+   "n": 208,
+   "yes": 158,
+   "mean_pred": 0.708742,
+   "obs": 0.759615,
+   "ci_lo": 0.697172,
+   "ci_hi": 0.812643
+  },
+  {
+   "horizon": "1d",
+   "lo": 0.8,
+   "hi": 0.9,
+   "n": 190,
+   "yes": 174,
+   "mean_pred": 0.854364,
+   "obs": 0.915789,
+   "ci_lo": 0.867597,
+   "ci_hi": 0.947502
+  },
+  {
+   "horizon": "1d",
+   "lo": 0.9,
+   "hi": 0.95,
+   "n": 185,
+   "yes": 178,
+   "mean_pred": 0.926953,
+   "obs": 0.962162,
+   "ci_lo": 0.923969,
+   "ci_hi": 0.981553
+  },
+  {
+   "horizon": "1d",
+   "lo": 0.95,
+   "hi": 0.98,
+   "n": 166,
+   "yes": 162,
+   "mean_pred": 0.965343,
+   "obs": 0.975904,
+   "ci_lo": 0.939689,
+   "ci_hi": 0.99059
+  },
+  {
+   "horizon": "1d",
+   "lo": 0.98,
+   "hi": 0.99,
+   "n": 112,
+   "yes": 111,
+   "mean_pred": 0.986529,
+   "obs": 0.991071,
+   "ci_lo": 0.951152,
+   "ci_hi": 0.998422
+  },
+  {
+   "horizon": "1d",
+   "lo": 0.99,
+   "hi": 1.0001,
+   "n": 79,
+   "yes": 79,
+   "mean_pred": 0.991456,
+   "obs": 1.0,
+   "ci_lo": 0.953629,
+   "ci_hi": 1.0
+  },
+  {
+   "horizon": "1m",
+   "lo": 0,
+   "hi": 0.01,
+   "n": 23,
+   "yes": 0,
+   "mean_pred": 0.007308,
+   "obs": 0.0,
+   "ci_lo": 0.0,
+   "ci_hi": 0.143117
+  },
+  {
+   "horizon": "1m",
+   "lo": 0.01,
+   "hi": 0.02,
+   "n": 118,
+   "yes": 1,
+   "mean_pred": 0.013488,
+   "obs": 0.008475,
+   "ci_lo": 0.001498,
+   "ci_hi": 0.046446
+  },
+  {
+   "horizon": "1m",
+   "lo": 0.02,
+   "hi": 0.05,
+   "n": 361,
+   "yes": 2,
+   "mean_pred": 0.034313,
+   "obs": 0.00554,
+   "ci_lo": 0.001521,
+   "ci_hi": 0.019972
+  },
+  {
+   "horizon": "1m",
+   "lo": 0.05,
+   "hi": 0.1,
+   "n": 453,
+   "yes": 7,
+   "mean_pred": 0.074477,
+   "obs": 0.015453,
+   "ci_lo": 0.007505,
+   "ci_hi": 0.031549
+  },
+  {
+   "horizon": "1m",
+   "lo": 0.1,
+   "hi": 0.2,
+   "n": 502,
+   "yes": 33,
+   "mean_pred": 0.143721,
+   "obs": 0.065737,
+   "ci_lo": 0.047188,
+   "ci_hi": 0.090882
+  },
+  {
+   "horizon": "1m",
+   "lo": 0.2,
+   "hi": 0.4,
+   "n": 394,
+   "yes": 85,
+   "mean_pred": 0.284091,
+   "obs": 0.215736,
+   "ci_lo": 0.177969,
+   "ci_hi": 0.258993
+  },
+  {
+   "horizon": "1m",
+   "lo": 0.4,
+   "hi": 0.6,
+   "n": 213,
+   "yes": 112,
+   "mean_pred": 0.499245,
+   "obs": 0.525822,
+   "ci_lo": 0.458902,
+   "ci_hi": 0.591827
+  },
+  {
+   "horizon": "1m",
+   "lo": 0.6,
+   "hi": 0.8,
+   "n": 242,
+   "yes": 155,
+   "mean_pred": 0.701777,
+   "obs": 0.640496,
+   "ci_lo": 0.578277,
+   "ci_hi": 0.698324
+  },
+  {
+   "horizon": "1m",
+   "lo": 0.8,
+   "hi": 0.9,
+   "n": 204,
+   "yes": 187,
+   "mean_pred": 0.851477,
+   "obs": 0.916667,
+   "ci_lo": 0.87061,
+   "ci_hi": 0.947321
+  },
+  {
+   "horizon": "1m",
+   "lo": 0.9,
+   "hi": 0.95,
+   "n": 142,
+   "yes": 136,
+   "mean_pred": 0.925455,
+   "obs": 0.957746,
+   "ci_lo": 0.910886,
+   "ci_hi": 0.980493
+  },
+  {
+   "horizon": "1m",
+   "lo": 0.95,
+   "hi": 0.98,
+   "n": 66,
+   "yes": 64,
+   "mean_pred": 0.965236,
+   "obs": 0.969697,
+   "ci_lo": 0.896075,
+   "ci_hi": 0.99165
+  },
+  {
+   "horizon": "1m",
+   "lo": 0.98,
+   "hi": 0.99,
+   "n": 25,
+   "yes": 25,
+   "mean_pred": 0.986295,
+   "obs": 1.0,
+   "ci_lo": 0.866808,
+   "ci_hi": 1.0
+  },
+  {
+   "horizon": "1m",
+   "lo": 0.99,
+   "hi": 1.0001,
+   "n": 16,
+   "yes": 16,
+   "mean_pred": 0.990834,
+   "obs": 1.0,
+   "ci_lo": 0.806392,
+   "ci_hi": 1.0
+  },
+  {
+   "horizon": "6m",
+   "lo": 0,
+   "hi": 0.01,
+   "n": 9,
+   "yes": 0,
+   "mean_pred": 0.008053,
+   "obs": 0.0,
+   "ci_lo": 0.0,
+   "ci_hi": 0.299145
+  },
+  {
+   "horizon": "6m",
+   "lo": 0.01,
+   "hi": 0.02,
+   "n": 28,
+   "yes": 1,
+   "mean_pred": 0.012766,
+   "obs": 0.035714,
+   "ci_lo": 0.006333,
+   "ci_hi": 0.177122
+  },
+  {
+   "horizon": "6m",
+   "lo": 0.02,
+   "hi": 0.05,
+   "n": 109,
+   "yes": 0,
+   "mean_pred": 0.034481,
+   "obs": 0.0,
+   "ci_lo": 0.0,
+   "ci_hi": 0.034043
+  },
+  {
+   "horizon": "6m",
+   "lo": 0.05,
+   "hi": 0.1,
+   "n": 214,
+   "yes": 3,
+   "mean_pred": 0.075851,
+   "obs": 0.014019,
+   "ci_lo": 0.004779,
+   "ci_hi": 0.040398
+  },
+  {
+   "horizon": "6m",
+   "lo": 0.1,
+   "hi": 0.2,
+   "n": 328,
+   "yes": 18,
+   "mean_pred": 0.149993,
+   "obs": 0.054878,
+   "ci_lo": 0.034992,
+   "ci_hi": 0.08507
+  },
+  {
+   "horizon": "6m",
+   "lo": 0.2,
+   "hi": 0.4,
+   "n": 431,
+   "yes": 46,
+   "mean_pred": 0.288791,
+   "obs": 0.106729,
+   "ci_lo": 0.080974,
+   "ci_hi": 0.139431
+  },
+  {
+   "horizon": "6m",
+   "lo": 0.4,
+   "hi": 0.6,
+   "n": 287,
+   "yes": 93,
+   "mean_pred": 0.490586,
+   "obs": 0.324042,
+   "ci_lo": 0.272528,
+   "ci_hi": 0.380203
+  },
+  {
+   "horizon": "6m",
+   "lo": 0.6,
+   "hi": 0.8,
+   "n": 264,
+   "yes": 124,
+   "mean_pred": 0.699109,
+   "obs": 0.469697,
+   "ci_lo": 0.41036,
+   "ci_hi": 0.529903
+  },
+  {
+   "horizon": "6m",
+   "lo": 0.8,
+   "hi": 0.9,
+   "n": 144,
+   "yes": 114,
+   "mean_pred": 0.850049,
+   "obs": 0.791667,
+   "ci_lo": 0.718187,
+   "ci_hi": 0.849989
+  },
+  {
+   "horizon": "6m",
+   "lo": 0.9,
+   "hi": 0.95,
+   "n": 79,
+   "yes": 72,
+   "mean_pred": 0.924534,
+   "obs": 0.911392,
+   "ci_lo": 0.828217,
+   "ci_hi": 0.956415
+  },
+  {
+   "horizon": "6m",
+   "lo": 0.95,
+   "hi": 0.98,
+   "n": 21,
+   "yes": 20,
+   "mean_pred": 0.96188,
+   "obs": 0.952381,
+   "ci_lo": 0.773306,
+   "ci_hi": 0.991544
+  },
+  {
+   "horizon": "6m",
+   "lo": 0.98,
+   "hi": 0.99,
+   "n": 7,
+   "yes": 7,
+   "mean_pred": 0.984392,
+   "obs": 1.0,
+   "ci_lo": 0.64567,
+   "ci_hi": 1.0
+  },
+  {
+   "horizon": "6m",
+   "lo": 0.99,
+   "hi": 1.0001,
+   "n": 4,
+   "yes": 3,
+   "mean_pred": 0.99194,
+   "obs": 0.75,
+   "ci_lo": 0.300642,
+   "ci_hi": 0.954413
+  },
+  {
+   "horizon": "1y",
+   "lo": 0,
+   "hi": 0.01,
+   "n": 7,
+   "yes": 0,
+   "mean_pred": 0.005546,
+   "obs": 0.0,
+   "ci_lo": 0.0,
+   "ci_hi": 0.35433
+  },
+  {
+   "horizon": "1y",
+   "lo": 0.01,
+   "hi": 0.02,
+   "n": 6,
+   "yes": 0,
+   "mean_pred": 0.0115,
+   "obs": 0.0,
+   "ci_lo": 0.0,
+   "ci_hi": 0.390334
+  },
+  {
+   "horizon": "1y",
+   "lo": 0.02,
+   "hi": 0.05,
+   "n": 42,
+   "yes": 0,
+   "mean_pred": 0.035855,
+   "obs": 0.0,
+   "ci_lo": 0.0,
+   "ci_hi": 0.083799
+  },
+  {
+   "horizon": "1y",
+   "lo": 0.05,
+   "hi": 0.1,
+   "n": 81,
+   "yes": 0,
+   "mean_pred": 0.075768,
+   "obs": 0.0,
+   "ci_lo": 0.0,
+   "ci_hi": 0.045278
+  },
+  {
+   "horizon": "1y",
+   "lo": 0.1,
+   "hi": 0.2,
+   "n": 190,
+   "yes": 6,
+   "mean_pred": 0.150596,
+   "obs": 0.031579,
+   "ci_lo": 0.014552,
+   "ci_hi": 0.067172
+  },
+  {
+   "horizon": "1y",
+   "lo": 0.2,
+   "hi": 0.4,
+   "n": 274,
+   "yes": 37,
+   "mean_pred": 0.287506,
+   "obs": 0.135036,
+   "ci_lo": 0.099581,
+   "ci_hi": 0.180584
+  },
+  {
+   "horizon": "1y",
+   "lo": 0.4,
+   "hi": 0.6,
+   "n": 180,
+   "yes": 54,
+   "mean_pred": 0.499804,
+   "obs": 0.3,
+   "ci_lo": 0.237805,
+   "ci_hi": 0.370553
+  },
+  {
+   "horizon": "1y",
+   "lo": 0.6,
+   "hi": 0.8,
+   "n": 185,
+   "yes": 80,
+   "mean_pred": 0.698939,
+   "obs": 0.432432,
+   "ci_lo": 0.363135,
+   "ci_hi": 0.504479
+  },
+  {
+   "horizon": "1y",
+   "lo": 0.8,
+   "hi": 0.9,
+   "n": 116,
+   "yes": 78,
+   "mean_pred": 0.850531,
+   "obs": 0.672414,
+   "ci_lo": 0.582677,
+   "ci_hi": 0.751097
+  },
+  {
+   "horizon": "1y",
+   "lo": 0.9,
+   "hi": 0.95,
+   "n": 36,
+   "yes": 32,
+   "mean_pred": 0.922755,
+   "obs": 0.888889,
+   "ci_lo": 0.746852,
+   "ci_hi": 0.955934
+  },
+  {
+   "horizon": "1y",
+   "lo": 0.95,
+   "hi": 0.98,
+   "n": 9,
+   "yes": 8,
+   "mean_pred": 0.962436,
+   "obs": 0.888889,
+   "ci_lo": 0.565,
+   "ci_hi": 0.980109
+  },
+  {
+   "horizon": "1y",
+   "lo": 0.98,
+   "hi": 0.99,
+   "n": 0,
+   "yes": 0,
+   "mean_pred": null,
+   "obs": null,
+   "ci_lo": null,
+   "ci_hi": null
+  },
+  {
+   "horizon": "1y",
+   "lo": 0.99,
+   "hi": 1.0001,
+   "n": 0,
+   "yes": 0,
+   "mean_pred": null,
+   "obs": null,
+   "ci_lo": null,
+   "ci_hi": null
+  },
+  {
+   "horizon": "2y",
+   "lo": 0,
+   "hi": 0.01,
+   "n": 0,
+   "yes": 0,
+   "mean_pred": null,
+   "obs": null,
+   "ci_lo": null,
+   "ci_hi": null
+  },
+  {
+   "horizon": "2y",
+   "lo": 0.01,
+   "hi": 0.02,
+   "n": 2,
+   "yes": 0,
+   "mean_pred": 0.012714,
+   "obs": 0.0,
+   "ci_lo": 0.0,
+   "ci_hi": 0.65762
+  },
+  {
+   "horizon": "2y",
+   "lo": 0.02,
+   "hi": 0.05,
+   "n": 8,
+   "yes": 0,
+   "mean_pred": 0.037313,
+   "obs": 0.0,
+   "ci_lo": 0.0,
+   "ci_hi": 0.324408
+  },
+  {
+   "horizon": "2y",
+   "lo": 0.05,
+   "hi": 0.1,
+   "n": 18,
+   "yes": 0,
+   "mean_pred": 0.071998,
+   "obs": 0.0,
+   "ci_lo": 0.0,
+   "ci_hi": 0.175879
+  },
+  {
+   "horizon": "2y",
+   "lo": 0.1,
+   "hi": 0.2,
+   "n": 57,
+   "yes": 4,
+   "mean_pred": 0.151331,
+   "obs": 0.070175,
+   "ci_lo": 0.027626,
+   "ci_hi": 0.167002
+  },
+  {
+   "horizon": "2y",
+   "lo": 0.2,
+   "hi": 0.4,
+   "n": 91,
+   "yes": 14,
+   "mean_pred": 0.295852,
+   "obs": 0.153846,
+   "ci_lo": 0.093912,
+   "ci_hi": 0.241821
+  },
+  {
+   "horizon": "2y",
+   "lo": 0.4,
+   "hi": 0.6,
+   "n": 63,
+   "yes": 20,
+   "mean_pred": 0.488624,
+   "obs": 0.31746,
+   "ci_lo": 0.215867,
+   "ci_hi": 0.440035
+  },
+  {
+   "horizon": "2y",
+   "lo": 0.6,
+   "hi": 0.8,
+   "n": 82,
+   "yes": 41,
+   "mean_pred": 0.699507,
+   "obs": 0.5,
+   "ci_lo": 0.394228,
+   "ci_hi": 0.605772
+  },
+  {
+   "horizon": "2y",
+   "lo": 0.8,
+   "hi": 0.9,
+   "n": 35,
+   "yes": 25,
+   "mean_pred": 0.844174,
+   "obs": 0.714286,
+   "ci_lo": 0.549451,
+   "ci_hi": 0.836735
+  },
+  {
+   "horizon": "2y",
+   "lo": 0.9,
+   "hi": 0.95,
+   "n": 7,
+   "yes": 6,
+   "mean_pred": 0.921935,
+   "obs": 0.857143,
+   "ci_lo": 0.486872,
+   "ci_hi": 0.97432
+  },
+  {
+   "horizon": "2y",
+   "lo": 0.95,
+   "hi": 0.98,
+   "n": 2,
+   "yes": 2,
+   "mean_pred": 0.963359,
+   "obs": 1.0,
+   "ci_lo": 0.34238,
+   "ci_hi": 1.0
+  },
+  {
+   "horizon": "2y",
+   "lo": 0.98,
+   "hi": 0.99,
+   "n": 1,
+   "yes": 1,
+   "mean_pred": 0.988397,
+   "obs": 1.0,
+   "ci_lo": 0.206549,
+   "ci_hi": 1.0
+  },
+  {
+   "horizon": "2y",
+   "lo": 0.99,
+   "hi": 1.0001,
+   "n": 0,
+   "yes": 0,
+   "mean_pred": null,
+   "obs": null,
+   "ci_lo": null,
+   "ci_hi": null
+  },
+  {
+   "horizon": "earliest",
+   "lo": 0,
+   "hi": 0.01,
+   "n": 8,
+   "yes": 0,
+   "mean_pred": 0.007582,
+   "obs": 0.0,
+   "ci_lo": 0.0,
+   "ci_hi": 0.324408
+  },
+  {
+   "horizon": "earliest",
+   "lo": 0.01,
+   "hi": 0.02,
+   "n": 8,
+   "yes": 0,
+   "mean_pred": 0.015397,
+   "obs": 0.0,
+   "ci_lo": 0.0,
+   "ci_hi": 0.324408
+  },
+  {
+   "horizon": "earliest",
+   "lo": 0.02,
+   "hi": 0.05,
+   "n": 64,
+   "yes": 0,
+   "mean_pred": 0.035873,
+   "obs": 0.0,
+   "ci_lo": 0.0,
+   "ci_hi": 0.056624
+  },
+  {
+   "horizon": "earliest",
+   "lo": 0.05,
+   "hi": 0.1,
+   "n": 179,
+   "yes": 3,
+   "mean_pred": 0.076511,
+   "obs": 0.01676,
+   "ci_lo": 0.005716,
+   "ci_hi": 0.048109
+  },
+  {
+   "horizon": "earliest",
+   "lo": 0.1,
+   "hi": 0.2,
+   "n": 420,
+   "yes": 41,
+   "mean_pred": 0.151215,
+   "obs": 0.097619,
+   "ci_lo": 0.072776,
+   "ci_hi": 0.129756
+  },
+  {
+   "horizon": "earliest",
+   "lo": 0.2,
+   "hi": 0.4,
+   "n": 760,
+   "yes": 137,
+   "mean_pred": 0.297526,
+   "obs": 0.180263,
+   "ci_lo": 0.154563,
+   "ci_hi": 0.209179
+  },
+  {
+   "horizon": "earliest",
+   "lo": 0.4,
+   "hi": 0.6,
+   "n": 588,
+   "yes": 192,
+   "mean_pred": 0.49443,
+   "obs": 0.326531,
+   "ci_lo": 0.289859,
+   "ci_hi": 0.365454
+  },
+  {
+   "horizon": "earliest",
+   "lo": 0.6,
+   "hi": 0.8,
+   "n": 574,
+   "yes": 273,
+   "mean_pred": 0.694784,
+   "obs": 0.47561,
+   "ci_lo": 0.435053,
+   "ci_hi": 0.516491
+  },
+  {
+   "horizon": "earliest",
+   "lo": 0.8,
+   "hi": 0.9,
+   "n": 198,
+   "yes": 144,
+   "mean_pred": 0.847704,
+   "obs": 0.727273,
+   "ci_lo": 0.661355,
+   "ci_hi": 0.78454
+  },
+  {
+   "horizon": "earliest",
+   "lo": 0.9,
+   "hi": 0.95,
+   "n": 58,
+   "yes": 50,
+   "mean_pred": 0.921423,
+   "obs": 0.862069,
+   "ci_lo": 0.750741,
+   "ci_hi": 0.928415
+  },
+  {
+   "horizon": "earliest",
+   "lo": 0.95,
+   "hi": 0.98,
+   "n": 9,
+   "yes": 8,
+   "mean_pred": 0.962408,
+   "obs": 0.888889,
+   "ci_lo": 0.565,
+   "ci_hi": 0.980109
+  },
+  {
+   "horizon": "earliest",
+   "lo": 0.98,
+   "hi": 0.99,
+   "n": 2,
+   "yes": 2,
+   "mean_pred": 0.98254,
+   "obs": 1.0,
+   "ci_lo": 0.34238,
+   "ci_hi": 1.0
+  },
+  {
+   "horizon": "earliest",
+   "lo": 0.99,
+   "hi": 1.0001,
+   "n": 1,
+   "yes": 1,
+   "mean_pred": 0.99075,
+   "obs": 1.0,
+   "ci_lo": 0.206549,
+   "ci_hi": 1.0
+  },
+  {
+   "horizon": "c7d",
+   "lo": 0,
+   "hi": 0.01,
+   "n": 21,
+   "yes": 0,
+   "mean_pred": 0.007915,
+   "obs": 0.0,
+   "ci_lo": 0.0,
+   "ci_hi": 0.154639
+  },
+  {
+   "horizon": "c7d",
+   "lo": 0.01,
+   "hi": 0.02,
+   "n": 20,
+   "yes": 0,
+   "mean_pred": 0.014123,
+   "obs": 0.0,
+   "ci_lo": 0.0,
+   "ci_hi": 0.161125
+  },
+  {
+   "horizon": "c7d",
+   "lo": 0.02,
+   "hi": 0.05,
+   "n": 87,
+   "yes": 1,
+   "mean_pred": 0.034802,
+   "obs": 0.011494,
+   "ci_lo": 0.002032,
+   "ci_hi": 0.062272
+  },
+  {
+   "horizon": "c7d",
+   "lo": 0.05,
+   "hi": 0.1,
+   "n": 213,
+   "yes": 8,
+   "mean_pred": 0.076041,
+   "obs": 0.037559,
+   "ci_lo": 0.019152,
+   "ci_hi": 0.07235
+  },
+  {
+   "horizon": "c7d",
+   "lo": 0.1,
+   "hi": 0.2,
+   "n": 467,
+   "yes": 45,
+   "mean_pred": 0.151248,
+   "obs": 0.09636,
+   "ci_lo": 0.072797,
+   "ci_hi": 0.126509
+  },
+  {
+   "horizon": "c7d",
+   "lo": 0.2,
+   "hi": 0.4,
+   "n": 832,
+   "yes": 162,
+   "mean_pred": 0.297734,
+   "obs": 0.194712,
+   "ci_lo": 0.169233,
+   "ci_hi": 0.222996
+  },
+  {
+   "horizon": "c7d",
+   "lo": 0.4,
+   "hi": 0.6,
+   "n": 643,
+   "yes": 224,
+   "mean_pred": 0.495285,
+   "obs": 0.348367,
+   "ci_lo": 0.312539,
+   "ci_hi": 0.385996
+  },
+  {
+   "horizon": "c7d",
+   "lo": 0.6,
+   "hi": 0.8,
+   "n": 654,
+   "yes": 334,
+   "mean_pred": 0.696595,
+   "obs": 0.510703,
+   "ci_lo": 0.472441,
+   "ci_hi": 0.54884
+  },
+  {
+   "horizon": "c7d",
+   "lo": 0.8,
+   "hi": 0.9,
+   "n": 243,
+   "yes": 186,
+   "mean_pred": 0.847465,
+   "obs": 0.765432,
+   "ci_lo": 0.70828,
+   "ci_hi": 0.814322
+  },
+  {
+   "horizon": "c7d",
+   "lo": 0.9,
+   "hi": 0.95,
+   "n": 81,
+   "yes": 73,
+   "mean_pred": 0.921966,
+   "obs": 0.901235,
+   "ci_lo": 0.817035,
+   "ci_hi": 0.9491
+  },
+  {
+   "horizon": "c7d",
+   "lo": 0.95,
+   "hi": 0.98,
+   "n": 26,
+   "yes": 25,
+   "mean_pred": 0.962541,
+   "obs": 0.961538,
+   "ci_lo": 0.811072,
+   "ci_hi": 0.993178
+  },
+  {
+   "horizon": "c7d",
+   "lo": 0.98,
+   "hi": 0.99,
+   "n": 8,
+   "yes": 8,
+   "mean_pred": 0.985389,
+   "obs": 1.0,
+   "ci_lo": 0.675592,
+   "ci_hi": 1.0
+  },
+  {
+   "horizon": "c7d",
+   "lo": 0.99,
+   "hi": 1.0001,
+   "n": 3,
+   "yes": 3,
+   "mean_pred": 0.99025,
+   "obs": 1.0,
+   "ci_lo": 0.438503,
+   "ci_hi": 1.0
+  }
+ ],
+ "lowprob": {
+  "1d": {
+   "lt10": {
+    "n": 16454,
+    "yes": 198,
+    "mean_pred": 0.031119,
+    "obs": 0.012034,
+    "ci_lo": 0.010478,
+    "ci_hi": 0.013817
+   },
+   "lt05": {
+    "n": 13110,
+    "yes": 66,
+    "mean_pred": 0.021142,
+    "obs": 0.005034,
+    "ci_lo": 0.003959,
+    "ci_hi": 0.006399
+   },
+   "lt02": {
+    "n": 7015,
+    "yes": 17,
+    "mean_pred": 0.011386,
+    "obs": 0.002423,
+    "ci_lo": 0.001514,
+    "ci_hi": 0.003878
+   },
+   "all": {
+    "n": 32890,
+    "yes": 11673,
+    "mean_pred": 0.348287,
+    "obs": 0.35491,
+    "ci_lo": 0.349756,
+    "ci_hi": 0.360098
+   }
+  },
+  "1m": {
+   "lt10": {
+    "n": 8682,
+    "yes": 145,
+    "mean_pred": 0.045411,
+    "obs": 0.016701,
+    "ci_lo": 0.014212,
+    "ci_hi": 0.019618
+   },
+   "lt05": {
+    "n": 5202,
+    "yes": 35,
+    "mean_pred": 0.027015,
+    "obs": 0.006728,
+    "ci_lo": 0.004842,
+    "ci_hi": 0.009342
+   },
+   "lt02": {
+    "n": 1749,
+    "yes": 5,
+    "mean_pred": 0.012495,
+    "obs": 0.002859,
+    "ci_lo": 0.001222,
+    "ci_hi": 0.006675
+   },
+   "all": {
+    "n": 24796,
+    "yes": 8088,
+    "mean_pred": 0.347863,
+    "obs": 0.326182,
+    "ci_lo": 0.320374,
+    "ci_hi": 0.332043
+   }
+  },
+  "6m": {
+   "lt10": {
+    "n": 3269,
+    "yes": 65,
+    "mean_pred": 0.053515,
+    "obs": 0.019884,
+    "ci_lo": 0.015631,
+    "ci_hi": 0.025263
+   },
+   "lt05": {
+    "n": 1521,
+    "yes": 15,
+    "mean_pred": 0.029297,
+    "obs": 0.009862,
+    "ci_lo": 0.005986,
+    "ci_hi": 0.016208
+   },
+   "lt02": {
+    "n": 396,
+    "yes": 5,
+    "mean_pred": 0.013161,
+    "obs": 0.012626,
+    "ci_lo": 0.005405,
+    "ci_hi": 0.029212
+   },
+   "all": {
+    "n": 14698,
+    "yes": 4289,
+    "mean_pred": 0.372867,
+    "obs": 0.291808,
+    "ci_lo": 0.284514,
+    "ci_hi": 0.299211
+   }
+  },
+  "1y": {
+   "lt10": {
+    "n": 1270,
+    "yes": 28,
+    "mean_pred": 0.054992,
+    "obs": 0.022047,
+    "ci_lo": 0.015297,
+    "ci_hi": 0.03168
+   },
+   "lt05": {
+    "n": 571,
+    "yes": 4,
+    "mean_pred": 0.030869,
+    "obs": 0.007005,
+    "ci_lo": 0.002727,
+    "ci_hi": 0.017872
+   },
+   "lt02": {
+    "n": 116,
+    "yes": 0,
+    "mean_pred": 0.013235,
+    "obs": 0.0,
+    "ci_lo": 0.0,
+    "ci_hi": 0.032055
+   },
+   "all": {
+    "n": 7304,
+    "yes": 1973,
+    "mean_pred": 0.382533,
+    "obs": 0.270126,
+    "ci_lo": 0.260066,
+    "ci_hi": 0.280428
+   }
+  },
+  "2y": {
+   "lt10": {
+    "n": 270,
+    "yes": 3,
+    "mean_pred": 0.061006,
+    "obs": 0.011111,
+    "ci_lo": 0.003786,
+    "ci_hi": 0.032153
+   },
+   "lt05": {
+    "n": 93,
+    "yes": 1,
+    "mean_pred": 0.032312,
+    "obs": 0.010753,
+    "ci_lo": 0.001901,
+    "ci_hi": 0.058419
+   },
+   "lt02": {
+    "n": 13,
+    "yes": 0,
+    "mean_pred": 0.013974,
+    "obs": 0.0,
+    "ci_lo": 0.0,
+    "ci_hi": 0.228095
+   },
+   "all": {
+    "n": 1781,
+    "yes": 563,
+    "mean_pred": 0.398372,
+    "obs": 0.316115,
+    "ci_lo": 0.294936,
+    "ci_hi": 0.338085
+   }
+  },
+  "earliest": {
+   "lt10": {
+    "n": 2516,
+    "yes": 91,
+    "mean_pred": 0.059986,
+    "obs": 0.036169,
+    "ci_lo": 0.029551,
+    "ci_hi": 0.0442
+   },
+   "lt05": {
+    "n": 898,
+    "yes": 13,
+    "mean_pred": 0.031738,
+    "obs": 0.014477,
+    "ci_lo": 0.008479,
+    "ci_hi": 0.02461
+   },
+   "lt02": {
+    "n": 170,
+    "yes": 0,
+    "mean_pred": 0.013659,
+    "obs": 0.0,
+    "ci_lo": 0.0,
+    "ci_hi": 0.022097
+   },
+   "all": {
+    "n": 26590,
+    "yes": 8739,
+    "mean_pred": 0.427285,
+    "obs": 0.328657,
+    "ci_lo": 0.323037,
+    "ci_hi": 0.334328
+   }
+  },
+  "c7d": {
+   "lt10": {
+    "n": 3609,
+    "yes": 147,
+    "mean_pred": 0.054968,
+    "obs": 0.040732,
+    "ci_lo": 0.034756,
+    "ci_hi": 0.047684
+   },
+   "lt05": {
+    "n": 1557,
+    "yes": 30,
+    "mean_pred": 0.028138,
+    "obs": 0.019268,
+    "ci_lo": 0.013529,
+    "ci_hi": 0.027372
+   },
+   "lt02": {
+    "n": 481,
+    "yes": 1,
+    "mean_pred": 0.011879,
+    "obs": 0.002079,
+    "ci_lo": 0.000367,
+    "ci_hi": 0.011681
+   },
+   "all": {
+    "n": 33723,
+    "yes": 12055,
+    "mean_pred": 0.434379,
+    "obs": 0.357471,
+    "ci_lo": 0.352373,
+    "ci_hi": 0.362602
+   }
+  }
+ },
+ "recal": {
+  "1d": {
+   "all": {
+    "n": 32890,
+    "yes": 11673,
+    "slope": 1.2616,
+    "intercept": 0.2189,
+    "slope_se": 0.0146,
+    "intercept_se": 0.0237,
+    "fitted_at": {
+     "0.002": 0.00049,
+     "0.005": 0.00156,
+     "0.01": 0.00377,
+     "0.02": 0.00909,
+     "0.05": 0.02943,
+     "0.08": 0.05405
+    }
+   },
+   "lt10": {
+    "n": 16454,
+    "yes": 198,
+    "slope": 1.6934,
+    "intercept": 1.1027,
+    "slope_se": 0.1272,
+    "intercept_se": 0.3737,
+    "fitted_at": {
+     "0.002": 8e-05,
+     "0.005": 0.00039,
+     "0.01": 0.00126,
+     "0.02": 0.00412,
+     "0.05": 0.02017,
+     "0.08": 0.04595
+    }
+   },
+   "lt20": {
+    "n": 18783,
+    "yes": 550,
+    "slope": 1.8206,
+    "intercept": 1.4943,
+    "slope_se": 0.0682,
+    "intercept_se": 0.1561,
+    "fitted_at": {
+     "0.002": 5e-05,
+     "0.005": 0.00029,
+     "0.01": 0.00104,
+     "0.02": 0.00372,
+     "0.05": 0.02051,
+     "0.08": 0.04963
+    }
+   }
+  },
+  "1m": {
+   "all": {
+    "n": 24796,
+    "yes": 8088,
+    "slope": 1.1631,
+    "intercept": -0.1356,
+    "slope_se": 0.0146,
+    "intercept_se": 0.0204,
+    "fitted_at": {
+     "0.002": 0.00063,
+     "0.005": 0.00185,
+     "0.01": 0.00415,
+     "0.02": 0.00936,
+     "0.05": 0.02764,
+     "0.08": 0.0485
+    }
+   },
+   "lt10": {
+    "n": 8682,
+    "yes": 145,
+    "slope": 1.4511,
+    "intercept": 0.2177,
+    "slope_se": 0.1765,
+    "intercept_se": 0.4898,
+    "fitted_at": {
+     "0.002": 0.00015,
+     "0.005": 0.00057,
+     "0.01": 0.00158,
+     "0.02": 0.00436,
+     "0.05": 0.01704,
+     "0.08": 0.03467
+    }
+   },
+   "lt20": {
+    "n": 12346,
+    "yes": 535,
+    "slope": 1.5965,
+    "intercept": 0.669,
+    "slope_se": 0.0828,
+    "intercept_se": 0.1741,
+    "fitted_at": {
+     "0.002": 0.0001,
+     "0.005": 0.00042,
+     "0.01": 0.00127,
+     "0.02": 0.00389,
+     "0.05": 0.01743,
+     "0.08": 0.03804
+    }
+   }
+  },
+  "6m": {
+   "all": {
+    "n": 14698,
+    "yes": 4289,
+    "slope": 1.0958,
+    "intercept": -0.5689,
+    "slope_se": 0.019,
+    "intercept_se": 0.0232,
+    "fitted_at": {
+     "0.002": 0.00063,
+     "0.005": 0.00171,
+     "0.01": 0.00367,
+     "0.02": 0.0079,
+     "0.05": 0.02198,
+     "0.08": 0.0375
+    }
+   },
+   "lt10": {
+    "n": 3269,
+    "yes": 65,
+    "slope": 0.9317,
+    "intercept": -1.2207,
+    "slope_se": 0.2556,
+    "intercept_se": 0.711,
+    "fitted_at": {
+     "0.002": 0.0009,
+     "0.005": 0.00212,
+     "0.01": 0.00406,
+     "0.02": 0.00779,
+     "0.05": 0.01863,
+     "0.08": 0.02942
+    }
+   },
+   "lt20": {
+    "n": 5758,
+    "yes": 255,
+    "slope": 1.1237,
+    "intercept": -0.5777,
+    "slope_se": 0.1184,
+    "intercept_se": 0.2467,
+    "fitted_at": {
+     "0.002": 0.00052,
+     "0.005": 0.00146,
+     "0.01": 0.0032,
+     "0.02": 0.00703,
+     "0.05": 0.02011,
+     "0.08": 0.03482
+    }
+   }
+  },
+  "1y": {
+   "all": {
+    "n": 7304,
+    "yes": 1973,
+    "slope": 1.0127,
+    "intercept": -0.7568,
+    "slope_se": 0.0264,
+    "intercept_se": 0.0318,
+    "fitted_at": {
+     "0.002": 0.00087,
+     "0.005": 0.0022,
+     "0.01": 0.00445,
+     "0.02": 0.00903,
+     "0.05": 0.02323,
+     "0.08": 0.03804
+    }
+   },
+   "lt10": {
+    "n": 1270,
+    "yes": 28,
+    "slope": 1.7106,
+    "intercept": 0.9227,
+    "slope_se": 0.5125,
+    "intercept_se": 1.3409,
+    "fitted_at": {
+     "0.002": 6e-05,
+     "0.005": 0.00029,
+     "0.01": 0.00097,
+     "0.02": 0.00322,
+     "0.05": 0.01608,
+     "0.08": 0.03714
+    }
+   },
+   "lt20": {
+    "n": 2564,
+    "yes": 121,
+    "slope": 1.2666,
+    "intercept": -0.3349,
+    "slope_se": 0.1946,
+    "intercept_se": 0.3845,
+    "fitted_at": {
+     "0.002": 0.00027,
+     "0.005": 0.00088,
+     "0.01": 0.00212,
+     "0.02": 0.00515,
+     "0.05": 0.01688,
+     "0.08": 0.03142
+    }
+   }
+  },
+  "2y": {
+   "all": {
+    "n": 1781,
+    "yes": 563,
+    "slope": 1.0984,
+    "intercept": -0.5127,
+    "slope_se": 0.0558,
+    "intercept_se": 0.0624,
+    "fitted_at": {
+     "0.002": 0.00065,
+     "0.005": 0.00178,
+     "0.01": 0.00383,
+     "0.02": 0.00826,
+     "0.05": 0.02304,
+     "0.08": 0.03934
+    }
+   },
+   "lt10": {
+    "n": 270,
+    "yes": 3,
+    "slope": null,
+    "intercept": null,
+    "slope_se": null,
+    "intercept_se": null,
+    "note": "too few forecasts or events to fit"
+   },
+   "lt20": {
+    "n": 558,
+    "yes": 24,
+    "slope": 1.9836,
+    "intercept": 0.8127,
+    "slope_se": 0.5712,
+    "intercept_se": 1.0357,
+    "fitted_at": {
+     "0.002": 1e-05,
+     "0.005": 6e-05,
+     "0.01": 0.00025,
+     "0.02": 0.001,
+     "0.05": 0.00651,
+     "0.08": 0.01743
+    }
+   }
+  },
+  "earliest": {
+   "all": {
+    "n": 26590,
+    "yes": 8739,
+    "slope": 0.8634,
+    "intercept": -0.5626,
+    "slope_se": 0.0135,
+    "intercept_se": 0.0146,
+    "fitted_at": {
+     "0.002": 0.00266,
+     "0.005": 0.00586,
+     "0.01": 0.01066,
+     "0.02": 0.0194,
+     "0.05": 0.0429,
+     "0.08": 0.06468
+    }
+   },
+   "lt10": {
+    "n": 2516,
+    "yes": 91,
+    "slope": 1.8402,
+    "intercept": 1.6353,
+    "slope_se": 0.3289,
+    "intercept_se": 0.8404,
+    "fitted_at": {
+     "0.002": 6e-05,
+     "0.005": 0.0003,
+     "0.01": 0.00109,
+     "0.02": 0.00396,
+     "0.05": 0.02225,
+     "0.08": 0.05421
+    }
+   },
+   "lt20": {
+    "n": 6162,
+    "yes": 463,
+    "slope": 1.1611,
+    "intercept": -0.161,
+    "slope_se": 0.1076,
+    "intercept_se": 0.2082,
+    "fitted_at": {
+     "0.002": 0.00063,
+     "0.005": 0.00182,
+     "0.01": 0.00409,
+     "0.02": 0.0092,
+     "0.05": 0.02713,
+     "0.08": 0.04757
+    }
+   }
+  },
+  "c7d": {
+   "all": {
+    "n": 33723,
+    "yes": 12055,
+    "slope": 0.886,
+    "intercept": -0.4472,
+    "slope_se": 0.0117,
+    "intercept_se": 0.013,
+    "fitted_at": {
+     "0.002": 0.00259,
+     "0.005": 0.00584,
+     "0.01": 0.01079,
+     "0.02": 0.01993,
+     "0.05": 0.04496,
+     "0.08": 0.06842
+    }
+   },
+   "lt10": {
+    "n": 3609,
+    "yes": 147,
+    "slope": 1.393,
+    "intercept": 0.7251,
+    "slope_se": 0.2053,
+    "intercept_se": 0.5448,
+    "fitted_at": {
+     "0.002": 0.00036,
+     "0.005": 0.00129,
+     "0.01": 0.00342,
+     "0.02": 0.00905,
+     "0.05": 0.03303,
+     "0.08": 0.06433
+    }
+   },
+   "lt20": {
+    "n": 8026,
+    "yes": 646,
+    "slope": 1.0468,
+    "intercept": -0.2372,
+    "slope_se": 0.0814,
+    "intercept_se": 0.1627,
+    "fitted_at": {
+     "0.002": 0.00118,
+     "0.005": 0.00309,
+     "0.01": 0.00639,
+     "0.02": 0.01324,
+     "0.05": 0.03491,
+     "0.08": 0.05766
+    }
+   }
+  }
+ },
+ "ai_lowprob": {
+  "1d": {
+   "lt10": {
+    "n": 1708,
+    "yes": 20,
+    "mean_pred": 0.037063,
+    "obs": 0.01171,
+    "ci_lo": 0.007593,
+    "ci_hi": 0.018018
+   },
+   "lt05": {
+    "n": 1235,
+    "yes": 6,
+    "mean_pred": 0.023946,
+    "obs": 0.004858,
+    "ci_lo": 0.002228,
+    "ci_hi": 0.010559
+   },
+   "lt02": {
+    "n": 553,
+    "yes": 1,
+    "mean_pred": 0.012125,
+    "obs": 0.001808,
+    "ci_lo": 0.000319,
+    "ci_hi": 0.010171
+   },
+   "all": {
+    "n": 3251,
+    "yes": 1049,
+    "mean_pred": 0.323051,
+    "obs": 0.32267,
+    "ci_lo": 0.306817,
+    "ci_hi": 0.338941
+   }
+  },
+  "1m": {
+   "lt10": {
+    "n": 955,
+    "yes": 10,
+    "mean_pred": 0.050141,
+    "obs": 0.010471,
+    "ci_lo": 0.005698,
+    "ci_hi": 0.019167
+   },
+   "lt05": {
+    "n": 502,
+    "yes": 3,
+    "mean_pred": 0.028181,
+    "obs": 0.005976,
+    "ci_lo": 0.002034,
+    "ci_hi": 0.017421
+   },
+   "lt02": {
+    "n": 141,
+    "yes": 1,
+    "mean_pred": 0.01248,
+    "obs": 0.007092,
+    "ci_lo": 0.001253,
+    "ci_hi": 0.039077
+   },
+   "all": {
+    "n": 2759,
+    "yes": 823,
+    "mean_pred": 0.332536,
+    "obs": 0.298296,
+    "ci_lo": 0.281515,
+    "ci_hi": 0.315639
+   }
+  },
+  "6m": {
+   "lt10": {
+    "n": 360,
+    "yes": 4,
+    "mean_pred": 0.056723,
+    "obs": 0.011111,
+    "ci_lo": 0.004329,
+    "ci_hi": 0.028217
+   },
+   "lt05": {
+    "n": 146,
+    "yes": 1,
+    "mean_pred": 0.028687,
+    "obs": 0.006849,
+    "ci_lo": 0.00121,
+    "ci_hi": 0.037774
+   },
+   "lt02": {
+    "n": 37,
+    "yes": 1,
+    "mean_pred": 0.011619,
+    "obs": 0.027027,
+    "ci_lo": 0.004787,
+    "ci_hi": 0.138241
+   },
+   "all": {
+    "n": 1925,
+    "yes": 501,
+    "mean_pred": 0.387508,
+    "obs": 0.26026,
+    "ci_lo": 0.24115,
+    "ci_hi": 0.280324
+   }
+  },
+  "1y": {
+   "lt10": {
+    "n": 136,
+    "yes": 0,
+    "mean_pred": 0.056992,
+    "obs": 0.0,
+    "ci_lo": 0.0,
+    "ci_hi": 0.02747
+   },
+   "lt05": {
+    "n": 55,
+    "yes": 0,
+    "mean_pred": 0.029341,
+    "obs": 0.0,
+    "ci_lo": 0.0,
+    "ci_hi": 0.065285
+   },
+   "lt02": {
+    "n": 13,
+    "yes": 0,
+    "mean_pred": 0.008294,
+    "obs": 0.0,
+    "ci_lo": 0.0,
+    "ci_hi": 0.228095
+   },
+   "all": {
+    "n": 1126,
+    "yes": 295,
+    "mean_pred": 0.421805,
+    "obs": 0.261989,
+    "ci_lo": 0.237146,
+    "ci_hi": 0.288451
+   }
+  },
+  "2y": {
+   "lt10": {
+    "n": 28,
+    "yes": 0,
+    "mean_pred": 0.057853,
+    "obs": 0.0,
+    "ci_lo": 0.0,
+    "ci_hi": 0.120643
+   },
+   "lt05": {
+    "n": 10,
+    "yes": 0,
+    "mean_pred": 0.032393,
+    "obs": 0.0,
+    "ci_lo": 0.0,
+    "ci_hi": 0.277533
+   },
+   "lt02": {
+    "n": 2,
+    "yes": 0,
+    "mean_pred": 0.012714,
+    "obs": 0.0,
+    "ci_lo": 0.0,
+    "ci_hi": 0.65762
+   },
+   "all": {
+    "n": 366,
+    "yes": 113,
+    "mean_pred": 0.448704,
+    "obs": 0.308743,
+    "ci_lo": 0.263605,
+    "ci_hi": 0.357854
+   }
+  },
+  "earliest": {
+   "lt10": {
+    "n": 259,
+    "yes": 3,
+    "mean_pred": 0.062452,
+    "obs": 0.011583,
+    "ci_lo": 0.003947,
+    "ci_hi": 0.033496
+   },
+   "lt05": {
+    "n": 80,
+    "yes": 0,
+    "mean_pred": 0.030996,
+    "obs": 0.0,
+    "ci_lo": 0.0,
+    "ci_hi": 0.045818
+   },
+   "lt02": {
+    "n": 16,
+    "yes": 0,
+    "mean_pred": 0.011489,
+    "obs": 0.0,
+    "ci_lo": 0.0,
+    "ci_hi": 0.193608
+   },
+   "all": {
+    "n": 2869,
+    "yes": 851,
+    "mean_pred": 0.428108,
+    "obs": 0.296619,
+    "ci_lo": 0.280186,
+    "ci_hi": 0.313596
+   }
+  },
+  "c7d": {
+   "lt10": {
+    "n": 341,
+    "yes": 9,
+    "mean_pred": 0.057693,
+    "obs": 0.026393,
+    "ci_lo": 0.013946,
+    "ci_hi": 0.049391
+   },
+   "lt05": {
+    "n": 128,
+    "yes": 1,
+    "mean_pred": 0.02716,
+    "obs": 0.007812,
+    "ci_lo": 0.00138,
+    "ci_hi": 0.042926
+   },
+   "lt02": {
+    "n": 41,
+    "yes": 0,
+    "mean_pred": 0.010944,
+    "obs": 0.0,
+    "ci_lo": 0.0,
+    "ci_hi": 0.085668
+   },
+   "all": {
+    "n": 3298,
+    "yes": 1069,
+    "mean_pred": 0.433158,
+    "obs": 0.324136,
+    "ci_lo": 0.308374,
+    "ci_hi": 0.340307
+   }
+  }
+ },
+ "ai_recal": {
+  "1d": {
+   "all": {
+    "n": 3251,
+    "yes": 1049,
+    "slope": 1.329,
+    "intercept": 0.1729,
+    "slope_se": 0.0476,
+    "intercept_se": 0.0798,
+    "fitted_at": {
+     "0.002": 0.00031,
+     "0.005": 0.00105,
+     "0.01": 0.00264,
+     "0.02": 0.0067,
+     "0.05": 0.0232,
+     "0.08": 0.04424
+    }
+   },
+   "lt10": {
+    "n": 1708,
+    "yes": 20,
+    "slope": 1.6176,
+    "intercept": 0.6032,
+    "slope_se": 0.435,
+    "intercept_se": 1.2438,
+    "fitted_at": {
+     "0.002": 8e-05,
+     "0.005": 0.00035,
+     "0.01": 0.00108,
+     "0.02": 0.00336,
+     "0.05": 0.01537,
+     "0.08": 0.03397
+    }
+   },
+   "lt20": {
+    "n": 1994,
+    "yes": 49,
+    "slope": 1.7165,
+    "intercept": 0.8688,
+    "slope_se": 0.2332,
+    "intercept_se": 0.531,
+    "fitted_at": {
+     "0.002": 6e-05,
+     "0.005": 0.00027,
+     "0.01": 0.00089,
+     "0.02": 0.00298,
+     "0.05": 0.01499,
+     "0.08": 0.03477
+    }
+   }
+  },
+  "1m": {
+   "all": {
+    "n": 2759,
+    "yes": 823,
+    "slope": 1.3608,
+    "intercept": -0.1927,
+    "slope_se": 0.0512,
+    "intercept_se": 0.0673,
+    "fitted_at": {
+     "0.002": 0.00018,
+     "0.005": 0.00061,
+     "0.01": 0.00158,
+     "0.02": 0.00412,
+     "0.05": 0.01478,
+     "0.08": 0.02885
+    }
+   },
+   "lt10": {
+    "n": 955,
+    "yes": 10,
+    "slope": 0.8464,
+    "intercept": -2.0476,
+    "slope_se": 0.5912,
+    "intercept_se": 1.69,
+    "fitted_at": {
+     "0.002": 0.00067,
+     "0.005": 0.00146,
+     "0.01": 0.00263,
+     "0.02": 0.00477,
+     "0.05": 0.01056,
+     "0.08": 0.01607
+    }
+   },
+   "lt20": {
+    "n": 1457,
+    "yes": 43,
+    "slope": 1.5793,
+    "intercept": 0.0887,
+    "slope_se": 0.3147,
+    "intercept_se": 0.6452,
+    "fitted_at": {
+     "0.002": 6e-05,
+     "0.005": 0.00026,
+     "0.01": 0.00077,
+     "0.02": 0.00233,
+     "0.05": 0.01034,
+     "0.08": 0.02257
+    }
+   }
+  },
+  "6m": {
+   "all": {
+    "n": 1925,
+    "yes": 501,
+    "slope": 1.215,
+    "intercept": -0.9331,
+    "slope_se": 0.0585,
+    "intercept_se": 0.0688,
+    "fitted_at": {
+     "0.002": 0.00021,
+     "0.005": 0.00063,
+     "0.01": 0.00148,
+     "0.02": 0.00346,
+     "0.05": 0.01087,
+     "0.08": 0.01983
+    }
+   },
+   "lt10": {
+    "n": 360,
+    "yes": 4,
+    "slope": null,
+    "intercept": null,
+    "slope_se": null,
+    "intercept_se": null,
+    "note": "too few forecasts or events to fit"
+   },
+   "lt20": {
+    "n": 688,
+    "yes": 22,
+    "slope": 1.3077,
+    "intercept": -0.6538,
+    "slope_se": 0.4586,
+    "intercept_se": 0.9008,
+    "fitted_at": {
+     "0.002": 0.00015,
+     "0.005": 0.00051,
+     "0.01": 0.00128,
+     "0.02": 0.00319,
+     "0.05": 0.01094,
+     "0.08": 0.02089
+    }
+   }
+  },
+  "1y": {
+   "all": {
+    "n": 1126,
+    "yes": 295,
+    "slope": 1.1003,
+    "intercept": -1.077,
+    "slope_se": 0.0718,
+    "intercept_se": 0.0864,
+    "fitted_at": {
+     "0.002": 0.00037,
+     "0.005": 0.00101,
+     "0.01": 0.00217,
+     "0.02": 0.00468,
+     "0.05": 0.01317,
+     "0.08": 0.02266
+    }
+   },
+   "lt10": {
+    "n": 136,
+    "yes": 0,
+    "slope": null,
+    "intercept": null,
+    "slope_se": null,
+    "intercept_se": null,
+    "note": "too few forecasts or events to fit"
+   },
+   "lt20": {
+    "n": 326,
+    "yes": 6,
+    "slope": 2.0438,
+    "intercept": -0.0448,
+    "slope_se": 1.2643,
+    "intercept_se": 2.2335,
+    "fitted_at": {
+     "0.002": 0.0,
+     "0.005": 2e-05,
+     "0.01": 8e-05,
+     "0.02": 0.00034,
+     "0.05": 0.00232,
+     "0.08": 0.00645
+    }
+   }
+  },
+  "2y": {
+   "all": {
+    "n": 366,
+    "yes": 113,
+    "slope": 0.9999,
+    "intercept": -0.825,
+    "slope_se": 0.1211,
+    "intercept_se": 0.1345,
+    "fitted_at": {
+     "0.002": 0.00088,
+     "0.005": 0.0022,
+     "0.01": 0.00441,
+     "0.02": 0.00887,
+     "0.05": 0.02255,
+     "0.08": 0.03672
+    }
+   },
+   "lt10": {
+    "n": 28,
+    "yes": 0,
+    "slope": null,
+    "intercept": null,
+    "slope_se": null,
+    "intercept_se": null,
+    "note": "too few forecasts or events to fit"
+   },
+   "lt20": {
+    "n": 85,
+    "yes": 4,
+    "slope": null,
+    "intercept": null,
+    "slope_se": null,
+    "intercept_se": null,
+    "note": "too few forecasts or events to fit"
+   }
+  },
+  "earliest": {
+   "all": {
+    "n": 2869,
+    "yes": 851,
+    "slope": 0.9359,
+    "intercept": -0.7608,
+    "slope_se": 0.0432,
+    "intercept_se": 0.0465,
+    "fitted_at": {
+     "0.002": 0.00139,
+     "0.005": 0.00329,
+     "0.01": 0.0063,
+     "0.02": 0.01209,
+     "0.05": 0.02885,
+     "0.08": 0.04537
+    }
+   },
+   "lt10": {
+    "n": 259,
+    "yes": 3,
+    "slope": null,
+    "intercept": null,
+    "slope_se": null,
+    "intercept_se": null,
+    "note": "too few forecasts or events to fit"
+   },
+   "lt20": {
+    "n": 679,
+    "yes": 44,
+    "slope": 1.6071,
+    "intercept": 0.4486,
+    "slope_se": 0.4195,
+    "intercept_se": 0.7675,
+    "fitted_at": {
+     "0.002": 7e-05,
+     "0.005": 0.00032,
+     "0.01": 0.00097,
+     "0.02": 0.003,
+     "0.05": 0.01361,
+     "0.08": 0.02999
+    }
+   }
+  },
+  "c7d": {
+   "all": {
+    "n": 3298,
+    "yes": 1069,
+    "slope": 0.975,
+    "intercept": -0.6409,
+    "slope_se": 0.0396,
+    "intercept_se": 0.0434,
+    "fitted_at": {
+     "0.002": 0.00123,
+     "0.005": 0.00301,
+     "0.01": 0.00593,
+     "0.02": 0.01171,
+     "0.05": 0.02898,
+     "0.08": 0.04643
+    }
+   },
+   "lt10": {
+    "n": 341,
+    "yes": 9,
+    "slope": 1.6706,
+    "intercept": 0.9131,
+    "slope_se": 0.976,
+    "intercept_se": 2.5038,
+    "fitted_at": {
+     "0.002": 8e-05,
+     "0.005": 0.00036,
+     "0.01": 0.00115,
+     "0.02": 0.00373,
+     "0.05": 0.01788,
+     "0.08": 0.04042
+    }
+   },
+   "lt20": {
+    "n": 808,
+    "yes": 54,
+    "slope": 1.1806,
+    "intercept": -0.2358,
+    "slope_se": 0.3117,
+    "intercept_se": 0.6009,
+    "fitted_at": {
+     "0.002": 0.00052,
+     "0.005": 0.00152,
+     "0.01": 0.00347,
+     "0.02": 0.00792,
+     "0.05": 0.02385,
+     "0.08": 0.04232
+    }
+   }
+  }
+ },
+ "notes": [
+  "Horizon measured back from resolution is not a forecast horizon anyone could know in advance, and it selects on the outcome. Markets of the form 'will X happen by date D' resolve NO at D but resolve YES early, when X happens. A low price standing shortly before D therefore enters the 1d/1m sample only if the market goes on to resolve NO at D; if X happens in the final stretch, the market resolves early and its sampled price is taken further back, when more time remained and the price was usually higher. This removes YES outcomes from the low bins and makes low probabilities look more over-estimated (obs below mean_pred) than they are. Treat the 1d/1m/6m/1y/2y low-probability gaps as upper bounds on over-estimation.",
+  "'earliest' has a related but smaller selection: it requires the market to have lived 30+ days, so markets that resolved (mostly YES) between day 7 and day 30 are dropped. 'c7d' removes that condition and is the cleanest horizon here: the only condition is that the market was still open when the forecast was read.",
+  "All horizons share a censoring effect in the opposite direction: only markets already resolved by 2026-12-12 are included. Long-dated markets still open are missing, and those that are present tend to be ones that resolved early, which for 'by date' questions means YES. This inflates observed YES rates somewhat, mostly for recently created markets.",
+  "Self-resolved, joke, self-referential and personal markets are included (creators resolve their own markets on Manifold); the 15-trader floor is the only quality filter. The single YES among c7d forecasts below 2% is a self-referential market ('Will this market have an even numbered probability when trading closes?'). The 'sensitivity' key repeats lowprob/recal for markets with 50+ traders.",
+  "Play money (mana): holding a 1-2% market down to its true value ties up mana for a small return, and Manifold has at times paid loans/interest-free leverage and at other times not, so a floor of roughly 1-3% on long-dated prices is expected for structural reasons; this dataset contains few forecasts below 1% at any horizon other than 1d.",
+  "Questions are not independent (many markets on the same event, same creator, same election); Wilson intervals and regression standard errors are therefore too narrow by an unknown factor.",
+  "Thin cells: below 2% the only horizons with more than 1,000 forecasts are 1d and 1m. At 6m there are 396, at 1y 116, at 2y 13, at earliest 170, at c7d 481. The AI/tech subset has fewer than 50 forecasts below 2% at every horizon except 1d (553) and 1m (141). No conclusion about sub-1% calibration at multi-year horizons can be drawn from this data.",
+  "The recalibration fit clips p to [0.001, 0.999]; the 'all' fit is dominated by mid-range and high probabilities, so its implied value at 0.2%-2% is an extrapolation of a global shape, not a measurement. The 'lt10' fit uses only forecasts below 10% and has wide standard errors."
+ ],
+ "sensitivity": {
+  "subset": "uniqueBettorCount >= 50",
+  "n_questions": 7899,
+  "lowprob": {
+   "1d": {
+    "lt10": {
+     "n": 3529,
+     "yes": 49,
+     "mean_pred": 0.028206,
+     "obs": 0.013885,
+     "ci_lo": 0.010519,
+     "ci_hi": 0.018308
+    },
+    "lt05": {
+     "n": 2971,
+     "yes": 17,
+     "mean_pred": 0.020582,
+     "obs": 0.005722,
+     "ci_lo": 0.003576,
+     "ci_hi": 0.009145
+    },
+    "lt02": {
+     "n": 1608,
+     "yes": 7,
+     "mean_pred": 0.011548,
+     "obs": 0.004353,
+     "ci_lo": 0.00211,
+     "ci_hi": 0.008959
+    },
+    "all": {
+     "n": 6945,
+     "yes": 2635,
+     "mean_pred": 0.357806,
+     "obs": 0.37941,
+     "ci_lo": 0.368067,
+     "ci_hi": 0.390886
+    }
+   },
+   "1m": {
+    "lt10": {
+     "n": 1891,
+     "yes": 44,
+     "mean_pred": 0.043906,
+     "obs": 0.023268,
+     "ci_lo": 0.017378,
+     "ci_hi": 0.031091
+    },
+    "lt05": {
+     "n": 1172,
+     "yes": 11,
+     "mean_pred": 0.026557,
+     "obs": 0.009386,
+     "ci_lo": 0.005249,
+     "ci_hi": 0.016728
+    },
+    "lt02": {
+     "n": 392,
+     "yes": 1,
+     "mean_pred": 0.012513,
+     "obs": 0.002551,
+     "ci_lo": 0.00045,
+     "ci_hi": 0.014307
+    },
+    "all": {
+     "n": 5387,
+     "yes": 1930,
+     "mean_pred": 0.344846,
+     "obs": 0.35827,
+     "ci_lo": 0.345571,
+     "ci_hi": 0.371171
+    }
+   },
+   "6m": {
+    "lt10": {
+     "n": 642,
+     "yes": 21,
+     "mean_pred": 0.054668,
+     "obs": 0.03271,
+     "ci_lo": 0.021493,
+     "ci_hi": 0.049487
+    },
+    "lt05": {
+     "n": 285,
+     "yes": 4,
+     "mean_pred": 0.029189,
+     "obs": 0.014035,
+     "ci_lo": 0.005471,
+     "ci_hi": 0.035525
+    },
+    "lt02": {
+     "n": 71,
+     "yes": 1,
+     "mean_pred": 0.012696,
+     "obs": 0.014085,
+     "ci_lo": 0.002491,
+     "ci_hi": 0.075561
+    },
+    "all": {
+     "n": 3391,
+     "yes": 1090,
+     "mean_pred": 0.384337,
+     "obs": 0.321439,
+     "ci_lo": 0.30593,
+     "ci_hi": 0.337353
+    }
+   },
+   "1y": {
+    "lt10": {
+     "n": 234,
+     "yes": 10,
+     "mean_pred": 0.053823,
+     "obs": 0.042735,
+     "ci_lo": 0.023376,
+     "ci_hi": 0.076865
+    },
+    "lt05": {
+     "n": 107,
+     "yes": 1,
+     "mean_pred": 0.030538,
+     "obs": 0.009346,
+     "ci_lo": 0.001652,
+     "ci_hi": 0.051049
+    },
+    "lt02": {
+     "n": 25,
+     "yes": 0,
+     "mean_pred": 0.013821,
+     "obs": 0.0,
+     "ci_lo": 0.0,
+     "ci_hi": 0.133192
+    },
+    "all": {
+     "n": 1792,
+     "yes": 535,
+     "mean_pred": 0.405607,
+     "obs": 0.298549,
+     "ci_lo": 0.277811,
+     "ci_hi": 0.32015
+    }
+   },
+   "2y": {
+    "lt10": {
+     "n": 54,
+     "yes": 0,
+     "mean_pred": 0.055511,
+     "obs": 0.0,
+     "ci_lo": 0.0,
+     "ci_hi": 0.066414
+    },
+    "lt05": {
+     "n": 25,
+     "yes": 0,
+     "mean_pred": 0.0323,
+     "obs": 0.0,
+     "ci_lo": 0.0,
+     "ci_hi": 0.133192
+    },
+    "lt02": {
+     "n": 2,
+     "yes": 0,
+     "mean_pred": 0.015391,
+     "obs": 0.0,
+     "ci_lo": 0.0,
+     "ci_hi": 0.65762
+    },
+    "all": {
+     "n": 457,
+     "yes": 161,
+     "mean_pred": 0.405545,
+     "obs": 0.352298,
+     "ci_lo": 0.309899,
+     "ci_hi": 0.397159
+    }
+   },
+   "earliest": {
+    "lt10": {
+     "n": 417,
+     "yes": 28,
+     "mean_pred": 0.060053,
+     "obs": 0.067146,
+     "ci_lo": 0.046862,
+     "ci_hi": 0.095333
+    },
+    "lt05": {
+     "n": 147,
+     "yes": 4,
+     "mean_pred": 0.031729,
+     "obs": 0.027211,
+     "ci_lo": 0.010632,
+     "ci_hi": 0.067871
+    },
+    "lt02": {
+     "n": 29,
+     "yes": 0,
+     "mean_pred": 0.015329,
+     "obs": 0.0,
+     "ci_lo": 0.0,
+     "ci_hi": 0.11697
+    },
+    "all": {
+     "n": 5760,
+     "yes": 2059,
+     "mean_pred": 0.433806,
+     "obs": 0.357465,
+     "ci_lo": 0.345187,
+     "ci_hi": 0.369933
+    }
+   },
+   "c7d": {
+    "lt10": {
+     "n": 636,
+     "yes": 43,
+     "mean_pred": 0.054458,
+     "obs": 0.06761,
+     "ci_lo": 0.050579,
+     "ci_hi": 0.089833
+    },
+    "lt05": {
+     "n": 277,
+     "yes": 10,
+     "mean_pred": 0.027785,
+     "obs": 0.036101,
+     "ci_lo": 0.019726,
+     "ci_hi": 0.065167
+    },
+    "lt02": {
+     "n": 91,
+     "yes": 0,
+     "mean_pred": 0.012575,
+     "obs": 0.0,
+     "ci_lo": 0.0,
+     "ci_hi": 0.040504
+    },
+    "all": {
+     "n": 7088,
+     "yes": 2689,
+     "mean_pred": 0.436745,
+     "obs": 0.379374,
+     "ci_lo": 0.368146,
+     "ci_hi": 0.390732
+    }
+   }
+  },
+  "recal": {
+   "1d": {
+    "all": {
+     "n": 6945,
+     "yes": 2635,
+     "slope": 1.2731,
+     "intercept": 0.4982,
+     "slope_se": 0.0321,
+     "intercept_se": 0.0559,
+     "fitted_at": {
+      "0.002": 0.0006,
+      "0.005": 0.00194,
+      "0.01": 0.00472,
+      "0.02": 0.01147,
+      "0.05": 0.03732,
+      "0.08": 0.06843
+     }
+    },
+    "lt10": {
+     "n": 3529,
+     "yes": 49,
+     "slope": 1.7445,
+     "intercept": 1.5816,
+     "slope_se": 0.2466,
+     "intercept_se": 0.7465,
+     "fitted_at": {
+      "0.002": 0.0001,
+      "0.005": 0.00047,
+      "0.01": 0.0016,
+      "0.02": 0.00545,
+      "0.05": 0.02779,
+      "0.08": 0.06422
+     }
+    },
+    "lt20": {
+     "n": 3939,
+     "yes": 128,
+     "slope": 1.7997,
+     "intercept": 1.7506,
+     "slope_se": 0.1309,
+     "intercept_se": 0.3116,
+     "fitted_at": {
+      "0.002": 8e-05,
+      "0.005": 0.00042,
+      "0.01": 0.00147,
+      "0.02": 0.0052,
+      "0.05": 0.02796,
+      "0.08": 0.06631
+     }
+    }
+   },
+   "1m": {
+    "all": {
+     "n": 5387,
+     "yes": 1930,
+     "slope": 1.0798,
+     "intercept": 0.1573,
+     "slope_se": 0.0288,
+     "intercept_se": 0.0435,
+     "fitted_at": {
+      "0.002": 0.00143,
+      "0.005": 0.00384,
+      "0.01": 0.00813,
+      "0.02": 0.01721,
+      "0.05": 0.04644,
+      "0.08": 0.07727
+     }
+    },
+    "lt10": {
+     "n": 1891,
+     "yes": 44,
+     "slope": 1.596,
+     "intercept": 1.0087,
+     "slope_se": 0.3291,
+     "intercept_se": 0.9137,
+     "fitted_at": {
+      "0.002": 0.00014,
+      "0.005": 0.00059,
+      "0.01": 0.00179,
+      "0.02": 0.00547,
+      "0.05": 0.02435,
+      "0.08": 0.05268
+     }
+    },
+    "lt20": {
+     "n": 2670,
+     "yes": 173,
+     "slope": 1.7882,
+     "intercept": 1.5383,
+     "slope_se": 0.155,
+     "intercept_se": 0.3226,
+     "fitted_at": {
+      "0.002": 7e-05,
+      "0.005": 0.00036,
+      "0.01": 0.00126,
+      "0.02": 0.0044,
+      "0.05": 0.0235,
+      "0.08": 0.05577
+     }
+    }
+   },
+   "6m": {
+    "all": {
+     "n": 3391,
+     "yes": 1090,
+     "slope": 0.9537,
+     "intercept": -0.421,
+     "slope_se": 0.0359,
+     "intercept_se": 0.0447,
+     "fitted_at": {
+      "0.002": 0.00175,
+      "0.005": 0.0042,
+      "0.01": 0.00813,
+      "0.02": 0.01579,
+      "0.05": 0.03808,
+      "0.08": 0.06007
+     }
+    },
+    "lt10": {
+     "n": 642,
+     "yes": 21,
+     "slope": 1.3223,
+     "intercept": 0.3198,
+     "slope_se": 0.522,
+     "intercept_se": 1.3988,
+     "fitted_at": {
+      "0.002": 0.00037,
+      "0.005": 0.00125,
+      "0.01": 0.00315,
+      "0.02": 0.00795,
+      "0.05": 0.02729,
+      "0.08": 0.05168
+     }
+    },
+    "lt20": {
+     "n": 1201,
+     "yes": 79,
+     "slope": 1.1255,
+     "intercept": -0.2061,
+     "slope_se": 0.2197,
+     "intercept_se": 0.4507,
+     "fitted_at": {
+      "0.002": 0.00075,
+      "0.005": 0.0021,
+      "0.01": 0.0046,
+      "0.02": 0.01009,
+      "0.05": 0.02875,
+      "0.08": 0.0495
+     }
+    }
+   },
+   "1y": {
+    "all": {
+     "n": 1792,
+     "yes": 535,
+     "slope": 0.7967,
+     "intercept": -0.6613,
+     "slope_se": 0.0478,
+     "intercept_se": 0.058,
+     "fitted_at": {
+      "0.002": 0.00365,
+      "0.005": 0.00755,
+      "0.01": 0.0131,
+      "0.02": 0.02271,
+      "0.05": 0.04711,
+      "0.08": 0.06869
+     }
+    },
+    "lt10": {
+     "n": 234,
+     "yes": 10,
+     "slope": 1.6475,
+     "intercept": 1.4919,
+     "slope_se": 0.8499,
+     "intercept_se": 2.2611,
+     "fitted_at": {
+      "0.002": 0.00016,
+      "0.005": 0.00072,
+      "0.01": 0.00229,
+      "0.02": 0.00725,
+      "0.05": 0.0336,
+      "0.08": 0.07366
+     }
+    },
+    "lt20": {
+     "n": 519,
+     "yes": 35,
+     "slope": 0.8054,
+     "intercept": -0.91,
+     "slope_se": 0.3097,
+     "intercept_se": 0.6394,
+     "fitted_at": {
+      "0.002": 0.0027,
+      "0.005": 0.00563,
+      "0.01": 0.00984,
+      "0.02": 0.01722,
+      "0.05": 0.03621,
+      "0.08": 0.0533
+     }
+    }
+   },
+   "2y": {
+    "all": {
+     "n": 457,
+     "yes": 161,
+     "slope": 0.9331,
+     "intercept": -0.3244,
+     "slope_se": 0.1024,
+     "intercept_se": 0.1146,
+     "fitted_at": {
+      "0.002": 0.00219,
+      "0.005": 0.00515,
+      "0.01": 0.00983,
+      "0.02": 0.01878,
+      "0.05": 0.04428,
+      "0.08": 0.06892
+     }
+    },
+    "lt10": {
+     "n": 54,
+     "yes": 0,
+     "slope": null,
+     "intercept": null,
+     "slope_se": null,
+     "intercept_se": null,
+     "note": "too few forecasts or events to fit"
+    },
+    "lt20": {
+     "n": 126,
+     "yes": 10,
+     "slope": 5.1707,
+     "intercept": 6.639,
+     "slope_se": 1.9752,
+     "intercept_se": 3.1385,
+     "fitted_at": {
+      "0.002": 0.0,
+      "0.005": 0.0,
+      "0.01": 0.0,
+      "0.02": 0.0,
+      "0.05": 0.00019,
+      "0.08": 0.0025
+     }
+    }
+   },
+   "earliest": {
+    "all": {
+     "n": 5760,
+     "yes": 2059,
+     "slope": 0.6492,
+     "intercept": -0.4416,
+     "slope_se": 0.0265,
+     "intercept_se": 0.0295,
+     "fitted_at": {
+      "0.002": 0.01127,
+      "0.005": 0.02027,
+      "0.01": 0.03153,
+      "0.02": 0.04889,
+      "0.05": 0.08682,
+      "0.08": 0.11638
+     }
+    },
+    "lt10": {
+     "n": 417,
+     "yes": 28,
+     "slope": 1.6128,
+     "intercept": 1.7206,
+     "slope_se": 0.5566,
+     "intercept_se": 1.4454,
+     "fitted_at": {
+      "0.002": 0.00025,
+      "0.005": 0.00109,
+      "0.01": 0.00337,
+      "0.02": 0.0104,
+      "0.05": 0.04617,
+      "0.08": 0.09812
+     }
+    },
+    "lt20": {
+     "n": 1185,
+     "yes": 161,
+     "slope": 1.1342,
+     "intercept": 0.4014,
+     "slope_se": 0.1942,
+     "intercept_se": 0.3728,
+     "fitted_at": {
+      "0.002": 0.0013,
+      "0.005": 0.00368,
+      "0.01": 0.00808,
+      "0.02": 0.01776,
+      "0.05": 0.0503,
+      "0.08": 0.08559
+     }
+    }
+   },
+   "c7d": {
+    "all": {
+     "n": 7088,
+     "yes": 2689,
+     "slope": 0.6977,
+     "intercept": -0.3437,
+     "slope_se": 0.0233,
+     "intercept_se": 0.0268,
+     "fitted_at": {
+      "0.002": 0.00921,
+      "0.005": 0.01735,
+      "0.01": 0.02793,
+      "0.02": 0.04483,
+      "0.05": 0.08332,
+      "0.08": 0.11428
+     }
+    },
+    "lt10": {
+     "n": 636,
+     "yes": 43,
+     "slope": 1.397,
+     "intercept": 1.2965,
+     "slope_se": 0.3787,
+     "intercept_se": 1.013,
+     "fitted_at": {
+      "0.002": 0.00062,
+      "0.005": 0.00224,
+      "0.01": 0.00592,
+      "0.02": 0.01567,
+      "0.05": 0.05641,
+      "0.08": 0.1076
+     }
+    },
+    "lt20": {
+     "n": 1535,
+     "yes": 200,
+     "slope": 1.0592,
+     "intercept": 0.2987,
+     "slope_se": 0.1527,
+     "intercept_se": 0.3032,
+     "fitted_at": {
+      "0.002": 0.00187,
+      "0.005": 0.00493,
+      "0.01": 0.01027,
+      "0.02": 0.02139,
+      "0.05": 0.05625,
+      "0.08": 0.09211
+     }
+    }
+   }
+  }
+ }
+}

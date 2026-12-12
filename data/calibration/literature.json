@@ -1,0 +1,517 @@
+{
+ "about": "Hand-maintained, cited bias findings for sources without question-level data. Same schema as the platform entries in bias.json. scripts/calibration/run_bias.py reads this file, computes ratio / ratio_ci from the published numbers, applies the correction rule (always null here: no rows to fit) and copies the entries into bias.json. Only write numbers the cited source publishes; leave the rest null.",
+ "updated": "2026-12-12",
+ "order": [
+  "airo",
+  "futuresearch",
+  "xpt-supers",
+  "xpt-experts",
+  "leap",
+  "metaculus-autocast",
+  "prophet-arena-ask"
+ ],
+ "sources": {
+  "airo": {
+   "label": "AIRO (FRI AI forecasters)",
+   "status": "published data, no per-bin counts",
+   "n_questions": 20111,
+   "ai_classification_method": "none (no AI / non-AI split published)",
+   "low_prob": {
+    "direction": "over",
+    "direction_basis": "Point estimates only, no intervals: roughly calibrated below 2% (0.7% forecast, 0.8% observed); forecasts too high from 2% up, by more the higher the forecast.",
+    "primary_horizon": "simulated-world questions (ForecastBench-Sim tail benchmark), not real-world horizons",
+    "lt10": null,
+    "lt02": {
+     "lo": 0,
+     "hi": 0.02,
+     "n": null,
+     "yes": null,
+     "mean_pred": 0.007,
+     "obs": 0.008,
+     "ci_lo": null,
+     "ci_hi": null
+    },
+    "bins": [
+     {
+      "lo": 0,
+      "hi": 0.02,
+      "n": null,
+      "yes": null,
+      "mean_pred": 0.007,
+      "obs": 0.008,
+      "ci_lo": null,
+      "ci_hi": null
+     },
+     {
+      "lo": 0.02,
+      "hi": 0.05,
+      "n": null,
+      "yes": null,
+      "mean_pred": 0.032,
+      "obs": 0.025,
+      "ci_lo": null,
+      "ci_hi": null
+     },
+     {
+      "lo": 0.05,
+      "hi": 0.1,
+      "n": null,
+      "yes": null,
+      "mean_pred": 0.071,
+      "obs": 0.036,
+      "ci_lo": null,
+      "ci_hi": null
+     },
+     {
+      "lo": 0.1,
+      "hi": 0.3,
+      "n": null,
+      "yes": null,
+      "mean_pred": 0.19,
+      "obs": 0.048,
+      "ci_lo": null,
+      "ci_hi": null,
+      "note": "published bin is 10-30%, not this file's 10-20% edge"
+     }
+    ],
+    "note": "Tail benchmark embedded in the AIRO page: 16 models, 20,111 simulated questions, base rate 5.27%, pooled by stated forecast. ForecastBench-Sim reports that every model overestimates rare events."
+   },
+   "ai_domain": {
+    "direction": "unknown",
+    "vs_non_ai": "unknown",
+    "ai": null,
+    "non_ai": null,
+    "interaction": null,
+    "evidence_strength": "none",
+    "note": "No data on AI questions versus other questions."
+   },
+   "evidence_strength": "weak",
+   "evidence_strength_reason": "Large question count, but outcomes come from simulated worlds, and the source gives no per-bin counts or intervals, so the rule cannot be checked.",
+   "citations": [
+    {
+     "title": "AIRO: AI Risk Observatory (tail benchmark on the page)",
+     "url": "https://airo.forecastingresearch.org/"
+    },
+    {
+     "title": "ForecastBench-Sim",
+     "url": "https://arxiv.org/html/2611.35160"
+    }
+   ],
+   "caveats": [
+    "Outcomes are from simulated worlds, not resolved real-world questions.",
+    "Pooled over 16 models; the AIRO headline uses its own model mix, which may differ.",
+    "No count per bin is published, so no interval and no correction.",
+    "No question-level rows: nothing can be fitted, and nothing here tests calibration at a 10-year horizon."
+   ]
+  },
+  "futuresearch": {
+   "label": "FutureSearch",
+   "status": "published data, self-reported",
+   "n_questions": null,
+   "ai_classification_method": "none (no AI / non-AI split published)",
+   "low_prob": {
+    "direction": null,
+    "direction_basis": "Computed by run_bias.py from the published below-10% rate and interval.",
+    "primary_horizon": "30-60 day questions (BTF-3)",
+    "lt10": {
+     "lo": 0,
+     "hi": 0.1,
+     "n": 419,
+     "yes": 9,
+     "mean_pred": 0.05,
+     "obs": 0.021,
+     "ci_lo": 0.011,
+     "ci_hi": 0.04
+    },
+    "lt02": {
+     "lo": 0,
+     "hi": 0.02,
+     "n": 28,
+     "yes": 0,
+     "mean_pred": 0.009,
+     "obs": 0.0,
+     "ci_lo": 0.0,
+     "ci_hi": 0.12
+    },
+    "bins": [
+     {
+      "lo": 0,
+      "hi": 0.02,
+      "n": 28,
+      "yes": 0,
+      "mean_pred": 0.009,
+      "obs": 0.0,
+      "ci_lo": 0.0,
+      "ci_hi": 0.12
+     },
+     {
+      "lo": 0.02,
+      "hi": 0.05,
+      "n": 136,
+      "yes": 2,
+      "mean_pred": 0.03,
+      "obs": 0.015,
+      "ci_lo": 0.004,
+      "ci_hi": 0.052
+     },
+     {
+      "lo": 0.05,
+      "hi": 0.1,
+      "n": 255,
+      "yes": 7,
+      "mean_pred": 0.066,
+      "obs": 0.027,
+      "ci_lo": 0.013,
+      "ci_hi": 0.056
+     }
+    ],
+    "note": "BTF-3 benchmark, FutureSearch's own forecasts on its own question set. 'yes' counts are n x the published observed rate, rounded (0, 2, 7; 9 in total); they reproduce the published rates and intervals. n_questions is left null: only the forecasts below 10% were tabulated."
+   },
+   "ai_domain": {
+    "direction": "unknown",
+    "vs_non_ai": "unknown",
+    "ai": null,
+    "non_ai": null,
+    "interaction": null,
+    "evidence_strength": "none",
+    "note": "Unknown: no AI / non-AI split."
+   },
+   "evidence_strength": "weak",
+   "evidence_strength_reason": "9 YES outcomes below 10%; self-reported; 30-60 day questions.",
+   "citations": [
+    {
+     "title": "BTF-3 dataset",
+     "url": "https://huggingface.co/datasets/futuresearch-ai/BTF-3"
+    },
+    {
+     "title": "FutureSearch evals",
+     "url": "https://evals.futuresearch.ai/"
+    }
+   ],
+   "caveats": [
+    "Self-reported by the forecaster on its own benchmark.",
+    "Questions resolve in 30-60 days.",
+    "9 YES outcomes below 10% (the rule needs 30), so no correction.",
+    "No question-level rows: nothing can be fitted, and nothing here tests calibration at a 10-year horizon."
+   ]
+  },
+  "xpt-supers": {
+   "label": "XPT superforecasters",
+   "status": "published data, no bin calibration",
+   "n_questions": null,
+   "ai_classification_method": "source's own AI-progress question set",
+   "low_prob": {
+    "direction": "unknown",
+    "primary_horizon": "near-term XPT questions (resolved by the accuracy report)",
+    "lt10": null,
+    "lt02": null,
+    "bins": [],
+    "note": "No calibration by probability bin is published. 90% intervals contained the outcome 68.0% of the time (too narrow), which says nothing direct about low probabilities."
+   },
+   "ai_domain": {
+    "direction": "under",
+    "vs_non_ai": "unknown",
+    "ai": null,
+    "non_ai": null,
+    "interaction": null,
+    "evidence_strength": "weak",
+    "note": "AI-progress outcomes that did occur had been given 9.7% on average by superforecasters: AI progress was underestimated (forecasts too low). The size of the bias on low-probability catastrophe questions is not quantified.",
+    "published": {
+     "mean_forecast_on_ai_progress_outcomes_that_occurred": 0.09699999999999999,
+     "coverage_of_90pct_intervals": 0.68
+    }
+   },
+   "evidence_strength": "none",
+   "evidence_strength_reason": "No low-probability calibration data. AI-domain evidence is directional only.",
+   "citations": [
+    {
+     "title": "FRI: near-term accuracy of XPT forecasts",
+     "url": "https://forecastingresearch.org/pdf/near-term-xpt-accuracy.pdf"
+    }
+   ],
+   "caveats": [
+    "Direction only: the source does not give a number that could be turned into a correction.",
+    "Underestimating AI progress is not the same as underestimating AI catastrophe.",
+    "No question-level rows: nothing can be fitted, and nothing here tests calibration at a 10-year horizon."
+   ]
+  },
+  "xpt-experts": {
+   "label": "XPT experts",
+   "status": "published data, no bin calibration",
+   "n_questions": null,
+   "ai_classification_method": "source's own AI-progress question set",
+   "low_prob": {
+    "direction": "unknown",
+    "primary_horizon": "near-term XPT questions (resolved by the accuracy report)",
+    "lt10": null,
+    "lt02": null,
+    "bins": [],
+    "note": "No calibration by probability bin is published. 90% intervals contained the outcome 77.5% of the time (too narrow), which says nothing direct about low probabilities."
+   },
+   "ai_domain": {
+    "direction": "under",
+    "vs_non_ai": "unknown",
+    "ai": null,
+    "non_ai": null,
+    "interaction": null,
+    "evidence_strength": "weak",
+    "note": "AI-progress outcomes that did occur had been given 24.6% on average by domain experts: AI progress was underestimated (forecasts too low). The size of the bias on low-probability catastrophe questions is not quantified.",
+    "published": {
+     "mean_forecast_on_ai_progress_outcomes_that_occurred": 0.24600000000000002,
+     "coverage_of_90pct_intervals": 0.775
+    }
+   },
+   "evidence_strength": "none",
+   "evidence_strength_reason": "No low-probability calibration data. AI-domain evidence is directional only.",
+   "citations": [
+    {
+     "title": "FRI: near-term accuracy of XPT forecasts",
+     "url": "https://forecastingresearch.org/pdf/near-term-xpt-accuracy.pdf"
+    }
+   ],
+   "caveats": [
+    "Direction only: the source does not give a number that could be turned into a correction.",
+    "Underestimating AI progress is not the same as underestimating AI catastrophe.",
+    "No question-level rows: nothing can be fitted, and nothing here tests calibration at a 10-year horizon."
+   ]
+  },
+  "leap": {
+   "label": "LEAP panel",
+   "status": "published data, 3 resolved questions",
+   "n_questions": 3,
+   "ai_classification_method": "all questions are about AI",
+   "low_prob": {
+    "direction": "unknown",
+    "primary_horizon": "first resolved LEAP questions",
+    "lt10": null,
+    "lt02": null,
+    "bins": [],
+    "note": "No low-probability data."
+   },
+   "ai_domain": {
+    "direction": "under",
+    "vs_non_ai": "unknown",
+    "ai": null,
+    "non_ai": null,
+    "interaction": null,
+    "evidence_strength": "weak",
+    "note": "All 3 resolved questions came in above the panel's forecasts (AI progress underestimated).",
+    "published": [
+     {
+      "question": "FrontierMath",
+      "forecasts": "31% / 30%",
+      "outcome": "40.7%"
+     },
+     {
+      "question": "AI-assisted work hours",
+      "forecasts": "4% / 3.6%",
+      "outcome": "5.7%"
+     },
+     {
+      "question": "Data-centre ballot",
+      "forecasts": "75% / 80%",
+      "outcome": "39 of 39"
+     }
+    ],
+    "published_note": "Each question has two forecast values as reported by the source; see the source for which group or statistic each one is."
+   },
+   "evidence_strength": "none",
+   "evidence_strength_reason": "No low-probability data; 3 resolved questions in total.",
+   "citations": [
+    {
+     "title": "FRI: LEAP AI progress accuracy update",
+     "url": "https://forecastingresearch.org/research/ai-progress-accuracy-update"
+    }
+   ],
+   "caveats": [
+    "3 resolved questions.",
+    "Underestimating AI progress is not the same as underestimating AI catastrophe.",
+    "No question-level rows: nothing can be fitted, and nothing here tests calibration at a 10-year horizon."
+   ]
+  },
+  "metaculus-autocast": {
+   "label": "Metaculus Autocast",
+   "status": "researched 2026-12-12: no calibration data published",
+   "n_questions": null,
+   "ai_classification_method": null,
+   "low_prob": {
+    "direction": "unknown",
+    "primary_horizon": null,
+    "lt10": null,
+    "lt02": null,
+    "bins": [],
+    "note": "No calibration data published. autocast.metaculus.com blocked automated reading (HTTP 403); per-question bot forecasts need a Metaculus API token or the FutureEval data-request form."
+   },
+   "ai_domain": {
+    "direction": "unknown",
+    "vs_non_ai": "unknown",
+    "ai": null,
+    "non_ai": null,
+    "interaction": null,
+    "evidence_strength": "none",
+    "note": "No topic breakdown published."
+   },
+   "evidence_strength": "none",
+   "evidence_strength_reason": "Only a launch claim ('comparable to Pro-level forecasters') and short-horizon peer-score standings; no calibration or bin data.",
+   "citations": [
+    {
+     "title": "Autocast",
+     "url": "https://autocast.metaculus.com/"
+    },
+    {
+     "title": "Introducing Autocast (Metaculus)",
+     "url": "https://www.metaculus.com/notebooks/46909/introducing-autocast/"
+    },
+    {
+     "title": "Autocast announcement (Substack)",
+     "url": "https://metaculus.substack.com/p/autocast-ai-forecaster"
+    },
+    {
+     "title": "FutureEval Summer 2026 results",
+     "url": "https://www.lesswrong.com/posts/aE2tGcQ3gxgWRjkvf/futureeval-summer-2026-results-pros-beat-bots-gap-remains"
+    }
+   ],
+   "caveats": [
+    "The tournament bot metac-autocast was named metac-agent until 15 Oct 2026; earlier results are a different harness.",
+    "Do not confuse with the metac-bot-template bots (GPT/Claude/Gemini).",
+    "To get data: Metaculus API token, or FutureEval data-request form."
+   ]
+  },
+  "prophet-arena-ask": {
+   "label": "Prophet Arena Ask",
+   "status": "computed 2026-12-12 from Prophet Arena public API; Ask itself is not scored",
+   "n_questions": 826,
+   "ai_classification_method": "keyword match on event title/criteria (28 events); also Prophet Arena 'Science/Tech' category",
+   "low_prob": {
+    "direction": null,
+    "direction_basis": "Computed by run_bias.py from the <10% rate and interval.",
+    "primary_horizon": "first forecast per model per event; events resolve in days to ~3 months",
+    "lt10": {
+     "lo": 0,
+     "hi": 0.1,
+     "n": 12545,
+     "yes": 120,
+     "mean_pred": 0.0121,
+     "obs": 0.0096,
+     "ci_lo": 0.008,
+     "ci_hi": 0.0114
+    },
+    "lt02": {
+     "lo": 0,
+     "hi": 0.02,
+     "n": 9888,
+     "yes": 28,
+     "mean_pred": 0.0029,
+     "obs": 0.0028,
+     "ci_lo": 0.002,
+     "ci_hi": 0.0041
+    },
+    "bins": [
+     {
+      "lo": 0,
+      "hi": 0.01,
+      "n": 8590,
+      "yes": 9,
+      "mean_pred": 0.0015,
+      "obs": 0.001,
+      "ci_lo": 0.0006,
+      "ci_hi": 0.002
+     },
+     {
+      "lo": 0.01,
+      "hi": 0.02,
+      "n": 1298,
+      "yes": 19,
+      "mean_pred": 0.0123,
+      "obs": 0.0146,
+      "ci_lo": 0.0094,
+      "ci_hi": 0.0227
+     },
+     {
+      "lo": 0.02,
+      "hi": 0.05,
+      "n": 1553,
+      "yes": 34,
+      "mean_pred": 0.0298,
+      "obs": 0.0219,
+      "ci_lo": 0.0157,
+      "ci_hi": 0.0304
+     },
+     {
+      "lo": 0.05,
+      "hi": 0.1,
+      "n": 1104,
+      "yes": 58,
+      "mean_pred": 0.0694,
+      "obs": 0.0525,
+      "ci_lo": 0.0409,
+      "ci_hi": 0.0673
+     }
+    ],
+    "note": "Forecasts by the models Ask recommends (Gemini 4 Argon, GPT-6.1 Sol as stand-in for Sol Pro, Claude Fable 5.1) on 826 resolved Prophet Arena events, Aug-Dec 2026. Rows are model-event pairs clustered in 548 events below 10%; Wilson intervals are too narrow."
+   },
+   "ai_domain": {
+    "direction": "over (keyword subset) / none (Science-Tech category)",
+    "vs_non_ai": "inconsistent",
+    "ai": {
+     "lo": 0,
+     "hi": 0.1,
+     "n": 421,
+     "yes": 2,
+     "mean_pred": 0.0149,
+     "obs": 0.0048,
+     "ci_lo": 0.0013,
+     "ci_hi": 0.0172
+    },
+    "non_ai": {
+     "lo": 0,
+     "hi": 0.1,
+     "n": 11763,
+     "yes": 110,
+     "mean_pred": 0.0119,
+     "obs": 0.0094,
+     "ci_lo": 0.0078,
+     "ci_hi": 0.0113
+    },
+    "scitech": {
+     "lo": 0,
+     "hi": 0.1,
+     "n": 634,
+     "yes": 10,
+     "mean_pred": 0.013,
+     "obs": 0.0158,
+     "ci_lo": 0.0086,
+     "ci_hi": 0.0288
+    },
+    "interaction": null,
+    "evidence_strength": "weak",
+    "note": "AI keyword subset: 2 YES in 421 forecasts from 25 events ('best AI model', valuations, releases). Science/Tech category points the other way (1.58% observed vs 1.30% predicted). Too few events to conclude."
+   },
+   "evidence_strength": "moderate",
+   "evidence_strength_reason": "120 YES below 10% across 548 events, but short-horizon market questions, clustered, and computed from the company's API; Ask runs themselves are not scored.",
+   "citations": [
+    {
+     "title": "Prophet Arena Ask",
+     "url": "https://www.prophetarena.co/ask"
+    },
+    {
+     "title": "Prophet Arena leaderboard",
+     "url": "https://www.prophetarena.co/leaderboard/forecast"
+    },
+    {
+     "title": "Event forecasts API",
+     "url": "https://api.prophetarena.co/api/v1/events/{slug}/forecasts"
+    },
+    {
+     "title": "Prophet Arena paper (arXiv 2510.17638)",
+     "url": "https://arxiv.org/abs/2510.17638"
+    }
+   ],
+   "caveats": [
+    "Ask is a model picker; no Ask-run track record exists.",
+    "Questions resolve in days to ~3 months; 76% sports in the original benchmark paper.",
+    "Computed by us from the public API (scripts/calibration/fetch_prophetarena.py, analyze_prophetarena.py)."
+   ]
+  }
+ }
+}

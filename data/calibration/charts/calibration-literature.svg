@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="600" viewBox="0 0 780 600" font-family="Inter, 'DejaVu Sans', Arial, sans-serif">
+<rect width="780" height="600" fill="#ffffff"/>
+<text x="20.0" y="28.0" font-size="16" fill="#191919" text-anchor="start" font-weight="600">Published low-probability calibration of AI forecasters</text>
+<text x="20.0" y="48.0" font-size="12" fill="#666666" text-anchor="start" font-weight="400">From the sources&#x27; own reports, not computed here. AIRO outcomes are simulated worlds.</text>
+<path d="M26.0 62.5L31.5 68.0L26.0 73.5L20.5 68.0Z" fill="#ffffff" stroke="#6a4ce2" stroke-width="2"/>
+<text x="37.0" y="72.0" font-size="11.5" fill="#191919" text-anchor="start" font-weight="400">AIRO (FRI AI forecasters) (no interval or count published)</text>
+<circle cx="436.2" cy="68.0" r="4.5" fill="#008a17" stroke="#ffffff" stroke-width="1.5"/>
+<text x="447.2" y="72.0" font-size="11.5" fill="#191919" text-anchor="start" font-weight="400">FutureSearch</text>
+<circle cx="552.0" cy="68.0" r="4.5" fill="#8a8a8a" stroke="#ffffff" stroke-width="1.5"/>
+<text x="563.0" y="72.0" font-size="11.5" fill="#191919" text-anchor="start" font-weight="400">Prophet Arena Ask</text>
+<g>
+<line x1="64.0" x2="64.0" y1="104" y2="484" stroke="#e7e7e7"/>
+<text x="64.0" y="500.0" font-size="10" fill="#666666" text-anchor="middle" font-weight="400">0%</text>
+<line x1="64" x2="444" y1="484.0" y2="484.0" stroke="#e7e7e7"/>
+<text x="57.0" y="487.5" font-size="10" fill="#666666" text-anchor="end" font-weight="400">0%</text>
+<line x1="140.0" x2="140.0" y1="104" y2="484" stroke="#e7e7e7"/>
+<text x="140.0" y="500.0" font-size="10" fill="#666666" text-anchor="middle" font-weight="400">4%</text>
+<line x1="64" x2="444" y1="408.0" y2="408.0" stroke="#e7e7e7"/>
+<text x="57.0" y="411.5" font-size="10" fill="#666666" text-anchor="end" font-weight="400">4%</text>
+<line x1="216.0" x2="216.0" y1="104" y2="484" stroke="#e7e7e7"/>
+<text x="216.0" y="500.0" font-size="10" fill="#666666" text-anchor="middle" font-weight="400">8%</text>
+<line x1="64" x2="444" y1="332.0" y2="332.0" stroke="#e7e7e7"/>
+<text x="57.0" y="335.5" font-size="10" fill="#666666" text-anchor="end" font-weight="400">8%</text>
+<line x1="292.0" x2="292.0" y1="104" y2="484" stroke="#e7e7e7"/>
+<text x="292.0" y="500.0" font-size="10" fill="#666666" text-anchor="middle" font-weight="400">12%</text>
+<line x1="64" x2="444" y1="256.0" y2="256.0" stroke="#e7e7e7"/>
+<text x="57.0" y="259.5" font-size="10" fill="#666666" text-anchor="end" font-weight="400">12%</text>
+<line x1="368.0" x2="368.0" y1="104" y2="484" stroke="#e7e7e7"/>
+<text x="368.0" y="500.0" font-size="10" fill="#666666" text-anchor="middle" font-weight="400">16%</text>
+<line x1="64" x2="444" y1="180.0" y2="180.0" stroke="#e7e7e7"/>
+<text x="57.0" y="183.5" font-size="10" fill="#666666" text-anchor="end" font-weight="400">16%</text>
+<line x1="444.0" x2="444.0" y1="104" y2="484" stroke="#e7e7e7"/>
+<text x="444.0" y="500.0" font-size="10" fill="#666666" text-anchor="middle" font-weight="400">20%</text>
+<line x1="64" x2="444" y1="104.0" y2="104.0" stroke="#e7e7e7"/>
+<text x="57.0" y="107.5" font-size="10" fill="#666666" text-anchor="end" font-weight="400">20%</text>
+<line x1="64.0" y1="484.0" x2="444.0" y2="104.0" stroke="#666666" stroke-width="1" stroke-dasharray="2 3"/>
+<text x="72.0" y="120.0" font-size="10" fill="#666666" text-anchor="start" font-weight="400">forecast too high</text>
+<text x="436.0" y="474.0" font-size="10" fill="#666666" text-anchor="end" font-weight="400">forecast too low</text>
+<text x="64.0" y="94.0" font-size="12.5" fill="#191919" text-anchor="start" font-weight="600"></text>
+<text x="254.0" y="520.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">Observed: share that resolved YES</text>
+<text x="0.0" y="0.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400" transform="translate(20.0 294.0) rotate(-90)">Predicted probability (mean forecast in bin)</text>
+</g>
+<g>
+<title>AIRO (FRI AI forecasters) (no interval or count published), forecast 0-2% (mean 0.7%)</title>
+<path d="M79.2 465.2L84.7 470.7L79.2 476.2L73.7 470.7Z" fill="#ffffff" stroke="#6a4ce2" stroke-width="2"/>
+</g>
+<g>
+<title>AIRO (FRI AI forecasters) (no interval or count published), forecast 2-5% (mean 3.2%)</title>
+<path d="M111.5 417.7L117.0 423.2L111.5 428.7L106.0 423.2Z" fill="#ffffff" stroke="#6a4ce2" stroke-width="2"/>
+</g>
+<g>
+<title>AIRO (FRI AI forecasters) (no interval or count published), forecast 5-10% (mean 7.1%)</title>
+<path d="M132.4 343.6L137.9 349.1L132.4 354.6L126.9 349.1Z" fill="#ffffff" stroke="#6a4ce2" stroke-width="2"/>
+</g>
+<g>
+<title>AIRO (FRI AI forecasters) (no interval or count published), forecast 10-30% (mean 19%)</title>
+<path d="M155.2 117.5L160.7 123.0L155.2 128.5L149.7 123.0Z" fill="#ffffff" stroke="#6a4ce2" stroke-width="2"/>
+</g>
+<g>
+<line x1="64.0" x2="292.0" y1="466.9" y2="466.9" stroke="#008a17" stroke-width="1.5" stroke-opacity="0.9"/>
+<line x1="64.0" x2="64.0" y1="463.9" y2="469.9" stroke="#008a17" stroke-width="1.5" stroke-opacity="0.9"/>
+<line x1="292.0" x2="292.0" y1="463.9" y2="469.9" stroke="#008a17" stroke-width="1.5" stroke-opacity="0.9"/>
+<title>FutureSearch, forecast 0-2% (mean 0.9%): 0 of 28 resolved YES, observed 0% (95% interval 0% to 12%)</title>
+<circle cx="64.0" cy="466.9" r="4.5" fill="#ffffff" stroke="#008a17" stroke-width="2"/>
+<text x="297.0" y="470.4" font-size="9.5" fill="#666666" text-anchor="start" font-weight="400">0/28</text>
+</g>
+<g>
+<line x1="71.6" x2="162.8" y1="427.0" y2="427.0" stroke="#008a17" stroke-width="1.5" stroke-opacity="0.9"/>
+<line x1="71.6" x2="71.6" y1="424.0" y2="430.0" stroke="#008a17" stroke-width="1.5" stroke-opacity="0.9"/>
+<line x1="162.8" x2="162.8" y1="424.0" y2="430.0" stroke="#008a17" stroke-width="1.5" stroke-opacity="0.9"/>
+<title>FutureSearch, forecast 2-5% (mean 3%): 2 of 136 resolved YES, observed 1.5% (95% interval 0.4% to 5.2%)</title>
+<circle cx="92.5" cy="427.0" r="4.5" fill="#008a17" stroke="#ffffff" stroke-width="1.5"/>
+<text x="167.8" y="430.5" font-size="9.5" fill="#666666" text-anchor="start" font-weight="400">n=136</text>
+</g>
+<g>
+<line x1="88.7" x2="170.4" y1="358.6" y2="358.6" stroke="#008a17" stroke-width="1.5" stroke-opacity="0.9"/>
+<line x1="88.7" x2="88.7" y1="355.6" y2="361.6" stroke="#008a17" stroke-width="1.5" stroke-opacity="0.9"/>
+<line x1="170.4" x2="170.4" y1="355.6" y2="361.6" stroke="#008a17" stroke-width="1.5" stroke-opacity="0.9"/>
+<title>FutureSearch, forecast 5-10% (mean 6.6%): 7 of 255 resolved YES, observed 2.7% (95% interval 1.3% to 5.6%)</title>
+<circle cx="115.3" cy="358.6" r="4.5" fill="#008a17" stroke="#ffffff" stroke-width="1.5"/>
+<text x="175.4" y="362.1" font-size="9.5" fill="#666666" text-anchor="start" font-weight="400">n=255</text>
+</g>
+<g>
+<line x1="65.1" x2="67.8" y1="481.1" y2="481.1" stroke="#8a8a8a" stroke-width="1.5" stroke-opacity="0.9"/>
+<line x1="65.1" x2="65.1" y1="478.1" y2="484.1" stroke="#8a8a8a" stroke-width="1.5" stroke-opacity="0.9"/>
+<line x1="67.8" x2="67.8" y1="478.1" y2="484.1" stroke="#8a8a8a" stroke-width="1.5" stroke-opacity="0.9"/>
+<title>Prophet Arena Ask, forecast 0-1% (mean 0.15%): 9 of 8590 resolved YES, observed 0.1% (95% interval 0.06% to 0.2%)</title>
+<circle cx="65.9" cy="481.1" r="4.5" fill="#8a8a8a" stroke="#ffffff" stroke-width="1.5"/>
+<text x="75.9" y="484.6" font-size="9.5" fill="#666666" text-anchor="start" font-weight="400">n=8,590</text>
+</g>
+<g>
+<line x1="81.9" x2="107.1" y1="460.6" y2="460.6" stroke="#8a8a8a" stroke-width="1.5" stroke-opacity="0.9"/>
+<line x1="81.9" x2="81.9" y1="457.6" y2="463.6" stroke="#8a8a8a" stroke-width="1.5" stroke-opacity="0.9"/>
+<line x1="107.1" x2="107.1" y1="457.6" y2="463.6" stroke="#8a8a8a" stroke-width="1.5" stroke-opacity="0.9"/>
+<title>Prophet Arena Ask, forecast 1-2% (mean 1.2%): 19 of 1298 resolved YES, observed 1.5% (95% interval 0.94% to 2.3%)</title>
+<circle cx="91.7" cy="460.6" r="4.5" fill="#8a8a8a" stroke="#ffffff" stroke-width="1.5"/>
+<text x="112.1" y="464.1" font-size="9.5" fill="#666666" text-anchor="start" font-weight="400">n=1,298</text>
+</g>
+<g>
+<line x1="93.8" x2="121.8" y1="427.4" y2="427.4" stroke="#8a8a8a" stroke-width="1.5" stroke-opacity="0.9"/>
+<line x1="93.8" x2="93.8" y1="424.4" y2="430.4" stroke="#8a8a8a" stroke-width="1.5" stroke-opacity="0.9"/>
+<line x1="121.8" x2="121.8" y1="424.4" y2="430.4" stroke="#8a8a8a" stroke-width="1.5" stroke-opacity="0.9"/>
+<title>Prophet Arena Ask, forecast 2-5% (mean 3.0%): 34 of 1553 resolved YES, observed 2.2% (95% interval 1.6% to 3.0%)</title>
+<circle cx="105.6" cy="427.4" r="4.5" fill="#8a8a8a" stroke="#ffffff" stroke-width="1.5"/>
+<text x="126.8" y="430.9" font-size="9.5" fill="#666666" text-anchor="start" font-weight="400">n=1,553</text>
+</g>
+<g>
+<line x1="141.7" x2="191.9" y1="352.1" y2="352.1" stroke="#8a8a8a" stroke-width="1.5" stroke-opacity="0.9"/>
+<line x1="141.7" x2="141.7" y1="349.1" y2="355.1" stroke="#8a8a8a" stroke-width="1.5" stroke-opacity="0.9"/>
+<line x1="191.9" x2="191.9" y1="349.1" y2="355.1" stroke="#8a8a8a" stroke-width="1.5" stroke-opacity="0.9"/>
+<title>Prophet Arena Ask, forecast 5-10% (mean 6.9%): 58 of 1104 resolved YES, observed 5.2% (95% interval 4.1% to 6.7%)</title>
+<circle cx="163.8" cy="352.1" r="4.5" fill="#8a8a8a" stroke="#ffffff" stroke-width="1.5"/>
+<text x="196.9" y="355.6" font-size="9.5" fill="#666666" text-anchor="start" font-weight="400">n=1,104</text>
+</g>
+<text x="20.0" y="546.0" font-size="10.5" fill="#666666" text-anchor="start" font-weight="400">Dotted diagonal: forecast = outcome. Horizontal bars: the published 95% interval on the observed share, where the source gives one.</text>
+<text x="20.0" y="561.0" font-size="10.5" fill="#666666" text-anchor="start" font-weight="400">Labels: forecasts in the bin, where published. AIRO&#x27;s top bin is forecasts of 10-30%.</text>
+</svg>
