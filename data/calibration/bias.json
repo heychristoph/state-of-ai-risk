@@ -8,19 +8,19 @@
   "direction": "over = ratio interval below 1 (forecasts too high); under = above 1; none = includes 1 with 30+ YES outcomes; unknown = includes 1 with fewer, or no data.",
   "evidence_strength": "By YES outcomes below 10% at the primary horizon: none = no data, weak = fewer than 30, moderate = 30-99, strong = 100+. Literature entries are graded by hand with the reason given in the entry.",
   "recalibration": "logit(P(YES)) = a + b * logit(forecast), forecast clipped to [0.001, 0.999], fitted by maximum likelihood at the primary horizon on forecasts below 20% (lt20) and on all forecasts (all_p). Covariance is a robust sandwich, clustered on the platform's question groups where they exist. Point intervals use the delta method on the logit scale. within_fit_support is false where fewer than 30 fitted forecasts are at or below the raw value.",
-  "ai_domain": "AI and non-AI questions are compared inside the same bins and below 10%. ratio_of_ratios_lt10 = (AI obs/pred) / (non-AI obs/pred) with a bootstrap interval. The interaction model adds an AI indicator and AI x logit(p) to the recalibration model.",
+  "ai_domain": "The AI factor used for adjustment comes from interaction.all_p: a calibration fit on ALL forecasts (0-100%) with an AI intercept and an AI x logit(p) slope, read off as an odds multiplier at fixed forecasts (ai_odds_multiplier_at; the adjustment uses 2%). AI bias is not assumed to be limited to low probabilities; the slope term lets it differ by level. For reference, AI and non-AI questions are also compared inside the same bins and below 10%. ratio_of_ratios_lt10 = (AI obs/pred) / (non-AI obs/pred) with a bootstrap interval. The interaction model adds an AI indicator and AI x logit(p) to the recalibration model.",
   "adjustment": {
    "form": "corrected odds = raw odds x low_prob.multiplier x ai_domain.multiplier (forecasts below 10%: odds ~ probability). Each multiplier has its own slider; combined_default is the product of the defaults.",
    "shrinkage": "Measured log-ratios are pulled toward 0 (no correction): posterior mean = w x log(ratio), w = tau^2 / (tau^2 + se^2), se from the ratio's 95% interval (upper half only where the lower bound is 0). tau^2 is estimated across all measured sources per component: max(0.01, mean(log(ratio)^2 - se^2)). No minimum event count.",
-   "tau_low_prob": 0.4478,
-   "tau_ai_domain": 0.5967,
+   "tau_low_prob": 0.4351,
+   "tau_ai_domain": 0.5996,
    "n_measured_low_prob": 5,
-   "n_measured_ai_domain": 4,
+   "n_measured_ai_domain": 5,
    "inferred": "basis 'inferred' = no measurement for this source; the value and range are a labelled judgement from the cited literature in data/calibration/literature.json, not a fit.",
    "llm_pool": {
-    "multiplier": 0.7737,
+    "multiplier": 0.7303,
     "range": [
-     0.5695,
+     0.5415,
      1.0
     ],
     "members": [
@@ -2631,6 +2631,81 @@
        "wald_chi2_2df": 3.7,
        "p": 0.157
       },
+      "cov_ai_terms": [
+       [
+        0.10792804,
+        -0.08093371
+       ],
+       [
+        -0.08093371,
+        0.07649556
+       ]
+      ],
+      "ai_odds_multiplier_at": [
+       {
+        "forecast": 0.005,
+        "ai_odds_multiplier": 0.4691,
+        "ci": [
+         0.0723,
+         3.0434
+        ],
+        "se_log": 0.954
+       },
+       {
+        "forecast": 0.01,
+        "ai_odds_multiplier": 0.5176,
+        "ci": [
+         0.1158,
+         2.3133
+        ],
+        "se_log": 0.7639
+       },
+       {
+        "forecast": 0.02,
+        "ai_odds_multiplier": 0.5715,
+        "ci": [
+         0.1854,
+         1.7618
+        ],
+        "se_log": 0.5744
+       },
+       {
+        "forecast": 0.05,
+        "ai_odds_multiplier": 0.6531,
+        "ci": [
+         0.343,
+         1.2434
+        ],
+        "se_log": 0.3285
+       },
+       {
+        "forecast": 0.08,
+        "ai_odds_multiplier": 0.701,
+        "ci": [
+         0.4605,
+         1.0669
+        ],
+        "se_log": 0.2143
+       },
+       {
+        "forecast": 0.2,
+        "ai_odds_multiplier": 0.8134,
+        "ci": [
+         0.5458,
+         1.2122
+        ],
+        "se_log": 0.2035
+       },
+       {
+        "forecast": 0.5,
+        "ai_odds_multiplier": 0.9888,
+        "ci": [
+         0.3413,
+         2.8645
+        ],
+        "se_log": 0.5427
+       }
+      ],
       "p_interaction": 0.611,
       "se_type": "robust sandwich, questions independent"
      },
@@ -2670,6 +2745,81 @@
        "wald_chi2_2df": 25.958,
        "p": 2.31e-06
       },
+      "cov_ai_terms": [
+       [
+        0.01669813,
+        -0.00479752
+       ],
+       [
+        -0.00479752,
+        0.00157314
+       ]
+      ],
+      "ai_odds_multiplier_at": [
+       {
+        "forecast": 0.005,
+        "ai_odds_multiplier": 0.483,
+        "ci": [
+         0.3145,
+         0.7418
+        ],
+        "se_log": 0.2189
+       },
+       {
+        "forecast": 0.01,
+        "ai_odds_multiplier": 0.5169,
+        "ci": [
+         0.3549,
+         0.7529
+        ],
+        "se_log": 0.1919
+       },
+       {
+        "forecast": 0.02,
+        "ai_odds_multiplier": 0.5535,
+        "ci": [
+         0.4006,
+         0.7647
+        ],
+        "se_log": 0.1649
+       },
+       {
+        "forecast": 0.05,
+        "ai_odds_multiplier": 0.6068,
+        "ci": [
+         0.4711,
+         0.7817
+        ],
+        "se_log": 0.1292
+       },
+       {
+        "forecast": 0.08,
+        "ai_odds_multiplier": 0.6372,
+        "ci": [
+         0.5128,
+         0.7917
+        ],
+        "se_log": 0.1108
+       },
+       {
+        "forecast": 0.2,
+        "ai_odds_multiplier": 0.7061,
+        "ci": [
+         0.61,
+         0.8172
+        ],
+        "se_log": 0.0746
+       },
+       {
+        "forecast": 0.5,
+        "ai_odds_multiplier": 0.8079,
+        "ci": [
+         0.7387,
+         0.8835
+        ],
+        "se_log": 0.0457
+       }
+      ],
       "p_interaction": 0.0143,
       "se_type": "robust sandwich, questions independent"
      }
@@ -2787,10 +2937,10 @@
    "adjustment": {
     "low_prob": {
      "basis": "measured",
-     "multiplier": 0.748,
+     "multiplier": 0.7484,
      "interval": [
-      0.6402,
-      0.874
+      0.6407,
+      0.8743
      ],
      "measured": {
       "value": 0.741,
@@ -2803,7 +2953,7 @@
       "yes": 147,
       "what": "observed / predicted, forecasts below 10%, all questions"
      },
-     "shrinkage_weight": 0.9686,
+     "shrinkage_weight": 0.9668,
      "slider": {
       "default": 0.75,
       "min": 0.64,
@@ -2812,30 +2962,31 @@
     },
     "ai_domain": {
      "basis": "measured",
-     "multiplier": 0.6805,
+     "multiplier": 0.577,
      "interval": [
-      0.3728,
-      1.2422
+      0.4225,
+      0.788
      ],
      "measured": {
-      "value": 0.5924,
+      "value": 0.5535,
       "ci": [
-       0.2485,
-       1.0115
+       0.4006,
+       0.7647
       ],
-      "se_log": 0.3581,
-      "n_ai": 341,
-      "yes_ai": 9,
-      "what": "(AI obs/pred) / (non-AI obs/pred), forecasts below 10%"
+      "se_log": 0.1649,
+      "n_ai": 3298,
+      "yes_ai": 1069,
+      "evaluated_at": 0.02,
+      "what": "odds multiplier for AI vs non-AI questions at a 2% forecast, from a logistic calibration fit on ALL forecasts (0-100%) with an AI intercept and AI slope: outcome ~ logit(p) + AI + AI x logit(p)"
      },
-     "shrinkage_weight": 0.7352,
+     "shrinkage_weight": 0.9297,
      "slider": {
-      "default": 0.68,
-      "min": 0.37,
-      "max": 1.24
+      "default": 0.58,
+      "min": 0.42,
+      "max": 0.79
      }
     },
-    "combined_default": 0.509
+    "combined_default": 0.4318
    }
   },
   "metaculus": {
@@ -5133,6 +5284,81 @@
        "wald_chi2_2df": 4.456,
        "p": 0.108
       },
+      "cov_ai_terms": [
+       [
+        0.44528686,
+        -0.14244531
+       ],
+       [
+        -0.14244531,
+        0.05068925
+       ]
+      ],
+      "ai_odds_multiplier_at": [
+       {
+        "forecast": 0.005,
+        "ai_odds_multiplier": 3.6757,
+        "ci": [
+         0.3633,
+         37.1861
+        ],
+        "se_log": 1.1807
+       },
+       {
+        "forecast": 0.01,
+        "ai_odds_multiplier": 2.946,
+        "ci": [
+         0.394,
+         22.0277
+        ],
+        "se_log": 1.0265
+       },
+       {
+        "forecast": 0.02,
+        "ai_odds_multiplier": 2.3572,
+        "ci": [
+         0.4266,
+         13.0256
+        ],
+        "se_log": 0.8722
+       },
+       {
+        "forecast": 0.05,
+        "ai_odds_multiplier": 1.7458,
+        "ci": [
+         0.472,
+         6.4564
+        ],
+        "se_log": 0.6673
+       },
+       {
+        "forecast": 0.08,
+        "ai_odds_multiplier": 1.4889,
+        "ci": [
+         0.4956,
+         4.4732
+        ],
+        "se_log": 0.5613
+       },
+       {
+        "forecast": 0.2,
+        "ai_odds_multiplier": 1.0653,
+        "ci": [
+         0.5336,
+         2.127
+        ],
+        "se_log": 0.3528
+       },
+       {
+        "forecast": 0.5,
+        "ai_odds_multiplier": 0.6865,
+        "ci": [
+         0.4511,
+         1.0447
+        ],
+        "se_log": 0.2143
+       }
+      ],
       "p_interaction": 0.159,
       "se_type": "cluster-robust sandwich on post_id"
      }
@@ -5175,10 +5401,10 @@
    "adjustment": {
     "low_prob": {
      "basis": "measured",
-     "multiplier": 0.6811,
+     "multiplier": 0.6858,
      "interval": [
-      0.4197,
-      1.1053
+      0.4244,
+      1.1081
      ],
      "measured": {
       "value": 0.5758,
@@ -5191,39 +5417,40 @@
       "yes": 13,
       "what": "observed / predicted, forecasts below 10%, all questions"
      },
-     "shrinkage_weight": 0.6957,
+     "shrinkage_weight": 0.6833,
      "slider": {
-      "default": 0.68,
+      "default": 0.69,
       "min": 0.42,
       "max": 1.11
      }
     },
     "ai_domain": {
      "basis": "measured",
-     "multiplier": 1.5334,
+     "multiplier": 1.3168,
      "interval": [
-      0.6535,
-      3.5982
+      0.4999,
+      3.4684
      ],
      "measured": {
-      "value": 2.4925,
+      "value": 2.3572,
       "ci": [
-       0.0,
-       8.6707
+       0.4266,
+       13.0256
       ],
-      "se_log": 0.6361,
-      "n_ai": 32,
-      "yes_ai": 2,
-      "what": "(AI obs/pred) / (non-AI obs/pred), forecasts below 10%"
+      "se_log": 0.8722,
+      "n_ai": 196,
+      "yes_ai": 41,
+      "evaluated_at": 0.02,
+      "what": "odds multiplier for AI vs non-AI questions at a 2% forecast, from a logistic calibration fit on ALL forecasts (0-100%) with an AI intercept and AI slope: outcome ~ logit(p) + AI + AI x logit(p)"
      },
-     "shrinkage_weight": 0.4681,
+     "shrinkage_weight": 0.321,
      "slider": {
-      "default": 1.53,
-      "min": 0.65,
-      "max": 3.6
+      "default": 1.32,
+      "min": 0.5,
+      "max": 3.47
      }
     },
-    "combined_default": 1.0444
+    "combined_default": 0.9031
    }
   },
   "polymarket": {
@@ -7591,6 +7818,81 @@
        "wald_chi2_2df": 19.102,
        "p": 7.11e-05
       },
+      "cov_ai_terms": [
+       [
+        0.01959588,
+        -0.0068132
+       ],
+       [
+        -0.0068132,
+        0.01815035
+       ]
+      ],
+      "ai_odds_multiplier_at": [
+       {
+        "forecast": 0.005,
+        "ai_odds_multiplier": 2.9641,
+        "ci": [
+         1.3814,
+         6.3602
+        ],
+        "se_log": 0.3895
+       },
+       {
+        "forecast": 0.01,
+        "ai_odds_multiplier": 2.5739,
+        "ci": [
+         1.4225,
+         4.6573
+        ],
+        "se_log": 0.3026
+       },
+       {
+        "forecast": 0.02,
+        "ai_odds_multiplier": 2.2328,
+        "ci": [
+         1.4481,
+         3.4425
+        ],
+        "se_log": 0.2209
+       },
+       {
+        "forecast": 0.05,
+        "ai_odds_multiplier": 1.8436,
+        "ci": [
+         1.4012,
+         2.4256
+        ],
+        "se_log": 0.14
+       },
+       {
+        "forecast": 0.08,
+        "ai_odds_multiplier": 1.6656,
+        "ci": [
+         1.2868,
+         2.1559
+        ],
+        "se_log": 0.1316
+       },
+       {
+        "forecast": 0.2,
+        "ai_odds_multiplier": 1.3454,
+        "ci": [
+         0.8985,
+         2.0146
+        ],
+        "se_log": 0.206
+       },
+       {
+        "forecast": 0.5,
+        "ai_odds_multiplier": 1.0166,
+        "ci": [
+         0.4923,
+         2.0989
+        ],
+        "se_log": 0.3699
+       }
+      ],
       "p_interaction": 0.133,
       "se_type": "cluster-robust sandwich on event_id"
      },
@@ -7630,6 +7932,81 @@
        "wald_chi2_2df": 33.915,
        "p": 4.32e-08
       },
+      "cov_ai_terms": [
+       [
+        0.01680421,
+        -0.00683654
+       ],
+       [
+        -0.00683654,
+        0.00377285
+       ]
+      ],
+      "ai_odds_multiplier_at": [
+       {
+        "forecast": 0.005,
+        "ai_odds_multiplier": 3.1846,
+        "ci": [
+         1.8979,
+         5.3436
+        ],
+        "se_log": 0.2641
+       },
+       {
+        "forecast": 0.01,
+        "ai_odds_multiplier": 2.7666,
+        "ci": [
+         1.7876,
+         4.2817
+        ],
+        "se_log": 0.2228
+       },
+       {
+        "forecast": 0.02,
+        "ai_odds_multiplier": 2.401,
+        "ci": [
+         1.6804,
+         3.4305
+        ],
+        "se_log": 0.1821
+       },
+       {
+        "forecast": 0.05,
+        "ai_odds_multiplier": 1.9836,
+        "ci": [
+         1.5386,
+         2.5574
+        ],
+        "se_log": 0.1296
+       },
+       {
+        "forecast": 0.08,
+        "ai_odds_multiplier": 1.7927,
+        "ci": [
+         1.4611,
+         2.1996
+        ],
+        "se_log": 0.1044
+       },
+       {
+        "forecast": 0.2,
+        "ai_odds_multiplier": 1.449,
+        "ci": [
+         1.2676,
+         1.6565
+        ],
+        "se_log": 0.0683
+       },
+       {
+        "forecast": 0.5,
+        "ai_odds_multiplier": 1.0958,
+        "ci": [
+         0.9075,
+         1.3232
+        ],
+        "se_log": 0.0962
+       }
+      ],
       "p_interaction": 0.00103,
       "se_type": "cluster-robust sandwich on event_id"
      }
@@ -7720,10 +8097,10 @@
    "adjustment": {
     "low_prob": {
      "basis": "measured",
-     "multiplier": 0.8839,
+     "multiplier": 0.884,
      "interval": [
-      0.7982,
-      0.9788
+      0.7983,
+      0.9789
      ],
      "measured": {
       "value": 0.8824,
@@ -7736,7 +8113,7 @@
       "yes": 386,
       "what": "observed / predicted, forecasts below 10%, all questions"
      },
-     "shrinkage_weight": 0.9865,
+     "shrinkage_weight": 0.9857,
      "slider": {
       "default": 0.88,
       "min": 0.8,
@@ -7745,30 +8122,2815 @@
     },
     "ai_domain": {
      "basis": "measured",
-     "multiplier": 1.9474,
+     "multiplier": 2.2298,
      "interval": [
-      1.4275,
-      2.6566
+      1.5847,
+      3.1375
      ],
      "measured": {
-      "value": 2.0484,
+      "value": 2.401,
       "ci": [
-       1.4524,
-       2.7662
+       1.6804,
+       3.4305
       ],
-      "se_log": 0.1644,
-      "n_ai": 663,
-      "yes_ai": 34,
-      "what": "(AI obs/pred) / (non-AI obs/pred), forecasts below 10%"
+      "se_log": 0.1821,
+      "n_ai": 1398,
+      "yes_ai": 303,
+      "evaluated_at": 0.02,
+      "what": "odds multiplier for AI vs non-AI questions at a 2% forecast, from a logistic calibration fit on ALL forecasts (0-100%) with an AI intercept and AI slope: outcome ~ logit(p) + AI + AI x logit(p)"
      },
-     "shrinkage_weight": 0.9295,
+     "shrinkage_weight": 0.9156,
      "slider": {
-      "default": 1.95,
-      "min": 1.43,
-      "max": 2.66
+      "default": 2.23,
+      "min": 1.58,
+      "max": 3.14
      }
     },
-    "combined_default": 1.7213
+    "combined_default": 1.9711
+   }
+  },
+  "futuresearch": {
+   "label": "FutureSearch",
+   "kind": "platform",
+   "status": "analysed",
+   "n_questions": 1382,
+   "n_ai_questions": 79,
+   "n_yes": 444,
+   "rows_file": "data/calibration/futuresearch.jsonl",
+   "ai_classification_method": "shared keyword regex",
+   "low_prob": {
+    "direction": "over",
+    "primary_horizon": "btf",
+    "primary_horizon_reason": "btf = FutureSearch's SOTA forecast on its BTF-3 past-casting benchmark, made 30-60 days before resolution. One forecast per question; there is no other horizon.",
+    "lt10": {
+     "n": 419,
+     "yes": 9,
+     "mean_pred": 0.050382,
+     "obs": 0.02148,
+     "ci_lo": 0.011341,
+     "ci_hi": 0.040313,
+     "ratio": 0.4263,
+     "ratio_ci": [
+      0.2251,
+      0.8002
+     ],
+     "ratio_ci_wilson": [
+      0.2251,
+      0.8002
+     ],
+     "ratio_ci_method": "wilson"
+    },
+    "lt02": {
+     "n": 28,
+     "yes": 0,
+     "mean_pred": 0.009286,
+     "obs": 0.0,
+     "ci_lo": 0.0,
+     "ci_hi": 0.120643,
+     "ratio": 0.0,
+     "ratio_ci": [
+      0.0,
+      12.9924
+     ],
+     "ratio_ci_wilson": [
+      0.0,
+      12.9924
+     ],
+     "ratio_ci_method": "wilson"
+    },
+    "bins": [
+     {
+      "lo": 0,
+      "hi": 0.01,
+      "n": 2,
+      "yes": 0,
+      "mean_pred": 0.0,
+      "obs": 0.0,
+      "ci_lo": 0.0,
+      "ci_hi": 0.65762,
+      "ratio": null,
+      "ratio_ci": null
+     },
+     {
+      "lo": 0.01,
+      "hi": 0.02,
+      "n": 26,
+      "yes": 0,
+      "mean_pred": 0.01,
+      "obs": 0.0,
+      "ci_lo": 0.0,
+      "ci_hi": 0.128729,
+      "ratio": 0.0,
+      "ratio_ci": [
+       0.0,
+       12.8729
+      ]
+     },
+     {
+      "lo": 0.02,
+      "hi": 0.05,
+      "n": 136,
+      "yes": 2,
+      "mean_pred": 0.029559,
+      "obs": 0.014706,
+      "ci_lo": 0.004042,
+      "ci_hi": 0.052032,
+      "ratio": 0.4975,
+      "ratio_ci": [
+       0.1368,
+       1.7603
+      ]
+     },
+     {
+      "lo": 0.05,
+      "hi": 0.1,
+      "n": 255,
+      "yes": 7,
+      "mean_pred": 0.066,
+      "obs": 0.027451,
+      "ci_lo": 0.01336,
+      "ci_hi": 0.055569,
+      "ratio": 0.4159,
+      "ratio_ci": [
+       0.2024,
+       0.8419
+      ]
+     },
+     {
+      "lo": 0.1,
+      "hi": 0.2,
+      "n": 269,
+      "yes": 37,
+      "mean_pred": 0.1329,
+      "obs": 0.137546,
+      "ci_lo": 0.101464,
+      "ci_hi": 0.183835,
+      "ratio": 1.035,
+      "ratio_ci": [
+       0.7635,
+       1.3833
+      ]
+     },
+     {
+      "lo": 0.2,
+      "hi": 0.4,
+      "n": 258,
+      "yes": 75,
+      "mean_pred": 0.289109,
+      "obs": 0.290698,
+      "ci_lo": 0.238682,
+      "ci_hi": 0.348854,
+      "ratio": 1.0055,
+      "ratio_ci": [
+       0.8256,
+       1.2067
+      ]
+     },
+     {
+      "lo": 0.4,
+      "hi": 0.6,
+      "n": 118,
+      "yes": 65,
+      "mean_pred": 0.480593,
+      "obs": 0.550847,
+      "ci_lo": 0.460909,
+      "ci_hi": 0.63758,
+      "ratio": 1.1462,
+      "ratio_ci": [
+       0.959,
+       1.3267
+      ]
+     },
+     {
+      "lo": 0.6,
+      "hi": 0.8,
+      "n": 152,
+      "yes": 109,
+      "mean_pred": 0.694671,
+      "obs": 0.717105,
+      "ci_lo": 0.640837,
+      "ci_hi": 0.782671,
+      "ratio": 1.0323,
+      "ratio_ci": [
+       0.9225,
+       1.1267
+      ]
+     },
+     {
+      "lo": 0.8,
+      "hi": 0.9,
+      "n": 88,
+      "yes": 75,
+      "mean_pred": 0.844545,
+      "obs": 0.852273,
+      "ci_lo": 0.763489,
+      "ci_hi": 0.911587,
+      "ratio": 1.0091,
+      "ratio_ci": [
+       0.904,
+       1.0794
+      ]
+     },
+     {
+      "lo": 0.9,
+      "hi": 0.95,
+      "n": 29,
+      "yes": 25,
+      "mean_pred": 0.919655,
+      "obs": 0.862069,
+      "ci_lo": 0.69441,
+      "ci_hi": 0.945026,
+      "ratio": 0.9374,
+      "ratio_ci": [
+       0.7551,
+       1.0276
+      ]
+     },
+     {
+      "lo": 0.95,
+      "hi": 0.98,
+      "n": 22,
+      "yes": 22,
+      "mean_pred": 0.956364,
+      "obs": 1.0,
+      "ci_lo": 0.851345,
+      "ci_hi": 1.0,
+      "ratio": 1.0456,
+      "ratio_ci": [
+       0.8902,
+       1.0456
+      ]
+     },
+     {
+      "lo": 0.98,
+      "hi": 0.99,
+      "n": 5,
+      "yes": 5,
+      "mean_pred": 0.98,
+      "obs": 1.0,
+      "ci_lo": 0.565518,
+      "ci_hi": 1.0,
+      "ratio": 1.0204,
+      "ratio_ci": [
+       0.5771,
+       1.0204
+      ]
+     },
+     {
+      "lo": 0.99,
+      "hi": 1.0001,
+      "n": 22,
+      "yes": 22,
+      "mean_pred": 0.99,
+      "obs": 1.0,
+      "ci_lo": 0.851345,
+      "ci_hi": 1.0,
+      "ratio": 1.0101,
+      "ratio_ci": [
+       0.8599,
+       1.0101
+      ]
+     }
+    ],
+    "recalibration": {
+     "lt20": {
+      "n": 688,
+      "yes": 46,
+      "a": 1.74882,
+      "b": 1.94035,
+      "se_a": 0.77324,
+      "se_b": 0.37458,
+      "cov": [
+       [
+        0.59789302,
+        0.28350816
+       ],
+       [
+        0.28350816,
+        0.14031112
+       ]
+      ],
+      "cov_type": "robust sandwich, questions independent",
+      "points": [
+       {
+        "raw": 0.002,
+        "corrected": 3.3e-05,
+        "ci_lo": 2e-06,
+        "ci_hi": 0.000737,
+        "n_fit_forecasts_at_or_below_raw": 2,
+        "within_fit_support": false
+       },
+       {
+        "raw": 0.005,
+        "corrected": 0.000199,
+        "ci_lo": 1.8e-05,
+        "ci_hi": 0.002239,
+        "n_fit_forecasts_at_or_below_raw": 2,
+        "within_fit_support": false
+       },
+       {
+        "raw": 0.01,
+        "corrected": 0.000771,
+        "ci_lo": 0.000114,
+        "ci_hi": 0.00521,
+        "n_fit_forecasts_at_or_below_raw": 28,
+        "within_fit_support": false
+       },
+       {
+        "raw": 0.02,
+        "corrected": 0.00301,
+        "ci_lo": 0.000738,
+        "ci_hi": 0.012197,
+        "n_fit_forecasts_at_or_below_raw": 74,
+        "within_fit_support": true
+       },
+       {
+        "raw": 0.05,
+        "corrected": 0.018626,
+        "ci_lo": 0.008922,
+        "ci_hi": 0.038472,
+        "n_fit_forecasts_at_or_below_raw": 245,
+        "within_fit_support": true
+       },
+       {
+        "raw": 0.08,
+        "corrected": 0.047871,
+        "ci_lo": 0.031417,
+        "ci_hi": 0.072299,
+        "n_fit_forecasts_at_or_below_raw": 387,
+        "within_fit_support": true
+       }
+      ]
+     },
+     "all_p": {
+      "n": 1382,
+      "yes": 444,
+      "a": 0.09805,
+      "b": 1.14995,
+      "se_a": 0.09012,
+      "se_b": 0.06111,
+      "cov": [
+       [
+        0.00812241,
+        0.00267751
+       ],
+       [
+        0.00267751,
+        0.00373405
+       ]
+      ],
+      "cov_type": "robust sandwich, questions independent",
+      "points": [
+       {
+        "raw": 0.002,
+        "corrected": 0.00087,
+        "ci_lo": 0.000443,
+        "ci_hi": 0.001709,
+        "n_fit_forecasts_at_or_below_raw": 2,
+        "within_fit_support": false
+       },
+       {
+        "raw": 0.005,
+        "corrected": 0.0025,
+        "ci_lo": 0.001416,
+        "ci_hi": 0.004409,
+        "n_fit_forecasts_at_or_below_raw": 2,
+        "within_fit_support": false
+       },
+       {
+        "raw": 0.01,
+        "corrected": 0.005563,
+        "ci_lo": 0.003417,
+        "ci_hi": 0.009043,
+        "n_fit_forecasts_at_or_below_raw": 28,
+        "within_fit_support": false
+       },
+       {
+        "raw": 0.02,
+        "corrected": 0.012403,
+        "ci_lo": 0.008263,
+        "ci_hi": 0.018579,
+        "n_fit_forecasts_at_or_below_raw": 74,
+        "within_fit_support": true
+       },
+       {
+        "raw": 0.05,
+        "corrected": 0.035988,
+        "ci_lo": 0.026698,
+        "ci_hi": 0.048351,
+        "n_fit_forecasts_at_or_below_raw": 245,
+        "within_fit_support": true
+       },
+       {
+        "raw": 0.08,
+        "corrected": 0.062355,
+        "ci_lo": 0.048872,
+        "ci_hi": 0.079248,
+        "n_fit_forecasts_at_or_below_raw": 387,
+        "within_fit_support": true
+       }
+      ]
+     },
+     "extrapolation_warning": "The curve is fitted on forecasts that resolved within days to about a year (the questions' own horizons). Applying it to 10-year forecasts is an extrapolation: nothing in this data tests calibration at 10 years."
+    },
+    "by_horizon": {
+     "btf": {
+      "n_forecasts": 1382,
+      "lt10": {
+       "n": 419,
+       "yes": 9,
+       "mean_pred": 0.050382,
+       "obs": 0.02148,
+       "ci_lo": 0.011341,
+       "ci_hi": 0.040313,
+       "ratio": 0.4263,
+       "ratio_ci": [
+        0.2251,
+        0.8002
+       ],
+       "ratio_ci_wilson": [
+        0.2251,
+        0.8002
+       ],
+       "ratio_ci_method": "wilson"
+      },
+      "lt02": {
+       "n": 28,
+       "yes": 0,
+       "mean_pred": 0.009286,
+       "obs": 0.0,
+       "ci_lo": 0.0,
+       "ci_hi": 0.120643,
+       "ratio": 0.0,
+       "ratio_ci": [
+        0.0,
+        12.9924
+       ],
+       "ratio_ci_wilson": [
+        0.0,
+        12.9924
+       ],
+       "ratio_ci_method": "wilson"
+      },
+      "bins": [
+       {
+        "lo": 0,
+        "hi": 0.01,
+        "n": 2,
+        "yes": 0,
+        "mean_pred": 0.0,
+        "obs": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.65762,
+        "ratio": null,
+        "ratio_ci": null
+       },
+       {
+        "lo": 0.01,
+        "hi": 0.02,
+        "n": 26,
+        "yes": 0,
+        "mean_pred": 0.01,
+        "obs": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.128729,
+        "ratio": 0.0,
+        "ratio_ci": [
+         0.0,
+         12.8729
+        ]
+       },
+       {
+        "lo": 0.02,
+        "hi": 0.05,
+        "n": 136,
+        "yes": 2,
+        "mean_pred": 0.029559,
+        "obs": 0.014706,
+        "ci_lo": 0.004042,
+        "ci_hi": 0.052032,
+        "ratio": 0.4975,
+        "ratio_ci": [
+         0.1368,
+         1.7603
+        ]
+       },
+       {
+        "lo": 0.05,
+        "hi": 0.1,
+        "n": 255,
+        "yes": 7,
+        "mean_pred": 0.066,
+        "obs": 0.027451,
+        "ci_lo": 0.01336,
+        "ci_hi": 0.055569,
+        "ratio": 0.4159,
+        "ratio_ci": [
+         0.2024,
+         0.8419
+        ]
+       },
+       {
+        "lo": 0.1,
+        "hi": 0.2,
+        "n": 269,
+        "yes": 37,
+        "mean_pred": 0.1329,
+        "obs": 0.137546,
+        "ci_lo": 0.101464,
+        "ci_hi": 0.183835,
+        "ratio": 1.035,
+        "ratio_ci": [
+         0.7635,
+         1.3833
+        ]
+       },
+       {
+        "lo": 0.2,
+        "hi": 0.4,
+        "n": 258,
+        "yes": 75,
+        "mean_pred": 0.289109,
+        "obs": 0.290698,
+        "ci_lo": 0.238682,
+        "ci_hi": 0.348854,
+        "ratio": 1.0055,
+        "ratio_ci": [
+         0.8256,
+         1.2067
+        ]
+       },
+       {
+        "lo": 0.4,
+        "hi": 0.6,
+        "n": 118,
+        "yes": 65,
+        "mean_pred": 0.480593,
+        "obs": 0.550847,
+        "ci_lo": 0.460909,
+        "ci_hi": 0.63758,
+        "ratio": 1.1462,
+        "ratio_ci": [
+         0.959,
+         1.3267
+        ]
+       },
+       {
+        "lo": 0.6,
+        "hi": 0.8,
+        "n": 152,
+        "yes": 109,
+        "mean_pred": 0.694671,
+        "obs": 0.717105,
+        "ci_lo": 0.640837,
+        "ci_hi": 0.782671,
+        "ratio": 1.0323,
+        "ratio_ci": [
+         0.9225,
+         1.1267
+        ]
+       },
+       {
+        "lo": 0.8,
+        "hi": 0.9,
+        "n": 88,
+        "yes": 75,
+        "mean_pred": 0.844545,
+        "obs": 0.852273,
+        "ci_lo": 0.763489,
+        "ci_hi": 0.911587,
+        "ratio": 1.0091,
+        "ratio_ci": [
+         0.904,
+         1.0794
+        ]
+       },
+       {
+        "lo": 0.9,
+        "hi": 0.95,
+        "n": 29,
+        "yes": 25,
+        "mean_pred": 0.919655,
+        "obs": 0.862069,
+        "ci_lo": 0.69441,
+        "ci_hi": 0.945026,
+        "ratio": 0.9374,
+        "ratio_ci": [
+         0.7551,
+         1.0276
+        ]
+       },
+       {
+        "lo": 0.95,
+        "hi": 0.98,
+        "n": 22,
+        "yes": 22,
+        "mean_pred": 0.956364,
+        "obs": 1.0,
+        "ci_lo": 0.851345,
+        "ci_hi": 1.0,
+        "ratio": 1.0456,
+        "ratio_ci": [
+         0.8902,
+         1.0456
+        ]
+       },
+       {
+        "lo": 0.98,
+        "hi": 0.99,
+        "n": 5,
+        "yes": 5,
+        "mean_pred": 0.98,
+        "obs": 1.0,
+        "ci_lo": 0.565518,
+        "ci_hi": 1.0,
+        "ratio": 1.0204,
+        "ratio_ci": [
+         0.5771,
+         1.0204
+        ]
+       },
+       {
+        "lo": 0.99,
+        "hi": 1.0001,
+        "n": 22,
+        "yes": 22,
+        "mean_pred": 0.99,
+        "obs": 1.0,
+        "ci_lo": 0.851345,
+        "ci_hi": 1.0,
+        "ratio": 1.0101,
+        "ratio_ci": [
+         0.8599,
+         1.0101
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "ai_domain": {
+    "direction": "unknown",
+    "direction_meaning": "bias of forecasts below 10% on AI questions themselves (over = forecasts too high)",
+    "vs_non_ai": "unknown",
+    "vs_non_ai_meaning": "from the ratio of ratios below 10%: ai_more_over = AI questions resolve YES less often relative to their forecasts than non-AI questions do; unknown = interval includes 1 and fewer than 30 AI YES outcomes",
+    "horizon": "btf",
+    "ai": {
+     "lt10": {
+      "n": 23,
+      "yes": 1,
+      "mean_pred": 0.043913,
+      "obs": 0.043478,
+      "ci_lo": 0.007717,
+      "ci_hi": 0.209912,
+      "ratio": 0.9901,
+      "ratio_ci": [
+       0.1757,
+       4.7802
+      ],
+      "ratio_ci_wilson": [
+       0.1757,
+       4.7802
+      ],
+      "ratio_ci_method": "wilson"
+     },
+     "lt02": {
+      "n": 3,
+      "yes": 0,
+      "mean_pred": 0.01,
+      "obs": 0.0,
+      "ci_lo": 0.0,
+      "ci_hi": 0.561497,
+      "ratio": 0.0,
+      "ratio_ci": [
+       0.0,
+       56.1497
+      ],
+      "ratio_ci_wilson": [
+       0.0,
+       56.1497
+      ],
+      "ratio_ci_method": "wilson"
+     },
+     "bins": [
+      {
+       "lo": 0,
+       "hi": 0.01,
+       "n": 0,
+       "yes": 0,
+       "mean_pred": null,
+       "obs": null,
+       "ci_lo": null,
+       "ci_hi": null,
+       "ratio": null,
+       "ratio_ci": null
+      },
+      {
+       "lo": 0.01,
+       "hi": 0.02,
+       "n": 3,
+       "yes": 0,
+       "mean_pred": 0.01,
+       "obs": 0.0,
+       "ci_lo": 0.0,
+       "ci_hi": 0.561497,
+       "ratio": 0.0,
+       "ratio_ci": [
+        0.0,
+        56.1497
+       ]
+      },
+      {
+       "lo": 0.02,
+       "hi": 0.05,
+       "n": 9,
+       "yes": 0,
+       "mean_pred": 0.025556,
+       "obs": 0.0,
+       "ci_lo": 0.0,
+       "ci_hi": 0.299145,
+       "ratio": 0.0,
+       "ratio_ci": [
+        0.0,
+        11.7057
+       ]
+      },
+      {
+       "lo": 0.05,
+       "hi": 0.1,
+       "n": 11,
+       "yes": 1,
+       "mean_pred": 0.068182,
+       "obs": 0.090909,
+       "ci_lo": 0.016232,
+       "ci_hi": 0.377358,
+       "ratio": 1.3333,
+       "ratio_ci": [
+        0.2381,
+        5.5346
+       ]
+      },
+      {
+       "lo": 0.1,
+       "hi": 0.2,
+       "n": 13,
+       "yes": 3,
+       "mean_pred": 0.131538,
+       "obs": 0.230769,
+       "ci_lo": 0.081795,
+       "ci_hi": 0.502564,
+       "ratio": 1.7544,
+       "ratio_ci": [
+        0.6218,
+        3.8207
+       ]
+      },
+      {
+       "lo": 0.2,
+       "hi": 0.4,
+       "n": 11,
+       "yes": 3,
+       "mean_pred": 0.279091,
+       "obs": 0.272727,
+       "ci_lo": 0.097461,
+       "ci_hi": 0.565645,
+       "ratio": 0.9772,
+       "ratio_ci": [
+        0.3492,
+        2.0267
+       ]
+      },
+      {
+       "lo": 0.4,
+       "hi": 0.6,
+       "n": 12,
+       "yes": 11,
+       "mean_pred": 0.4625,
+       "obs": 0.916667,
+       "ci_lo": 0.64612,
+       "ci_hi": 0.985135,
+       "ratio": 1.982,
+       "ratio_ci": [
+        1.397,
+        2.13
+       ]
+      },
+      {
+       "lo": 0.6,
+       "hi": 0.8,
+       "n": 13,
+       "yes": 10,
+       "mean_pred": 0.691538,
+       "obs": 0.769231,
+       "ci_lo": 0.497436,
+       "ci_hi": 0.918205,
+       "ratio": 1.1123,
+       "ratio_ci": [
+        0.7193,
+        1.3278
+       ]
+      },
+      {
+       "lo": 0.8,
+       "hi": 0.9,
+       "n": 2,
+       "yes": 1,
+       "mean_pred": 0.865,
+       "obs": 0.5,
+       "ci_lo": 0.094531,
+       "ci_hi": 0.905469,
+       "ratio": 0.578,
+       "ratio_ci": [
+        0.1093,
+        1.0468
+       ]
+      },
+      {
+       "lo": 0.9,
+       "hi": 0.95,
+       "n": 5,
+       "yes": 4,
+       "mean_pred": 0.92,
+       "obs": 0.8,
+       "ci_lo": 0.375535,
+       "ci_hi": 0.963776,
+       "ratio": 0.8696,
+       "ratio_ci": [
+        0.4082,
+        1.0476
+       ]
+      },
+      {
+       "lo": 0.95,
+       "hi": 0.98,
+       "n": 0,
+       "yes": 0,
+       "mean_pred": null,
+       "obs": null,
+       "ci_lo": null,
+       "ci_hi": null,
+       "ratio": null,
+       "ratio_ci": null
+      },
+      {
+       "lo": 0.98,
+       "hi": 0.99,
+       "n": 0,
+       "yes": 0,
+       "mean_pred": null,
+       "obs": null,
+       "ci_lo": null,
+       "ci_hi": null,
+       "ratio": null,
+       "ratio_ci": null
+      },
+      {
+       "lo": 0.99,
+       "hi": 1.0001,
+       "n": 0,
+       "yes": 0,
+       "mean_pred": null,
+       "obs": null,
+       "ci_lo": null,
+       "ci_hi": null,
+       "ratio": null,
+       "ratio_ci": null
+      }
+     ],
+     "n_questions": 79
+    },
+    "non_ai": {
+     "lt10": {
+      "n": 396,
+      "yes": 8,
+      "mean_pred": 0.050758,
+      "obs": 0.020202,
+      "ci_lo": 0.010271,
+      "ci_hi": 0.039352,
+      "ratio": 0.398,
+      "ratio_ci": [
+       0.2024,
+       0.7753
+      ],
+      "ratio_ci_wilson": [
+       0.2024,
+       0.7753
+      ],
+      "ratio_ci_method": "wilson"
+     },
+     "lt02": {
+      "n": 25,
+      "yes": 0,
+      "mean_pred": 0.0092,
+      "obs": 0.0,
+      "ci_lo": 0.0,
+      "ci_hi": 0.133192,
+      "ratio": 0.0,
+      "ratio_ci": [
+       0.0,
+       14.4774
+      ],
+      "ratio_ci_wilson": [
+       0.0,
+       14.4774
+      ],
+      "ratio_ci_method": "wilson"
+     },
+     "bins": [
+      {
+       "lo": 0,
+       "hi": 0.01,
+       "n": 2,
+       "yes": 0,
+       "mean_pred": 0.0,
+       "obs": 0.0,
+       "ci_lo": 0.0,
+       "ci_hi": 0.65762,
+       "ratio": null,
+       "ratio_ci": null
+      },
+      {
+       "lo": 0.01,
+       "hi": 0.02,
+       "n": 23,
+       "yes": 0,
+       "mean_pred": 0.01,
+       "obs": 0.0,
+       "ci_lo": 0.0,
+       "ci_hi": 0.143117,
+       "ratio": 0.0,
+       "ratio_ci": [
+        0.0,
+        14.3117
+       ]
+      },
+      {
+       "lo": 0.02,
+       "hi": 0.05,
+       "n": 127,
+       "yes": 2,
+       "mean_pred": 0.029843,
+       "obs": 0.015748,
+       "ci_lo": 0.004329,
+       "ci_hi": 0.055602,
+       "ratio": 0.5277,
+       "ratio_ci": [
+        0.1451,
+        1.8632
+       ]
+      },
+      {
+       "lo": 0.05,
+       "hi": 0.1,
+       "n": 244,
+       "yes": 6,
+       "mean_pred": 0.065902,
+       "obs": 0.02459,
+       "ci_lo": 0.011318,
+       "ci_hi": 0.0526,
+       "ratio": 0.3731,
+       "ratio_ci": [
+        0.1717,
+        0.7982
+       ]
+      },
+      {
+       "lo": 0.1,
+       "hi": 0.2,
+       "n": 256,
+       "yes": 34,
+       "mean_pred": 0.132969,
+       "obs": 0.132812,
+       "ci_lo": 0.096622,
+       "ci_hi": 0.17986,
+       "ratio": 0.9988,
+       "ratio_ci": [
+        0.7266,
+        1.3527
+       ]
+      },
+      {
+       "lo": 0.2,
+       "hi": 0.4,
+       "n": 247,
+       "yes": 72,
+       "mean_pred": 0.289555,
+       "obs": 0.291498,
+       "ci_lo": 0.238362,
+       "ci_hi": 0.351021,
+       "ratio": 1.0067,
+       "ratio_ci": [
+        0.8232,
+        1.2123
+       ]
+      },
+      {
+       "lo": 0.4,
+       "hi": 0.6,
+       "n": 106,
+       "yes": 54,
+       "mean_pred": 0.482642,
+       "obs": 0.509434,
+       "ci_lo": 0.415615,
+       "ci_hi": 0.602593,
+       "ratio": 1.0555,
+       "ratio_ci": [
+        0.8611,
+        1.2485
+       ]
+      },
+      {
+       "lo": 0.6,
+       "hi": 0.8,
+       "n": 139,
+       "yes": 99,
+       "mean_pred": 0.694964,
+       "obs": 0.71223,
+       "ci_lo": 0.632061,
+       "ci_hi": 0.780984,
+       "ratio": 1.0248,
+       "ratio_ci": [
+        0.9095,
+        1.1238
+       ]
+      },
+      {
+       "lo": 0.8,
+       "hi": 0.9,
+       "n": 86,
+       "yes": 74,
+       "mean_pred": 0.84407,
+       "obs": 0.860465,
+       "ci_lo": 0.771763,
+       "ci_hi": 0.918342,
+       "ratio": 1.0194,
+       "ratio_ci": [
+        0.9143,
+        1.088
+       ]
+      },
+      {
+       "lo": 0.9,
+       "hi": 0.95,
+       "n": 24,
+       "yes": 21,
+       "mean_pred": 0.919583,
+       "obs": 0.875,
+       "ci_lo": 0.689961,
+       "ci_hi": 0.956557,
+       "ratio": 0.9515,
+       "ratio_ci": [
+        0.7503,
+        1.0402
+       ]
+      },
+      {
+       "lo": 0.95,
+       "hi": 0.98,
+       "n": 22,
+       "yes": 22,
+       "mean_pred": 0.956364,
+       "obs": 1.0,
+       "ci_lo": 0.851345,
+       "ci_hi": 1.0,
+       "ratio": 1.0456,
+       "ratio_ci": [
+        0.8902,
+        1.0456
+       ]
+      },
+      {
+       "lo": 0.98,
+       "hi": 0.99,
+       "n": 5,
+       "yes": 5,
+       "mean_pred": 0.98,
+       "obs": 1.0,
+       "ci_lo": 0.565518,
+       "ci_hi": 1.0,
+       "ratio": 1.0204,
+       "ratio_ci": [
+        0.5771,
+        1.0204
+       ]
+      },
+      {
+       "lo": 0.99,
+       "hi": 1.0001,
+       "n": 22,
+       "yes": 22,
+       "mean_pred": 0.99,
+       "obs": 1.0,
+       "ci_lo": 0.851345,
+       "ci_hi": 1.0,
+       "ratio": 1.0101,
+       "ratio_ci": [
+        0.8599,
+        1.0101
+       ]
+      }
+     ],
+     "n_questions": 1303
+    },
+    "ratio_of_ratios_lt10": {
+     "value": 2.4876,
+     "ci": [
+      0.0,
+      10.9066
+     ],
+     "method": "bootstrap, 2000 resamples of questions",
+     "resamples_skipped": 0
+    },
+    "interaction": {
+     "model": "outcome ~ intercept + logit_p + ai + ai_x_logit_p, logit_p = logit(forecast) - logit(0.05); 'ai' is the log-odds shift for AI questions at a 5% forecast",
+     "lt20": {
+      "n": 688,
+      "n_ai": 36,
+      "yes_ai": 4,
+      "yes_non_ai": 42,
+      "fitted": false,
+      "note": "not fitted: fewer than 30 AI forecasts or fewer than 5 of either outcome"
+     },
+     "all_p": {
+      "n": 1382,
+      "n_ai": 79,
+      "yes_ai": 33,
+      "yes_non_ai": 411,
+      "fitted": true,
+      "coefficients": {
+       "intercept": {
+        "coef": -3.3613,
+        "se": 0.1651,
+        "z": -20.364,
+        "p": 3.49e-92
+       },
+       "logit_p": {
+        "coef": 1.1643,
+        "se": 0.0629,
+        "z": 18.503,
+        "p": 1.94e-76
+       },
+       "ai": {
+        "coef": 1.0719,
+        "se": 0.5402,
+        "z": 1.984,
+        "p": 0.0472
+       },
+       "ai_x_logit_p": {
+        "coef": -0.2072,
+        "se": 0.2543,
+        "z": -0.815,
+        "p": 0.415
+       }
+      },
+      "joint_test_ai_terms": {
+       "wald_chi2_2df": 6.708,
+       "p": 0.0349
+      },
+      "cov_ai_terms": [
+       [
+        0.29185214,
+        -0.11690785
+       ],
+       [
+        -0.11690785,
+        0.06464648
+       ]
+      ],
+      "ai_odds_multiplier_at": [
+       {
+        "forecast": 0.005,
+        "ai_odds_multiplier": 4.7522,
+        "ci": [
+         0.5563,
+         40.5928
+        ],
+        "se_log": 1.0944
+       },
+       {
+        "forecast": 0.01,
+        "ai_odds_multiplier": 4.1121,
+        "ci": [
+         0.6722,
+         25.1569
+        ],
+        "se_log": 0.9241
+       },
+       {
+        "forecast": 0.02,
+        "ai_odds_multiplier": 3.5545,
+        "ci": [
+         0.8079,
+         15.6388
+        ],
+        "se_log": 0.7559
+       },
+       {
+        "forecast": 0.05,
+        "ai_odds_multiplier": 2.921,
+        "ci": [
+         1.0132,
+         8.4212
+        ],
+        "se_log": 0.5402
+       },
+       {
+        "forecast": 0.08,
+        "ai_odds_multiplier": 2.6324,
+        "ci": [
+         1.1184,
+         6.196
+        ],
+        "se_log": 0.4368
+       },
+       {
+        "forecast": 0.2,
+        "ai_odds_multiplier": 2.115,
+        "ci": [
+         1.1965,
+         3.7388
+        ],
+        "se_log": 0.2907
+       },
+       {
+        "forecast": 0.5,
+        "ai_odds_multiplier": 1.587,
+        "ci": [
+         0.7178,
+         3.5087
+        ],
+        "se_log": 0.4048
+       }
+      ],
+      "p_interaction": 0.415,
+      "se_type": "robust sandwich, questions independent"
+     }
+    },
+    "evidence_strength": "weak",
+    "classification": {
+     "rule": "AI if the platform's own category list contains 'Artificial Intelligence' (Metaculus only; Manifold and Polymarket rows carry no categories) OR the shared keyword regex matches the question text (question), case-insensitive",
+     "regex": "\\bAI\\b|\\bA\\.I\\.|artificial intelligence|GPT|OpenAI|Anthropic|\\bClaude\\b|\\bGemini\\b|\\bLLMs?\\b|\\bAGI\\b|DeepMind|superintelligen|machine learning|chatbot|language model|neural net|\\bASI\\b|\\bxAI\\b|\\bGrok\\b|\\bLlama\\b|Mistral|Midjourney|DALL-?E|Stable Diffusion|\\bSora\\b|Copilot|\\bBard\\b|deep learning",
+     "regex_defined_in": "scripts/calibration/analyze.py (AI_REGEX)",
+     "platform_categories_available": false,
+     "matched_by": {
+      "category": 0,
+      "regex": 79,
+      "category+regex": 0,
+      "not_ai": 1303
+     }
+    }
+   },
+   "correction": null,
+   "correction_reason": "insufficient data: 9 YES outcomes below 10% at btf (rule needs 30)",
+   "evidence_strength": "weak",
+   "citations": [
+    {
+     "title": "BTF-3 dataset (per-question forecasts and resolutions)",
+     "url": "https://huggingface.co/datasets/futuresearch-ai/BTF-3"
+    },
+    {
+     "title": "FutureSearch evals",
+     "url": "https://evals.futuresearch.ai/"
+    }
+   ],
+   "caveats": [
+    "Self-reported: FutureSearch's own forecaster on FutureSearch's own question set.",
+    "Past-casting: forecasts are made with a date cut-off on retrieved pages; leakage from later pages cannot be ruled out from the data.",
+    "Questions resolve 30-60 days after the forecast date.",
+    "The SOTA ensemble includes recalibration on FutureSearch's historic curves.",
+    "The curve is fitted on forecasts that resolved within days to about a year (the questions' own horizons). Applying it to 10-year forecasts is an extrapolation: nothing in this data tests calibration at 10 years."
+   ],
+   "analysed_on": "2026-12-12",
+   "adjustment": {
+    "low_prob": {
+     "basis": "measured",
+     "multiplier": 0.5775,
+     "interval": [
+      0.3472,
+      0.9607
+     ],
+     "measured": {
+      "value": 0.4263,
+      "ci": [
+       0.2251,
+       0.8002
+      ],
+      "se_log": 0.3236,
+      "n": 419,
+      "yes": 9,
+      "what": "observed / predicted, forecasts below 10%, all questions"
+     },
+     "shrinkage_weight": 0.6439,
+     "slider": {
+      "default": 0.58,
+      "min": 0.35,
+      "max": 0.96
+     }
+    },
+    "ai_domain": {
+     "basis": "measured",
+     "multiplier": 1.632,
+     "interval": [
+      0.6499,
+      4.0983
+     ],
+     "measured": {
+      "value": 3.5545,
+      "ci": [
+       0.8079,
+       15.6388
+      ],
+      "se_log": 0.7559,
+      "n_ai": 79,
+      "yes_ai": 33,
+      "evaluated_at": 0.02,
+      "what": "odds multiplier for AI vs non-AI questions at a 2% forecast, from a logistic calibration fit on ALL forecasts (0-100%) with an AI intercept and AI slope: outcome ~ logit(p) + AI + AI x logit(p)"
+     },
+     "shrinkage_weight": 0.3862,
+     "slider": {
+      "default": 1.63,
+      "min": 0.65,
+      "max": 4.1
+     }
+    },
+    "combined_default": 0.9425
+   }
+  },
+  "prophet-arena-ask": {
+   "label": "Prophet Arena Ask (recommended models)",
+   "kind": "platform",
+   "status": "analysed",
+   "n_questions": 23477,
+   "n_ai_questions": 622,
+   "n_yes": 7271,
+   "rows_file": "data/calibration/prophetarena-ask.jsonl",
+   "ai_classification_method": "shared keyword regex",
+   "low_prob": {
+    "direction": "none",
+    "primary_horizon": "first",
+    "primary_horizon_reason": "first = each Ask-recommended model's first forecast on each event (the longest horizon available), one row per resolved yes/no outcome.",
+    "lt10": {
+     "n": 12545,
+     "yes": 120,
+     "mean_pred": 0.01209,
+     "obs": 0.009566,
+     "ci_lo": 0.008006,
+     "ci_hi": 0.011425,
+     "ratio": 0.7912,
+     "ratio_ci": [
+      0.4985,
+      1.133
+     ],
+     "ratio_ci_wilson": [
+      0.6622,
+      0.945
+     ],
+     "ratio_ci_method": "cluster bootstrap (2000 resamples of event_id)",
+     "n_clusters": 548,
+     "ratio_ci_cluster_bootstrap": [
+      0.4985,
+      1.133
+     ]
+    },
+    "lt02": {
+     "n": 9888,
+     "yes": 28,
+     "mean_pred": 0.002908,
+     "obs": 0.002832,
+     "ci_lo": 0.00196,
+     "ci_hi": 0.00409,
+     "ratio": 0.9738,
+     "ratio_ci": [
+      0.3476,
+      1.774
+     ],
+     "ratio_ci_wilson": [
+      0.674,
+      1.4063
+     ],
+     "ratio_ci_method": "cluster bootstrap (2000 resamples of event_id)",
+     "n_clusters": 436,
+     "ratio_ci_cluster_bootstrap": [
+      0.3476,
+      1.774
+     ]
+    },
+    "bins": [
+     {
+      "lo": 0,
+      "hi": 0.01,
+      "n": 8590,
+      "yes": 9,
+      "mean_pred": 0.001493,
+      "obs": 0.001048,
+      "ci_lo": 0.000551,
+      "ci_hi": 0.00199,
+      "ratio": 0.7018,
+      "ratio_ci": [
+       0.3693,
+       1.333
+      ]
+     },
+     {
+      "lo": 0.01,
+      "hi": 0.02,
+      "n": 1298,
+      "yes": 19,
+      "mean_pred": 0.012272,
+      "obs": 0.014638,
+      "ci_lo": 0.009391,
+      "ci_hi": 0.022749,
+      "ratio": 1.1928,
+      "ratio_ci": [
+       0.7652,
+       1.8538
+      ]
+     },
+     {
+      "lo": 0.02,
+      "hi": 0.05,
+      "n": 1553,
+      "yes": 34,
+      "mean_pred": 0.029813,
+      "obs": 0.021893,
+      "ci_lo": 0.015709,
+      "ci_hi": 0.030437,
+      "ratio": 0.7343,
+      "ratio_ci": [
+       0.5269,
+       1.0209
+      ]
+     },
+     {
+      "lo": 0.05,
+      "hi": 0.1,
+      "n": 1104,
+      "yes": 58,
+      "mean_pred": 0.069403,
+      "obs": 0.052536,
+      "ci_lo": 0.040859,
+      "ci_hi": 0.067317,
+      "ratio": 0.757,
+      "ratio_ci": [
+       0.5887,
+       0.9699
+      ]
+     },
+     {
+      "lo": 0.1,
+      "hi": 0.2,
+      "n": 1346,
+      "yes": 177,
+      "mean_pred": 0.141863,
+      "obs": 0.131501,
+      "ci_lo": 0.114491,
+      "ci_hi": 0.150608,
+      "ratio": 0.927,
+      "ratio_ci": [
+       0.807,
+       1.0616
+      ]
+     },
+     {
+      "lo": 0.2,
+      "hi": 0.4,
+      "n": 1704,
+      "yes": 440,
+      "mean_pred": 0.287905,
+      "obs": 0.258216,
+      "ci_lo": 0.237996,
+      "ci_hi": 0.279523,
+      "ratio": 0.8969,
+      "ratio_ci": [
+       0.8266,
+       0.9709
+      ]
+     },
+     {
+      "lo": 0.4,
+      "hi": 0.6,
+      "n": 1256,
+      "yes": 575,
+      "mean_pred": 0.490544,
+      "obs": 0.457803,
+      "ci_lo": 0.43042,
+      "ci_hi": 0.485443,
+      "ratio": 0.9333,
+      "ratio_ci": [
+       0.8774,
+       0.9896
+      ]
+     },
+     {
+      "lo": 0.6,
+      "hi": 0.8,
+      "n": 1358,
+      "yes": 861,
+      "mean_pred": 0.692271,
+      "obs": 0.634021,
+      "ci_lo": 0.608056,
+      "ci_hi": 0.659229,
+      "ratio": 0.9159,
+      "ratio_ci": [
+       0.8783,
+       0.9523
+      ]
+     },
+     {
+      "lo": 0.8,
+      "hi": 0.9,
+      "n": 731,
+      "yes": 631,
+      "mean_pred": 0.845124,
+      "obs": 0.863201,
+      "ci_lo": 0.836384,
+      "ci_hi": 0.88622,
+      "ratio": 1.0214,
+      "ratio_ci": [
+       0.9897,
+       1.0486
+      ]
+     },
+     {
+      "lo": 0.9,
+      "hi": 0.95,
+      "n": 569,
+      "yes": 522,
+      "mean_pred": 0.922279,
+      "obs": 0.917399,
+      "ci_lo": 0.891884,
+      "ci_hi": 0.937316,
+      "ratio": 0.9947,
+      "ratio_ci": [
+       0.967,
+       1.0163
+      ]
+     },
+     {
+      "lo": 0.95,
+      "hi": 0.98,
+      "n": 731,
+      "yes": 718,
+      "mean_pred": 0.963989,
+      "obs": 0.982216,
+      "ci_lo": 0.969813,
+      "ci_hi": 0.989578,
+      "ratio": 1.0189,
+      "ratio_ci": [
+       1.006,
+       1.0265
+      ]
+     },
+     {
+      "lo": 0.98,
+      "hi": 0.99,
+      "n": 516,
+      "yes": 511,
+      "mean_pred": 0.982586,
+      "obs": 0.99031,
+      "ci_lo": 0.97752,
+      "ci_hi": 0.995854,
+      "ratio": 1.0079,
+      "ratio_ci": [
+       0.9948,
+       1.0135
+      ]
+     },
+     {
+      "lo": 0.99,
+      "hi": 1.0001,
+      "n": 2721,
+      "yes": 2716,
+      "mean_pred": 0.995685,
+      "obs": 0.998162,
+      "ci_lo": 0.995705,
+      "ci_hi": 0.999215,
+      "ratio": 1.0025,
+      "ratio_ci": [
+       1.0,
+       1.0035
+      ]
+     }
+    ],
+    "recalibration": {
+     "lt20": {
+      "n": 13891,
+      "yes": 297,
+      "a": 0.08254,
+      "b": 1.10197,
+      "se_a": 0.28514,
+      "se_b": 0.11522,
+      "cov": [
+       [
+        0.08130403,
+        0.02912019
+       ],
+       [
+        0.02912019,
+        0.01327656
+       ]
+      ],
+      "cov_type": "cluster-robust sandwich on event_id",
+      "points": [
+       {
+        "raw": 0.002,
+        "corrected": 0.001154,
+        "ci_lo": 0.000449,
+        "ci_hi": 0.00296,
+        "n_fit_forecasts_at_or_below_raw": 6675,
+        "within_fit_support": true
+       },
+       {
+        "raw": 0.005,
+        "corrected": 0.003171,
+        "ci_lo": 0.001506,
+        "ci_hi": 0.006665,
+        "n_fit_forecasts_at_or_below_raw": 8101,
+        "within_fit_support": true
+       },
+       {
+        "raw": 0.01,
+        "corrected": 0.006819,
+        "ci_lo": 0.00375,
+        "ci_hi": 0.012368,
+        "n_fit_forecasts_at_or_below_raw": 9231,
+        "within_fit_support": true
+       },
+       {
+        "raw": 0.02,
+        "corrected": 0.014685,
+        "ci_lo": 0.009296,
+        "ci_hi": 0.023125,
+        "n_fit_forecasts_at_or_below_raw": 10260,
+        "within_fit_support": true
+       },
+       {
+        "raw": 0.05,
+        "corrected": 0.040615,
+        "ci_lo": 0.030132,
+        "ci_hi": 0.054541,
+        "n_fit_forecasts_at_or_below_raw": 11636,
+        "within_fit_support": true
+       },
+       {
+        "raw": 0.08,
+        "corrected": 0.068571,
+        "ci_lo": 0.05347,
+        "ci_hi": 0.087541,
+        "n_fit_forecasts_at_or_below_raw": 12306,
+        "within_fit_support": true
+       }
+      ]
+     },
+     "all_p": {
+      "n": 23477,
+      "yes": 7271,
+      "a": -0.11949,
+      "b": 1.05636,
+      "se_a": 0.06329,
+      "se_b": 0.04181,
+      "cov": [
+       [
+        0.00400513,
+        0.0001572
+       ],
+       [
+        0.0001572,
+        0.00174839
+       ]
+      ],
+      "cov_type": "cluster-robust sandwich on event_id",
+      "points": [
+       {
+        "raw": 0.002,
+        "corrected": 0.001251,
+        "ci_lo": 0.000747,
+        "ci_hi": 0.002096,
+        "n_fit_forecasts_at_or_below_raw": 6675,
+        "within_fit_support": true
+       },
+       {
+        "raw": 0.005,
+        "corrected": 0.003298,
+        "ci_lo": 0.002118,
+        "ci_hi": 0.005132,
+        "n_fit_forecasts_at_or_below_raw": 8101,
+        "within_fit_support": true
+       },
+       {
+        "raw": 0.01,
+        "corrected": 0.006871,
+        "ci_lo": 0.004665,
+        "ci_hi": 0.010109,
+        "n_fit_forecasts_at_or_below_raw": 9231,
+        "within_fit_support": true
+       },
+       {
+        "raw": 0.02,
+        "corrected": 0.014334,
+        "ci_lo": 0.010293,
+        "ci_hi": 0.01993,
+        "n_fit_forecasts_at_or_below_raw": 10260,
+        "within_fit_support": true
+       },
+       {
+        "raw": 0.05,
+        "corrected": 0.038057,
+        "ci_lo": 0.029467,
+        "ci_hi": 0.049023,
+        "n_fit_forecasts_at_or_below_raw": 11636,
+        "within_fit_support": true
+       },
+       {
+        "raw": 0.08,
+        "corrected": 0.063004,
+        "ci_lo": 0.050757,
+        "ci_hi": 0.077962,
+        "n_fit_forecasts_at_or_below_raw": 12306,
+        "within_fit_support": true
+       }
+      ]
+     },
+     "extrapolation_warning": "The curve is fitted on forecasts that resolved within days to about a year (the questions' own horizons). Applying it to 10-year forecasts is an extrapolation: nothing in this data tests calibration at 10 years."
+    },
+    "by_horizon": {
+     "first": {
+      "n_forecasts": 23477,
+      "lt10": {
+       "n": 12545,
+       "yes": 120,
+       "mean_pred": 0.01209,
+       "obs": 0.009566,
+       "ci_lo": 0.008006,
+       "ci_hi": 0.011425,
+       "ratio": 0.7912,
+       "ratio_ci": [
+        0.4985,
+        1.133
+       ],
+       "ratio_ci_wilson": [
+        0.6622,
+        0.945
+       ],
+       "ratio_ci_method": "cluster bootstrap (2000 resamples of event_id)",
+       "n_clusters": 548,
+       "ratio_ci_cluster_bootstrap": [
+        0.4985,
+        1.133
+       ]
+      },
+      "lt02": {
+       "n": 9888,
+       "yes": 28,
+       "mean_pred": 0.002908,
+       "obs": 0.002832,
+       "ci_lo": 0.00196,
+       "ci_hi": 0.00409,
+       "ratio": 0.9738,
+       "ratio_ci": [
+        0.3476,
+        1.774
+       ],
+       "ratio_ci_wilson": [
+        0.674,
+        1.4063
+       ],
+       "ratio_ci_method": "cluster bootstrap (2000 resamples of event_id)",
+       "n_clusters": 436,
+       "ratio_ci_cluster_bootstrap": [
+        0.3476,
+        1.774
+       ]
+      },
+      "bins": [
+       {
+        "lo": 0,
+        "hi": 0.01,
+        "n": 8590,
+        "yes": 9,
+        "mean_pred": 0.001493,
+        "obs": 0.001048,
+        "ci_lo": 0.000551,
+        "ci_hi": 0.00199,
+        "ratio": 0.7018,
+        "ratio_ci": [
+         0.3693,
+         1.333
+        ]
+       },
+       {
+        "lo": 0.01,
+        "hi": 0.02,
+        "n": 1298,
+        "yes": 19,
+        "mean_pred": 0.012272,
+        "obs": 0.014638,
+        "ci_lo": 0.009391,
+        "ci_hi": 0.022749,
+        "ratio": 1.1928,
+        "ratio_ci": [
+         0.7652,
+         1.8538
+        ]
+       },
+       {
+        "lo": 0.02,
+        "hi": 0.05,
+        "n": 1553,
+        "yes": 34,
+        "mean_pred": 0.029813,
+        "obs": 0.021893,
+        "ci_lo": 0.015709,
+        "ci_hi": 0.030437,
+        "ratio": 0.7343,
+        "ratio_ci": [
+         0.5269,
+         1.0209
+        ]
+       },
+       {
+        "lo": 0.05,
+        "hi": 0.1,
+        "n": 1104,
+        "yes": 58,
+        "mean_pred": 0.069403,
+        "obs": 0.052536,
+        "ci_lo": 0.040859,
+        "ci_hi": 0.067317,
+        "ratio": 0.757,
+        "ratio_ci": [
+         0.5887,
+         0.9699
+        ]
+       },
+       {
+        "lo": 0.1,
+        "hi": 0.2,
+        "n": 1346,
+        "yes": 177,
+        "mean_pred": 0.141863,
+        "obs": 0.131501,
+        "ci_lo": 0.114491,
+        "ci_hi": 0.150608,
+        "ratio": 0.927,
+        "ratio_ci": [
+         0.807,
+         1.0616
+        ]
+       },
+       {
+        "lo": 0.2,
+        "hi": 0.4,
+        "n": 1704,
+        "yes": 440,
+        "mean_pred": 0.287905,
+        "obs": 0.258216,
+        "ci_lo": 0.237996,
+        "ci_hi": 0.279523,
+        "ratio": 0.8969,
+        "ratio_ci": [
+         0.8266,
+         0.9709
+        ]
+       },
+       {
+        "lo": 0.4,
+        "hi": 0.6,
+        "n": 1256,
+        "yes": 575,
+        "mean_pred": 0.490544,
+        "obs": 0.457803,
+        "ci_lo": 0.43042,
+        "ci_hi": 0.485443,
+        "ratio": 0.9333,
+        "ratio_ci": [
+         0.8774,
+         0.9896
+        ]
+       },
+       {
+        "lo": 0.6,
+        "hi": 0.8,
+        "n": 1358,
+        "yes": 861,
+        "mean_pred": 0.692271,
+        "obs": 0.634021,
+        "ci_lo": 0.608056,
+        "ci_hi": 0.659229,
+        "ratio": 0.9159,
+        "ratio_ci": [
+         0.8783,
+         0.9523
+        ]
+       },
+       {
+        "lo": 0.8,
+        "hi": 0.9,
+        "n": 731,
+        "yes": 631,
+        "mean_pred": 0.845124,
+        "obs": 0.863201,
+        "ci_lo": 0.836384,
+        "ci_hi": 0.88622,
+        "ratio": 1.0214,
+        "ratio_ci": [
+         0.9897,
+         1.0486
+        ]
+       },
+       {
+        "lo": 0.9,
+        "hi": 0.95,
+        "n": 569,
+        "yes": 522,
+        "mean_pred": 0.922279,
+        "obs": 0.917399,
+        "ci_lo": 0.891884,
+        "ci_hi": 0.937316,
+        "ratio": 0.9947,
+        "ratio_ci": [
+         0.967,
+         1.0163
+        ]
+       },
+       {
+        "lo": 0.95,
+        "hi": 0.98,
+        "n": 731,
+        "yes": 718,
+        "mean_pred": 0.963989,
+        "obs": 0.982216,
+        "ci_lo": 0.969813,
+        "ci_hi": 0.989578,
+        "ratio": 1.0189,
+        "ratio_ci": [
+         1.006,
+         1.0265
+        ]
+       },
+       {
+        "lo": 0.98,
+        "hi": 0.99,
+        "n": 516,
+        "yes": 511,
+        "mean_pred": 0.982586,
+        "obs": 0.99031,
+        "ci_lo": 0.97752,
+        "ci_hi": 0.995854,
+        "ratio": 1.0079,
+        "ratio_ci": [
+         0.9948,
+         1.0135
+        ]
+       },
+       {
+        "lo": 0.99,
+        "hi": 1.0001,
+        "n": 2721,
+        "yes": 2716,
+        "mean_pred": 0.995685,
+        "obs": 0.998162,
+        "ci_lo": 0.995705,
+        "ci_hi": 0.999215,
+        "ratio": 1.0025,
+        "ratio_ci": [
+         1.0,
+         1.0035
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "ai_domain": {
+    "direction": "unknown",
+    "direction_meaning": "bias of forecasts below 10% on AI questions themselves (over = forecasts too high)",
+    "vs_non_ai": "unknown",
+    "vs_non_ai_meaning": "from the ratio of ratios below 10%: ai_more_over = AI questions resolve YES less often relative to their forecasts than non-AI questions do; unknown = interval includes 1 and fewer than 30 AI YES outcomes",
+    "horizon": "first",
+    "ai": {
+     "lt10": {
+      "n": 457,
+      "yes": 2,
+      "mean_pred": 0.014007,
+      "obs": 0.004376,
+      "ci_lo": 0.001201,
+      "ci_hi": 0.015815,
+      "ratio": 0.3124,
+      "ratio_ci": [
+       0.0,
+       1.0276
+      ],
+      "ratio_ci_wilson": [
+       0.0857,
+       1.129
+      ],
+      "ratio_ci_method": "cluster bootstrap (2000 resamples of event_id)",
+      "n_clusters": 25,
+      "ratio_ci_cluster_bootstrap": [
+       0.0,
+       1.0276
+      ]
+     },
+     "lt02": {
+      "n": 348,
+      "yes": 0,
+      "mean_pred": 0.004453,
+      "obs": 0.0,
+      "ci_lo": 0.0,
+      "ci_hi": 0.010918,
+      "ratio": 0.0,
+      "ratio_ci": [
+       0.0,
+       0.0
+      ],
+      "ratio_ci_wilson": [
+       0.0,
+       2.4518
+      ],
+      "ratio_ci_method": "cluster bootstrap (2000 resamples of event_id)",
+      "n_clusters": 24,
+      "ratio_ci_cluster_bootstrap": [
+       0.0,
+       0.0
+      ]
+     },
+     "bins": [
+      {
+       "lo": 0,
+       "hi": 0.01,
+       "n": 275,
+       "yes": 0,
+       "mean_pred": 0.002508,
+       "obs": 0.0,
+       "ci_lo": 0.0,
+       "ci_hi": 0.013776,
+       "ratio": 0.0,
+       "ratio_ci": [
+        0.0,
+        5.493
+       ]
+      },
+      {
+       "lo": 0.01,
+       "hi": 0.02,
+       "n": 73,
+       "yes": 0,
+       "mean_pred": 0.011781,
+       "obs": 0.0,
+       "ci_lo": 0.0,
+       "ci_hi": 0.049992,
+       "ratio": 0.0,
+       "ratio_ci": [
+        0.0,
+        4.2435
+       ]
+      },
+      {
+       "lo": 0.02,
+       "hi": 0.05,
+       "n": 66,
+       "yes": 1,
+       "mean_pred": 0.030508,
+       "obs": 0.015152,
+       "ci_lo": 0.00268,
+       "ci_hi": 0.080959,
+       "ratio": 0.4966,
+       "ratio_ci": [
+        0.0878,
+        2.6537
+       ]
+      },
+      {
+       "lo": 0.05,
+       "hi": 0.1,
+       "n": 43,
+       "yes": 1,
+       "mean_pred": 0.066,
+       "obs": 0.023256,
+       "ci_lo": 0.004117,
+       "ci_hi": 0.12059,
+       "ratio": 0.3524,
+       "ratio_ci": [
+        0.0624,
+        1.8271
+       ]
+      },
+      {
+       "lo": 0.1,
+       "hi": 0.2,
+       "n": 22,
+       "yes": 6,
+       "mean_pred": 0.135227,
+       "obs": 0.272727,
+       "ci_lo": 0.131508,
+       "ci_hi": 0.481517,
+       "ratio": 2.0168,
+       "ratio_ci": [
+        0.9725,
+        3.5608
+       ]
+      },
+      {
+       "lo": 0.2,
+       "hi": 0.4,
+       "n": 39,
+       "yes": 7,
+       "mean_pred": 0.283385,
+       "obs": 0.179487,
+       "ci_lo": 0.089773,
+       "ci_hi": 0.32668,
+       "ratio": 0.6334,
+       "ratio_ci": [
+        0.3168,
+        1.1528
+       ]
+      },
+      {
+       "lo": 0.4,
+       "hi": 0.6,
+       "n": 27,
+       "yes": 17,
+       "mean_pred": 0.484185,
+       "obs": 0.62963,
+       "ci_lo": 0.442292,
+       "ci_hi": 0.784675,
+       "ratio": 1.3004,
+       "ratio_ci": [
+        0.9135,
+        1.6206
+       ]
+      },
+      {
+       "lo": 0.6,
+       "hi": 0.8,
+       "n": 12,
+       "yes": 9,
+       "mean_pred": 0.689167,
+       "obs": 0.75,
+       "ci_lo": 0.467695,
+       "ci_hi": 0.911058,
+       "ratio": 1.0883,
+       "ratio_ci": [
+        0.6786,
+        1.322
+       ]
+      },
+      {
+       "lo": 0.8,
+       "hi": 0.9,
+       "n": 14,
+       "yes": 13,
+       "mean_pred": 0.832071,
+       "obs": 0.928571,
+       "ci_lo": 0.685313,
+       "ci_hi": 0.987278,
+       "ratio": 1.116,
+       "ratio_ci": [
+        0.8236,
+        1.1865
+       ]
+      },
+      {
+       "lo": 0.9,
+       "hi": 0.95,
+       "n": 12,
+       "yes": 12,
+       "mean_pred": 0.927583,
+       "obs": 1.0,
+       "ci_lo": 0.757506,
+       "ci_hi": 1.0,
+       "ratio": 1.0781,
+       "ratio_ci": [
+        0.8166,
+        1.0781
+       ]
+      },
+      {
+       "lo": 0.95,
+       "hi": 0.98,
+       "n": 11,
+       "yes": 10,
+       "mean_pred": 0.960273,
+       "obs": 0.909091,
+       "ci_lo": 0.622642,
+       "ci_hi": 0.983768,
+       "ratio": 0.9467,
+       "ratio_ci": [
+        0.6484,
+        1.0245
+       ]
+      },
+      {
+       "lo": 0.98,
+       "hi": 0.99,
+       "n": 8,
+       "yes": 8,
+       "mean_pred": 0.981625,
+       "obs": 1.0,
+       "ci_lo": 0.675592,
+       "ci_hi": 1.0,
+       "ratio": 1.0187,
+       "ratio_ci": [
+        0.6882,
+        1.0187
+       ]
+      },
+      {
+       "lo": 0.99,
+       "hi": 1.0001,
+       "n": 20,
+       "yes": 17,
+       "mean_pred": 0.99445,
+       "obs": 0.85,
+       "ci_lo": 0.639581,
+       "ci_hi": 0.947631,
+       "ratio": 0.8547,
+       "ratio_ci": [
+        0.6432,
+        0.9529
+       ]
+      }
+     ],
+     "n_questions": 622
+    },
+    "non_ai": {
+     "lt10": {
+      "n": 12088,
+      "yes": 118,
+      "mean_pred": 0.012018,
+      "obs": 0.009762,
+      "ci_lo": 0.008158,
+      "ci_hi": 0.011677,
+      "ratio": 0.8123,
+      "ratio_ci": [
+       0.5226,
+       1.181
+      ],
+      "ratio_ci_wilson": [
+       0.6788,
+       0.9716
+      ],
+      "ratio_ci_method": "cluster bootstrap (2000 resamples of event_id)",
+      "n_clusters": 523,
+      "ratio_ci_cluster_bootstrap": [
+       0.5226,
+       1.181
+      ]
+     },
+     "lt02": {
+      "n": 9540,
+      "yes": 28,
+      "mean_pred": 0.002852,
+      "obs": 0.002935,
+      "ci_lo": 0.002031,
+      "ci_hi": 0.004239,
+      "ratio": 1.0292,
+      "ratio_ci": [
+       0.3858,
+       1.8681
+      ],
+      "ratio_ci_wilson": [
+       0.7124,
+       1.4864
+      ],
+      "ratio_ci_method": "cluster bootstrap (2000 resamples of event_id)",
+      "n_clusters": 412,
+      "ratio_ci_cluster_bootstrap": [
+       0.3858,
+       1.8681
+      ]
+     },
+     "bins": [
+      {
+       "lo": 0,
+       "hi": 0.01,
+       "n": 8315,
+       "yes": 9,
+       "mean_pred": 0.001459,
+       "obs": 0.001082,
+       "ci_lo": 0.00057,
+       "ci_hi": 0.002056,
+       "ratio": 0.7416,
+       "ratio_ci": [
+        0.3903,
+        1.4087
+       ]
+      },
+      {
+       "lo": 0.01,
+       "hi": 0.02,
+       "n": 1225,
+       "yes": 19,
+       "mean_pred": 0.012301,
+       "obs": 0.01551,
+       "ci_lo": 0.009952,
+       "ci_hi": 0.024098,
+       "ratio": 1.2609,
+       "ratio_ci": [
+        0.809,
+        1.959
+       ]
+      },
+      {
+       "lo": 0.02,
+       "hi": 0.05,
+       "n": 1487,
+       "yes": 33,
+       "mean_pred": 0.029782,
+       "obs": 0.022192,
+       "ci_lo": 0.015845,
+       "ci_hi": 0.031002,
+       "ratio": 0.7452,
+       "ratio_ci": [
+        0.532,
+        1.0409
+       ]
+      },
+      {
+       "lo": 0.05,
+       "hi": 0.1,
+       "n": 1061,
+       "yes": 57,
+       "mean_pred": 0.06954,
+       "obs": 0.053723,
+       "ci_lo": 0.041695,
+       "ci_hi": 0.068971,
+       "ratio": 0.7725,
+       "ratio_ci": [
+        0.5996,
+        0.9918
+       ]
+      },
+      {
+       "lo": 0.1,
+       "hi": 0.2,
+       "n": 1324,
+       "yes": 171,
+       "mean_pred": 0.141973,
+       "obs": 0.129154,
+       "ci_lo": 0.112157,
+       "ci_hi": 0.148297,
+       "ratio": 0.9097,
+       "ratio_ci": [
+        0.79,
+        1.0445
+       ]
+      },
+      {
+       "lo": 0.2,
+       "hi": 0.4,
+       "n": 1665,
+       "yes": 433,
+       "mean_pred": 0.288011,
+       "obs": 0.26006,
+       "ci_lo": 0.239559,
+       "ci_hi": 0.281666,
+       "ratio": 0.903,
+       "ratio_ci": [
+        0.8318,
+        0.978
+       ]
+      },
+      {
+       "lo": 0.4,
+       "hi": 0.6,
+       "n": 1229,
+       "yes": 558,
+       "mean_pred": 0.490684,
+       "obs": 0.454028,
+       "ci_lo": 0.426378,
+       "ci_hi": 0.481963,
+       "ratio": 0.9253,
+       "ratio_ci": [
+        0.8689,
+        0.9822
+       ]
+      },
+      {
+       "lo": 0.6,
+       "hi": 0.8,
+       "n": 1346,
+       "yes": 852,
+       "mean_pred": 0.692299,
+       "obs": 0.632987,
+       "ci_lo": 0.606893,
+       "ci_hi": 0.658323,
+       "ratio": 0.9143,
+       "ratio_ci": [
+        0.8766,
+        0.9509
+       ]
+      },
+      {
+       "lo": 0.8,
+       "hi": 0.9,
+       "n": 717,
+       "yes": 618,
+       "mean_pred": 0.845379,
+       "obs": 0.861925,
+       "ci_lo": 0.834738,
+       "ci_hi": 0.885253,
+       "ratio": 1.0196,
+       "ratio_ci": [
+        0.9874,
+        1.0472
+       ]
+      },
+      {
+       "lo": 0.9,
+       "hi": 0.95,
+       "n": 557,
+       "yes": 510,
+       "mean_pred": 0.922165,
+       "obs": 0.915619,
+       "ci_lo": 0.889593,
+       "ci_hi": 0.935952,
+       "ratio": 0.9929,
+       "ratio_ci": [
+        0.9647,
+        1.015
+       ]
+      },
+      {
+       "lo": 0.95,
+       "hi": 0.98,
+       "n": 720,
+       "yes": 708,
+       "mean_pred": 0.964046,
+       "obs": 0.983333,
+       "ci_lo": 0.971096,
+       "ci_hi": 0.990441,
+       "ratio": 1.02,
+       "ratio_ci": [
+        1.0073,
+        1.0274
+       ]
+      },
+      {
+       "lo": 0.98,
+       "hi": 0.99,
+       "n": 508,
+       "yes": 503,
+       "mean_pred": 0.982601,
+       "obs": 0.990157,
+       "ci_lo": 0.977169,
+       "ci_hi": 0.995789,
+       "ratio": 1.0077,
+       "ratio_ci": [
+        0.9945,
+        1.0134
+       ]
+      },
+      {
+       "lo": 0.99,
+       "hi": 1.0001,
+       "n": 2701,
+       "yes": 2699,
+       "mean_pred": 0.995694,
+       "obs": 0.99926,
+       "ci_lo": 0.997304,
+       "ci_hi": 0.999797,
+       "ratio": 1.0036,
+       "ratio_ci": [
+        1.0016,
+        1.0041
+       ]
+      }
+     ],
+     "n_questions": 22855
+    },
+    "ratio_of_ratios_lt10": {
+     "value": 0.3847,
+     "ci": [
+      0.0,
+      1.4873
+     ],
+     "method": "bootstrap, 2000 resamples of event_id",
+     "resamples_skipped": 0
+    },
+    "interaction": {
+     "model": "outcome ~ intercept + logit_p + ai + ai_x_logit_p, logit_p = logit(forecast) - logit(0.05); 'ai' is the log-odds shift for AI questions at a 5% forecast",
+     "lt20": {
+      "n": 13891,
+      "n_ai": 479,
+      "yes_ai": 8,
+      "yes_non_ai": 289,
+      "fitted": true,
+      "coefficients": {
+       "intercept": {
+        "coef": -3.1544,
+        "se": 0.1605,
+        "z": -19.655,
+        "p": 5.25e-86
+       },
+       "logit_p": {
+        "coef": 1.0851,
+        "se": 0.115,
+        "z": 9.435,
+        "p": 3.93e-21
+       },
+       "ai": {
+        "coef": -0.3493,
+        "se": 0.505,
+        "z": -0.692,
+        "p": 0.489
+       },
+       "ai_x_logit_p": {
+        "coef": 0.9402,
+        "se": 0.889,
+        "z": 1.058,
+        "p": 0.29
+       }
+      },
+      "joint_test_ai_terms": {
+       "wald_chi2_2df": 1.239,
+       "p": 0.538
+      },
+      "cov_ai_terms": [
+       [
+        0.25505023,
+        -0.15500903
+       ],
+       [
+        -0.15500903,
+        0.79037132
+       ]
+      ],
+      "ai_odds_multiplier_at": [
+       {
+        "forecast": 0.005,
+        "ai_odds_multiplier": 0.0775,
+        "ci": [
+         0.0008,
+         7.1927
+        ],
+        "se_log": 2.3117
+       },
+       {
+        "forecast": 0.01,
+        "ai_odds_multiplier": 0.1494,
+        "ci": [
+         0.0052,
+         4.2551
+        ],
+        "se_log": 1.7089
+       },
+       {
+        "forecast": 0.02,
+        "ai_odds_multiplier": 0.2894,
+        "ci": [
+         0.0321,
+         2.6076
+        ],
+        "se_log": 1.1217
+       },
+       {
+        "forecast": 0.05,
+        "ai_odds_multiplier": 0.7052,
+        "ci": [
+         0.2621,
+         1.8976
+        ],
+        "se_log": 0.505
+       },
+       {
+        "forecast": 0.08,
+        "ai_odds_multiplier": 1.1307,
+        "ci": [
+         0.3874,
+         3.3
+        ],
+        "se_log": 0.5465
+       },
+       {
+        "forecast": 0.2,
+        "ai_odds_multiplier": 3.0519,
+        "ci": [
+         0.2386,
+         39.0315
+        ],
+        "se_log": 1.3003
+       },
+       {
+        "forecast": 0.5,
+        "ai_odds_multiplier": 11.2368,
+        "ci": [
+         0.0855,
+         1476.32
+        ],
+        "se_log": 2.4889
+       }
+      ],
+      "p_interaction": 0.29,
+      "se_type": "cluster-robust sandwich on event_id"
+     },
+     "all_p": {
+      "n": 23477,
+      "n_ai": 622,
+      "yes_ai": 101,
+      "yes_non_ai": 7170,
+      "fitted": true,
+      "coefficients": {
+       "intercept": {
+        "coef": -3.2385,
+        "se": 0.139,
+        "z": -23.291,
+        "p": 5.44e-120
+       },
+       "logit_p": {
+        "coef": 1.0588,
+        "se": 0.0428,
+        "z": 24.759,
+        "p": 2.46e-135
+       },
+       "ai": {
+        "coef": 0.2621,
+        "se": 0.4201,
+        "z": 0.624,
+        "p": 0.533
+       },
+       "ai_x_logit_p": {
+        "coef": -0.0751,
+        "se": 0.2132,
+        "z": -0.352,
+        "p": 0.725
+       }
+      },
+      "joint_test_ai_terms": {
+       "wald_chi2_2df": 1.374,
+       "p": 0.503
+      },
+      "cov_ai_terms": [
+       [
+        0.17648878,
+        -0.0866483
+       ],
+       [
+        -0.0866483,
+        0.04545937
+       ]
+      ],
+      "ai_odds_multiplier_at": [
+       {
+        "forecast": 0.005,
+        "ai_odds_multiplier": 1.5503,
+        "ci": [
+         0.2588,
+         9.2882
+        ],
+        "se_log": 0.9134
+       },
+       {
+        "forecast": 0.01,
+        "ai_odds_multiplier": 1.4712,
+        "ci": [
+         0.328,
+         6.5991
+        ],
+        "se_log": 0.7658
+       },
+       {
+        "forecast": 0.02,
+        "ai_odds_multiplier": 1.3955,
+        "ci": [
+         0.4159,
+         4.6823
+        ],
+        "se_log": 0.6176
+       },
+       {
+        "forecast": 0.05,
+        "ai_odds_multiplier": 1.2997,
+        "ci": [
+         0.5705,
+         2.9609
+        ],
+        "se_log": 0.4201
+       },
+       {
+        "forecast": 0.08,
+        "ai_odds_multiplier": 1.2516,
+        "ci": [
+         0.6715,
+         2.3329
+        ],
+        "se_log": 0.3177
+       },
+       {
+        "forecast": 0.2,
+        "ai_odds_multiplier": 1.1562,
+        "ci": [
+         0.8966,
+         1.491
+        ],
+        "se_log": 0.1297
+       },
+       {
+        "forecast": 0.5,
+        "ai_odds_multiplier": 1.0419,
+        "ci": [
+         0.6438,
+         1.6863
+        ],
+        "se_log": 0.2457
+       }
+      ],
+      "p_interaction": 0.725,
+      "se_type": "cluster-robust sandwich on event_id"
+     }
+    },
+    "evidence_strength": "weak",
+    "classification": {
+     "rule": "AI if the platform's own category list contains 'Artificial Intelligence' (Metaculus only; Manifold and Polymarket rows carry no categories) OR the shared keyword regex matches the question text (event_title), case-insensitive",
+     "regex": "\\bAI\\b|\\bA\\.I\\.|artificial intelligence|GPT|OpenAI|Anthropic|\\bClaude\\b|\\bGemini\\b|\\bLLMs?\\b|\\bAGI\\b|DeepMind|superintelligen|machine learning|chatbot|language model|neural net|\\bASI\\b|\\bxAI\\b|\\bGrok\\b|\\bLlama\\b|Mistral|Midjourney|DALL-?E|Stable Diffusion|\\bSora\\b|Copilot|\\bBard\\b|deep learning",
+     "regex_defined_in": "scripts/calibration/analyze.py (AI_REGEX)",
+     "platform_categories_available": false,
+     "matched_by": {
+      "category": 0,
+      "regex": 622,
+      "category+regex": 0,
+      "not_ai": 22855
+     }
+    }
+   },
+   "correction": null,
+   "correction_reason": "insufficient data: the below-10% observed/predicted interval at first includes 1",
+   "evidence_strength": "strong",
+   "citations": [
+    {
+     "title": "Prophet Arena Ask",
+     "url": "https://www.prophetarena.co/ask"
+    },
+    {
+     "title": "Prophet Arena leaderboard",
+     "url": "https://www.prophetarena.co/leaderboard/forecast"
+    },
+    {
+     "title": "Prophet Arena paper (arXiv 2510.17638)",
+     "url": "https://arxiv.org/abs/2510.17638"
+    }
+   ],
+   "caveats": [
+    "Ask is a model picker; Ask runs themselves are not scored. These are the recommended models' benchmark forecasts (Gemini 4 Argon, GPT-6.1 Sol as stand-in for Sol Pro, Claude Fable 5.1; fixed and agentic).",
+    "Several models forecast the same event, and outcomes of one event resolve together: intervals and fits cluster on the event.",
+    "Events are Kalshi/Polymarket markets resolving in days to about 3 months; many are sports.",
+    "The curve is fitted on forecasts that resolved within days to about a year (the questions' own horizons). Applying it to 10-year forecasts is an extrapolation: nothing in this data tests calibration at 10 years."
+   ],
+   "analysed_on": "2026-12-12",
+   "adjustment": {
+    "low_prob": {
+     "basis": "measured",
+     "multiplier": 0.8268,
+     "interval": [
+      0.5712,
+      1.1969
+     ],
+     "measured": {
+      "value": 0.7912,
+      "ci": [
+       0.4985,
+       1.133
+      ],
+      "se_log": 0.2094,
+      "n": 12545,
+      "yes": 120,
+      "what": "observed / predicted, forecasts below 10%, all questions"
+     },
+     "shrinkage_weight": 0.8119,
+     "slider": {
+      "default": 0.83,
+      "min": 0.57,
+      "max": 1.2
+     }
+    },
+    "ai_domain": {
+     "basis": "measured",
+     "multiplier": 1.1755,
+     "interval": [
+      0.5059,
+      2.7317
+     ],
+     "measured": {
+      "value": 1.3955,
+      "ci": [
+       0.4159,
+       4.6823
+      ],
+      "se_log": 0.6176,
+      "n_ai": 622,
+      "yes_ai": 101,
+      "evaluated_at": 0.02,
+      "what": "odds multiplier for AI vs non-AI questions at a 2% forecast, from a logistic calibration fit on ALL forecasts (0-100%) with an AI intercept and AI slope: outcome ~ logit(p) + AI + AI x logit(p)"
+     },
+     "shrinkage_weight": 0.4852,
+     "slider": {
+      "default": 1.18,
+      "min": 0.51,
+      "max": 2.73
+     }
+    },
+    "combined_default": 0.9719
    }
   },
   "airo": {
@@ -7879,9 +11041,9 @@
    "adjustment": {
     "low_prob": {
      "basis": "inferred: pooled LLM forecasters",
-     "multiplier": 0.7737,
+     "multiplier": 0.7303,
      "interval": [
-      0.5695,
+      0.5415,
       1.0
      ],
      "direction": "over",
@@ -7901,8 +11063,8 @@
       }
      ],
      "slider": {
-      "default": 0.77,
-      "min": 0.57,
+      "default": 0.73,
+      "min": 0.54,
       "max": 1.0
      }
     },
@@ -7917,170 +11079,7 @@
       "max": 2.0
      }
     },
-    "combined_default": 0.7737
-   }
-  },
-  "futuresearch": {
-   "label": "FutureSearch",
-   "status": "published data, self-reported",
-   "n_questions": null,
-   "ai_classification_method": "none (no AI / non-AI split published)",
-   "low_prob": {
-    "direction": "over",
-    "direction_basis": "Computed by run_bias.py from the published below-10% rate and interval.",
-    "primary_horizon": "30-60 day questions (BTF-3)",
-    "lt10": {
-     "lo": 0,
-     "hi": 0.1,
-     "n": 419,
-     "yes": 9,
-     "mean_pred": 0.05,
-     "obs": 0.021,
-     "ci_lo": 0.011,
-     "ci_hi": 0.04,
-     "ratio": 0.42,
-     "ratio_ci": [
-      0.22,
-      0.8
-     ],
-     "ratio_ci_method": "published interval on the observed rate / mean forecast"
-    },
-    "lt02": {
-     "lo": 0,
-     "hi": 0.02,
-     "n": 28,
-     "yes": 0,
-     "mean_pred": 0.009,
-     "obs": 0.0,
-     "ci_lo": 0.0,
-     "ci_hi": 0.12,
-     "ratio": 0.0,
-     "ratio_ci": [
-      0.0,
-      13.3333
-     ],
-     "ratio_ci_method": "published interval on the observed rate / mean forecast"
-    },
-    "bins": [
-     {
-      "lo": 0,
-      "hi": 0.02,
-      "n": 28,
-      "yes": 0,
-      "mean_pred": 0.009,
-      "obs": 0.0,
-      "ci_lo": 0.0,
-      "ci_hi": 0.12,
-      "ratio": 0.0,
-      "ratio_ci": [
-       0.0,
-       13.3333
-      ],
-      "ratio_ci_method": "published interval on the observed rate / mean forecast"
-     },
-     {
-      "lo": 0.02,
-      "hi": 0.05,
-      "n": 136,
-      "yes": 2,
-      "mean_pred": 0.03,
-      "obs": 0.015,
-      "ci_lo": 0.004,
-      "ci_hi": 0.052,
-      "ratio": 0.5,
-      "ratio_ci": [
-       0.1333,
-       1.7333
-      ],
-      "ratio_ci_method": "published interval on the observed rate / mean forecast"
-     },
-     {
-      "lo": 0.05,
-      "hi": 0.1,
-      "n": 255,
-      "yes": 7,
-      "mean_pred": 0.066,
-      "obs": 0.027,
-      "ci_lo": 0.013,
-      "ci_hi": 0.056,
-      "ratio": 0.4091,
-      "ratio_ci": [
-       0.197,
-       0.8485
-      ],
-      "ratio_ci_method": "published interval on the observed rate / mean forecast"
-     }
-    ],
-    "note": "BTF-3 benchmark, FutureSearch's own forecasts on its own question set. 'yes' counts are n x the published observed rate, rounded (0, 2, 7; 9 in total); they reproduce the published rates and intervals. n_questions is left null: only the forecasts below 10% were tabulated."
-   },
-   "ai_domain": {
-    "direction": "unknown",
-    "vs_non_ai": "unknown",
-    "ai": null,
-    "non_ai": null,
-    "interaction": null,
-    "evidence_strength": "none",
-    "note": "Unknown: no AI / non-AI split."
-   },
-   "evidence_strength": "weak",
-   "evidence_strength_reason": "9 YES outcomes below 10%; self-reported; 30-60 day questions.",
-   "citations": [
-    {
-     "title": "BTF-3 dataset",
-     "url": "https://huggingface.co/datasets/futuresearch-ai/BTF-3"
-    },
-    {
-     "title": "FutureSearch evals",
-     "url": "https://evals.futuresearch.ai/"
-    }
-   ],
-   "caveats": [
-    "Self-reported by the forecaster on its own benchmark.",
-    "Questions resolve in 30-60 days.",
-    "9 YES outcomes below 10% (the rule needs 30), so no correction.",
-    "No question-level rows: nothing can be fitted, and nothing here tests calibration at a 10-year horizon."
-   ],
-   "kind": "literature",
-   "correction": null,
-   "correction_reason": "insufficient data: 9 YES outcomes below 10% (rule needs 30), and no question-level rows to fit a curve",
-   "adjustment": {
-    "low_prob": {
-     "basis": "measured",
-     "multiplier": 0.5695,
-     "interval": [
-      0.3386,
-      0.9579
-     ],
-     "measured": {
-      "value": 0.42,
-      "ci": [
-       0.22,
-       0.8
-      ],
-      "se_log": 0.3293,
-      "n": 419,
-      "yes": 9,
-      "what": "observed / predicted, forecasts below 10%, all questions"
-     },
-     "shrinkage_weight": 0.649,
-     "slider": {
-      "default": 0.57,
-      "min": 0.34,
-      "max": 0.96
-     }
-    },
-    "ai_domain": {
-     "basis": "none",
-     "multiplier": 1.0,
-     "interval": null,
-     "reason": "no AI vs non-AI data and no inferred value",
-     "slider": {
-      "default": 1.0,
-      "min": 0.5,
-      "max": 2.0
-     }
-    },
-    "combined_default": 0.5695
+    "combined_default": 0.7303
    }
   },
   "xpt-supers": {
@@ -8456,9 +11455,9 @@
    "adjustment": {
     "low_prob": {
      "basis": "inferred: pooled LLM forecasters",
-     "multiplier": 0.7737,
+     "multiplier": 0.7303,
      "interval": [
-      0.5695,
+      0.5415,
       1.0
      ],
      "direction": "over",
@@ -8478,8 +11477,8 @@
       }
      ],
      "slider": {
-      "default": 0.77,
-      "min": 0.57,
+      "default": 0.73,
+      "min": 0.54,
       "max": 1.0
      }
     },
@@ -8494,235 +11493,7 @@
       "max": 2.0
      }
     },
-    "combined_default": 0.7737
-   }
-  },
-  "prophet-arena-ask": {
-   "label": "Prophet Arena Ask",
-   "status": "computed 2026-12-12 from Prophet Arena public API; Ask itself is not scored",
-   "n_questions": 826,
-   "ai_classification_method": "keyword match on event title/criteria (28 events); also Prophet Arena 'Science/Tech' category",
-   "low_prob": {
-    "direction": "over",
-    "direction_basis": "Computed by run_bias.py from the <10% rate and interval.",
-    "primary_horizon": "first forecast per model per event; events resolve in days to ~3 months",
-    "lt10": {
-     "lo": 0,
-     "hi": 0.1,
-     "n": 12545,
-     "yes": 120,
-     "mean_pred": 0.0121,
-     "obs": 0.0096,
-     "ci_lo": 0.008,
-     "ci_hi": 0.0114,
-     "ratio": 0.7934,
-     "ratio_ci": [
-      0.6612,
-      0.9421
-     ],
-     "ratio_ci_method": "published interval on the observed rate / mean forecast"
-    },
-    "lt02": {
-     "lo": 0,
-     "hi": 0.02,
-     "n": 9888,
-     "yes": 28,
-     "mean_pred": 0.0029,
-     "obs": 0.0028,
-     "ci_lo": 0.002,
-     "ci_hi": 0.0041,
-     "ratio": 0.9655,
-     "ratio_ci": [
-      0.6897,
-      1.4138
-     ],
-     "ratio_ci_method": "published interval on the observed rate / mean forecast"
-    },
-    "bins": [
-     {
-      "lo": 0,
-      "hi": 0.01,
-      "n": 8590,
-      "yes": 9,
-      "mean_pred": 0.0015,
-      "obs": 0.001,
-      "ci_lo": 0.0006,
-      "ci_hi": 0.002,
-      "ratio": 0.6667,
-      "ratio_ci": [
-       0.4,
-       1.3333
-      ],
-      "ratio_ci_method": "published interval on the observed rate / mean forecast"
-     },
-     {
-      "lo": 0.01,
-      "hi": 0.02,
-      "n": 1298,
-      "yes": 19,
-      "mean_pred": 0.0123,
-      "obs": 0.0146,
-      "ci_lo": 0.0094,
-      "ci_hi": 0.0227,
-      "ratio": 1.187,
-      "ratio_ci": [
-       0.7642,
-       1.8455
-      ],
-      "ratio_ci_method": "published interval on the observed rate / mean forecast"
-     },
-     {
-      "lo": 0.02,
-      "hi": 0.05,
-      "n": 1553,
-      "yes": 34,
-      "mean_pred": 0.0298,
-      "obs": 0.0219,
-      "ci_lo": 0.0157,
-      "ci_hi": 0.0304,
-      "ratio": 0.7349,
-      "ratio_ci": [
-       0.5268,
-       1.0201
-      ],
-      "ratio_ci_method": "published interval on the observed rate / mean forecast"
-     },
-     {
-      "lo": 0.05,
-      "hi": 0.1,
-      "n": 1104,
-      "yes": 58,
-      "mean_pred": 0.0694,
-      "obs": 0.0525,
-      "ci_lo": 0.0409,
-      "ci_hi": 0.0673,
-      "ratio": 0.7565,
-      "ratio_ci": [
-       0.5893,
-       0.9697
-      ],
-      "ratio_ci_method": "published interval on the observed rate / mean forecast"
-     }
-    ],
-    "note": "Forecasts by the models Ask recommends (Gemini 4 Argon, GPT-6.1 Sol as stand-in for Sol Pro, Claude Fable 5.1) on 826 resolved Prophet Arena events, Aug-Dec 2026. Rows are model-event pairs clustered in 548 events below 10%; Wilson intervals are too narrow."
-   },
-   "ai_domain": {
-    "direction": "over (keyword subset) / none (Science-Tech category)",
-    "vs_non_ai": "inconsistent",
-    "ai": {
-     "lo": 0,
-     "hi": 0.1,
-     "n": 421,
-     "yes": 2,
-     "mean_pred": 0.0149,
-     "obs": 0.0048,
-     "ci_lo": 0.0013,
-     "ci_hi": 0.0172
-    },
-    "non_ai": {
-     "lo": 0,
-     "hi": 0.1,
-     "n": 11763,
-     "yes": 110,
-     "mean_pred": 0.0119,
-     "obs": 0.0094,
-     "ci_lo": 0.0078,
-     "ci_hi": 0.0113
-    },
-    "scitech": {
-     "lo": 0,
-     "hi": 0.1,
-     "n": 634,
-     "yes": 10,
-     "mean_pred": 0.013,
-     "obs": 0.0158,
-     "ci_lo": 0.0086,
-     "ci_hi": 0.0288
-    },
-    "interaction": null,
-    "evidence_strength": "weak",
-    "note": "AI keyword subset: 2 YES in 421 forecasts from 25 events ('best AI model', valuations, releases). Science/Tech category points the other way (1.58% observed vs 1.30% predicted). Too few events to conclude."
-   },
-   "evidence_strength": "moderate",
-   "evidence_strength_reason": "120 YES below 10% across 548 events, but short-horizon market questions, clustered, and computed from the company's API; Ask runs themselves are not scored.",
-   "citations": [
-    {
-     "title": "Prophet Arena Ask",
-     "url": "https://www.prophetarena.co/ask"
-    },
-    {
-     "title": "Prophet Arena leaderboard",
-     "url": "https://www.prophetarena.co/leaderboard/forecast"
-    },
-    {
-     "title": "Event forecasts API",
-     "url": "https://api.prophetarena.co/api/v1/events/{slug}/forecasts"
-    },
-    {
-     "title": "Prophet Arena paper (arXiv 2510.17638)",
-     "url": "https://arxiv.org/abs/2510.17638"
-    }
-   ],
-   "caveats": [
-    "Ask is a model picker; no Ask-run track record exists.",
-    "Questions resolve in days to ~3 months; 76% sports in the original benchmark paper.",
-    "Computed by us from the public API (scripts/calibration/fetch_prophetarena.py, analyze_prophetarena.py)."
-   ],
-   "kind": "literature",
-   "correction": null,
-   "correction_reason": "not fitted: 120 YES outcomes below 10% meets the count rule, but the curve fit runs only on platform rows in this pipeline",
-   "adjustment": {
-    "low_prob": {
-     "basis": "measured",
-     "multiplier": 0.8006,
-     "interval": [
-      0.6731,
-      0.9523
-     ],
-     "measured": {
-      "value": 0.7934,
-      "ci": [
-       0.6612,
-       0.9421
-      ],
-      "se_log": 0.0903,
-      "n": 12545,
-      "yes": 120,
-      "what": "observed / predicted, forecasts below 10%, all questions"
-     },
-     "shrinkage_weight": 0.9609,
-     "slider": {
-      "default": 0.8,
-      "min": 0.67,
-      "max": 0.95
-     }
-    },
-    "ai_domain": {
-     "basis": "measured",
-     "multiplier": 0.6705,
-     "interval": [
-      0.2807,
-      1.6018
-     ],
-     "measured": {
-      "value": 0.4078,
-      "ci": [
-       0.1106,
-       1.5032
-      ],
-      "se_log": 0.6656,
-      "n_ai": 421,
-      "yes_ai": 2,
-      "what": "(AI obs/pred) / (non-AI obs/pred), forecasts below 10%; interval from the two published intervals, treated as independent"
-     },
-     "shrinkage_weight": 0.4456,
-     "slider": {
-      "default": 0.67,
-      "min": 0.28,
-      "max": 1.6
-     }
-    },
-    "combined_default": 0.5368
+    "combined_default": 0.7303
    }
   }
  }

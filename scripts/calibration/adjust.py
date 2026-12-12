@@ -3,8 +3,9 @@
 Each source gets an "adjustment" block with two separate multipliers on the forecast's odds:
 
   low_prob   how far forecasts below 10% are off on all questions (observed / predicted)
-  ai_domain  how much further off AI questions are than non-AI questions at the same probabilities
-             (ratio of ratios: (AI obs/pred) / (non-AI obs/pred))
+  ai_domain  how much further off AI questions are than non-AI questions at the same forecast, from a
+             calibration fit on ALL probability levels with an AI intercept and AI slope, read off at a 2% forecast
+             (fallback where there are no rows: ratio of ratios below 10%)
 
 corrected odds = raw odds x low_prob.multiplier x ai_domain.multiplier   (for forecasts below 10%, odds ~ probability)
 
@@ -51,8 +52,20 @@ def _measure_low(s):
     return None
 
 
+AI_EVAL = 0.02   # the AI factor is read off the all-probability fit at a 2% forecast (the site's range is 0.2-8%)
+
+
 def _measure_ai(s):
     ad = s.get("ai_domain") or {}
+    fit = ((ad.get("interaction") or {}).get("all_p")) or {}
+    if fit.get("fitted"):
+        pt = next((x for x in fit.get("ai_odds_multiplier_at", []) if x["forecast"] == AI_EVAL), None)
+        if pt and pt.get("se_log"):
+            return {"value": pt["ai_odds_multiplier"], "ci": pt["ci"], "se_log": pt["se_log"],
+                    "n_ai": fit.get("n_ai"), "yes_ai": fit.get("yes_ai"), "evaluated_at": AI_EVAL,
+                    "what": "odds multiplier for AI vs non-AI questions at a %g%% forecast, from a logistic "
+                            "calibration fit on ALL forecasts (0-100%%) with an AI intercept and AI slope: "
+                            "outcome ~ logit(p) + AI + AI x logit(p)" % (AI_EVAL * 100)}
     ror = ad.get("ratio_of_ratios_lt10")
     if ror and ror.get("value") and ror.get("ci"):
         se = _se_from_ci(ror["value"], ror["ci"])

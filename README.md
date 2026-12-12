@@ -76,7 +76,8 @@ rows to fit. The curves are fitted on questions that resolved within days to abo
 
 **Adjustments and sliders.** Each source in `bias.json` also has an `adjustment` block with two separate
 multipliers on the forecast's odds: `low_prob` (forecasts below 10%, all questions) and `ai_domain` (AI questions
-relative to non-AI questions at the same probabilities). Measured values are shrunk toward 1 (no correction) by
+relative to non-AI questions at the same forecast, fitted on all probability levels with an AI intercept
+and slope, read off at a 2% forecast). Measured values are shrunk toward 1 (no correction) by
 partial pooling, weighted by each source's own uncertainty, so there is no minimum event count: a source with few
 events is pulled most of the way to 1. Sources without a measurement get a labelled `inferred` value and range from
 the cited reasoning in `literature.json` (`inferred` block), or, for LLM forecasters, the pool of measured LLM
