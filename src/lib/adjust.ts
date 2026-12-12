@@ -4,10 +4,10 @@ import { expit, logit } from '../engine/model';
 
 /** Every source that can be corrected, in a fixed order: a share link names a source by its place here. Only ever add to the end. */
 const IDS = ['manifold', 'metaculus', 'airo', 'futuresearch', 'xpt-supers', 'xpt-experts', 'leap', 'metaculus-autocast', 'prophet-arena-ask'];
-/** A source has two factors: its id is the one for low forecasts, its id + "+ai" the one for AI questions. */
+/** One factor per source, keyed by its id. The id + "+ai" entries are retired and stay only so old links still decode. */
 export const SOURCES = [...IDS, ...IDS.map((id) => `${id}+ai`)];
 /** A source's whole factor: both of its factors multiplied, each the visitor's or the default. */
-export const factorOf = (id: string, f: Record<string, number>, defaults: Record<string, number>) => toF(f[id] ?? defaults[id] ?? ONE) * toF(f[`${id}+ai`] ?? defaults[`${id}+ai`] ?? ONE);
+export const factorOf = (id: string, f: Record<string, number>, defaults: Record<string, number>) => toF(f[id] ?? defaults[id] ?? ONE);
 
 // A factor is stored as a whole number: 2000 is x1, every 1000 is a factor of ten.
 export const ONE = 2000, MIN_I = 1000, MAX_I = 3000;
@@ -33,7 +33,7 @@ export function settings(): Settings {
   try {
     const s = JSON.parse(localStorage.getItem(KEY) ?? '{}') as Partial<Settings>;
     const f: Record<string, number> = {};
-    for (const [k, v] of Object.entries(s.f ?? {})) if (SOURCES.includes(k) && Number.isInteger(v) && v >= MIN_I && v <= MAX_I) f[k] = v;
+    for (const [k, v] of Object.entries(s.f ?? {})) if (SOURCES.includes(k) && !k.endsWith('+ai') && Number.isInteger(v) && v >= MIN_I && v <= MAX_I) f[k] = v;
     return { on: s.on === true, f, ...(Number.isInteger(s.h) && s.h! >= MIN_H && s.h! <= MAX_H ? { h: s.h } : {}) };
   } catch { return { on: false, f: {} }; }
 }

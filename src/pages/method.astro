@@ -38,9 +38,9 @@ const linked = (t: string) => t.split(/(https?:\/\/\S+?)(?=[,.]?(?:\s|$))/).map(
   <h2 id="bias">Correcting for bias</h2>
   <p>Forecasts of rare events tend to run high. The main page can correct each source for it. The headline is the uncorrected average. The evidence and the sliders are on the <a href="/bias">Bias page</a>.</p>
   <ul>
-    <li><strong>Two factors per source</strong>, multiplied into its odds: one for how its forecasts below 10% have turned out, one for how its AI questions turned out against its other questions.</li>
-    <li><strong>Measured factors are pulled toward no correction</strong>, further the less data is behind them.</li>
-    <li><strong>No record of its own.</strong> The factor is inferred from the literature or from similar forecasters, and marked as inferred.</li>
+    <li><strong>One correction per source</strong>, on its odds: fitted on how often its past forecasts came true at each forecast level.</li>
+    <li><strong>Only where the record supports it.</strong> A forecast outside the range the record covers is left alone, and so is a source whose correction did not predict better on questions held back from the fit.</li>
+    <li><strong>No record of its own.</strong> The correction is the average of similar forecasters, and marked as inferred.</li>
     <li><strong>Short questions, long forecast.</strong> The records come from questions that resolved within about a year. Using them on a {Y}-year forecast is an extrapolation.</li>
   </ul>
 

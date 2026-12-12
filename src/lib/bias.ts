@@ -68,11 +68,11 @@ export const biasOf = (who: string): BiasSource | undefined => data.sources[ID[w
 export function biasData() {
   const m = load();
   return {
-    sources: m.combined.votes.filter((v) => biasOf(v.who)).map((v) => { const a = biasOf(v.who)!.adjustment; return { who: v.who, id: biasId(v.who), raw: v.value, def: toI(factorAt(a.low_prob, v.value)), defAi: toI(factorAt(a.ai_domain, v.value)), age: -Math.log2(v.weight ?? 1) * m.meta.halfLifeYears }; }),
+    sources: m.combined.votes.filter((v) => biasOf(v.who)).map((v) => { const a = biasOf(v.who)!.adjustment; return { who: v.who, id: biasId(v.who), raw: v.value, def: toI(factorAt(a.low_prob, v.value)), age: -Math.log2(v.weight ?? 1) * m.meta.halfLifeYears }; }),
     comparisons: m.comparisons,
     halfLife: m.meta.halfLifeYears,
   };
 }
-export const biasDefaults = () => Object.fromEntries(biasData().sources.flatMap((s) => [[s.id, s.def], [`${s.id}+ai`, s.defAi]]));
-/** A source's figure with its default factors applied, as every page shows it. */
-export const byDefault = (who: string, p: number) => { const a = biasOf(who)?.adjustment; return a ? adj(p, toF(toI(factorAt(a.low_prob, p))) * toF(toI(factorAt(a.ai_domain, p)))) : p; };
+export const biasDefaults = () => Object.fromEntries(biasData().sources.map((s) => [s.id, s.def]));
+/** A source's figure with its default factor applied, as every page shows it. */
+export const byDefault = (who: string, p: number) => { const a = biasOf(who)?.adjustment; return a ? adj(p, toF(toI(factorAt(a.low_prob, p)))) : p; };
