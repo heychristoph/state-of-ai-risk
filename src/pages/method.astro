@@ -1,6 +1,7 @@
 ---
 import Prose from '../layouts/Prose.astro';
 import { load, read } from '../lib/model';
+import { botOf } from '../lib/bots';
 import { longDate, pct } from '../lib/format';
 import { repo, review } from '../lib/site';
 const m = load();
@@ -15,7 +16,7 @@ const lead = crit[0], after = crit.filter((l, i) => i > 0 && !/^\d+\. /.test(l))
 const bots = m.forecasts.filter((f) => f.source === 'bot' && f.pool?.includes('headline'));
 const linked = (t: string) => t.split(/(https?:\/\/\S+?)(?=[,.]?(?:\s|$))/).map((x) => (x.startsWith('http') ? `<a href="${x}">the report</a>` : x)).join('');
 ---
-<Prose title="Method" description="How the number is built: an average of independent forecasts, each with one vote." current="/method" dek="How the number is built, and where it is weak.">
+<Prose title="Method" description="How the number is built: an average of independent forecasts, each with one vote." current="/method">
   <h2>The event</h2>
   <p>An existential catastrophe is the destruction of humanity's long-term potential: extinction, an unrecoverable collapse of civilization, or a permanently entrenched dystopia. The definition is Toby Ord's, as used in <a href={review.url}>{review.title}</a> ({review.year}). The number is the chance that AI causes one within {Y} years of today. The window rolls forward.</p>
 
@@ -44,17 +45,19 @@ const linked = (t: string) => t.split(/(https?:\/\/\S+?)(?=[,.]?(?:\s|$))/).map(
 
   <h2 id="question">The question we ask AI forecasters</h2>
   <p>Each AI forecaster gets this one question, word for word, and nothing else from this site.</p>
-  <h3>{q.question}</h3>
+  <blockquote class="question">
+  <p><strong>{q.question}</strong></p>
   <p><strong>Background.</strong> <Fragment set:html={linked(q.background)} /></p>
   <p><strong>Resolution criteria.</strong> {lead}</p>
   <ol>{numbered.map((l) => <li>{l}</li>)}</ol>
   {after.map((l) => <p>{l}</p>)}
   <p><strong>Fine print.</strong></p>
   <ul>{q.fine_print.split('\n').map((l) => <li>{l}</li>)}</ul>
+  </blockquote>
 
   <h3>Who has answered</h3>
   <ul>
-    {bots.map((f) => <li>{f.who}: {pct(f.value!)}, {longDate(f.read)}. {f.n}. {f.note}</li>)}
+    {bots.map((f) => <li>{botOf(f.id) ? <a href={`/forecasters/${botOf(f.id)!.id}`}>{f.who}</a> : f.who}: {pct(f.value!)}, {longDate(f.read)}. {f.note} The full write-up is on its page.</li>)}
   </ul>
   <p>FutureSearch, Lightning Rod and other frontier models are set up and not yet asked.</p>
 

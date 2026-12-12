@@ -14,7 +14,7 @@ export const GET: APIRoute = () => {
     history: m.history,
     forecasts: m.forecasts,
     forecasterQuestion: read<unknown[]>('data/bot-questions.json')[0],
-    forecasterReasoning: read<unknown[]>('data/bot-rationales.json'),
+    forecasterRuns: read<unknown[]>('data/bot-runs.json'),
     comparisons: m.comparisons,
     stepModel: {
       note: 'A tool for working out your own number. Not part of the headline.',

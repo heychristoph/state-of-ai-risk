@@ -24,7 +24,7 @@ RESEARCH = os.environ.get("BOT_RESEARCH_MODEL", "")
 RUNS = 3
 dry = "--dry" in sys.argv
 today = datetime.date.today().isoformat()
-PATH, WHY = "data/forecasts.json", "data/bot-rationales.json"
+PATH, WHY = "data/forecasts.json", "data/bot-runs.json"
 
 
 def call(url, key, body=None):
@@ -94,7 +94,7 @@ def ask_lightningrod(q, model):
 def ask_gateway(q, model, research):
     outs = [text(call(f"{CF_BASE}/chat/completions", CF_TOKEN, {"model": model, "messages": [{"role": "user", "content": prompt(q, research)}]})) for _ in range(RUNS)]
     ps = [p for p in map(probability, outs) if p is not None]
-    return (statistics.median(ps) if ps else None), outs[0]
+    return (statistics.median(ps) if ps else None), "\n\n".join(f"## Run {i + 1}\n\n{o}" for i, o in enumerate(outs))
 
 
 def brief(q):
@@ -104,7 +104,7 @@ def brief(q):
 
 
 def label(model):
-    return model.split("/")[-1] + " (Metaculus bot prompt)"
+    return f"Metaculus Bot ({model.split('/')[-1]})"
 
 
 def main():
@@ -114,10 +114,10 @@ def main():
     bots = []
     if LR_KEY:
         mid, name = lightningrod_model()
-        bots.append(("lightningrod", f"Lightning Rod {name}", "https://www.lightningrod.ai/models", "Forecasting-tuned model", lambda q, r, mid=mid: ask_lightningrod(q, mid)))
+        bots.append(("lightningrod", "lightningrod", name, f"Lightning Rod {name}", "https://www.lightningrod.ai/models", "Forecasting-tuned model", lambda q, r, mid=mid: ask_lightningrod(q, mid)))
     if CF_TOKEN and CF_ACCOUNT:
         for model in MODELS:
-            bots.append((re.sub(r"[^a-z0-9]+", "-", model.lower()), label(model), "https://github.com/Metaculus/metac-bot-template", f"Median of {RUNS} runs" + (", with web research" if RESEARCH else ", no web research"), lambda q, r, model=model: ask_gateway(q, model, r)))
+            bots.append(("metaculus-bot-" + re.sub(r"[^a-z0-9]+", "-", model.split("/")[-1].lower()), "metaculus-bot", model.split("/")[-1], label(model), "https://github.com/Metaculus/metac-bot-template", f"Median of {RUNS} runs" + (", with web research" if RESEARCH else ", no web research"), lambda q, r, model=model: ask_gateway(q, model, r)))
     if not bots:
         sys.exit("No forecaster secret is set (LIGHTNINGROD_API_KEY, or CLOUDFLARE_AI_TOKEN with CLOUDFLARE_ACCOUNT_ID). Nothing asked.")
     print("forecasters:", ", ".join(b[1] for b in bots), "| questions:", len(qs))
@@ -133,7 +133,7 @@ def main():
         if not todo:
             continue
         research = brief(q) if any(b[0] != "lightningrod" for b in todo) else ""
-        for slug, who, url, n, ask in todo:
+        for slug, bot, model, who, url, n, ask in todo:
             try:
                 p, rationale = ask(q, research)
             except Exception as e:  # one failing model must not lose the others
@@ -144,7 +144,8 @@ def main():
                 continue
             e = {"id": f"{slug}-{q['key']}", "source": "bot", "who": who, "title": q["question"], "url": url, "ref": q["key"], "value": round(p, 4), "n": n, "read": today, "maps": ["headline"], "trust": "fair", "note": "Asked the 10-year question directly.", "event": "AI causes an existential catastrophe", "pool": ["headline"]}
             store.append(e)
-            why.append({"id": e["id"], "read": today, "rationale": rationale})
+            # The full write-up of every run is kept: the forecaster's page shows it.
+            why.append({"id": e["id"], "bot": bot, "date": today, "model": model, "value": e["value"], "setup": n, "research": research if bot != "lightningrod" else "", "answer": rationale})
             got += 1
         # Save after every question so a stop loses nothing that was paid for.
         json.dump(store, open(PATH, "w"), indent=2, ensure_ascii=False); open(PATH, "a").write("\n")

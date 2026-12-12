@@ -623,14 +623,14 @@
     "note": "Any cause. Context for the panels' event."
   },
   {
-    "id": "claude-fable-5-2-headline",
+    "id": "metaculus-bot-claude-fable-5-2-headline",
     "source": "bot",
-    "who": "Claude Fable 5.2 (Metaculus bot prompt)",
+    "who": "Metaculus Bot (Claude Fable 5.2)",
     "title": "Will AI cause an existential catastrophe between December 11, 2026 and December 11, 2036?",
     "url": "https://github.com/Metaculus/metac-bot-template",
     "ref": "headline",
     "value": 0.04,
-    "n": "1 run, with web research",
+    "n": "Claude Fable 5.2 · 1 run, with web research",
     "read": "2026-12-12",
     "maps": [
       "headline"

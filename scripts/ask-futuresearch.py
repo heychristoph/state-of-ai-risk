@@ -15,7 +15,7 @@ from futuresearch.ops import forecast
 from futuresearch.generated.models.forecast_effort_level import ForecastEffortLevel as E
 
 today = datetime.date.today().isoformat()
-PATH, WHY = "data/forecasts.json", "data/bot-rationales.json"
+PATH, WHY = "data/forecasts.json", "data/bot-runs.json"
 store = json.load(open(PATH))
 have = {f["id"] for f in store}
 todo = [q for q in json.load(open("data/bot-questions.json")) if f"futuresearch-{q['key']}" not in have]
@@ -44,7 +44,7 @@ async def main():
             "note": "Asked the 10-year question directly.", "event": "AI causes an existential catastrophe", "pool": ["headline"],
         }
         store.append(e)
-        why.append({"id": e["id"], "read": today, "rationale": str(r.get("rationale", ""))})
+        why.append({"id": e["id"], "bot": "futuresearch", "date": today, "model": "FutureSearch", "value": e["value"], "setup": e["n"], "research": "", "answer": str(r.get("rationale", ""))})
         got += 1
     json.dump(store, open(PATH, "w"), indent=2, ensure_ascii=False); open(PATH, "a").write("\n")
     json.dump(why, open(WHY, "w"), indent=2, ensure_ascii=False); open(WHY, "a").write("\n")

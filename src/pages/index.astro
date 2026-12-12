@@ -3,7 +3,8 @@ import Base from '../layouts/Base.astro';
 import Row from '../components/Row.astro';
 import LaneScale from '../components/LaneScale.astro';
 import Trace from '../components/Trace.astro';
-import { conversion, load, read, voteDetail } from '../lib/model';
+import { conversion, load, voteDetail } from '../lib/model';
+import { BOTS, runs } from '../lib/bots';
 import { pct } from '../lib/format';
 import { likeText, nearest } from '../lib/compare';
 import { site } from '../lib/site';
@@ -37,7 +38,8 @@ const how = (v: (typeof votes)[number]) => {
   const ends = k.from ? `${pct(k.from.value!)} ${yr(k.from)}, ${pct(k.to.value!)} ${yr(k.to)}` : `${pct(k.to.value!)} ${yr(k.to)}`;
   return `Their forecast: ${ends}. Our straight-line read at ${years}: ${pct(v.value)}.`;
 };
-const why = new Map(read<{ id: string; rationale: string }[]>('data/bot-rationales.json').map((r) => [r.id, r.rationale]));
+const botRuns = runs();
+const latestRun = (v: (typeof votes)[number]) => botRuns.filter((r) => v.from.includes(r.id)).sort((a, b) => b.date.localeCompare(a.date))[0];
 const big = (n: number) => (n >= 1e6 ? `${(n / 1e6).toPrecision(2)} million` : n.toLocaleString('en-US'));
 const cred = (v: (typeof votes)[number]) => {
   const fs = own(v), vol = fs.reduce((a, f) => a + (f.volume ?? 0), 0);
@@ -50,7 +52,7 @@ const LOGO: Record<string, { src: string; alt: string; w: number; h: number }> =
   Metaculus: { src: '/logos/metaculus.svg', alt: 'Metaculus', w: 121, h: 22 },
 };
 ---
-<Base title={site.name} description={`${pct(c.value)}: the chance that AI causes an existential catastrophe within ${years}. The average of ${c.votes.length} independent forecaster groups.`} current="/">
+<Base title={site.name} description={`${pct(c.value)}: the chance that AI causes an existential catastrophe within ${years}. The average of ${c.votes.length} sources.`} current="/">
   <div class="paper">
     <div class="wrap reading">
       <div>
@@ -66,17 +68,18 @@ const LOGO: Record<string, { src: string; alt: string; w: number; h: number }> =
       <LaneScale />
       <ul class="rows votes">
         {votes.map((v) => {
-          const d = voteDetail(m, v), logo = LOGO[v.who] ?? (v.who.startsWith('XPT') || v.who.startsWith('LEAP') || v.who.startsWith('AIRO') ? FRI : null);
+          const d = voteDetail(m, v), run = latestRun(v), bot = run && BOTS.find((b) => b.id === run.bot);
+          const logo = (bot?.logo && { ...bot.logo, alt: '' }) ?? LOGO[v.who] ?? (v.who.startsWith('XPT') || v.who.startsWith('LEAP') || v.who.startsWith('AIRO') ? FRI : null);
           return (
             <li>
               <Row value={v.value}>
-                <div class="src">{logo && <img src={logo.src} alt={logo.alt} width={logo.w} height={logo.h} />}{!logo?.alt && <h3>{v.who}{yearOf(v) && <span class="pill">{yearOf(v)}</span>}</h3>}{logo?.alt && yearOf(v) && <span class="pill">{yearOf(v)}</span>}</div>
-                <p>{d!.event}. {basis(v)}.</p>
+                <div class="src">{logo && <img src={logo.src} alt={logo.alt} width={logo.w} height={logo.h} />}{!logo?.alt && <h3>{bot?.name ?? v.who}{yearOf(v) && <span class="pill">{yearOf(v)}</span>}</h3>}{logo?.alt && yearOf(v) && <span class="pill">{yearOf(v)}</span>}</div>
+                <p>{d!.event}. {basis(v)}{run && `, ${run.model}`}.</p>
                 <div class="explain" slot="explain">
                   <p>{how(v)}</p>
-                  {v.from.map((id) => why.get(id)).filter(Boolean).map((r) => <p>{r}</p>)}
+                  {run?.summary && <p>{run.summary}</p>}
                   <p class="mono">{cred(v)}</p>
-                  {conversion(m, v) ? <a class="btn" href={d!.url}>See full model</a> : <a class="btn" href="/method#question">See the question</a>}
+                  {conversion(m, v) ? <a class="btn" href={d!.url}>See full model</a> : <a class="btn" href={bot ? `/forecasters/${bot.id}` : '/method#question'}>See full model</a>}
                 </div>
               </Row>
             </li>
