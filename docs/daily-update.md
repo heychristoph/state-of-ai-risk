@@ -1,7 +1,9 @@
 # Daily update
 
-What the scheduled run does each morning. One thread, cloud only, no subagents, no pull requests.
-Push straight to `main`: every push deploys.
+What runs each morning. It is the GitHub Action `.github/workflows/daily.yml` (Actions > Daily): it
+runs the commands below, commits to `main` and deploys. No judgment is involved. The job goes red when
+a check fails (nothing is published) or a source could not be read (that source keeps its last value).
+The steps below are the same thing by hand.
 
 ## 1. Start
 
@@ -62,16 +64,6 @@ data it names. Do not edit the checks to make them pass.
 ```
 git add -A && git commit -m "Daily reading <date>" && git push origin main
 ```
-
-## 5. Report
-
-One reply in the thread, opening with "Daily run, 5:47 AM". Very short bullets, no emojis:
-
-- the combined figure and the change since yesterday
-- which source moved it
-- anything waiting for a person: closed markets, importer problems
-
-If nothing moved and nothing waits, one line.
 
 ## Not part of the daily run
 
