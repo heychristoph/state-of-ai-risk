@@ -11,8 +11,6 @@ git checkout main && git pull origin main
 [ -d node_modules ] || npm ci
 ```
 
-Note the date of the last reading in `data/history.json`. Evidence is searched from that date on.
-
 ## 2. Outside forecasts
 
 ```
@@ -24,54 +22,20 @@ Re-reads every forecast with a `ref` (Manifold, Metaculus, Kalshi, AIRO) and rew
 with `!` are problems: a source that failed keeps its last value. Report them. If a market closed or
 resolved, say so and leave it for a person.
 
-Adding a forecast: put it in `data/forecasts.json` with `maps` (the steps it bears on, or
-`headline`). Give it `pool` only when all of these hold:
+Adding a forecast: put it in `data/forecasts.json` with `maps: ["headline"]`. Give it
+`pool: ["headline"]` only when all of these hold:
 
-- it asks about the same event as the step, at face value, with no conversion by us
 - at least 50 forecasters or traders, or a named panel
-- for `headline`: it is the single question from that source closest to the site's event, and has `by`
+- it is the single question from that source closest to the site's event, and has `by`
 
-Everything else is context: `maps` without `pool`. One source has one vote, so several pooled
-questions from one source are averaged first. Never pool a figure built by multiplying questions.
+Everything else is context: `maps` without `pool`. One source has one vote. Never pool a figure
+built by multiplying questions.
 
-## 3. Evidence
+The step model is not part of the daily run. Its defaults in `data/families/*.json` are not tracked
+day by day. When a person changes a default, they update its `why` and `updated`.
 
-For every step that is not `sameAs` (31 of them), search the web for sources published since the
-last reading. The step's `evidence` field in `data/families/*.json` says what kind of source counts.
-Start with the steps at the top of "Where the weight sits" on the home page.
+## 3. Reading
 
-What counts: a dated, public, primary source that bears on one step. An incident report, an
-evaluation, a safety or system card, a law or bill, a deployment, an official statistic. Commentary
-on old evidence does not count. News that is only alarming or reassuring does not count.
-
-For each item that counts, open the page, confirm the publication date, and append an entry to
-`data/log.json` (shape: `Entry` in `src/engine/types.ts`):
-
-- `id`: `<today>-<short-slug>`, `date`: today, `published`: the source's own date
-- `step`: `family.step`. For a `sameAs` step, log against the step it points to
-- `kind`: `evidence`, with `direction` (`up` or `down`) and `strength`
-- `summary`: what it shows and why it bears on this step, two or three plain sentences
-- `by`: your model id
-
-Strength, the same for every step:
-
-- `weak` (odds x1.11): one source, indirect, or a proposal rather than a fact. Status `applied`.
-- `moderate` (odds x1.28): a primary source that documents the thing the step asks about, or
-  several independent sources. Status `applied`.
-- `strong` (odds x1.65): the step's own event happened, or was ruled out. Status `proposed`. A
-  person applies it.
-
-Limits, enforced by `npm run check`: one source moves a step once, a step moves at most 0.5 log-odds
-a day, the log is append-only and in date order. Never edit or delete an entry. Correct a mistake
-with a new entry.
-
-Question resolutions: if a step's 12-month question has clearly resolved, add an entry with
-`kind: resolution`, `outcome`, status `proposed`. A person applies it.
-
-Never invent a source. Every entry needs a URL opened in this run. If nothing qualifies, log
-nothing.
-
-## 4. Reading
 
 ```
 npm run compute
@@ -81,31 +45,29 @@ npm run og      # redraws the share image, public/og.png, from the built site
 npm run build
 ```
 
-`compute` writes today's reading into `data/history.json`. `check` must pass. If it fails, fix the
+`compute` writes today's headline into `data/history.json`. `check` must pass. If it fails, fix the
 data it names. Do not edit the checks to make them pass.
 
-## 5. Publish
+## 4. Publish
 
 ```
 git add -A && git commit -m "Daily reading <date>" && git push origin main
 ```
 
-## 6. Report
+## 5. Report
 
 One reply in the thread, opening with "Daily run, 5:47 AM". Very short bullets, no emojis:
 
-- the combined figure and our step model, and the change since yesterday
-- what moved and why, with links
-- anything waiting for a person: proposed entries, closed markets, importer problems
+- the combined figure and the change since yesterday
+- which source moved it
+- anything waiting for a person: closed markets, importer problems
 
 If nothing moved and nothing waits, one line.
 
 ## Not part of the daily run
 
 - `npm run backfill` rebuilds the dashed weekly trace before the first reading from
-  `data/backfill.json` and `data/forecast-history.json` (`npx tsx scripts/fetch-history.ts`). Run it
-  only after adding backfill evidence or changing a baseline.
-- Changing a baseline or a range's width is a person's decision, logged as a `revision`.
+  `data/forecast-history.json` (`npx tsx scripts/fetch-history.ts`).
 - Nothing outward: no posting questions to markets, no contacting anyone, no domain changes.
 
 ## AI forecasters

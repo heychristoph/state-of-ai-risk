@@ -2,12 +2,9 @@
 import Prose from '../layouts/Prose.astro';
 import { load } from '../lib/model';
 import { pct } from '../lib/format';
-import { DRAWS, RHO } from '../engine/model';
 import { repo, review } from '../lib/site';
 const m = load();
-const t = m.result.total, c = m.combined;
-const steps = m.rows.filter((r) => !r.sameAs);
-const covered = steps.filter((r) => r.votes.length > 1).length;
+const t = m.result, c = m.combined;
 const rebuilt = m.history.filter((h) => h.reconstructed).length;
 ---
 <Prose title="Method" description="How the number is built: an average of independent forecasts, and a step model for working out your own." current="/method" dek="How the number is built, and where it is weak.">
@@ -21,10 +18,11 @@ const rebuilt = m.history.filter((h) => h.reconstructed).length;
     <li>From each source, the single question closest to our event.</li>
     <li>Averaged in log-odds, the geometric mean of odds.</li>
     <li>Market and platform figures are re-read every day.</li>
+    <li>AI forecasters we ask ourselves get one question, the {m.meta.windowYears}-year question as written. Each answer counts as one source. None is in yet.</li>
   </ul>
 
   <h2 id="ten-years">From their dates to our {m.meta.windowYears} years</h2>
-  <p>No source forecasts the next {m.meta.windowYears} years. Each forecasts to fixed years: 2030, 2040, 2050, 2060 or 2100. Every {m.meta.windowYears}-year figure on this site is our estimate from those, not the source's own number.</p>
+  <p>No source above forecasts the next {m.meta.windowYears} years. Each forecasts to fixed years: 2030, 2040, 2050, 2060 or 2100. Every {m.meta.windowYears}-year figure on this site is our estimate from those, not the source's own number.</p>
   <ul>
     <li><strong>Several end years.</strong> We turn each figure into cumulative risk, join neighbouring years with straight lines, and read the line at the end of our window. That assumes risk arrives at an even rate between two of their years. If it is back-loaded, our figure is too high.</li>
     <li><strong>Old forecasts.</strong> For a forecast made in the past, the risk the line places before today is left out. A 2022 panel is still treated as what its members would say now.</li>
@@ -33,34 +31,29 @@ const rebuilt = m.history.filter((h) => h.reconstructed).length;
   </ul>
   <p>Each row on the <a href="/#sources">main page</a> states the figures used and the result.</p>
 
-  <h2>Model your own</h2>
-  <p>The step model is a tool for working out your own number. It is not part of the headline. Its eight families and their steps come from <a href={review.url}>{review.title}</a> by the {review.authors} ({review.year}), used under <a href={review.licenceUrl}>{review.licence}</a>. The starting numbers are ours.</p>
+  <h2>Your model</h2>
+  <p>The step model is a tool for working out your own number. It is not part of the headline. Its eight paths and their steps come from <a href={review.url}>{review.title}</a> by the {review.authors} ({review.year}), used under <a href={review.licenceUrl}>{review.licence}</a>. The starting numbers are ours.</p>
   <ul>
-    <li>Each step has a best guess, a low and a high: the chance it holds within the window, given every step above it. Low to high is a 90% range.</li>
-    <li>Where an independent forecast of the same thing exists, the step is the average of that and our guess. That is true of {covered} of {steps.length} steps. The rest are our judgment.</li>
-    <li>A family's chance is the product of its steps. Every step is drawn from its range {DRAWS.toLocaleString('en-US')} times, and the family's figure is the mean. Steps that depend on the same thing are drawn together, correlation {RHO}.</li>
-    <li>The model's total is the chance that at least one family completes. We do not know how the families depend on each other, so we do not assume. The total cannot be below the largest family, {pct(t.p5)}, or above the sum of all of them, {pct(t.p95)}. We take the geometric midpoint of those two, {pct(t.mean)}, in line with how the outside sources are averaged.</li>
+    <li>Each step has one default: the chance it holds within the window, given every step above it. Each default comes with its reasoning and the date it was last updated. We do not track them daily.</li>
+    <li>A path's chance is the product of its steps.</li>
+    <li>The total is the chance that at least one path completes. We do not know how the paths depend on each other, so we do not assume. The total cannot be below the largest path, {pct(t.low)}, or above the sum of all of them, {pct(t.high)}. We take the geometric midpoint of those two, {pct(t.total)}.</li>
   </ul>
-
-  <h2>Changing a step</h2>
-  <p>Our guess for a step changes only through a logged entry: dated evidence or a revision by a person with a reason. Step sizes are fixed in advance: weak evidence multiplies the odds by 1.11, moderate by 1.28, strong by 1.65. One source moves a step once. Each piece of evidence is linked at its step.</p>
 
   {rebuilt > 0 && (
     <>
       <h2 id="past">The past trace</h2>
-      <p>Readings before {m.meta.firstReading} are rebuilt, one per week. Each uses the outside forecasts as they stood that week, and our steps with every later piece of dated evidence taken out. It steps up when a source starts: the LEAP panel in June, AIRO in September.</p>
+      <p>Readings before {m.meta.firstReading} are rebuilt, one per week. Each uses the outside forecasts as they stood that week. It steps up when a source starts: the LEAP panel in June, AIRO in September.</p>
     </>
   )}
 
   <h2>Where this is weak</h2>
   <ul>
     <li><strong>Different events.</strong> No outside source forecasts exactly our event. The average mixes deaths, extinction and loss of control.</li>
-    <li><strong>Few forecasts of steps.</strong> Most steps are conditional, and almost no public question is.</li>
-    <li><strong>Chains mislead.</strong> Long chains multiply to small numbers whatever the truth.</li>
+    <li><strong>Chains mislead.</strong> In Your model, long chains multiply to small numbers whatever the truth.</li>
     <li><strong>The map is a map of what was written.</strong> 56 of the 95 scenarios are takeovers. Unwritten routes are not counted.</li>
-    <li><strong>An AI is forecasting AI risk.</strong> Our step estimates were set by one AI model and no person has reviewed them. One outside source is also AI.</li>
+    <li><strong>An AI is forecasting AI risk.</strong> The step defaults were set by one AI model and no person has reviewed them. One outside source is also AI.</li>
   </ul>
 
   <h2>Check it yourself</h2>
-  <p>Inputs and code are <a href={repo}>public</a>. Everything is in <a href="/data.json">one data file</a>. Change any step on its family page, or open an issue with a dated source.</p>
+  <p>Inputs and code are <a href={repo}>public</a>. Everything is in <a href="/data.json">one data file</a>. Change any step on <a href="/model">Your model</a>.</p>
 </Prose>

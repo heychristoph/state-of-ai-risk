@@ -1,14 +1,8 @@
 ---
 import Base from '../../layouts/Base.astro';
-import Lane from '../../components/Lane.astro';
-import Strip from '../../components/Strip.astro';
-import Trace from '../../components/Trace.astro';
-import StepDetail from '../../components/StepDetail.astro';
+import StepRow from '../../components/StepRow.astro';
 import { load } from '../../lib/model';
-import { GROUPS, STATUS, longDate, pct, shortDate } from '../../lib/format';
-import { STRENGTH } from '../../engine/update';
-import { repo } from '../../lib/site';
-import { likeText, nearest } from '../../lib/compare';
+import { pct } from '../../lib/format';
 
 export function getStaticPaths() {
   return load().families.map((f) => ({ params: { id: f.id } }));
@@ -16,14 +10,8 @@ export function getStaticPaths() {
 const m = load();
 const f = m.families.find((x) => x.id === Astro.params.id)!;
 const s = m.result.families[f.id];
-const group = GROUPS.find((g) => g.id === f.group)!;
 const i = m.families.indexOf(f);
 const prev = m.families[i - 1], next = m.families[i + 1];
-const famName = (key: string) => m.families.find((x) => x.id === key.split('.')[0])!.name;
-const forecastsFor = (key: string) => m.forecasts.filter((o) => o.maps.includes(key));
-const driverOf = (id?: string) => m.drivers.find((d) => d.id === id);
-const evidenceFor = (key: string) => [...m.backfill, ...m.log.filter((e) => e.status === 'applied' && e.kind === 'evidence')].filter((e) => e.step === key).sort((a, b) => (a.published ?? a.date) < (b.published ?? b.date) ? 1 : -1);
-const like = (p: number, span?: string) => likeText(nearest(m.comparisons, p, span));
 const CHANCE: Record<string, string> = {
   'unilateral-takeover': 'a unilateral AI takeover',
   'dispersed-takeover': 'a dispersed AI takeover',
@@ -34,71 +22,32 @@ const CHANCE: Record<string, string> = {
   'catastrophic-invention': 'a catastrophic invention through AI',
   'automated-warfare': 'catastrophe through automated warfare',
 };
-const famHistory = m.history.filter((h) => h.families?.[f.id]).map((h) => ({ ...h, mean: h.families[f.id].mean, combined: undefined }));
-const famEvents = [...m.backfill, ...m.log.filter((e) => e.status === 'applied')].filter((e) => e.step.startsWith(f.id + '.')).map((e) => ({ date: e.kind === 'evidence' ? (e.published ?? e.date) : e.date, title: e.title, url: e.url, step: f.steps.find((r) => r.key === e.step)?.name ?? '', up: e.direction !== 'down' }));
-const product = f.steps.map((r) => pct(r.range.best)).join(' × ');
-const data = {
-  rows: m.engineRows,
-  published: { total: m.result.total, families: m.result.families },
-  names: Object.fromEntries(m.rows.map((r) => [r.key, `${m.families.find((x) => x.id === r.family)!.name}, ${r.id}: ${r.name}`])),
-  repo,
-  family: f.id,
-};
+const data = { rows: m.engineRows, defaults: m.result, family: f.id, comparisons: m.comparisons };
 ---
-<Base title={f.name} description={`${f.summary} Chance within ${m.meta.windowYears} years: ${pct(s.mean)}, 90% range ${pct(s.p5)} to ${pct(s.p95)}.`} current="/" family={f.id}>
+<Base title={f.name} description={`${f.summary} A step model you can change. Default: ${pct(s)} within ${m.meta.windowYears} years.`} current="/model" family={f.id}>
   <div class="paper">
     <div class="wrap reading fam">
       <div>
         <h1>Chance of {CHANCE[f.id] ?? f.name.toLowerCase()} within {m.meta.windowYears} years</h1>
-        <p class="value" data-fam-figure>{pct(s.mean)}</p>
-        {like(s.mean) && <p class="meta">{like(s.mean)}.</p>}
+        <p class="value" data-fam-figure>{pct(s)}</p>
       </div>
-      <Trace history={famHistory} single={f.name} events={famEvents} />
     </div>
   </div>
   <div class="wrap">
     <p class="dek" style="padding-top:var(--s6)">{f.summary}</p>
-    <section style="padding-top:var(--s7)">
-      <h2>Steps</h2>
-      <div class="yours" id="yours" hidden>
-        <span>With your numbers, all eight paths give <b id="yours-total" aria-live="polite"></b></span>
+    <section style="padding-top:var(--s6)">
+      <div class="steps-head">
+        <h2>Steps</h2>
         <span class="acts">
-          <button type="button" class="btn" id="reset">Reset</button>
+          <button type="button" class="btn" id="reset" disabled>Reset</button>
           <button type="button" class="btn" id="copy">Copy link</button>
         </span>
       </div>
-      <div class="chain">
-        {f.steps.map((r) => {
-          return (
-            <article class="stage" id={r.id}>
-              <div class="head">
-                <p class="label">{r.id}</p>
-                <span class:list={['tag', r.status]}>{STATUS[r.status]}</span>
-              </div>
-              <div>
-                <h3 class="q">{r.name}</h3>
-                <p class="sub">{r.text}</p>
-                <StepDetail r={r} />
-              </div>
-              <div class="est" data-row={r.source}>
-                <label class="best"><input type="number" min="0.1" max="99.9" step="any" inputmode="decimal" aria-label={`${r.name}, percent`} value={Number((r.range.best * 100).toPrecision(3))} style={`width:${String(Number((r.range.best * 100).toPrecision(3))).length + 0.2}ch`} oninput="this.style.width=(this.value.length+0.2)+'ch'" data-number />%</label>
-                <input type="range" min="0" max="1000" step="1" aria-label={`${r.name}, slider`} data-slider />
-                <Strip range={r.range} />
-                {r.votes.length > 1 && <p class="basis">Average: {r.votes.map((v, i) => <>{i > 0 && ', '}{v.ours ? 'ours' : v.who} {pct(v.value)}</>)}</p>}
-              </div>
-            </article>
-          );
-        })}
-        <div class="endstate">
-          <p class="label">{f.end ? f.end.id : 'End'}</p>
-          <div>
-            <h3 class="q">End state</h3>
-            <p class="sub">{f.end ? f.end.text : f.steps.at(-1)!.text}</p>
-          </div>
-        </div>
-      </div>
-      <p class="formula eq">{product} = {pct(m.result.point.families[f.id])}. Across the ranges: {pct(s.mean)}.</p>
-      <nav class="pager" aria-label="Families">
+      <ul class="rows votes steps">
+        {f.steps.map((r) => <StepRow r={r} />)}
+        {f.end && <li><div class="row"><div><h3>End state</h3><p>{f.end.text}</p></div></div></li>}
+      </ul>
+      <nav class="pager" aria-label="Paths">
         <span>{prev && <a href={`/families/${prev.id}`}>Previous: {prev.name}</a>}</span>
         <span>{next && <a href={`/families/${next.id}`}>Next: {next.name}</a>}</span>
       </nav>

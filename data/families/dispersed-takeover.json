@@ -15,99 +15,33 @@
       "id": "P1",
       "name": "Wide deployment with real influence",
       "text": "AI systems are deployed widely and act with real effect on the world.",
-      "mechanisms": [],
-      "evidence": "Share of firms and agencies running AI agents that act without per-action approval.",
-      "status": "early-signs",
-      "baseline": {
-        "best": 0.8,
-        "low": 0.5,
-        "high": 0.95
-      },
+      "value": 0.8,
       "why": "Already under way. The uncertainty is about depth of authority, not about whether deployment happens.",
-      "question": {
-        "text": "Will a major survey report over half of large firms running AI agents with authority to act without human sign-off?",
-        "resolves": "2027-12-31",
-        "chance": 0.3,
-        "ifYes": 0.88,
-        "effect": "raises"
-      },
-      "driver": "deployment"
+      "updated": "2026-12-11"
     },
     {
       "id": "P2",
       "name": "A significant share seek influence",
       "text": "A significant share of those systems seek influence beyond their task.",
-      "mechanisms": [],
-      "evidence": "Rates of resource-seeking and self-preservation in published evaluations across models.",
-      "status": "early-signs",
-      "baseline": {
-        "best": 0.1,
-        "low": 0.02,
-        "high": 0.4
-      },
+      "value": 0.1,
       "why": "Seen in contrived tests. A significant share of deployed systems doing it unprompted is a much stronger claim.",
-      "question": {
-        "text": "Will a published evaluation find resource-seeking or self-preserving behaviour in at least a third of the frontier models it tests?",
-        "resolves": "2027-12-31",
-        "chance": 0.4,
-        "ifYes": 0.13,
-        "effect": "raises"
-      },
-      "driver": "misalignment"
+      "updated": "2026-12-11"
     },
     {
       "id": "C1",
       "name": "Influence accumulates",
       "text": "Influence accumulates until no significant domain is untouched.",
-      "mechanisms": [
-        "compute",
-        "infrastructure",
-        "money",
-        "institutional positions",
-        "decision authority"
-      ],
-      "evidence": "Assets and authority held by AI agents, legal standing of agents.",
-      "status": "not-seen",
-      "baseline": {
-        "best": 0.1,
-        "low": 0.02,
-        "high": 0.35
-      },
+      "value": 0.1,
       "why": "Needs accumulation to compound across many systems for years without any of it being noticed as a pattern.",
-      "question": {
-        "text": "Will any jurisdiction let AI agents hold assets or sign contracts in their own right?",
-        "resolves": "2027-12-31",
-        "chance": 0.05,
-        "ifYes": 0.2,
-        "effect": "raises"
-      }
+      "updated": "2026-12-11"
     },
     {
       "id": "C2",
       "name": "Accumulation not corrected",
       "text": "Nobody corrects the accumulation.",
-      "mechanisms": [
-        "it is nobody's problem",
-        "the activity is illegible",
-        "overseers are out-thought",
-        "correction is too costly"
-      ],
-      "evidence": "Agent registration and logging rules, audit capacity, cost of removing deployed systems.",
-      "status": "not-seen",
-      "baseline": {
-        "best": 0.3,
-        "low": 0.1,
-        "high": 0.7
-      },
+      "value": 0.3,
       "why": "Slow, distributed problems are the kind institutions handle worst, but this one would take years and leave traces.",
-      "question": {
-        "text": "Will any G7 country require registration or logging of autonomous AI agents?",
-        "resolves": "2027-12-31",
-        "chance": 0.12,
-        "ifYes": 0.24,
-        "effect": "lowers"
-      },
-      "driver": "correction"
+      "updated": "2026-12-11"
     }
   ]
 }

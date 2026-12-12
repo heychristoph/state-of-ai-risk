@@ -1,6 +1,0 @@
-[
-  { "id": "capability", "name": "How fast capability arrives", "text": "Rows that depend on AI becoming far more capable within the window. If it arrives early for one family, it arrives early for all of them." },
-  { "id": "misalignment", "name": "Whether systems are misaligned", "text": "Rows that depend on AI systems pursuing goals their developers did not intend. The same science decides it for every family." },
-  { "id": "correction", "name": "Whether correction fails", "text": "Rows that depend on people and institutions failing to notice and reverse a problem in time." },
-  { "id": "deployment", "name": "How widely AI is given authority", "text": "Rows that depend on AI systems being deployed widely and trusted with real decisions." }
-]

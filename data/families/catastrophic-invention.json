@@ -12,86 +12,34 @@
       "id": "P1",
       "name": "AI extends technical reach",
       "text": "AI extends what science and engineering can do beyond what people manage alone.",
-      "mechanisms": [],
-      "evidence": "AI-led discoveries, autonomous lab results, task-length measurements on research work.",
-      "status": "early-signs",
-      "baseline": {
-        "best": 0.7,
-        "low": 0.4,
-        "high": 0.95
-      },
+      "value": 0.7,
       "why": "AI is already a working tool in several sciences. The premise only asks that this continues.",
-      "question": {
-        "text": "Will Nature or Science publish a discovery whose authors state that an AI chose the method without human direction?",
-        "resolves": "2027-12-31",
-        "chance": 0.5,
-        "ifYes": 0.76,
-        "effect": "raises"
-      },
-      "driver": "capability"
+      "updated": "2026-12-11"
     },
     {
       "id": "C1",
       "name": "AI enables a technology of existential scale",
       "text": "AI enables a technology capable of existential harm, such as mirror life or molecular manufacturing.",
-      "mechanisms": [
-        "acceleration",
-        "access",
-        "enablement",
-        "scaling"
-      ],
-      "evidence": "Independent uplift evaluations, lab safeguard tests, biosecurity incident reports.",
-      "status": "early-signs",
-      "baseline": {
-        "best": 0.05,
-        "low": 0.01,
-        "high": 0.2
-      },
+      "value": 0.05,
       "why": "Uplift toward known pathogens is measurable today. Existential scale needs technologies that do not exist yet, and someone to build them.",
-      "question": {
-        "text": "Will an independent evaluator report that a deployed model gives expert-level, end-to-end help toward a pandemic-class pathogen or a comparable technology?",
-        "resolves": "2027-12-31",
-        "chance": 0.12,
-        "ifYes": 0.09,
-        "effect": "raises"
-      }
+      "updated": "2026-12-11"
     },
     {
       "id": "C2",
       "name": "Release outpaces response",
       "text": "The technology is released, by accident or on purpose, faster than any defence can respond.",
-      "mechanisms": [],
-      "evidence": "Synthesis screening coverage, detection and countermeasure lead times.",
-      "status": "not-seen",
-      "baseline": {
-        "best": 0.1,
-        "low": 0.02,
-        "high": 0.35
-      },
+      "value": 0.1,
       "why": "Most dangerous technologies are never released at scale. This row falls if screening and detection are built first.",
-      "question": {
-        "text": "Will DNA synthesis screening become legally mandatory in the US or the EU?",
-        "resolves": "2027-12-31",
-        "chance": 0.2,
-        "ifYes": 0.08,
-        "effect": "lowers"
-      }
+      "updated": "2026-12-11"
     },
     {
       "id": "C3",
       "name": "Humanity does not recover",
       "text": "The damage is permanent: extinction or a collapse with no recovery.",
-      "mechanisms": [],
-      "evidence": "Nothing observable in advance. Judgment from recovery research.",
-      "status": "not-seen",
-      "baseline": {
-        "best": 0.2,
-        "low": 0.05,
-        "high": 0.5
-      },
-      "why": "Even very large catastrophes leave survivors. A self-spreading technology is the case where that is least certain.",
-      "question": null,
-      "endState": true
+      "endState": true,
+      "value": 0.21,
+      "why": "Even very large catastrophes leave survivors. A self-spreading technology is the case where that is least certain. Average of our 20% and the Metaculus forecast of 22%.",
+      "updated": "2026-12-11"
     }
   ]
 }

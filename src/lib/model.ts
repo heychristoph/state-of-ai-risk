@@ -3,11 +3,10 @@
 import { createHash } from 'node:crypto';
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
-import { moveTo, run, sensitivity, type Range, type Result, type Row, type Sensitivity } from '../engine/model';
-import { decimalYear, pool, readCurves, sourceVote, windowChance, type Curve, type Pooled, type Vote } from '../engine/pool';
-import { current, ifNo, type Applied } from '../engine/update';
+import { run, type Result, type Row } from '../engine/model';
+import { decimalYear, pool, readCurves, sourceVote, type Curve, type Pooled, type Vote } from '../engine/pool';
 import type { Comparison } from './compare';
-import type { Driver, Entry, Family, OutsideForecast, Question, Reading, Step } from '../engine/types';
+import type { Family, OutsideForecast, Reading, Step } from '../engine/types';
 
 // Scripts and the site build both run from the repository root.
 export const root = process.cwd();
@@ -18,18 +17,11 @@ export interface Meta { windowYears: number; draft: boolean; draftNote: string; 
 export interface RowView extends Step {
   key: string;
   family: string;
-  /** The row this one takes its values from: itself, or its `sameAs` target. */
+  /** The step this one takes its number from: itself, or its `sameAs` target. */
   source: string;
-  range: Range;
-  /** This site's own estimate, before independent forecasts are pooled in. */
-  ours: Range;
-  /** The votes behind `range`: ours and one per independent source. Only ours when no source covers the row. */
-  votes: Vote[];
-  trail: Applied[];
-  /** The key of the row that owns this row's question. */
-  questionKey: string | null;
-  ifNo: number | null;
-  resolved?: 'yes' | 'no';
+  /** The default in use: its own, or its `sameAs` target's. */
+  default: number;
+  updated: string;
 }
 export interface FamilyView extends Omit<Family, 'steps'> { steps: RowView[] }
 
@@ -38,18 +30,13 @@ export interface Model {
   families: FamilyView[];
   rows: RowView[];
   engineRows: Row[];
+  /** The step model at its defaults. A tool for the reader, not part of the headline. */
   result: Result;
-  /** The published headline: the step model and every independent source, one vote each. */
+  /** The published headline: every independent source, one vote each. */
   combined: Pooled;
-  sensitivity: Sensitivity[];
-  drivers: Driver[];
-  log: Entry[];
-  /** Dated evidence from before the first reading, used only for the rebuilt trace. */
-  backfill: Entry[];
   forecasts: OutsideForecast[];
   history: Reading[];
   comparisons: Comparison[];
-  inputs: string;
 }
 
 export function loadFamilies(): Family[] {
@@ -57,27 +44,6 @@ export function loadFamilies(): Family[] {
     .filter((f) => f.endsWith('.json'))
     .map((f) => read<Family>(`data/families/${f}`))
     .sort((a, b) => a.order - b.order);
-}
-
-/** A short hash of every input the figures depend on. */
-export function inputsHash(families: Family[], log: Entry[], meta: Meta, forecasts: OutsideForecast[] = []): string {
-  const applied = log.filter((e) => e.status === 'applied');
-  const pooled = forecasts.filter((f) => f.pool?.length).map((f) => [f.id, f.value, f.by, f.read, f.pool]);
-  return createHash('sha256').update(JSON.stringify([families, applied, meta.windowYears, pooled])).digest('hex').slice(0, 12);
-}
-
-/** Independent votes on one row: one per source, from the forecasts pooled into it. */
-export function rowVotes(forecasts: OutsideForecast[], key: string): Vote[] {
-  const mine = forecasts.filter((f) => f.pool?.includes(key) && f.value !== null);
-  return [...new Set(mine.map((f) => f.who))].map((who) => sourceVote(who, mine.filter((f) => f.who === who).map((f) => ({ id: f.id, value: f.value! }))));
-}
-
-/** A row's range once independent votes are pooled with ours: our range, moved to the pooled value and stretched to cover every vote. */
-export function pooledRange(ours: Range, outside: Vote[]): { range: Range; votes: Vote[] } {
-  const votes: Vote[] = [{ who: 'This site', value: ours.best, ours: true, from: [] }, ...outside];
-  if (!outside.length) return { range: ours, votes };
-  const p = pool(votes), moved = moveTo(ours, p.value);
-  return { range: { best: p.value, low: Math.min(moved.low, p.low), high: Math.max(moved.high, p.high) }, votes };
 }
 
 /**
@@ -109,42 +75,28 @@ export function load(): Model {
   if (cached) return cached;
   const meta = read<Meta>('data/meta.json');
   const families = loadFamilies();
-  const log = read<Entry[]>('data/log.json');
   const forecasts = read<OutsideForecast[]>('data/forecasts.json');
   const steps = new Map<string, Step>();
   for (const f of families) for (const s of f.steps) steps.set(`${f.id}.${s.id}`, s);
-
   const view = (f: Family, s: Step): RowView => {
-    const key = `${f.id}.${s.id}`;
-    const source = s.sameAs ?? key;
-    const src = steps.get(source);
-    if (!src?.baseline) throw new Error(`${key}: no baseline (sameAs ${s.sameAs ?? 'unset'})`);
-    const q: Question | null = src.question;
-    const questionKey = q ? (q.ref ?? source) : null;
-    const entries = log.filter((e) => (e.kind === 'resolution' ? e.step === questionKey : e.step === source));
-    const cur = current(src.baseline, q, entries);
-    const pooled = pooledRange(cur.range, rowVotes(forecasts, source));
-    return { ...s, key, family: f.id, source, range: pooled.range, ours: cur.range, votes: pooled.votes, trail: cur.trail, resolved: cur.resolved, questionKey, ifNo: q ? ifNo(src.baseline.best, q) : null, question: s.sameAs ? null : q };
+    const key = `${f.id}.${s.id}`, source = s.sameAs ?? key, src = steps.get(source);
+    if (!src || src.value === null || !src.updated) throw new Error(`${key}: no default (sameAs ${s.sameAs ?? 'unset'})`);
+    return { ...s, key, family: f.id, source, default: src.value, updated: src.updated };
   };
   const views: FamilyView[] = families.map((f) => ({ ...f, steps: f.steps.map((s) => view(f, s)) }));
   const rows = views.flatMap((f) => f.steps);
-  const engineRows: Row[] = rows.map((r) => ({ key: r.key, family: r.family, range: r.range, driver: r.driver, sameAs: r.sameAs }));
-  const result = run(engineRows);
+  const engineRows: Row[] = rows.map((r) => ({ key: r.key, family: r.family, value: r.default, sameAs: r.sameAs }));
+  const history = read<Reading[]>('data/history.json');
   cached = {
     meta,
     families: views,
     rows,
     engineRows,
-    result,
-    combined: combine(forecasts, process.env.REPORT_DATE ?? read<Reading[]>('data/history.json').at(-1)?.date ?? today(), meta.windowYears),
-    sensitivity: sensitivity(engineRows),
-    drivers: read<Driver[]>('data/drivers.json'),
-    log,
-    backfill: read<Entry[]>('data/backfill.json'),
+    result: run(engineRows),
+    combined: combine(forecasts, process.env.REPORT_DATE ?? history.at(-1)?.date ?? today(), meta.windowYears),
     forecasts,
-    history: read<Reading[]>('data/history.json'),
+    history,
     comparisons: read<Comparison[]>('data/comparisons.json'),
-    inputs: inputsHash(families, log, meta, forecasts),
   };
   return cached;
 }
@@ -156,15 +108,6 @@ export function voteDetail(m: Model, v: Vote) {
   const fs = v.from.map((id) => m.forecasts.find((f) => f.id === id)!).filter(Boolean);
   const f = fs[0];
   return f ? { url: f.url, event: f.event ?? f.title, read: fs.map((x) => x.read).sort().at(-1)!, n: f.n, years: fs.map((x) => x.by).filter(Boolean).sort() as number[] } : null;
-}
-
-/** A source's own spread on the headline, read over the window like its value. Null where it publishes none. */
-export function voteSpread(m: Model, v: Vote): { low: number; high: number } | null {
-  const fs = v.from.map((id) => m.forecasts.find((f) => f.id === id)!).filter((f) => f && f.by && f.low !== undefined && f.high !== undefined);
-  if (fs.length < 2) return null;
-  const date = m.history.at(-1)!.date, now = decimalYear(date), made = decimalYear(fs.map((f) => f.read).sort()[0]);
-  const read = (k: 'low' | 'high') => windowChance({ who: v.who, made, points: fs.map((f) => ({ t: f.by! + 1, p: f[k]! })), from: [] }, now, now + m.meta.windowYears);
-  return { low: read('low'), high: read('high') };
 }
 
 /**

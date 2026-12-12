@@ -16,6 +16,6 @@ const rebuilt: Reading[] = [];
 for (let d = from; d < meta.firstReading; d = addDays(d, 7)) {
   const r = readingAt(d);
   rebuilt.push(r);
-  console.log(`${d}: combined ${pct(r.combined!.value)} of ${r.combined!.votes.length} votes; step model ${pct(r.mean)}`);
+  console.log(`${d}: combined ${pct(r.combined.value)} of ${r.combined.votes.length} votes`);
 }
 writeFileSync(join(root, 'data/history.json'), JSON.stringify([...rebuilt, ...real], null, 2) + '\n');

@@ -15,72 +15,25 @@
       "id": "P1",
       "name": "Real authority is delegated",
       "text": "Real decision authority is delegated to AI across economic, cultural and institutional functions.",
-      "mechanisms": [],
-      "evidence": "Classes of binding decisions made by AI with no human sign-off, in government and in firms.",
-      "status": "early-signs",
-      "baseline": {
-        "best": 0.7,
-        "low": 0.4,
-        "high": 0.95
-      },
+      "value": 0.7,
       "why": "Delegation follows cost. It is already happening in narrow classes of decision and nothing in sight stops it widening.",
-      "question": {
-        "text": "Will a national government or central bank hand a class of binding decisions to an AI system with no human sign-off?",
-        "resolves": "2027-12-31",
-        "chance": 0.12,
-        "ifYes": 0.82,
-        "effect": "raises"
-      },
-      "driver": "deployment"
+      "updated": "2026-12-11"
     },
     {
       "id": "C1",
       "name": "Delegation becomes self-reinforcing",
       "text": "Delegation feeds itself.",
-      "mechanisms": [
-        "people lose the skills",
-        "firms that keep humans are outcompeted"
-      ],
-      "evidence": "Employment and training in AI-exposed occupations, firms reversing automation.",
-      "status": "early-signs",
-      "baseline": {
-        "best": 0.35,
-        "low": 0.1,
-        "high": 0.7
-      },
+      "value": 0.35,
       "why": "Competitive pressure points one way, but reversals do happen and skills take a generation to vanish, which is longer than the window.",
-      "question": {
-        "text": "Will a Fortune 500 firm publicly reverse an AI automation programme and rehire, citing lost capability?",
-        "resolves": "2027-12-31",
-        "chance": 0.35,
-        "ifYes": 0.31,
-        "effect": "lowers"
-      }
+      "updated": "2026-12-11"
     },
     {
       "id": "C2",
       "name": "Correction out of reach",
       "text": "Taking authority back becomes impossible.",
-      "mechanisms": [
-        "functions cannot run without AI",
-        "institutions drift from human preferences"
-      ],
-      "evidence": "Whether critical services can still be run manually, results of outage drills.",
-      "status": "not-seen",
-      "baseline": {
-        "best": 0.015,
-        "low": 0.002,
-        "high": 0.1
-      },
+      "value": 0.015,
       "why": "Irreversible within 10 years is a high bar: the people who ran things by hand are still alive. This link has the least evidence and moves the headline most.",
-      "question": {
-        "text": "Will a critical service be documented as unable to run manually during an AI outage of more than 24 hours?",
-        "resolves": "2027-12-31",
-        "chance": 0.05,
-        "ifYes": 0.03,
-        "effect": "raises"
-      },
-      "driver": "correction"
+      "updated": "2026-12-11"
     }
   ]
 }

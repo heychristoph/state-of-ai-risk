@@ -10,7 +10,7 @@ const { title, description, current, noindex = false, family } = Astro.props;
 const { meta, history } = load();
 const nav = [
   { path: '/', label: 'Report' },
-  { path: '/model', label: 'Your numbers' },
+  { path: '/model', label: 'Your model' },
   { path: '/method', label: 'Method' },
 ];
 const full = title === site.name ? title : `${title} | ${site.name}`;

@@ -1,10 +1,11 @@
-// Lets a visitor change any step on a family page. The page runs the same engine as the build, in
-// the browser. Edits are kept in this browser so they carry across family pages, can be shared as
-// a link, and never reach the server.
-import { run, moveTo, logit, expit, pct, type Row, type Stat } from '../engine/model';
+// Lets a visitor change any step, on a path page or on Your model. The page runs the same engine
+// as the build, in the browser. Changes are kept in this browser so they carry across pages, can
+// be shared as a link, and never reach the server.
+import { run, logit, expit, pct, type Result, type Row } from '../engine/model';
 import { track } from '../lib/analytics';
+import { likeText, nearest, type Comparison } from '../lib/compare';
 
-type Data = { rows: Row[]; published: { total: Stat; families: Record<string, Stat> }; names: Record<string, string>; repo: string; family: string };
+type Data = { rows: Row[]; defaults: Result; family?: string; comparisons: Comparison[] };
 const data = JSON.parse(document.getElementById('model-data')!.textContent!) as Data;
 const base = new Map(data.rows.map((r) => [r.key, r]));
 const LO = logit(0.001), HI = logit(0.999);
@@ -13,27 +14,41 @@ const fromSlider = (v: number) => expit(LO + (v / 1000) * (HI - LO));
 const clampP = (p: number) => Math.min(0.999, Math.max(0.001, p));
 /** Percent as typed into a field: enough digits to be exact, no trailing zeros. */
 const field = (p: number) => String(Number((p * 100).toPrecision(3)));
+const fit = (n: HTMLInputElement) => (n.style.width = `${n.value.length + 0.2}ch`);
 const KEY = 'stateofairisk:mine';
+const B64 = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
+/** The steps with a number of their own, in page order. */
+const own = data.rows.filter((r) => !r.sameAs);
 
-/** key -> the visitor's best guess, only for steps they changed. */
+/** key -> the visitor's number, only for steps they changed. */
 const mine = new Map<string, number>();
-const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
-const bar = $('yours'), total = $('yours-total'), reset = $<HTMLButtonElement>('reset'), copy = $<HTMLButtonElement>('copy');
-const figure = document.querySelector<HTMLElement>('[data-fam-figure]')!;
+const one = <T extends HTMLElement>(sel: string) => document.querySelector<T>(sel);
+const total = one('[data-total]'), hint = one('[data-hint]'), figure = one('[data-fam-figure]');
+const reset = one<HTMLButtonElement>('#reset')!, copy = one<HTMLButtonElement>('#copy')!;
 
 const accept = (key: string, p: number) => {
   const b = base.get(key);
-  if (b && !b.sameAs && Number.isFinite(p) && p > 0 && p < 1 && Math.abs(p - b.range.best) > 1e-9) mine.set(key, clampP(p));
+  if (b && !b.sameAs && Number.isFinite(p) && p > 0 && p < 1 && Math.abs(p - b.value) > 1e-9) mine.set(key, clampP(p));
+};
+const save = () => {
+  try { localStorage.setItem(KEY, JSON.stringify(Object.fromEntries(mine))); } catch { /* private mode */ }
 };
 function load() {
   mine.clear();
   try {
     for (const [k, p] of Object.entries(JSON.parse(localStorage.getItem(KEY) ?? '{}') as Record<string, number>)) accept(k, p);
   } catch { /* nothing stored */ }
-  // A shared link carries its numbers after "#m:" and wins over what is stored.
-  if (location.hash.startsWith('#m:')) {
+  // A shared link carries every step's number and wins over what is stored: see `link`. Older
+  // links spelled out the changed steps, "family.step=4.17&...".
+  const h = location.hash.slice(1);
+  const packed = h[0] === '1' && h.length === 1 + 2 * own.length && [...h].every((c) => B64.includes(c));
+  if (packed || h.includes('=')) {
     mine.clear();
-    for (const part of location.hash.slice(3).split('&')) {
+    if (packed) own.forEach((r, i) => {
+      const code = B64.indexOf(h[1 + 2 * i]) * 64 + B64.indexOf(h[2 + 2 * i]), e = Math.floor(code / 900);
+      accept(r.key, ((code % 900) + 100) / 10 ** (5 - e));
+    });
+    else for (const part of h.replace(/^m:/, '').split('&')) {
       const [k, v] = part.split('=');
       accept(decodeURIComponent(k ?? ''), Number(v) / 100);
     }
@@ -41,24 +56,31 @@ function load() {
     history.replaceState(null, '', location.pathname);
   }
 }
-const save = () => {
-  try { localStorage.setItem(KEY, JSON.stringify(Object.fromEntries(mine))); } catch { /* private mode */ }
-};
-const link = () => `${location.origin}${location.pathname}#m:${[...mine].map(([k, p]) => `${encodeURIComponent(k)}=${field(p)}`).join('&')}`;
+/**
+ * The link holds every step's number, changed or not, so it still gives the same result after a
+ * default changes. A version character, then two characters per step in page order: the three
+ * significant figures the field shows (100 to 999) and which decade they are in.
+ */
+const link = () => `${location.origin}${location.pathname}#1${own.map((r) => {
+  const v = Number(field(mine.get(r.key) ?? r.value)), e = v < 1 ? 0 : v < 10 ? 1 : 2;
+  const code = e * 900 + Math.round(v * 10 ** (3 - e)) - 100;
+  return B64[Math.floor(code / 64)] + B64[code % 64];
+}).join('')}`;
 
 function render() {
-  const rows = data.rows.map((r) => (mine.has(r.key) ? { ...r, range: moveTo(r.range, mine.get(r.key)!) } : r));
+  const res = run(data.rows.map((r) => (mine.has(r.key) ? { ...r, value: mine.get(r.key)! } : r)));
   const changed = mine.size > 0;
-  const res = changed ? run(rows, { draws: 10_000 }) : undefined;
-  bar.hidden = !changed;
-  if (res) total.textContent = pct(res.total.mean);
-  const fam = res ? res.families[data.family].mean : data.published.families[data.family].mean;
-  const moved = !!res && Math.abs(fam - data.published.families[data.family].mean) / data.published.families[data.family].mean > 0.02;
-  figure.textContent = pct(moved ? fam : data.published.families[data.family].mean);
-  figure.classList.toggle('mine', moved);
+  if (total) total.textContent = pct(res.total);
+  for (const [sel, v] of [['[data-own-low]', res.low], ['[data-own-high]', res.high]] as const) document.querySelectorAll(sel).forEach((el) => (el.textContent = pct(v)));
+  if (hint) {
+    const like = likeText(nearest(data.comparisons, res.total));
+    hint.textContent = `${like ? `${like}. ` : ''}${changed ? `${mine.size} step${mine.size === 1 ? '' : 's'} changed.` : 'No changes yet.'}`;
+  }
+  if (figure && data.family) figure.textContent = pct(res.families[data.family]);
+  for (const el of document.querySelectorAll<HTMLElement>('[data-fam-value]')) el.textContent = pct(res.families[el.dataset.famValue!]);
+  reset.disabled = !changed;
   for (const el of document.querySelectorAll<HTMLElement>('[data-row]')) {
-    const key = el.dataset.row!, b = base.get(key)!;
-    const p = mine.get(key) ?? b.range.best;
+    const key = el.dataset.row!, p = mine.get(key) ?? base.get(key)!.value;
     el.classList.toggle('changed', mine.has(key));
     const s = el.querySelector<HTMLInputElement>('[data-slider]')!, n = el.querySelector<HTMLInputElement>('[data-number]')!;
     if (document.activeElement !== s) s.value = String(toSlider(p));
@@ -71,14 +93,14 @@ const sent = new Map<string, ReturnType<typeof setTimeout>>();
 function set(key: string, p: number) {
   const b = base.get(key)!;
   p = clampP(p);
-  if (Math.abs(p - b.range.best) < 1e-9) mine.delete(key);
+  if (Math.abs(p - b.value) < 1e-9) mine.delete(key);
   else mine.set(key, p);
   save();
   clearTimeout(pending);
   pending = setTimeout(render, 60);
   // Only the value a visitor settles on is counted, 1.5 s after the last move.
   clearTimeout(sent.get(key));
-  sent.set(key, setTimeout(() => track('step_change', { key, detail: p > b.range.best ? 'higher' : p < b.range.best ? 'lower' : 'default', value: p }), 1500));
+  sent.set(key, setTimeout(() => track('step_change', { key, detail: p > b.value ? 'higher' : p < b.value ? 'lower' : 'default', value: p }), 1500));
 }
 
 for (const el of document.querySelectorAll<HTMLElement>('[data-row]')) {
@@ -90,12 +112,18 @@ for (const el of document.querySelectorAll<HTMLElement>('[data-row]')) {
     set(key, Number(n.value) / 100);
   });
   n.addEventListener('input', () => {
+    fit(n);
     const p = Number(n.value) / 100;
     if (!Number.isFinite(p) || p <= 0 || p >= 1) return;
     s.value = String(toSlider(clampP(p)));
     set(key, p);
   });
   n.addEventListener('blur', render);
+  // The controls sit in the row that opens the explainer. Using them must not open it.
+  for (const c of [s, n]) {
+    c.addEventListener('click', (e) => e.preventDefault());
+    c.addEventListener('keyup', (e) => { if (e.key === ' ' || e.key === 'Enter') e.preventDefault(); });
+  }
 }
 reset.addEventListener('click', () => {
   mine.clear();
@@ -115,7 +143,3 @@ copy.addEventListener('click', async () => {
 });
 load();
 render();
-
-function fit(n: HTMLInputElement) {
-  if (n.closest('.best')) n.style.width = `${n.value.length + 0.2}ch`;
-}

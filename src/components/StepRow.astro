@@ -1,0 +1,23 @@
+---
+// One step of the step model, on the path pages and on Your model: the same row and the same
+// expander as the source rows on the main page. The slider and the number edit the step where it
+// stands; the expander holds why the default is what it is and when it last changed.
+import type { RowView } from '../lib/model';
+import { longDate } from '../lib/format';
+interface Props { r: RowView }
+const { r } = Astro.props;
+const v = String(Number((r.default * 100).toPrecision(3)));
+---
+<li>
+  <details class="fold">
+    <summary class="row step" data-row={r.source}>
+      <div><h3>{r.name}</h3><p>{r.text}</p></div>
+      <input type="range" min="0" max="1000" step="1" aria-label={`${r.name}, slider`} data-slider />
+      <span class="num"><input type="number" min="0.1" max="99.9" step="any" inputmode="decimal" aria-label={`${r.name}, percent`} value={v} style={`width:${v.length + 0.2}ch`} data-number />%</span>
+    </summary>
+    <div class="explain">
+      <p>{r.why}</p>
+      <p class="mono">Last updated {longDate(r.updated)}</p>
+    </div>
+  </details>
+</li>

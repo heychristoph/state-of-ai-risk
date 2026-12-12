@@ -12,84 +12,34 @@
       "id": "P1",
       "name": "AI does the work below human cost",
       "text": "AI and robotics do economically valuable work for less than people cost.",
-      "mechanisms": [],
-      "evidence": "Cost per task against wages, share of tasks automated.",
-      "status": "early-signs",
-      "baseline": {
-        "best": 0.5,
-        "low": 0.25,
-        "high": 0.8
-      },
+      "value": 0.5,
       "why": "True already for some cognitive tasks. Across most valuable work, including physical work, within 10 years is a coin flip.",
-      "question": {
-        "text": "Will a Fortune 500 firm report replacing more than half of a whole job function with AI?",
-        "resolves": "2027-12-31",
-        "chance": 0.45,
-        "ifYes": 0.55,
-        "effect": "raises"
-      },
-      "driver": "capability"
+      "updated": "2026-12-11"
     },
     {
       "id": "C1",
       "name": "The population loses leverage",
       "text": "Most people lose their collective bargaining power.",
-      "mechanisms": [
-        "mobility closes",
-        "states and firms stop investing in people"
-      ],
-      "evidence": "Labour share of income, graduate hiring, public spending on education and training.",
-      "status": "not-seen",
-      "baseline": {
-        "best": 0.08,
-        "low": 0.02,
-        "high": 0.25
-      },
+      "value": 0.08,
       "why": "Losing work is not losing the vote. Leverage through politics outlasts leverage through labour for a long time.",
-      "question": {
-        "text": "Will the US labour share of income fall by 1 point or more in a year?",
-        "resolves": "2027-12-31",
-        "chance": 0.1,
-        "ifYes": 0.13,
-        "effect": "raises"
-      }
+      "updated": "2026-12-11"
     },
     {
       "id": "C2",
       "name": "Counterweights are outmatched",
       "text": "Ownership stays narrow and states do not redistribute.",
-      "mechanisms": [],
-      "evidence": "Ownership concentration of AI and compute, taxes or dividends on automation income.",
-      "status": "not-seen",
-      "baseline": {
-        "best": 0.25,
-        "low": 0.08,
-        "high": 0.6
-      },
+      "value": 0.25,
       "why": "Democracies have redistributed under less pressure than this. The risk is that capital moves faster than tax law.",
-      "question": {
-        "text": "Will any G20 country enact a tax or dividend that redistributes AI or automation income?",
-        "resolves": "2027-12-31",
-        "chance": 0.05,
-        "ifYes": 0.18,
-        "effect": "lowers"
-      }
+      "updated": "2026-12-11"
     },
     {
       "id": "C3",
       "name": "Control is foreclosed",
       "text": "The population cannot determine or revise the arrangement, now or in future generations, whether or not it is materially well off.",
-      "mechanisms": [],
-      "evidence": "Whether elections and taxation still bind in practice.",
-      "status": "not-seen",
-      "baseline": {
-        "best": 0.1,
-        "low": 0.02,
-        "high": 0.35
-      },
+      "endState": true,
+      "value": 0.1,
       "why": "Permanence is the hard part. Unequal societies have been common. Ones that could never be changed have not.",
-      "question": null,
-      "endState": true
+      "updated": "2026-12-11"
     }
   ]
 }

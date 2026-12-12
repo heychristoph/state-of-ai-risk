@@ -82,6 +82,8 @@ button, input { font: inherit; color: inherit; }
 .plot text { font: 400 12px/1 var(--mono); fill: var(--ink-2); }
 .plot .t-ink { fill: var(--ink); font-weight: 600; }
 .plot .t-pen { fill: var(--pen); font-weight: 600; }
+.plot .t-own { fill: var(--pen-2); font-weight: 600; }
+.plot .src.own circle:not(.hit), .plot .src.own:hover circle:not(.hit), .plot .src.own:focus circle:not(.hit) { fill: var(--pen-2); }
 .plot .t-mark { fill: var(--paper); font-weight: 600; font-size: 11px; }
 .plot .src { outline: none; cursor: default; }
 .plot .src path:not(.hit) { stroke: var(--ink-3); }
@@ -112,6 +114,7 @@ button, input { font: inherit; color: inherit; }
 .plot svg:has([data-s="9"]:hover) [data-t="9"] .tip, .plot svg:has([data-s="9"]:focus) [data-t="9"] .tip,
 .plot svg:has([data-s="10"]:hover) [data-t="10"] .tip, .plot svg:has([data-s="10"]:focus) [data-t="10"] .tip,
 .plot svg:has([data-s="11"]:hover) [data-t="11"] .tip, .plot svg:has([data-s="11"]:focus) [data-t="11"] .tip,
+.plot svg:has([data-s="own"]:hover) [data-t="own"] .tip, .plot svg:has([data-s="own"]:focus) [data-t="own"] .tip,
 .plot svg:has([data-s="avg"]:hover) [data-t="avg"] .tip, .plot svg:has([data-s="avg"]:focus) [data-t="avg"] .tip { opacity: 1; }
 .plot .avg { outline: none; cursor: default; }
 .plot svg:has(.avg:hover) .main, .plot svg:has(.avg:focus) .main { opacity: 0; }
@@ -396,7 +399,7 @@ details[open] > summary { margin-bottom: var(--s3); }
 .row .src img { flex: none; }
 .row.ours .src { flex-wrap: wrap; }
 .row .src img { display: block; mix-blend-mode: multiply; }
-.row .src .by { display: inline-flex; align-items: center; gap: 8px; font: 400 12px/1.4 var(--mono); color: var(--ink-2); }
+.row .src .by, p.by { display: inline-flex; align-items: center; gap: 8px; font: 400 12px/1.4 var(--mono); color: var(--ink-2); }
 .fold > summary { list-style: none; cursor: pointer; font: inherit; color: inherit; margin: 0; width: auto; text-decoration: none; }
 .fold > summary::after, .fold[open] > summary::after { content: none; }
 .fold[open] > summary { margin-bottom: 0; }
@@ -439,3 +442,25 @@ details[open] > summary { margin-bottom: var(--s3); }
 /* step explainer inside a Your numbers row: under the row, moving nothing else */
 .erow > .step-detail { grid-column: 2 / -1; }
 .erow > .step-detail .sub { margin: var(--s2) 0 0; }
+
+/* step rows: the source row and its expander, with a slider and an editable number */
+.reading.fam { grid-template-columns: 1fr; }
+.steps-head { display: flex; align-items: end; justify-content: space-between; gap: var(--s4); padding-bottom: var(--s3); }
+.steps-head .acts { display: flex; gap: var(--s2); }
+.steps-head .fv { font: 800 34px/1 var(--sans); font-stretch: 70%; color: var(--pen-2); }
+.steps-head h2 a { color: inherit; text-decoration: none; }
+.steps-head h2 a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.row.step input[type='range'] { width: 100%; margin: 0; accent-color: var(--ink); }
+.row.step .num { display: flex; justify-content: flex-end; align-items: baseline; gap: 2px; font: 800 34px/1 var(--sans); font-stretch: 70%; color: var(--ink); }
+.row.step .num input { min-width: 0; border: 0; border-bottom: 2px solid var(--grid-strong); background: none; padding: 0; margin: 0; color: inherit; font: inherit; font-stretch: inherit; text-align: right; border-radius: 0; -moz-appearance: textfield; appearance: textfield; }
+.row.step .num input::-webkit-outer-spin-button, .row.step .num input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.row.step .num input:focus-visible { outline: none; border-bottom-color: var(--ink); }
+.row.step.changed .num { color: var(--pen-2); }
+.row.step.changed input[type='range'] { accent-color: var(--pen-2); }
+@media (max-width: 900px) {
+  .row.step h3 { grid-column: 1; grid-row: 1; align-self: center; }
+  .row.step input[type='range'] { grid-column: 1 / -1; grid-row: 3; }
+  .steps-head .fv { font-size: 28px; }
+}
+.by img { display: block; mix-blend-mode: multiply; }
+.own-line { margin-top: var(--s3); font-size: 15px; color: var(--ink-2); max-width: none; }

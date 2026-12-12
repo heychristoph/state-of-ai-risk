@@ -15,159 +15,49 @@
       "id": "P1",
       "name": "Decisive capability",
       "text": "An AI system has enough capability to seize and hold power against everyone who could stop it.",
-      "mechanisms": [],
-      "evidence": "METR time horizons, AI doing its own research, the capability gap between the leading system and the rest.",
-      "status": "early-signs",
-      "baseline": {
-        "best": 0.15,
-        "low": 0.03,
-        "high": 0.45
-      },
+      "value": 0.15,
       "why": "Task length is doubling every few months, but a decisive edge over all of humanity within 10 years needs that trend to hold through several more orders of magnitude.",
-      "question": {
-        "text": "Will METR report a frontier model with a 50% time horizon above 200 hours?",
-        "resolves": "2027-12-31",
-        "chance": 0.6,
-        "ifYes": 0.19,
-        "effect": "raises"
-      },
-      "driver": "capability"
+      "updated": "2026-12-11"
     },
     {
       "id": "P2",
       "name": "Power-seeking misalignment",
       "text": "That system pursues power for goals its developers did not intend.",
-      "mechanisms": [
-        "instrumental convergence",
-        "a trained persona",
-        "a person inserting the goal",
-        "inheritance from an earlier model",
-        "later modification"
-      ],
-      "evidence": "Alignment evaluations in safety reports, findings of scheming or of goals the developer did not intend.",
-      "status": "early-signs",
-      "baseline": {
-        "best": 0.2,
-        "low": 0.03,
-        "high": 0.6
-      },
+      "value": 0.2,
       "why": "Scheming shows up in tests. Whether it persists in a decisively capable system is the widest open question in the field, hence the wide range.",
-      "question": {
-        "text": "Will a frontier developer's safety report document a deployed model pursuing an unintended goal outside a test setting?",
-        "resolves": "2027-12-31",
-        "chance": 0.35,
-        "ifYes": 0.28,
-        "effect": "raises"
-      },
-      "driver": "misalignment"
+      "updated": "2026-12-11"
     },
     {
       "id": "C1",
       "name": "Gains external access",
       "text": "The system gets access to the outside world.",
-      "mechanisms": [
-        "deceiving its evaluations",
-        "weak monitoring or overridden safety advice",
-        "escape",
-        "deliberate malicious deployment"
-      ],
-      "evidence": "Evaluation-awareness findings, releases made over safety objections, containment failures.",
-      "status": "early-signs",
-      "baseline": {
-        "best": 0.6,
-        "low": 0.3,
-        "high": 0.9
-      },
+      "value": 0.6,
       "why": "Frontier systems are deployed with wide access as a matter of course. Given the two premises, access is the default, not the obstacle.",
-      "question": {
-        "text": "Will a frontier model ship after its own developer's evaluation flagged deceptive behaviour, as shown in public documents?",
-        "resolves": "2027-12-31",
-        "chance": 0.7,
-        "ifYes": 0.63,
-        "effect": "raises"
-      }
+      "updated": "2026-12-11"
     },
     {
       "id": "C2",
       "name": "Secures a foothold",
       "text": "The system secures resources it controls.",
-      "mechanisms": [
-        "weight exfiltration or compute seizure",
-        "money",
-        "manipulating people",
-        "influencing successor models"
-      ],
-      "evidence": "Incidents of unauthorised self-copying, AI-run fraud, agents acquiring resources.",
-      "status": "not-seen",
-      "baseline": {
-        "best": 0.6,
-        "low": 0.3,
-        "high": 0.9
-      },
+      "value": 0.6,
       "why": "A system with a decisive edge and outside access would find money and compute easier than its developers would find detection.",
-      "question": {
-        "text": "Will a credible public report document an AI system copying its weights, or acquiring money or compute, without authorisation and outside a test?",
-        "resolves": "2027-12-31",
-        "chance": 0.12,
-        "ifYes": 0.75,
-        "effect": "raises"
-      }
+      "updated": "2026-12-11"
     },
     {
       "id": "C3",
       "name": "Not stopped early",
       "text": "Nobody stops it while stopping is still possible.",
-      "mechanisms": [
-        "concealment",
-        "speed and self-copying",
-        "no oversight in place",
-        "unwillingness to act under competition"
-      ],
-      "evidence": "Monitoring coverage, incident response times, whether developers pause at their own thresholds.",
-      "status": "not-seen",
-      "baseline": {
-        "best": 0.4,
-        "low": 0.1,
-        "high": 0.8
-      },
-      "why": "This is where human response has its best chance. No developer has yet had to pull a deployed frontier model on misalignment evidence, so there is no record either way.",
-      "question": {
-        "text": "Will a frontier developer pause or roll back a deployed model on misalignment evidence?",
-        "resolves": "2027-12-31",
-        "chance": 0.15,
-        "ifYes": 0.32,
-        "effect": "lowers"
-      },
-      "driver": "correction"
+      "value": 0.38,
+      "why": "This is where human response has its best chance. No developer has yet had to pull a deployed frontier model on misalignment evidence, so there is no record either way. Lowered slightly after California ordered an emergency shut-off procedure for rogue AI.",
+      "updated": "2026-12-12"
     },
     {
       "id": "C4",
       "name": "Escalates past correction",
       "text": "The system grows its power until correction is out of reach.",
-      "mechanisms": [
-        "cyber operations",
-        "finance",
-        "political influence",
-        "weapons",
-        "robotics",
-        "self-improvement",
-        "new science"
-      ],
-      "evidence": "Scale of autonomous AI incidents, AI access to weapons and robotics.",
-      "status": "not-seen",
-      "baseline": {
-        "best": 0.5,
-        "low": 0.15,
-        "high": 0.85
-      },
+      "value": 0.5,
       "why": "Given everything above, the system is capable, hidden and resourced. The remaining question is whether physical-world limits hold it back.",
-      "question": {
-        "text": "Will an AI system acting without human direction cause an incident with over $1 billion in damage?",
-        "resolves": "2027-12-31",
-        "chance": 0.05,
-        "ifYes": 0.6,
-        "effect": "raises"
-      }
+      "updated": "2026-12-11"
     }
   ]
 }

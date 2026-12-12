@@ -4,53 +4,23 @@
 // one dot at the latest reading. Readings rebuilt after the fact are dashed.
 import { FAMILY_MAX, FAMILY_MIN, FAMILY_TICKS, addDays, daysBetween, pct, shortDate } from '../lib/format';
 import type { Reading } from '../engine/types';
-interface Props { history: Reading[]; events?: { date: string; title: string; url?: string; step: string; href?: string; up: boolean }[]; /** Sources published once: drawn as one dot, not a line. */ once?: { who: string; read: string }[]; /** One line only: `mean` of each reading, named `label`. */ single?: string }
-const { history, events = [], once = [], single } = Astro.props;
+interface Props { history: Reading[]; /** Sources published once: drawn as one dot, not a line. */ once?: { who: string; read: string }[]; /** The step model's total: one green dot at today, no line. Not part of the average. */ own?: number }
+const { history, once = [], own } = Astro.props;
 
 const SHORT: Record<string, string> = {
-  "This site's step model": 'Our step model',
   'AIRO, frontier AI models': 'AIRO AI models',
   'LEAP expert panel': 'LEAP experts',
   'XPT domain experts': 'XPT experts',
   'XPT superforecasters': 'Superforecasters',
 };
 const short = (w: string) => SHORT[w] ?? w;
-const votesOf = (h: Reading) => h.combined?.votes ?? [{ who: "This site's step model", value: h.mean, ours: true }];
-const pts = history.map((h) => ({ date: h.date, v: single ? h.mean : h.combined?.value ?? h.mean, rebuilt: !!h.reconstructed, votes: votesOf(h) }));
+const pts = history.map((h) => ({ date: h.date, v: h.combined.value, rebuilt: !!h.reconstructed, votes: h.combined.votes }));
 const first = pts[0].date, now = pts.at(-1)!;
 const days = daysBetween(first, now.date);
 const span = Math.max(days, 30);
 const names = [...new Set(pts.flatMap((p) => p.votes.map((v) => v.who)))];
-const series = (single ? [] : names).map((who) => ({ who, ours: pts.some((p) => p.votes.find((v) => v.who === who)?.ours), pts: pts.flatMap((p) => { const v = p.votes.find((x) => x.who === who); return v ? [{ date: p.date, v: v.value }] : []; }) }));
+const series = names.map((who) => ({ who, pts: pts.flatMap((p) => { const v = p.votes.find((x) => x.who === who); return v ? [{ date: p.date, v: v.value }] : []; }) }));
 
-// Each change in the headline, split exactly by source: the headline is the mean of log-odds.
-const lo = (p: number) => Math.log(p / (1 - p));
-type Move = { who: string; date: string; part: number; joined: boolean; at: number };
-const steps: Move[] = [];
-for (let i = 1; i < pts.length; i++) {
-  const a = pts[i - 1], b = pts[i], n = b.votes.length;
-  for (const v of b.votes) {
-    const was = a.votes.find((x) => x.who === v.who);
-    const part = (lo(v.value) - (was ? lo(was.value) : lo(a.v))) / n;
-    if (Math.abs(part) > 0.015) steps.push({ who: v.who, date: b.date, part, joined: !was, at: i });
-  }
-}
-// Moves by one source within a few readings are one change.
-const moves: (Move & { last: number })[] = [];
-for (const s of steps) {
-  const m = moves.findLast((x) => x.who === s.who);
-  if (m && s.at - m.last <= 3) { m.part += s.part; m.last = s.at; } else moves.push({ ...s, last: s.at });
-}
-const marks = [...moves].sort((a, b) => Math.abs(b.part) - Math.abs(a.part)).slice(0, 6).sort((a, b) => a.at - b.at)
-  .map((m, i) => ({ ...m, k: i + 1, from: pts[m.at - 1].v, pp: (Math.exp(m.part) - 1) * pts[m.at - 1].v }))
-  .filter((m) => Math.abs(m.pp) > 0.001);
-
-// Each update to our own model sits on its line at the first reading that includes it.
-const updates = new Map<number, NonNullable<Props['events']>>();
-for (const e of events) {
-  const at = pts.findIndex((p) => p.date >= e.date);
-  if (at >= 0) updates.set(at, [...(updates.get(at) ?? []), e]);
-}
 // The same log scale as the row strips: one set of bounds and ticks for the whole site.
 const yMin = FAMILY_MIN, yMax = FAMILY_MAX, yt = FAMILY_TICKS;
 const xt: string[] = [];
@@ -65,7 +35,7 @@ else {
     if (i % every === 0) xt.push(d);
   }
 }
-const sizes = [{ cls: 'wide', W: 720, H: 360, L: single ? 56 : 40, R: 170, T: 14, B: 30, skip: 1 }, { cls: 'narrow', W: 400, H: 330, L: single ? 56 : 42, R: 14, T: 14, B: 30, skip: 2 }];
+const sizes = [{ cls: 'wide', W: 720, H: 360, L: 40, R: 170, T: 14, B: 30, skip: 1 }, { cls: 'narrow', W: 400, H: 330, L: 42, R: 14, T: 14, B: 30, skip: 2 }];
 const firstReal = pts.findIndex((p) => !p.rebuilt);
 const realFrom = firstReal < 0 ? now.date : pts[firstReal].date;
 const draw = ({ W, H, L, R, T, B }: (typeof sizes)[number]) => {
@@ -73,7 +43,7 @@ const draw = ({ W, H, L, R, T, B }: (typeof sizes)[number]) => {
   const y = (p: number) => T + (1 - (Math.log(Math.max(p, yMin)) - Math.log(yMin)) / (Math.log(yMax) - Math.log(yMin))) * (H - T - B);
   const line = (ps: { date: string; v: number }[]) => ps.map((p, i) => `${i ? 'L' : 'M'}${x(p.date).toFixed(1)} ${y(p.v).toFixed(1)}`).join('');
   // Labels at the right edge, pushed apart so none overlap.
-  const labels = [{ who: 'Combined', v: now.v, main: true, ours: false }, ...series.filter((s) => s.pts.at(-1)!.date === now.date).map((s) => ({ who: short(s.who), v: s.pts.at(-1)!.v, main: false, ours: s.ours }))]
+  const labels = [{ who: 'Combined', v: now.v, main: true }, ...series.filter((s) => s.pts.at(-1)!.date === now.date).map((s) => ({ who: short(s.who), v: s.pts.at(-1)!.v, main: false }))]
     .map((l) => ({ ...l, y0: y(l.v), ly: y(l.v) })).sort((a, b) => a.y0 - b.y0);
   const GAP = 15;
   for (let i = 1; i < labels.length; i++) labels[i].ly = Math.max(labels[i].ly, labels[i - 1].ly + GAP);
@@ -83,7 +53,7 @@ const draw = ({ W, H, L, R, T, B }: (typeof sizes)[number]) => {
 };
 const split = (ps: { date: string; v: number }[]) => ({ old: ps.filter((p) => p.date <= realFrom), cur: ps.filter((p) => p.date >= realFrom) });
 ---
-<figure class="plot" style={`margin:0;position:relative${single ? ';--pen:var(--pen-2)' : ''}`}>
+<figure class="plot" style="margin:0;position:relative">
   {sizes.map((z) => {
     const { W, H, L, R, T, B } = z, { x, y, line, labels, nx } = draw(z);
     const main = split(pts);
@@ -120,55 +90,22 @@ const split = (ps: { date: string; v: number }[]) => ({ old: ps.filter((p) => p.
     {main.cur.length > 1 && <path class="trace-line" d={line(main.cur)} pathLength="1" fill="none" stroke="var(--pen)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />}
     <path class="hit" d={line(pts)} fill="none" stroke="transparent" stroke-width="16" />
     </g>
-    {[...updates].map(([at, es]) => {
-      const own = single ? { value: pts[at].v } : pts[at].votes.find((v) => v.ours);
-      if (!own) return null;
-      const ux = x(pts[at].date), uy = y(own.value);
-      const was = single ? pts[at - 1]?.v : pts[at - 1]?.votes.find((v) => v.ours)?.value;
-      const digits = Math.max(2, 1 - Math.floor(Math.log10(own.value * 100)));
-      const card = { noun: single ? 'this path' : 'our model', date: shortDate(pts[at].date, true), from: was === undefined ? '' : (was * 100).toFixed(digits) + '%', to: (own.value * 100).toFixed(digits) + '%', items: es.map((e) => ({ title: e.title, url: e.url, step: e.step, href: e.href, up: e.up })) };
-      return (
-        <g class="up" tabindex="0" role="button" aria-label={`${card.date}: ${es[0].title}`} data-card={JSON.stringify(card)}>
-          <circle cx={ux} cy={uy} r="12" fill="transparent" />
-          <circle class="dot" cx={ux} cy={uy} r="4" fill="var(--ink-2)" stroke="var(--chart)" stroke-width="1.5" />
-        </g>
-      );
-    })}
     <circle class="pen-dot" cx={nx} cy={y(now.v)} r="5.5" fill="var(--pen)" stroke="var(--chart)" stroke-width="2" />
-    {z.cls === 'wide' && !single && <text class="t-pen main" x={nx + 10} y={y(now.v) + 4}>Combined</text>}
+    {z.cls === 'wide' && <text class="t-pen main" x={nx + 10} y={y(now.v) + 4}>Combined</text>}
+    {own !== undefined && (
+      <g class="src own" tabindex="0" data-s="own" data-own-dot data-top={T} data-span={H - T - B} data-at={y(own)}>
+        <circle cx={nx} cy={y(own)} r="5" stroke="var(--chart)" stroke-width="2" />
+        <circle class="hit" cx={nx} cy={y(own)} r="16" fill="transparent" />
+        {z.cls === 'wide' && <text class="t-own main" x={nx + 10} y={y(own) + 4}>Your model</text>}
+      </g>
+    )}
     {/* Labels last, so they sit above every line and dot. */}
     <g class="tips">
       {marks.map((k, i) => <g data-t={i}>{k.tip}</g>)}
-      <g data-t="avg">{tip(single ? pct(now.v) : `${pct(now.v)} Combined`, z.cls === 'wide' ? nx + 8 : nx, z.cls === 'wide' ? y(now.v) - 12 : y(now.v) - 34, z.cls !== 'wide', 'var(--pen)')}</g>
+      {own !== undefined && <g data-t="own" data-own-tip data-at={y(own)}>{tip(`${pct(own)} Your model`, z.cls === 'wide' ? nx + 8 : nx, z.cls === 'wide' ? y(own) - 12 : y(own) - 34, z.cls !== 'wide', 'var(--pen-2)')}</g>}
+      <g data-t="avg">{tip(`${pct(now.v)} Combined`, z.cls === 'wide' ? nx + 8 : nx, z.cls === 'wide' ? y(now.v) - 12 : y(now.v) - 34, z.cls !== 'wide', 'var(--pen)')}</g>
     </g>
   </svg>
     );
   })}
-  <figcaption class="card" hidden></figcaption>
 </figure>
-<script>
-  // A tapped update dot on our model's line shows its evidence under the chart.
-  const esc = (t: string) => t.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
-  for (const fig of document.querySelectorAll<HTMLElement>('figure.plot')) {
-    const box = fig.querySelector<HTMLElement>('.card')!;
-    const show = (g: Element) => {
-      const c = JSON.parse((g as HTMLElement).dataset.card!) as { noun: string; date: string; from: string; to: string; items: { title: string; url?: string; step: string; href?: string; up: boolean }[] };
-      fig.querySelectorAll('.up.on').forEach((x) => x.classList.remove('on'));
-      fig.querySelectorAll(`.up[data-card]`).forEach((x) => { if ((x as HTMLElement).dataset.card === (g as HTMLElement).dataset.card) x.classList.add('on'); });
-      box.innerHTML = `<p class="when">${esc(c.date)}${c.from && c.from !== c.to ? ` · ${c.noun} ${c.from} to ${c.to}` : ''}</p>` + c.items.map((i) => `<p>${i.url ? `<a href="${esc(i.url)}">${esc(i.title)}</a>` : esc(i.title)}</p><p class="step">${i.up ? '↑' : '↓'} ${i.href ? `<a href="${esc(i.href)}">${esc(i.step)}</a>` : esc(i.step)}</p>`).join('');
-      box.hidden = false;
-      // Over the chart, beside the dot, kept inside the figure. Nothing below moves.
-      const F = fig.getBoundingClientRect(), D = g.getBoundingClientRect(), w = box.offsetWidth, h = box.offsetHeight;
-      const cx = D.left + D.width / 2 - F.left, cy = D.top + D.height / 2 - F.top;
-      const left = Math.min(Math.max(cx - w / 2, 8), Math.max(F.width - w - 8, 8));
-      const top = cy - 14 - h >= 0 ? cy - 14 - h : Math.min(cy + 14, Math.max(F.height - h, 0));
-      box.style.left = `${left}px`; box.style.top = `${top}px`;
-    };
-    const hide = () => { box.hidden = true; fig.querySelectorAll('.up.on').forEach((x) => x.classList.remove('on')); };
-    fig.querySelectorAll('.up').forEach((g) => { g.addEventListener('click', (e) => { e.stopPropagation(); show(g); }); g.addEventListener('focus', () => show(g)); g.addEventListener('mouseenter', () => show(g)); });
-    box.addEventListener('click', (e) => e.stopPropagation());
-    fig.addEventListener('mouseleave', hide);
-    document.addEventListener('click', hide);
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') hide(); });
-  }
-</script>
