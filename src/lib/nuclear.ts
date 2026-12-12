@@ -1,4 +1,4 @@
-// The Nuclear page: the same pooling as the AI headline, over published forecasts of nuclear war
+// The Nuclear page: the same pooling as the AI headline, over outside forecasts of nuclear war
 // killing a large share of humanity. No step model. Data in data/nuclear/, written by
 // scripts/nuclear.ts. Node only.
 import { existsSync } from 'node:fs';

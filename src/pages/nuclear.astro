@@ -1,5 +1,5 @@
 ---
-// The same exercise for nuclear war, for comparison: published forecasts only, pooled exactly as on
+// The same exercise for nuclear war, for comparison: outside forecasts only, pooled exactly as on
 // the report page. No step model.
 import { logoOf } from '../lib/logos';
 import { BOTS } from '../lib/bots';
@@ -8,7 +8,7 @@ import Row from '../components/Row.astro';
 import Trace from '../components/Trace.astro';
 import { conversion, read, voteDetail } from '../lib/model';
 import { loadNuclear } from '../lib/nuclear';
-import { FAMILY_TICKS, familyX, pct, tick } from '../lib/format';
+import { FAMILY_TICKS, familyX, longDate, pct, tick } from '../lib/format';
 import { likeText, nearest, type Comparison } from '../lib/compare';
 import { biasData, biasOf, biasId, factorAt } from '../lib/bias';
 import { toI } from '../lib/adjust';
@@ -34,14 +34,16 @@ const how = (v: (typeof votes)[number]) => {
   const k = conversion(m, v);
   if (!k) return '';
   const parts = own(v)[0].parts;
-  if (k.kind === 'share' && parts) return `Their forecasts: ${pct(parts[0].value!)} for ${parts[0].text} ${yr(k.at)}, and ${pct(parts[1].value!)} ${parts[1].text}. The product, ${pct(k.at.value!)}, is ours. We take ${Math.round(k.share * 100)}% of it for ${years}.`;
-  if (k.kind === 'share') return `Their forecast: ${pct(k.at.value!)} ${yr(k.at)}. We take ${Math.round(k.share * 100)}% of it for ${years}.`;
-  return `Their forecast: ${k.from ? `${pct(k.from.value!)} ${yr(k.from)}, ${pct(k.to.value!)} ${yr(k.to)}` : `${pct(k.to.value!)} ${yr(k.to)}`}.`;
+  if (k.kind === 'share' && parts) return `Their forecasts: ${tick(parts[0].value!)} for ${parts[0].text} ${yr(k.at)}, and ${tick(parts[1].value!)} ${parts[1].text}. The product, ${pct(k.at.value!)}, is ours. We take ${Math.round(k.share * 100)}% of it for ${years}.`;
+  if (k.kind === 'share') return `Their forecast: ${tick(k.at.value!)} ${yr(k.at)}. We take ${Math.round(k.share * 100)}% of it for ${years}.`;
+  return `Their forecast: ${k.from ? `${tick(k.from.value!)} ${yr(k.from)}, ${tick(k.to.value!)} ${yr(k.to)}` : `${tick(k.to.value!)} ${yr(k.to)}`}.`;
 };
 const big = (n: number) => (n >= 1e6 ? `${(n / 1e6).toPrecision(2)} million` : n.toLocaleString('en-US'));
 const cred = (v: (typeof votes)[number]) => {
-  const fs = own(v), vol = fs.reduce((a, f) => a + (f.volume ?? 0), 0);
-  const n = fs.map((f) => f.n).filter(Boolean).sort((a, b) => parseInt(b.replace(/,/g, '')) - parseInt(a.replace(/,/g, '')))[0];
+  // Only the questions the 10-year figure is read from: the two end years around the window's end, or the one figure.
+  const k = conversion(m, v), used = k ? (k.kind === 'share' ? [k.at] : [k.from, k.to].filter((f) => !!f)) : own(v);
+  const vol = used.reduce((a, f) => a + (f!.volume ?? 0), 0), ns = [...new Set(used.map((f) => f!.n).filter(Boolean))];
+  const n = ns.length > 1 && ns.every((x) => / traders$/.test(x!)) ? `${ns.map((x) => x!.replace(' traders', '')).join(' and ')} traders in the two markets used` : ns[0];
   return [n, vol > 0 && `${big(vol)} play-money traded`, (v.weight ?? 1) < 0.95 && `counts as ${Number((v.weight ?? 1).toFixed(2))} of a vote, by age`].filter(Boolean).join(' · ');
 };
 // Bias: the AI page's source entries, by the name each source has there.
@@ -56,13 +58,14 @@ const ages = c.votes.map((v) => ({ who: v.who, id: bid(v.who), raw: v.value, age
 const runOf = (v: (typeof votes)[number]) => runs.find((r) => v.from.includes(r.id));
 const links = (v: (typeof votes)[number]) => { const f = own(v)[0], run = runOf(v); if (run) return [{ href: `/nuclear/forecasters/${run.bot}`, text: 'See full model' }]; return f.parts ? f.parts.map((p) => ({ href: p.url, text: `See question ${p.ref}` })) : [{ href: voteDetail(m, v)!.url, text: 'See source' }]; };
 ---
-<Base title="Nuclear" description={`${pct(c.value)}: the chance that nuclear war causes an existential catastrophe within ${years}. The average of ${c.votes.length} sources.`} current="/nuclear" nuclear>
+<Base title="Nuclear" description={`${pct(c.value)}: the average of ${c.votes.length} forecasts of the chance that nuclear war causes an existential catastrophe within ${years}. A comparison for the AI number. Reading for ${longDate(now.date)}.`} current="/nuclear" nuclear>
   <div class="paper">
     <div class="wrap reading">
       <div>
         <h1>Chance that nuclear war causes an existential catastrophe within {years}</h1>
         <p class="value" data-headline>{whole}{frac && <>.{frac}</>}<small>%</small></p>
         <p class="meta"><span data-headline-like>{like && `${like}.`}</span></p>
+        <p class="meta">Average of {c.votes.length} forecasts, {runs.length} of them from AI forecasters we asked. Reading for {longDate(now.date)}. A comparison, from <a href="/method#nuclear">weaker inputs</a>.</p>
       </div>
       <Trace halfLife={meta.halfLifeYears} history={history} once={[...new Map(forecasts.filter((f) => f.source === 'panel' && f.pool?.includes('headline')).map((f) => [f.who, { who: f.who, read: f.read }])).values()]} />
     </div>

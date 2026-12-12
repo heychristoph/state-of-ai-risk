@@ -4,7 +4,7 @@ import { publisher, repo, review } from '../lib/site';
 ---
 <Prose title="About" description="Who publishes State of AI Risk, why, and whose work it builds on.">
   <h2>Why</h2>
-  <p>Forecasts of AI's existential risk are scattered and use different dates. This site averages them into one current number for the next ten years. A step model of the eight known paths lets you work out your own.</p>
+  <p>Forecasts of AI's existential risk are scattered and use different dates. This site averages them into one current number for the next ten years. A step model of eight paths, from a 2026 review of 95 published scenarios, lets you work out your own.</p>
 
   <h2>Built on</h2>
   <ul>
@@ -13,7 +13,7 @@ import { publisher, repo, review } from '../lib/site';
   </ul>
 
   <h2>Who</h2>
-  <p>Published by <a href={publisher.url}>{publisher.name}</a>, {publisher.city}. Independent, with no funding from AI developers.</p>
+  <p>Published by <a href={publisher.url}>{publisher.name}</a>, {publisher.city}. No funding from AI developers. Built with Claude, an AI model made by Anthropic, which also set the step model's starting numbers.</p>
 
   <h2>Contact</h2>
   <p>Corrections and challenges: <a href={`${repo}/issues`}>open an issue</a> or write to <a href={`mailto:${publisher.email}`}>{publisher.email}</a>.</p>

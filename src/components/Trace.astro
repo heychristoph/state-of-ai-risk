@@ -91,7 +91,7 @@ const split = (ps: { date: string; v: number }[]) => ({ old: ps.filter((p) => p.
       ],
     };
     return (
-  <svg class={z.cls} viewBox={`0 0 ${W} ${H}`} role="img" tabindex="0" aria-label={`The headline and each of its sources over time. Latest ${pct(now.v)}. Use the arrow keys to read each date.`} data-hover={JSON.stringify(hover)}>
+  <svg class={z.cls} viewBox={`0 0 ${W} ${H}`} role="img" tabindex="0" aria-label={`The average${own === undefined ? ' and' : ','} each of its sources${own === undefined ? '' : ' and your model'} over time. Latest average ${pct(now.v)}. Use the arrow keys to read each date.`} data-hover={JSON.stringify(hover)}>
     {yt.map((t) => <><line x1={L} x2={W - R} y1={y(t)} y2={y(t)} stroke="var(--grid-strong)" /><text x={L - 8} y={y(t) + 4} text-anchor="end">{Number((t * 100).toPrecision(1)).toLocaleString('en', { maximumFractionDigits: 4 })}%</text></>)}
     {xt.filter((_, i) => i % z.skip === 0).map((d) => <text x={x(d)} y={H - B + 18} text-anchor="middle">{days < 60 ? shortDate(d, d === first) : shortDate(d, d.slice(5, 7) === '01').replace(/^1 /, '')}</text>)}
     <line class="cross" x1="0" x2="0" y1={T} y2={H - B} stroke="var(--ink-2)" stroke-width="1" visibility="hidden" />
@@ -157,6 +157,8 @@ const split = (ps: { date: string; v: number }[]) => ({ old: ps.filter((p) => p.
         const over = labels.length ? labels.at(-1)!.ly - h.B : 0;
         if (over > 0) { labels.at(-1)!.ly -= over; for (let i = labels.length - 2; i >= 0; i--) labels[i].ly = Math.min(labels[i].ly, labels[i + 1].ly - 14); }
         for (const l of labels) l.t.setAttribute('y', String(l.ly + 4));
+        const latest = h.rows[0].vals[n - 1];
+        if (latest !== null) svg.setAttribute('aria-label', svg.getAttribute('aria-label')!.replace(/Latest average [\d.]+%/, `Latest average ${pct(latest)}`));
         if (at >= 0) show(at);
       });
       const cross = svg.querySelector<SVGLineElement>('.cross')!, dots = svg.querySelector<SVGGElement>('.dots')!;
@@ -171,7 +173,7 @@ const split = (ps: { date: string; v: number }[]) => ({ old: ps.filter((p) => p.
         lines.forEach((r, k) => { const y = r.ys[at]; circles[k].setAttribute('visibility', y === null ? 'hidden' : 'inherit'); if (y !== null) { circles[k].setAttribute('cx', String(x)); circles[k].setAttribute('cy', String(y)); } });
         // Your model exists only today: it joins the readout on the latest date.
         const own = at === h.xs.length - 1 && fig.dataset.own ? [{ name: 'Your model', kind: 'own', v: Number(fig.dataset.own) }] : [];
-        const rows = [...h.rows.flatMap((r) => (r.vals[at] === null ? [] : [{ name: r.name, kind: r.kind, v: r.vals[at]! }])), ...own].sort((a, b) => b.v - a.v);
+        const rows = [...h.rows.flatMap((r) => (r.vals[at] === null ? [] : [{ name: r.dot >= 0 && at < h.xs.length - 1 ? `${r.name}, as counted today` : r.name, kind: r.kind, v: r.vals[at]! }])), ...own].sort((a, b) => b.v - a.v);
         tt.replaceChildren();
         const when = document.createElement('p'); when.className = 'when'; when.textContent = h.dates[at]; tt.append(when);
         for (const r of rows) {

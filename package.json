@@ -1,7 +1,7 @@
 {
   "name": "state-of-ai-risk",
   "version": "0.2.0",
-  "description": "A probability on every step of the known ways AI could cause an existential catastrophe, rolled into one number and updated as evidence arrives.",
+  "description": "An average of forecasts of the chance that AI causes an existential catastrophe within 10 years, and a step model for working out your own number.",
   "private": true,
   "type": "module",
   "license": "MIT",

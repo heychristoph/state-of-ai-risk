@@ -29,7 +29,7 @@
       "name": "Release outpaces response",
       "text": "The technology is released, by accident or on purpose, faster than any defence can respond.",
       "value": 0.1,
-      "why": "Most dangerous technologies are never released at scale. This row falls if screening and detection are built first.",
+      "why": "A dangerous technology existing does not mean it is released at scale. This row falls if screening and detection are built first.",
       "updated": "2026-12-11"
     },
     {
@@ -39,7 +39,7 @@
       "endState": true,
       "value": 0.21,
       "why": "Even very large catastrophes leave survivors. A self-spreading technology is the case where that is least certain. Average in log-odds of our 20% and 22% from Metaculus: its forecasts that a biological catastrophe (7%, question 2514) and a nanotechnology catastrophe (50%, question 7795), if one happens, cut the population by 95% or more, read 12 December 2026.",
-      "updated": "2026-12-11"
+      "updated": "2026-12-12"
     }
   ]
 }

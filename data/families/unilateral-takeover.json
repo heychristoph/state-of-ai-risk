@@ -16,7 +16,7 @@
       "name": "Decisive capability",
       "text": "An AI system has enough capability to seize and hold power against everyone who could stop it.",
       "value": 0.15,
-      "why": "Task length is doubling every few months, but a decisive edge over all of humanity within 10 years needs that trend to hold through several more orders of magnitude.",
+      "why": "The length of tasks AI can complete has been doubling in under a year in METR's measurements, but a decisive edge over all of humanity within 10 years needs that trend to hold through several more orders of magnitude.",
       "updated": "2026-12-11"
     },
     {
@@ -24,7 +24,7 @@
       "name": "Power-seeking misalignment",
       "text": "That system pursues power for goals its developers did not intend.",
       "value": 0.2,
-      "why": "Scheming shows up in tests. Whether it persists in a decisively capable system is the widest open question in the field.",
+      "why": "Scheming shows up in tests. Whether it persists in a decisively capable system is an open question.",
       "updated": "2026-12-11"
     },
     {

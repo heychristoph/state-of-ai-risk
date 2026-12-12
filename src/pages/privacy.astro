@@ -22,9 +22,10 @@ import { publisher } from '../lib/site';
   <h2 id="analytics">Visitor statistics</h2>
   <p>The page sends small events to our own server, which stores them in Cloudflare Workers Analytics Engine. You choose on your first visit.</p>
   <ul>
-    <li><b>Before you choose:</b> anonymous events. Each records what happened, on which page and when: a page view (with the site you came from), a step changed (which one and the rounded value), a reset, a copied link, a click to another site. No id, IP address, browser details or location, so events cannot be connected to each other or to you.</li>
-    <li><b>If you accept:</b> the same events plus the two random ids and your country as Cloudflare sees it. This lets us follow one visit from page to page. We ask again after a year.</li>
-    <li><b>If you decline,</b> or your browser sends Global Privacy Control or Do Not Track: we send nothing, and both ids are deleted.</li>
+    <li><b>Before you choose:</b> anonymous events. Each records what happened, on which page and when: a page view (with the site you came from), a step changed (which one and the rounded value), a reset, a copied link, a click to another site (which site). No id, IP address, browser details or location, so events cannot be connected to each other or to you.</li>
+    <li><b>If you accept:</b> the same events, and one marking the start of your visit, plus the two random ids and your country as Cloudflare sees it. This lets us follow one visit from page to page. We ask again after a year.</li>
+    <li><b>If you decline:</b> we send nothing, and both ids are deleted.</li>
+    <li><b>If your browser sends Global Privacy Control or Do Not Track:</b> we do not ask and send nothing, unless you accept on this page.</li>
   </ul>
   <p id="changing"><button type="button" class="linkbtn" data-consent-open>Change your choice</button> at any time.</p>
   <p>Cloudflare stores the events as our processor and deletes them after three months. Only we can query them. We do not sell them, share them or use them for advertising.</p>

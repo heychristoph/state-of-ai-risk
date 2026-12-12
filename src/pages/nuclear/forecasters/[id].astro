@@ -19,7 +19,7 @@ const bot = BOTS.find((b) => b.id === Astro.params.id)!;
 const asked = runs().filter((r) => r.bot === bot.id && r.question).sort((a, b) => b.date.localeCompare(a.date))[0];
 const mine = runs().filter((r) => r.bot === bot.id).sort((a, b) => b.date.localeCompare(a.date));
 ---
-<Base title={bot.name} description={`${bot.name} on nuclear war: every forecast it has made for this site, with the model used and the full write-up.`} current="/nuclear" nuclear>
+<Base title={bot.name} description={`${bot.name} on nuclear war: each run for this site, with what the tool says about its model, and its write-up.`} current="/nuclear" nuclear>
   <div class="wrap prose">
     <h1 class="with-logo">{bot.logo && <img src={bot.logo.src} alt="" width={bot.logo.w * 1.5} height={bot.logo.h * 1.5} />}{bot.name}</h1>
     <p class="dek">{bot.about}</p>
