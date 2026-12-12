@@ -5,7 +5,6 @@ export const site = {
   description: 'The chance that AI causes an existential catastrophe within 10 years, averaged from independent forecasts.',
 };
 
-// TODO before going live: confirm these with the publisher. Copied from charityevals.org, same publisher.
 export const publisher = {
   name: 'Christoph Hartmann',
   url: 'https://heychristoph.com',

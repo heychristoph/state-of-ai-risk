@@ -698,15 +698,10 @@
   {
     "date": "2026-06-19",
     "combined": {
-      "value": 0.00908542,
-      "low": 0.001723,
+      "value": 0.00985746,
+      "low": 0.00179443,
       "high": 0.0714085,
       "votes": [
-        {
-          "who": "LEAP expert panel",
-          "value": 0.00766544,
-          "w": 0.9962
-        },
         {
           "who": "XPT domain experts",
           "value": 0.0148882,
@@ -723,7 +718,7 @@
         },
         {
           "who": "Metaculus",
-          "value": 0.001723
+          "value": 0.00179443
         }
       ]
     },
@@ -732,15 +727,10 @@
   {
     "date": "2026-06-26",
     "combined": {
-      "value": 0.00910242,
-      "low": 0.00172474,
+      "value": 0.00987832,
+      "low": 0.0017964,
       "high": 0.0714439,
       "votes": [
-        {
-          "who": "LEAP expert panel",
-          "value": 0.00766923,
-          "w": 0.9896
-        },
         {
           "who": "XPT domain experts",
           "value": 0.0149253,
@@ -757,7 +747,7 @@
         },
         {
           "who": "Metaculus",
-          "value": 0.00172474
+          "value": 0.0017964
         }
       ]
     },
@@ -766,14 +756,14 @@
   {
     "date": "2026-07-03",
     "combined": {
-      "value": 0.00904756,
-      "low": 0.00171809,
+      "value": 0.0090524,
+      "low": 0.00171937,
       "high": 0.0699413,
       "votes": [
         {
           "who": "LEAP expert panel",
-          "value": 0.00767302,
-          "w": 0.9831
+          "value": 0.00769991,
+          "w": 0.9972
         },
         {
           "who": "XPT domain experts",
@@ -791,7 +781,7 @@
         },
         {
           "who": "Metaculus",
-          "value": 0.00171809
+          "value": 0.00171937
         }
       ]
     },
@@ -800,14 +790,14 @@
   {
     "date": "2026-07-10",
     "combined": {
-      "value": 0.00917531,
-      "low": 0.00177537,
+      "value": 0.00917967,
+      "low": 0.00177669,
       "high": 0.0707344,
       "votes": [
         {
           "who": "LEAP expert panel",
-          "value": 0.00767682,
-          "w": 0.9765
+          "value": 0.00770359,
+          "w": 0.9905
         },
         {
           "who": "XPT domain experts",
@@ -825,7 +815,7 @@
         },
         {
           "who": "Metaculus",
-          "value": 0.00177537
+          "value": 0.00177669
         }
       ]
     },
@@ -834,14 +824,14 @@
   {
     "date": "2026-07-17",
     "combined": {
-      "value": 0.00912146,
-      "low": 0.00176876,
+      "value": 0.00912596,
+      "low": 0.00177007,
       "high": 0.0692829,
       "votes": [
         {
           "who": "LEAP expert panel",
-          "value": 0.00768061,
-          "w": 0.9701
+          "value": 0.00770727,
+          "w": 0.984
         },
         {
           "who": "XPT domain experts",
@@ -859,7 +849,7 @@
         },
         {
           "who": "Metaculus",
-          "value": 0.00176876
+          "value": 0.00177007
         }
       ]
     },
@@ -868,14 +858,14 @@
   {
     "date": "2026-07-24",
     "combined": {
-      "value": 0.00914201,
-      "low": 0.00177212,
+      "value": 0.0091464,
+      "low": 0.00177342,
       "high": 0.069353,
       "votes": [
         {
           "who": "LEAP expert panel",
-          "value": 0.0076844,
-          "w": 0.9636
+          "value": 0.00771095,
+          "w": 0.9775
         },
         {
           "who": "XPT domain experts",
@@ -893,7 +883,7 @@
         },
         {
           "who": "Metaculus",
-          "value": 0.00177212
+          "value": 0.00177342
         }
       ]
     },
@@ -902,14 +892,14 @@
   {
     "date": "2026-07-31",
     "combined": {
-      "value": 0.00916258,
-      "low": 0.00177548,
+      "value": 0.00916686,
+      "low": 0.00177678,
       "high": 0.0694231,
       "votes": [
         {
           "who": "LEAP expert panel",
-          "value": 0.00768819,
-          "w": 0.9573
+          "value": 0.00771463,
+          "w": 0.971
         },
         {
           "who": "XPT domain experts",
@@ -927,7 +917,7 @@
         },
         {
           "who": "Metaculus",
-          "value": 0.00177548
+          "value": 0.00177678
         }
       ]
     },
@@ -936,14 +926,14 @@
   {
     "date": "2026-08-07",
     "combined": {
-      "value": 0.00909361,
-      "low": 0.00176725,
+      "value": 0.00909809,
+      "low": 0.00176853,
       "high": 0.0677045,
       "votes": [
         {
           "who": "LEAP expert panel",
-          "value": 0.00769199,
-          "w": 0.9509
+          "value": 0.0077183,
+          "w": 0.9646
         },
         {
           "who": "XPT domain experts",
@@ -961,7 +951,7 @@
         },
         {
           "who": "Metaculus",
-          "value": 0.00176725
+          "value": 0.00176853
         }
       ]
     },
@@ -970,14 +960,14 @@
   {
     "date": "2026-08-14",
     "combined": {
-      "value": 0.00906251,
-      "low": 0.0017356,
+      "value": 0.00906706,
+      "low": 0.00173685,
       "high": 0.0677839,
       "votes": [
         {
           "who": "LEAP expert panel",
-          "value": 0.00769578,
-          "w": 0.9446
+          "value": 0.00772198,
+          "w": 0.9582
         },
         {
           "who": "XPT domain experts",
@@ -995,7 +985,7 @@
         },
         {
           "who": "Metaculus",
-          "value": 0.0017356
+          "value": 0.00173685
         }
       ]
     },
@@ -1004,14 +994,14 @@
   {
     "date": "2026-08-21",
     "combined": {
-      "value": 0.00904675,
-      "low": 0.00173227,
+      "value": 0.00905131,
+      "low": 0.00173352,
       "high": 0.0672235,
       "votes": [
         {
           "who": "LEAP expert panel",
-          "value": 0.00769957,
-          "w": 0.9384
+          "value": 0.00772566,
+          "w": 0.9518
         },
         {
           "who": "XPT domain experts",
@@ -1029,7 +1019,7 @@
         },
         {
           "who": "Metaculus",
-          "value": 0.00173227
+          "value": 0.00173352
         }
       ]
     },
@@ -1038,14 +1028,14 @@
   {
     "date": "2026-08-28",
     "combined": {
-      "value": 0.00916449,
-      "low": 0.00174824,
+      "value": 0.00916862,
+      "low": 0.00174949,
       "high": 0.069216,
       "votes": [
         {
           "who": "LEAP expert panel",
-          "value": 0.00770336,
-          "w": 0.9321
+          "value": 0.00772934,
+          "w": 0.9455
         },
         {
           "who": "XPT domain experts",
@@ -1063,7 +1053,7 @@
         },
         {
           "who": "Metaculus",
-          "value": 0.00174824
+          "value": 0.00174949
         }
       ]
     },
@@ -1072,8 +1062,8 @@
   {
     "date": "2026-09-04",
     "combined": {
-      "value": 0.00949637,
-      "low": 0.00171947,
+      "value": 0.00949835,
+      "low": 0.00172044,
       "high": 0.0692824,
       "votes": [
         {
@@ -1082,8 +1072,8 @@
         },
         {
           "who": "LEAP expert panel",
-          "value": 0.00770716,
-          "w": 0.926
+          "value": 0.00773301,
+          "w": 0.9393
         },
         {
           "who": "XPT domain experts",
@@ -1101,7 +1091,7 @@
         },
         {
           "who": "Metaculus",
-          "value": 0.00171947
+          "value": 0.00172044
         }
       ]
     },
@@ -1110,8 +1100,8 @@
   {
     "date": "2026-09-11",
     "combined": {
-      "value": 0.0110519,
-      "low": 0.00173197,
+      "value": 0.0110492,
+      "low": 0.00173295,
       "high": 0.0698138,
       "votes": [
         {
@@ -1120,8 +1110,8 @@
         },
         {
           "who": "LEAP expert panel",
-          "value": 0.00771095,
-          "w": 0.9198
+          "value": 0.00773669,
+          "w": 0.933
         },
         {
           "who": "XPT domain experts",
@@ -1139,7 +1129,7 @@
         },
         {
           "who": "Metaculus",
-          "value": 0.00173197
+          "value": 0.00173295
         }
       ]
     },
@@ -1148,7 +1138,7 @@
   {
     "date": "2026-09-18",
     "combined": {
-      "value": 0.0132069,
+      "value": 0.0131967,
       "low": 0.00211433,
       "high": 0.06987,
       "votes": [
@@ -1158,8 +1148,8 @@
         },
         {
           "who": "LEAP expert panel",
-          "value": 0.00771474,
-          "w": 0.9137
+          "value": 0.00774037,
+          "w": 0.9269
         },
         {
           "who": "XPT domain experts",
@@ -1177,7 +1167,7 @@
         },
         {
           "who": "Metaculus",
-          "value": 0.00490263
+          "value": 0.00490538
         }
       ]
     },
@@ -1186,7 +1176,7 @@
   {
     "date": "2026-09-25",
     "combined": {
-      "value": 0.014179,
+      "value": 0.0141652,
       "low": 0.00212101,
       "high": 0.0742895,
       "votes": [
@@ -1196,8 +1186,8 @@
         },
         {
           "who": "LEAP expert panel",
-          "value": 0.00771853,
-          "w": 0.9077
+          "value": 0.00774405,
+          "w": 0.9207
         },
         {
           "who": "XPT domain experts",
@@ -1215,7 +1205,7 @@
         },
         {
           "who": "Metaculus",
-          "value": 0.00623613
+          "value": 0.00623962
         }
       ]
     },
@@ -1224,7 +1214,7 @@
   {
     "date": "2026-10-02",
     "combined": {
-      "value": 0.0142407,
+      "value": 0.0142267,
       "low": 0.00212769,
       "high": 0.0739186,
       "votes": [
@@ -1234,8 +1224,8 @@
         },
         {
           "who": "LEAP expert panel",
-          "value": 0.00772232,
-          "w": 0.9017
+          "value": 0.00774772,
+          "w": 0.9146
         },
         {
           "who": "XPT domain experts",
@@ -1253,7 +1243,7 @@
         },
         {
           "who": "Metaculus",
-          "value": 0.00643071
+          "value": 0.00643429
         }
       ]
     },
@@ -1262,7 +1252,7 @@
   {
     "date": "2026-10-09",
     "combined": {
-      "value": 0.0142112,
+      "value": 0.0141973,
       "low": 0.00213437,
       "high": 0.0740326,
       "votes": [
@@ -1272,8 +1262,8 @@
         },
         {
           "who": "LEAP expert panel",
-          "value": 0.00772612,
-          "w": 0.8957
+          "value": 0.0077514,
+          "w": 0.9086
         },
         {
           "who": "XPT domain experts",
@@ -1291,7 +1281,7 @@
         },
         {
           "who": "Metaculus",
-          "value": 0.00541702
+          "value": 0.00542002
         }
       ]
     },
@@ -1300,7 +1290,7 @@
   {
     "date": "2026-10-16",
     "combined": {
-      "value": 0.0145694,
+      "value": 0.0145542,
       "low": 0.00214105,
       "high": 0.0732928,
       "votes": [
@@ -1310,8 +1300,8 @@
         },
         {
           "who": "LEAP expert panel",
-          "value": 0.00772991,
-          "w": 0.8898
+          "value": 0.00775508,
+          "w": 0.9025
         },
         {
           "who": "XPT domain experts",
@@ -1329,7 +1319,7 @@
         },
         {
           "who": "Metaculus",
-          "value": 0.00541281
+          "value": 0.00541579
         }
       ]
     },
@@ -1338,7 +1328,7 @@
   {
     "date": "2026-10-23",
     "combined": {
-      "value": 0.0158194,
+      "value": 0.0157993,
       "low": 0.00214773,
       "high": 0.0721685,
       "votes": [
@@ -1348,8 +1338,8 @@
         },
         {
           "who": "LEAP expert panel",
-          "value": 0.0077337,
-          "w": 0.8839
+          "value": 0.00775876,
+          "w": 0.8966
         },
         {
           "who": "XPT domain experts",
@@ -1367,7 +1357,7 @@
         },
         {
           "who": "Metaculus",
-          "value": 0.00556266
+          "value": 0.0055657
         }
       ]
     },
@@ -1376,7 +1366,7 @@
   {
     "date": "2026-10-30",
     "combined": {
-      "value": 0.0156092,
+      "value": 0.01559,
       "low": 0.00215441,
       "high": 0.0767021,
       "votes": [
@@ -1386,8 +1376,8 @@
         },
         {
           "who": "LEAP expert panel",
-          "value": 0.00773749,
-          "w": 0.878
+          "value": 0.00776243,
+          "w": 0.8906
         },
         {
           "who": "XPT domain experts",
@@ -1405,7 +1395,7 @@
         },
         {
           "who": "Metaculus",
-          "value": 0.00540978
+          "value": 0.00541273
         }
       ]
     },
@@ -1414,7 +1404,7 @@
   {
     "date": "2026-11-06",
     "combined": {
-      "value": 0.0157297,
+      "value": 0.01571,
       "low": 0.0021611,
       "high": 0.076089,
       "votes": [
@@ -1424,8 +1414,8 @@
         },
         {
           "who": "LEAP expert panel",
-          "value": 0.00774129,
-          "w": 0.8722
+          "value": 0.00776611,
+          "w": 0.8847
         },
         {
           "who": "XPT domain experts",
@@ -1443,7 +1433,7 @@
         },
         {
           "who": "Metaculus",
-          "value": 0.00544713
+          "value": 0.00545008
         }
       ]
     },
@@ -1452,7 +1442,7 @@
   {
     "date": "2026-11-13",
     "combined": {
-      "value": 0.0165812,
+      "value": 0.0165581,
       "low": 0.00216778,
       "high": 0.076106,
       "votes": [
@@ -1462,8 +1452,8 @@
         },
         {
           "who": "LEAP expert panel",
-          "value": 0.00774508,
-          "w": 0.8664
+          "value": 0.00776979,
+          "w": 0.8789
         },
         {
           "who": "XPT domain experts",
@@ -1481,7 +1471,7 @@
         },
         {
           "who": "Metaculus",
-          "value": 0.00574241
+          "value": 0.00574551
         }
       ]
     },
@@ -1490,7 +1480,7 @@
   {
     "date": "2026-11-20",
     "combined": {
-      "value": 0.0142206,
+      "value": 0.014207,
       "low": 0.00217446,
       "high": 0.0717546,
       "votes": [
@@ -1500,8 +1490,8 @@
         },
         {
           "who": "LEAP expert panel",
-          "value": 0.00774887,
-          "w": 0.8607
+          "value": 0.00777347,
+          "w": 0.873
         },
         {
           "who": "XPT domain experts",
@@ -1519,7 +1509,7 @@
         },
         {
           "who": "Metaculus",
-          "value": 0.00520762
+          "value": 0.00521041
         }
       ]
     },
@@ -1528,7 +1518,7 @@
   {
     "date": "2026-11-27",
     "combined": {
-      "value": 0.0144069,
+      "value": 0.0143926,
       "low": 0.00218114,
       "high": 0.0717987,
       "votes": [
@@ -1538,8 +1528,8 @@
         },
         {
           "who": "LEAP expert panel",
-          "value": 0.00775266,
-          "w": 0.855
+          "value": 0.00777714,
+          "w": 0.8673
         },
         {
           "who": "XPT domain experts",
@@ -1557,7 +1547,7 @@
         },
         {
           "who": "Metaculus",
-          "value": 0.00528863
+          "value": 0.00529145
         }
       ]
     },
@@ -1566,7 +1556,7 @@
   {
     "date": "2026-12-04",
     "combined": {
-      "value": 0.0150309,
+      "value": 0.0150143,
       "low": 0.00218782,
       "high": 0.0718427,
       "votes": [
@@ -1576,8 +1566,8 @@
         },
         {
           "who": "LEAP expert panel",
-          "value": 0.00775645,
-          "w": 0.8493
+          "value": 0.00778082,
+          "w": 0.8615
         },
         {
           "who": "XPT domain experts",
@@ -1595,7 +1585,7 @@
         },
         {
           "who": "Metaculus",
-          "value": 0.00525188
+          "value": 0.00525467
         }
       ]
     },
@@ -1641,7 +1631,7 @@
   {
     "date": "2026-12-12",
     "combined": {
-      "value": 0.0271116,
+      "value": 0.0270679,
       "low": 0.00219545,
       "high": 0.15,
       "votes": [
@@ -1652,8 +1642,8 @@
         },
         {
           "who": "LEAP expert panel",
-          "value": 0.00776079,
-          "w": 0.8429
+          "value": 0.00778502,
+          "w": 0.855
         },
         {
           "who": "XPT domain experts",
@@ -1671,7 +1661,7 @@
         },
         {
           "who": "Metaculus",
-          "value": 0.00547241
+          "value": 0.0054753
         },
         {
           "who": "Metaculus Autocast",

@@ -6,5 +6,4 @@ export default defineConfig({
   trailingSlash: 'never',
   build: { format: 'file', inlineStylesheets: 'always' },
   devToolbar: { enabled: false },
-  redirects: { '/evidence': '/method', '/families': '/', '/forecasts': '/', '/questions': '/' },
 });

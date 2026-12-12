@@ -45,9 +45,9 @@
       "name": "No recovery",
       "text": "Humanity does not recover.",
       "endState": true,
-      "value": 0.067,
-      "why": "Studies of full nuclear exchange mostly find survivors and eventual recovery. Larger arsenals would change that. Average of our 10% and the Metaculus forecast of 4.5%.",
-      "updated": "2026-12-11"
+      "value": 0.071,
+      "why": "Studies of full nuclear exchange mostly find survivors and eventual recovery. Larger arsenals would change that. Average in log-odds of our 10% and the Metaculus forecast of 5% that a nuclear catastrophe, if one happens, cuts the population by 95% or more (question 1585, read 12 December 2026).",
+      "updated": "2026-12-12"
     }
   ]
 }

@@ -31,6 +31,11 @@ Adding a forecast: put it in `data/forecasts.json` with `maps: ["headline"]`. Gi
 Everything else is context: `maps` without `pool`. One source has one vote. Never pool a figure
 built by multiplying questions.
 
+These rules are for the AI headline. The Nuclear page (`data/nuclear/forecasts.json`) is a comparison
+and takes the most comparable figures that exist, so it is looser on purpose: its Metaculus vote is
+the product of two questions (shown as ours on the page), and its Manifold markets have fewer than 50
+traders.
+
 The step model is not part of the daily run. Its defaults in `data/families/*.json` are not tracked
 day by day. When a person changes a default, they update its `why` and `updated`.
 
