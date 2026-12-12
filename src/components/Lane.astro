@@ -2,12 +2,12 @@
 // One family's chance on the shared log scale: a thin line for the 90% range, a block for the middle
 // half, a dot at the mean.
 import { FAMILY_TICKS, familyX } from '../lib/format';
-interface Props { stat: { mean: number; p5: number; p95: number; p25?: number; p75?: number }; mine?: boolean }
-const { stat, mine = false } = Astro.props;
+interface Props { stat: { mean: number; p5: number; p95: number; p25?: number; p75?: number }; mine?: boolean; live?: string }
+const { stat, mine = false, live } = Astro.props;
 const x = (p: number) => `${(familyX(p) * 100).toFixed(2)}%`;
 const w = (a: number, b: number) => `${((familyX(b) - familyX(a)) * 100).toFixed(2)}%`;
 ---
-<div class:list={['lane', { mine }]} aria-hidden="true">
+<div class:list={['lane', { mine }]} aria-hidden="true" data-live-lane={live}>
   {FAMILY_TICKS.slice(1, -1).map((t) => <span class="tk" style={`left:${x(t)}`} />)}
   {stat.p25 !== undefined && stat.p75 !== undefined && <span class="r50" style={`left:${x(stat.p25)};width:${w(stat.p25, stat.p75)}`} />}
   <span class="r90" style={`left:${x(stat.p5)};width:${w(stat.p5, stat.p95)}`} />

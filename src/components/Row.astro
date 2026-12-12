@@ -1,0 +1,37 @@
+---
+// The one row with a scale strip: a name on the left, its value as a dot on the shared log scale,
+// the number on the right. Every such row on the site is this component, so none can lose its
+// strip. With an `explain` slot the row opens to show it; with `href` the row is a link.
+import Lane from './Lane.astro';
+import { pct } from '../lib/format';
+interface Props {
+  value: number;
+  /** Bounds drawn as a line through the dot. */
+  low?: number;
+  high?: number;
+  /** Green: the visitor's own tool. */
+  mine?: boolean;
+  href?: string;
+  /** Marks the strip and the number so a script can show a visitor's own value: "total" or a path id. */
+  live?: string;
+}
+const { value, low = value, high = value, mine = false, href, live } = Astro.props;
+const open = Astro.slots.has('explain');
+const Tag = href ? 'a' : open ? 'summary' : 'div';
+---
+{open ? (
+  <details class="fold">
+    <summary class:list={['row', { ours: mine }]}>
+      <div><slot /></div>
+      <Lane stat={{ mean: value, p5: low, p95: high }} mine={mine} live={live} />
+      <div class="num"><b data-live={live}>{pct(value)}</b></div>
+    </summary>
+    <slot name="explain" />
+  </details>
+) : (
+  <Tag class:list={['row', { ours: mine }]} href={href}>
+    <div><slot /></div>
+    <Lane stat={{ mean: value, p5: low, p95: high }} mine={mine} live={live} />
+    <div class="num"><b data-live={live}>{pct(value)}</b></div>
+  </Tag>
+)}

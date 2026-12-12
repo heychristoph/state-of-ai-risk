@@ -71,7 +71,7 @@ function render() {
   const res = run(data.rows.map((r) => (mine.has(r.key) ? { ...r, value: mine.get(r.key)! } : r)));
   const changed = mine.size > 0;
   if (total) total.textContent = pct(res.total);
-  for (const [sel, v] of [['[data-own-low]', res.low], ['[data-own-high]', res.high]] as const) document.querySelectorAll(sel).forEach((el) => (el.textContent = pct(v)));
+  for (const [sel, v] of [['[data-live-low]', res.low], ['[data-live-high]', res.high]] as const) document.querySelectorAll(sel).forEach((el) => (el.textContent = pct(v)));
   if (hint) {
     const like = likeText(nearest(data.comparisons, res.total));
     hint.textContent = `${like ? `${like}. ` : ''}${changed ? `${mine.size} step${mine.size === 1 ? '' : 's'} changed.` : 'No changes yet.'}`;
