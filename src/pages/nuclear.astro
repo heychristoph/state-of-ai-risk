@@ -54,7 +54,7 @@ const biasSources = c.votes.filter((v) => biasOf(BIAS[v.who] ?? v.who)).map((v) 
 });
 const ages = c.votes.map((v) => ({ who: v.who, id: bid(v.who), raw: v.value, age: -Math.log2(v.weight ?? 1) * meta.halfLifeYears }));
 const runOf = (v: (typeof votes)[number]) => runs.find((r) => v.from.includes(r.id));
-const links = (v: (typeof votes)[number]) => { const f = own(v)[0], run = runOf(v); if (run) return run.link && !run.private ? [{ href: run.link, text: `Record on ${BOTS.find((b) => b.id === run.bot)!.link}` }] : []; return f.parts ? f.parts.map((p) => ({ href: p.url, text: `See question ${p.ref}` })) : [{ href: voteDetail(m, v)!.url, text: 'See source' }]; };
+const links = (v: (typeof votes)[number]) => { const f = own(v)[0], run = runOf(v); if (run) return [{ href: `/nuclear/forecasters/${run.bot}`, text: 'See full model' }]; return f.parts ? f.parts.map((p) => ({ href: p.url, text: `See question ${p.ref}` })) : [{ href: voteDetail(m, v)!.url, text: 'See source' }]; };
 ---
 <Base title="Nuclear" description={`${pct(c.value)}: the chance that nuclear war causes an existential catastrophe within ${years}. The average of ${c.votes.length} sources.`} current="/nuclear" nuclear>
   <div class="paper">
@@ -62,7 +62,7 @@ const links = (v: (typeof votes)[number]) => { const f = own(v)[0], run = runOf(
       <div>
         <h1>Chance that nuclear war causes an existential catastrophe within {years}</h1>
         <p class="value" data-headline>{whole}{frac && <>.{frac}</>}<small>%</small></p>
-        <p class="meta"><span data-headline-like>{like && `${like}.`}</span> AI can cause a nuclear war, but is unlikely to be the main driver.</p>
+        <p class="meta"><span data-headline-like>{like && `${like}.`}</span></p>
       </div>
       <Trace halfLife={meta.halfLifeYears} history={history} once={[...new Map(forecasts.filter((f) => f.source === 'panel' && f.pool?.includes('headline')).map((f) => [f.who, { who: f.who, read: f.read }])).values()]} />
     </div>

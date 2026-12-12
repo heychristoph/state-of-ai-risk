@@ -1,0 +1,67 @@
+---
+// One AI forecaster on the nuclear question: what it is, and every run with its full write-up.
+import Base from '../../../layouts/Base.astro';
+import LaneScale from '../../../components/LaneScale.astro';
+import Row from '../../../components/Row.astro';
+import { BOTS } from '../../../lib/bots';
+import { longDate, pct } from '../../../lib/format';
+import { md } from '../../../lib/md';
+import { biasId } from '../../../lib/bias';
+import { loadNuclear } from '../../../lib/nuclear';
+
+const BIAS: Record<string, string> = { 'XPT nuclear experts': 'XPT domain experts' };
+const runs = () => loadNuclear().runs;
+
+export function getStaticPaths() {
+  return BOTS.filter((b) => loadNuclear().runs.some((r) => r.bot === b.id)).map((b) => ({ params: { id: b.id } }));
+}
+const bot = BOTS.find((b) => b.id === Astro.params.id)!;
+const asked = runs().filter((r) => r.bot === bot.id && r.question).sort((a, b) => b.date.localeCompare(a.date))[0];
+const mine = runs().filter((r) => r.bot === bot.id).sort((a, b) => b.date.localeCompare(a.date));
+---
+<Base title={bot.name} description={`${bot.name} on nuclear war: every forecast it has made for this site, with the model used and the full write-up.`} current="/nuclear" nuclear>
+  <div class="wrap prose">
+    <h1 class="with-logo">{bot.logo && <img src={bot.logo.src} alt="" width={bot.logo.w * 1.5} height={bot.logo.h * 1.5} />}{bot.name}</h1>
+    <p class="dek">{bot.about}</p>
+    <p class="links"><a class="btn" href={bot.url}>{bot.link}</a> <a class="btn" href={asked ? '#question' : '/method#question-nuclear'}>The question</a></p>
+  </div>
+  <div class="wrap" style="padding-top:var(--s6)">
+    <LaneScale />
+    <ul class="rows votes">
+      {mine.map((r) => (
+        <li>
+          <Row value={r.value} bias={biasId((w => BIAS[w] ?? w)(loadNuclear().forecasts.find((f) => f.id === r.id)?.who ?? ''))}>
+            <h3>{longDate(r.date)}</h3>
+            <p>{r.model && `${r.model}. `}{r.setup}.</p>
+            <div class="explain writeup" slot="explain">
+              {r.summary && <p>{r.summary}</p>}
+              {r.research && <><h4 class="part">Research</h4><Fragment set:html={md(r.research)} /></>}
+              {r.note && <p>{r.note}</p>}
+              {r.parts && (
+                <ul class="rows sub">
+                  {r.parts.map((p) => (
+                    <li>
+                      <Row value={p.value}>
+                        <h4>{p.name}</h4>
+                        <div class="explain writeup" slot="explain"><Fragment set:html={md(p.text)} /></div>
+                      </Row>
+                    </li>
+                  ))}
+                </ul>
+              )}
+              {r.answer && <><h4 class="part">Write-up</h4><Fragment set:html={md(r.answer)} /></>}
+              {r.link && (r.private ? <p class="mono">Private record on {bot.link}, not open to the public.</p> : <a class="btn" href={r.link}>Record on {bot.link}</a>)}
+            </div>
+          </Row>
+        </li>
+      ))}
+    </ul>
+  </div>
+  {asked && (
+    <div class="wrap prose" style="padding-top:0">
+      <h2 id="question">The question as asked</h2>
+      <p>{asked.deviation} The full wording is on the <a href="/method#question-nuclear">Method page</a>.</p>
+      <blockquote class="question">{asked.question!.split('\n\n').map((l) => <p>{l}</p>)}</blockquote>
+    </div>
+  )}
+</Base>
