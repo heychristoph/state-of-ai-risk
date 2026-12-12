@@ -505,3 +505,8 @@ h1.with-logo img { flex: none; }
 .writeup table { border-collapse: collapse; font-size: 15px; color: var(--ink-2); }
 .writeup th, .writeup td { padding: 6px var(--s4) 6px 0; }
 .writeup p, .writeup li { overflow-wrap: anywhere; }
+
+.writeup blockquote { margin: 0; padding-left: var(--s4); border-left: 3px solid var(--ink); font-size: 15px; color: var(--ink-2); }
+.writeup .rows.sub { width: 100%; }
+.writeup .rows.sub .row > div:first-child { padding-left: 0; }
+.writeup blockquote { display: grid; gap: var(--s2); }

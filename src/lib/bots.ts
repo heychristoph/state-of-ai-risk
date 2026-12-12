@@ -1,7 +1,7 @@
 // The AI forecasters we ask ourselves. Each has a page listing every run and its full write-up.
 import { read } from './model';
 
-export interface BotRun { id: string; bot: string; date: string; model: string; modelId?: string; value: number; setup: string; summary?: string; /** The forecaster's own record of this run. */ link?: string; research: string; answer: string }
+export interface BotRun { id: string; bot: string; date: string; model: string; modelId?: string; value: number; setup: string; summary?: string; /** The exact question text given to the forecaster, when it differs from the canonical one. */ question?: string; /** How that text differs. */ deviation?: string; /** Separate forecasters inside one run. */ parts?: { name: string; value: number; text: string }[]; /** What was shortened or left out of the write-up. */ note?: string; /** The record cannot be opened without the account that made it. */ private?: boolean; /** The forecaster's own record of this run. */ link?: string; research: string; answer: string }
 export interface Bot { id: string; name: string; url: string; link: string; logo?: { src: string; w: number; h: number }; about: string[] }
 
 export const BOTS: Bot[] = [
@@ -10,7 +10,6 @@ export const BOTS: Bot[] = [
     name: 'Metaculus Autocast',
     url: 'https://autocast.metaculus.com/',
     link: 'Autocast',
-    logo: { src: '/logos/metaculus-icon.png', w: 28, h: 28 },
     about: [
       'The AI forecasting agent Metaculus opened to the public on 2 December 2026.',
       'It searches the web and earlier Metaculus forecasts, runs three forecasters separately and averages them.',

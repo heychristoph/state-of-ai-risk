@@ -44,7 +44,7 @@ const linked = (t: string) => t.split(/(https?:\/\/\S+?)(?=[,.]?(?:\s|$))/).map(
   <p>Each row on the <a href="/#sources">main page</a> states the figures used and the result.</p>
 
   <h2 id="question">The question we ask AI forecasters</h2>
-  <p>Each AI forecaster we ask gets this one question, word for word, and nothing else from this site.</p>
+  <p>Each AI forecaster we ask gets this one question and nothing else from this site. Where a tool limits the length, it gets a shortened version. The exact text used is shown with each forecast.</p>
   <blockquote class="question">
   <p><strong>{q.question}</strong></p>
   <p><strong>Background.</strong> <Fragment set:html={linked(q.background)} /></p>

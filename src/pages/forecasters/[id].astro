@@ -32,10 +32,24 @@ const mine = runs().filter((r) => r.bot === bot.id).sort((a, b) => b.date.locale
             <p>{r.model}. {r.setup}.</p>
             <div class="explain writeup" slot="explain">
               {r.summary && <p>{r.summary}</p>}
+              <h4 class="part">Question asked</h4>
+              {r.question ? <><p>{r.deviation}</p><blockquote>{r.question.split('\n\n').map((l) => <p>{l}</p>)}</blockquote></> : <p>The <a href="/method#question">full question</a>, word for word.</p>}
               {r.research && <><h4 class="part">Research</h4><Fragment set:html={md(r.research)} /></>}
-              <h4 class="part">Write-up</h4>
-              <Fragment set:html={md(r.answer)} />
-              {r.link && <a class="btn" href={r.link}>Record on {bot.link}</a>}
+              {r.note && <p>{r.note}</p>}
+              {r.parts && (
+                <ul class="rows sub">
+                  {r.parts.map((p) => (
+                    <li>
+                      <Row value={p.value}>
+                        <h4>{p.name}</h4>
+                        <div class="explain writeup" slot="explain"><Fragment set:html={md(p.text)} /></div>
+                      </Row>
+                    </li>
+                  ))}
+                </ul>
+              )}
+              {r.answer && <><h4 class="part">Write-up</h4><Fragment set:html={md(r.answer)} /></>}
+              {r.link && (r.private ? <p class="mono">Private record on {bot.link}, not open to the public.</p> : <a class="btn" href={r.link}>Record on {bot.link}</a>)}
             </div>
           </Row>
         </li>
