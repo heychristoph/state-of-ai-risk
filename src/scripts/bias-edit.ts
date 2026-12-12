@@ -28,8 +28,13 @@ function render() {
   // On the charts, each hollow dot is its forecast corrected by the curve at its own level (data-k, relative to the
   // defaults), scaled by how far the visitor moved the sliders.
   for (const fig of document.querySelectorAll<HTMLElement>('[data-calib]')) {
-    const k = JSON.parse(fig.dataset.scale!) as { L: number; R: number; W: number; MIN: number; MAX: number }, f = fig.dataset.calib!.split(',').reduce((a, key) => a * toF(s.f[key] ?? defaults[key]), 1);
+    const k = JSON.parse(fig.dataset.scale!) as { L: number; R: number; W: number; H: number; T: number; B: number; MIN: number; MAX: number }, f = fig.dataset.calib!.split(',').reduce((a, key) => a * toF(s.f[key] ?? defaults[key]), 1);
     const x = (p: number) => k.L + ((Math.log(Math.min(Math.max(p, k.MIN), k.MAX)) - Math.log(k.MIN)) / (Math.log(k.MAX) - Math.log(k.MIN))) * (k.W - k.L - k.R);
+    const y = (p: number) => k.H - k.B - ((Math.log(Math.min(Math.max(p, k.MIN), k.MAX)) - Math.log(k.MIN)) / (Math.log(k.MAX) - Math.log(k.MIN))) * (k.H - k.T - k.B);
+    // The curve and the source's own forecast on it follow the sliders the same way.
+    const cv = fig.querySelector<SVGPathElement>('.cv');
+    if (cv) cv.setAttribute('d', (JSON.parse(cv.dataset.curve!) as [number, number][]).map(([p, r], i) => `${i ? 'L' : 'M'}${x(p).toFixed(1)} ${y(adj(p, r * f)).toFixed(1)}`).join(''));
+    for (const el of fig.querySelectorAll<SVGElement>('.fc')) el.setAttribute(el instanceof SVGCircleElement ? 'cy' : 'y2', y(adj(Number(el.dataset.p), Number(el.dataset.k) * f)).toFixed(1));
     for (const el of fig.querySelectorAll<SVGElement>('.to')) el.setAttribute(el instanceof SVGCircleElement ? 'cx' : 'x2', x(adj(Number(el.dataset.p), Number(el.dataset.k) * f)).toFixed(1));
   }
   const half = s.h ? s.h / 10 : data.halfLife;
