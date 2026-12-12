@@ -1,37 +1,5 @@
 [
  {
-  "p": 0.000126,
-  "text": "a boy born in the US in 2024 being named Ira",
-  "span": "event",
-  "source": "Social Security Administration, Popular Names in 2024, percent of total births by sex (0.0126%)",
-  "url": "https://www.ssa.gov/oact/babynames/",
-  "accessed": "2026-12-12"
- },
- {
-  "p": 0.00016,
-  "text": "a boy born in the US in 2024 being named Alfred",
-  "span": "event",
-  "source": "Social Security Administration, Popular Names in 2024, percent of total births by sex (0.0160%)",
-  "url": "https://www.ssa.gov/oact/babynames/",
-  "accessed": "2026-12-12"
- },
- {
-  "p": 0.000201,
-  "text": "a girl born in the US in 2024 being named Brittany",
-  "span": "event",
-  "source": "Social Security Administration, Popular Names in 2024, percent of total births by sex (0.0201%)",
-  "url": "https://www.ssa.gov/oact/babynames/",
-  "accessed": "2026-12-12"
- },
- {
-  "p": 0.000261,
-  "text": "a girl born in the US in 2024 being named Sasha",
-  "span": "event",
-  "source": "Social Security Administration, Popular Names in 2024, percent of total births by sex (0.0261%)",
-  "url": "https://www.ssa.gov/oact/babynames/",
-  "accessed": "2026-12-12"
- },
- {
   "p": 0.000327,
   "text": "a US birth being to a mother aged 50 or over",
   "span": "event",
@@ -40,66 +8,18 @@
   "accessed": "2026-12-12"
  },
  {
-  "p": 0.000431,
-  "text": "a boy born in the US in 2024 being named Winston",
-  "span": "event",
-  "source": "Social Security Administration, Popular Names in 2024, percent of total births by sex (0.0431%)",
-  "url": "https://www.ssa.gov/oact/babynames/",
-  "accessed": "2026-12-12"
- },
- {
-  "p": 0.000548,
-  "text": "a girl born in the US in 2024 being named Hope",
-  "span": "event",
-  "source": "Social Security Administration, Popular Names in 2024, percent of total births by sex (0.0548%)",
-  "url": "https://www.ssa.gov/oact/babynames/",
-  "accessed": "2026-12-12"
- },
- {
   "p": 0.000713,
-  "text": "a US birth being triplets or more",
+  "text": "a US baby being a triplet or higher-order multiple",
   "span": "event",
-  "source": "CDC National Center for Health Statistics, Births: Final Data for 2024 (71.3 per 100,000 births)",
+  "source": "CDC National Center for Health Statistics, Births: Final Data for 2024 (71.3 babies in triplet or higher-order deliveries per 100,000 births)",
   "url": "https://www.cdc.gov/nchs/data/nvsr/nvsr75/nvsr75-02.pdf",
   "accessed": "2026-12-12"
  },
  {
-  "p": 0.000901,
-  "text": "a boy born in the US in 2024 being named Oscar",
-  "span": "event",
-  "source": "Social Security Administration, Popular Names in 2024, percent of total births by sex (0.0901%)",
-  "url": "https://www.ssa.gov/oact/babynames/",
-  "accessed": "2026-12-12"
- },
- {
-  "p": 0.001092,
-  "text": "a boy born in the US in 2024 being named Maxwell",
-  "span": "event",
-  "source": "Social Security Administration, Popular Names in 2024, percent of total births by sex (0.1092%)",
-  "url": "https://www.ssa.gov/oact/babynames/",
-  "accessed": "2026-12-12"
- },
- {
-  "p": 0.001532,
-  "text": "a girl born in the US in 2024 being named Sarah",
-  "span": "event",
-  "source": "Social Security Administration, Popular Names in 2024, percent of total births by sex (0.1532%)",
-  "url": "https://www.ssa.gov/oact/babynames/",
-  "accessed": "2026-12-12"
- },
- {
-  "p": 0.001799,
-  "text": "a boy born in the US in 2024 being named Arthur",
-  "span": "event",
-  "source": "Social Security Administration, Popular Names in 2024, percent of total births by sex (0.1799%)",
-  "url": "https://www.ssa.gov/oact/babynames/",
-  "accessed": "2026-12-12"
- },
- {
   "p": 0.00222,
-  "text": "a US vehicle being stolen within a year",
+  "text": "a registered US vehicle being stolen within a year",
   "span": "1 year",
-  "source": "National Insurance Crime Bureau, 659,880 thefts in 2025; Federal Highway Administration, 297.5 million registered vehicles in 2024",
+  "source": "Our division of two published figures: National Insurance Crime Bureau, 659,880 thefts in 2025, by Federal Highway Administration, Highway Statistics table MV-1, 297.5 million registered vehicles in 2024",
   "url": "https://www.nicb.org/news/news-releases/us-vehicle-thefts-experience-historic-decline",
   "accessed": "2026-12-12"
  },
@@ -120,18 +40,10 @@
   "accessed": "2026-12-12"
  },
  {
-  "p": 0.003371,
-  "text": "a girl born in the US in 2024 being named Emily",
-  "span": "event",
-  "source": "Social Security Administration, Popular Names in 2024, percent of total births by sex (0.3371%)",
-  "url": "https://www.ssa.gov/oact/babynames/",
-  "accessed": "2026-12-12"
- },
- {
   "p": 0.0044,
-  "text": "a US tax return being audited",
+  "text": "a US individual tax return being audited",
   "span": "event",
-  "source": "IRS Data Book 2023: 0.44% of individual returns for tax years 2013 to 2021 examined",
+  "source": "IRS Data Book 2023: 0.44% of individual returns for tax years 2013 to 2021 examined by the end of fiscal year 2023",
   "url": "https://content.govdelivery.com/accounts/USIRS/bulletins/397422c",
   "accessed": "2026-12-12"
  },
@@ -144,18 +56,10 @@
   "accessed": "2026-12-12"
  },
  {
-  "p": 0.007619,
-  "text": "a girl born in the US in 2024 being named Emma",
-  "span": "event",
-  "source": "Social Security Administration, Popular Names in 2024, percent of total births by sex (0.7619%)",
-  "url": "https://www.ssa.gov/oact/babynames/",
-  "accessed": "2026-12-12"
- },
- {
   "p": 0.008,
-  "text": "a US private-sector worker with a lost-time injury or illness in a year",
+  "text": "a full-time US private-sector job having a lost-time injury in a year",
   "span": "1 year",
-  "source": "US Bureau of Labor Statistics, Employer-Reported Workplace Injuries and Illnesses, 2025 (0.8 cases per 100 full-time equivalent workers)",
+  "source": "US Bureau of Labor Statistics, Employer-Reported Workplace Injuries and Illnesses, 2025, release USDL-26-1712 of 18 November 2026 (0.8 cases with days away from work per 100 full-time equivalent workers)",
   "url": "https://www.bls.gov/news.release/osh.nr0.htm",
   "accessed": "2026-12-12"
  },
@@ -163,16 +67,8 @@
   "p": 0.01,
   "text": "a US worker being laid off or discharged in a given month",
   "span": "1 month",
-  "source": "US Bureau of Labor Statistics, Job Openings and Labor Turnover, October 2026 (layoffs and discharges rate 1.0%)",
+  "source": "US Bureau of Labor Statistics, Job Openings and Labor Turnover, October 2026, release USDL-26-1744 of 1 December 2026 (layoffs and discharges rate 1.0%)",
   "url": "https://www.bls.gov/news.release/jolts.nr0.htm",
-  "accessed": "2026-12-12"
- },
- {
-  "p": 0.012006,
-  "text": "a boy born in the US in 2024 being named Liam",
-  "span": "event",
-  "source": "Social Security Administration, Popular Names in 2024, percent of total births by sex (1.2006%)",
-  "url": "https://www.ssa.gov/oact/babynames/",
   "accessed": "2026-12-12"
  },
  {
@@ -185,7 +81,7 @@
  },
  {
   "p": 0.0136,
-  "text": "a data-centre hard drive failing within a year",
+  "text": "a Backblaze data-centre hard drive failing within a year",
   "span": "1 year",
   "source": "Backblaze Drive Stats for 2025 (annualized failure rate 1.36% across 344,196 drives)",
   "url": "https://www.backblaze.com/blog/backblaze-drive-stats-for-2025/",
@@ -193,9 +89,9 @@
  },
  {
   "p": 0.015,
-  "text": "a US flight being cancelled",
+  "text": "a scheduled US domestic flight being cancelled in 2025",
   "span": "event",
-  "source": "US Department of Transportation, Air Travel Consumer Report, full year 2025 (1.5%)",
+  "source": "US Department of Transportation, Air Travel Consumer Report, full year 2025 (1.5%), as reported by Business Travel Executive",
   "url": "https://www.businesstravelexecutive.com/news/us-air-cancellation-rates-up-in-december-and-for-all-of-2025-says-dot/",
   "accessed": "2026-12-12"
  },
@@ -219,15 +115,15 @@
   "p": 0.021,
   "text": "a US worker quitting their job in a given month",
   "span": "1 month",
-  "source": "US Bureau of Labor Statistics, Job Openings and Labor Turnover, October 2026 (quits rate 2.1%)",
+  "source": "US Bureau of Labor Statistics, Job Openings and Labor Turnover, October 2026, release USDL-26-1744 of 1 December 2026 (quits rate 2.1%)",
   "url": "https://www.bls.gov/news.release/jolts.nr0.htm",
   "accessed": "2026-12-12"
  },
  {
   "p": 0.023,
-  "text": "a US private-sector worker with a recorded injury or illness in a year",
+  "text": "a full-time private-sector US job having a recorded injury in a year",
   "span": "1 year",
-  "source": "US Bureau of Labor Statistics, Employer-Reported Workplace Injuries and Illnesses, 2025 (2.3 cases per 100 full-time equivalent workers)",
+  "source": "US Bureau of Labor Statistics, Employer-Reported Workplace Injuries and Illnesses, 2025, release USDL-26-1712 of 18 November 2026 (2.3 recordable cases per 100 full-time equivalent workers)",
   "url": "https://www.bls.gov/news.release/osh.nr0.htm",
   "accessed": "2026-12-12"
  },
@@ -235,7 +131,7 @@
   "p": 0.026,
   "text": "a US birth following infertility treatment",
   "span": "event",
-  "source": "CDC National Center for Health Statistics, Births: Final Data for 2024 (2.6%)",
+  "source": "CDC National Center for Health Statistics, Births: Final Data for 2024 (2.6%, excluding Georgia and North Carolina)",
   "url": "https://www.cdc.gov/nchs/data/nvsr/nvsr75/nvsr75-02.pdf",
   "accessed": "2026-12-12"
  },
@@ -249,9 +145,9 @@
  },
  {
   "p": 0.0301,
-  "text": "a US birth being twins",
+  "text": "a US baby being a twin",
   "span": "event",
-  "source": "CDC National Center for Health Statistics, Births: Final Data for 2024 (30.1 per 1,000 births)",
+  "source": "CDC National Center for Health Statistics, Births: Final Data for 2024 (30.1 twins per 1,000 births)",
   "url": "https://www.cdc.gov/nchs/data/nvsr/nvsr75/nvsr75-02.pdf",
   "accessed": "2026-12-12"
  },
@@ -281,7 +177,7 @@
  },
  {
   "p": 0.0447,
-  "text": "a US baby being born in week 41",
+  "text": "a US baby being born at 41 weeks",
   "span": "event",
   "source": "CDC National Center for Health Statistics, Births: Final Data for 2024 (4.47% late-term)",
   "url": "https://www.cdc.gov/nchs/data/nvsr/nvsr75/nvsr75-02.pdf",
@@ -331,7 +227,7 @@
   "p": 0.106,
   "text": "a person being left-handed",
   "span": "event",
-  "source": "Papadatou-Pastou et al., Human handedness: a meta-analysis, Psychological Bulletin 146(6), 2020",
+  "source": "Papadatou-Pastou et al., Human handedness: a meta-analysis, Psychological Bulletin 146(6), 2020 (best overall estimate 10.6%)",
   "url": "https://research-repository.st-andrews.ac.uk/handle/10023/19889",
   "accessed": "2026-12-12"
  }
