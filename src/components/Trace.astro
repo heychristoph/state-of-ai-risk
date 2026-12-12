@@ -87,7 +87,7 @@ const split = (ps: { date: string; v: number }[]) => ({ old: ps.filter((p) => p.
     ))}
     <g class="avg" tabindex="0" data-s="avg">
     {main.old.length > 1 && <path d={line(main.old)} fill="none" stroke="var(--pen)" stroke-width="3" stroke-dasharray="7 5" stroke-linejoin="round" />}
-    {main.cur.length > 1 && <path class="trace-line" d={line(main.cur)} pathLength="1" fill="none" stroke="var(--pen)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />}
+    {main.cur.length > 1 && <path class="trace-line" d={line(main.cur)} fill="none" stroke="var(--pen)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />}
     <path class="hit" d={line(pts)} fill="none" stroke="transparent" stroke-width="16" />
     </g>
     <circle class="pen-dot" cx={nx} cy={y(now.v)} r="5.5" fill="var(--pen)" stroke="var(--chart)" stroke-width="2" />
