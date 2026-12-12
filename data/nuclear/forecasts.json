@@ -241,5 +241,62 @@
         "n": 241
       }
     ]
+  },
+  {
+    "id": "autocast-nuclear",
+    "who": "Metaculus Autocast",
+    "url": "https://autocast.metaculus.com/",
+    "value": 0.001,
+    "n": "Claude, GPT and Gemini, averaged · 147 sources",
+    "source": "bot",
+    "title": "Will nuclear war cause an existential catastrophe between December 11, 2026 and December 11, 2036?",
+    "read": "2026-12-12",
+    "maps": [
+      "headline"
+    ],
+    "trust": "fair",
+    "note": "Asked the 10-year question directly, once.",
+    "event": "Nuclear war causes an existential catastrophe",
+    "pool": [
+      "headline"
+    ]
+  },
+  {
+    "id": "futuresearch-nuclear",
+    "who": "FutureSearch",
+    "url": "https://futuresearch.ai/",
+    "value": 0.001,
+    "n": "AI forecasting agents, 1 run at high effort",
+    "source": "bot",
+    "title": "Will nuclear war cause an existential catastrophe between December 11, 2026 and December 11, 2036?",
+    "read": "2026-12-12",
+    "maps": [
+      "headline"
+    ],
+    "trust": "fair",
+    "note": "Asked the 10-year question directly, once.",
+    "event": "Nuclear war causes an existential catastrophe",
+    "pool": [
+      "headline"
+    ]
+  },
+  {
+    "id": "prophet-arena-nuclear",
+    "who": "Prophet Arena",
+    "url": "https://www.prophetarena.co/f/0V1EC_d985_Px6IFrFmS7w",
+    "value": 0.001,
+    "n": "1 run, 7 sources kept",
+    "source": "bot",
+    "title": "Will nuclear war cause an existential catastrophe between December 11, 2026, and December 11, 2036?",
+    "read": "2026-12-12",
+    "maps": [
+      "headline"
+    ],
+    "trust": "fair",
+    "note": "Asked the 10-year question directly, once. The text it was given beyond the title is not in its record.",
+    "event": "Nuclear war causes an existential catastrophe",
+    "pool": [
+      "headline"
+    ]
   }
 ]
