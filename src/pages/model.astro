@@ -2,7 +2,7 @@
 // The whole step model with every number editable. The page runs the same engine as the build, in
 // the browser. A visitor's numbers stay in their browser and in the link they share.
 import Base from '../layouts/Base.astro';
-import StepRow from '../components/StepRow.astro';
+import Steps from '../components/Steps.astro';
 import { load } from '../lib/model';
 import { pct } from '../lib/format';
 import { review } from '../lib/site';
@@ -36,9 +36,7 @@ const data = { rows: m.engineRows, defaults: m.result, comparisons: m.comparison
           <h2><a href={`/families/${f.id}`}>{f.name}</a></h2>
           <p class="fv" data-fam-value={f.id}>{pct(m.result.families[f.id])}</p>
         </div>
-        <ul class="rows votes steps">
-          {f.steps.map((r) => <StepRow r={r} />)}
-        </ul>
+        <Steps f={f} />
       </div>
     ))}
   </div>

@@ -1,6 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
-import StepRow from '../../components/StepRow.astro';
+import Steps from '../../components/Steps.astro';
 import { load } from '../../lib/model';
 import { pct } from '../../lib/format';
 
@@ -43,10 +43,7 @@ const data = { rows: m.engineRows, defaults: m.result, family: f.id, comparisons
           <button type="button" class="btn" id="copy">Copy link</button>
         </span>
       </div>
-      <ul class="rows votes steps">
-        {f.steps.map((r) => <StepRow r={r} />)}
-        {f.end && <li><div class="row"><div><h3>End state</h3><p>{f.end.text}</p></div></div></li>}
-      </ul>
+      <Steps f={f} />
       <nav class="pager" aria-label="Paths">
         <span>{prev && <a href={`/families/${prev.id}`}>Previous: {prev.name}</a>}</span>
         <span>{next && <a href={`/families/${next.id}`}>Next: {next.name}</a>}</span>

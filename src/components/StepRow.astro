@@ -3,12 +3,13 @@
 // expander as the source rows on the main page. The slider and the number edit the step where it
 // stands; the expander holds why the default is what it is and when it last changed.
 import type { RowView } from '../lib/model';
-import { longDate } from '../lib/format';
-interface Props { r: RowView }
-const { r } = Astro.props;
+import { longDate, pct } from '../lib/format';
+interface Props { r: RowView; /** The chance that this step and every step above it hold. */ sofar: number; /** The path ends here: this step is its end state. */ end?: boolean }
+const { r, sofar, end } = Astro.props;
 const v = String(Number((r.default * 100).toPrecision(3)));
 ---
-<li>
+<li class:list={{ end }}>
+  <span class="node" data-sofar>{pct(sofar)}</span>
   <details class="fold">
     <summary class="row step" data-row={r.source}>
       <div><h3>{r.name}</h3><p>{r.text}</p></div>
@@ -17,7 +18,7 @@ const v = String(Number((r.default * 100).toPrecision(3)));
     </summary>
     <div class="explain">
       <p>{r.why}</p>
-      <p class="mono">Last updated {longDate(r.updated)}</p>
+      <p class="mono">Default {pct(r.default)}, last updated {longDate(r.updated)}</p>
     </div>
   </details>
 </li>

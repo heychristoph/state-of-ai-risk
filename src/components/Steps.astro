@@ -1,0 +1,17 @@
+---
+// A path's steps as a timeline, top to bottom, ending at its end state. The rail on the left
+// carries the chance that every step so far holds: it narrows as the path goes on. Used on the
+// path pages and on Your model.
+import type { FamilyView } from '../lib/model';
+import { pct } from '../lib/format';
+import StepRow from './StepRow.astro';
+interface Props { f: FamilyView }
+const { f } = Astro.props;
+let p = 1;
+const sofar = f.steps.map((r) => (p *= r.default));
+---
+<p class="rail-head">So far</p>
+<ul class="rows votes steps" data-steps>
+  {f.steps.map((r, i) => <StepRow r={r} sofar={sofar[i]} end={!f.end && i === f.steps.length - 1} />)}
+  {f.end && <li class="end"><span class="node" data-sofar>{pct(p)}</span><div class="row"><div><h3>End state</h3>{f.end && <p>{f.end.text}</p>}</div></div></li>}
+</ul>

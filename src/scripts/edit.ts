@@ -79,6 +79,17 @@ function render() {
   if (figure && data.family) figure.textContent = pct(res.families[data.family]);
   for (const el of document.querySelectorAll<HTMLElement>('[data-fam-value]')) el.textContent = pct(res.families[el.dataset.famValue!]);
   reset.disabled = !changed;
+  // The rail: the chance that every step so far holds, down to the end state.
+  for (const list of document.querySelectorAll<HTMLElement>('[data-steps]')) {
+    let so = 1, moved = false;
+    for (const li of list.children) {
+      const key = li.querySelector<HTMLElement>('[data-row]')?.dataset.row;
+      if (key) { so *= mine.get(key) ?? base.get(key)!.value; moved ||= mine.has(key); }
+      const node = li.querySelector<HTMLElement>('[data-sofar]')!;
+      node.textContent = pct(so);
+      node.classList.toggle('changed', moved);
+    }
+  }
   for (const el of document.querySelectorAll<HTMLElement>('[data-row]')) {
     const key = el.dataset.row!, p = mine.get(key) ?? base.get(key)!.value;
     el.classList.toggle('changed', mine.has(key));
