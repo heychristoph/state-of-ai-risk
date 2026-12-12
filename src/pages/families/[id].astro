@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import Lane from '../../components/Lane.astro';
 import Strip from '../../components/Strip.astro';
+import Trace from '../../components/Trace.astro';
 import { load } from '../../lib/model';
 import { GROUPS, STATUS, longDate, pct, shortDate } from '../../lib/format';
 import { STRENGTH } from '../../engine/update';
@@ -22,6 +23,8 @@ const forecastsFor = (key: string) => m.forecasts.filter((o) => o.maps.includes(
 const driverOf = (id?: string) => m.drivers.find((d) => d.id === id);
 const evidenceFor = (key: string) => [...m.backfill, ...m.log.filter((e) => e.status === 'applied' && e.kind === 'evidence')].filter((e) => e.step === key).sort((a, b) => (a.published ?? a.date) < (b.published ?? b.date) ? 1 : -1);
 const like = (p: number, span?: string) => likeText(nearest(m.comparisons, p, span));
+const famHistory = m.history.filter((h) => h.families?.[f.id]).map((h) => ({ ...h, mean: h.families[f.id].mean, combined: undefined }));
+const famEvents = [...m.backfill, ...m.log.filter((e) => e.status === 'applied')].filter((e) => e.step.startsWith(f.id + '.')).map((e) => ({ date: e.kind === 'evidence' ? (e.published ?? e.date) : e.date, title: e.title, url: e.url, step: f.steps.find((r) => r.key === e.step)?.name ?? '', up: e.direction !== 'down' }));
 const product = f.steps.map((r) => pct(r.range.best)).join(' × ');
 const data = {
   rows: m.engineRows,
@@ -32,20 +35,19 @@ const data = {
 };
 ---
 <Base title={f.name} description={`${f.summary} Chance within ${m.meta.windowYears} years: ${pct(s.mean)}, 90% range ${pct(s.p5)} to ${pct(s.p95)}.`} current="/" family={f.id}>
-  <div class="wrap">
-    <p class="crumb"><a href="/#sources">Our step model</a> / {group.name}</p>
-    <div class="phead">
+  <div class="paper">
+    <div class="wrap reading fam">
       <div>
+        <p class="crumb"><a href="/#sources">Our step model</a> / {group.name}</p>
         <h1>{f.name}</h1>
-        <p class="dek">{f.summary}</p>
+        <p class="value" data-fam-figure>{pct(s.mean)}</p>
+        <p class="meta">{like(s.mean, '10 years')}. {longDate(m.history.at(-1)!.date)}.</p>
       </div>
-      <div class="result">
-        <p class="figure" data-fam-figure>{pct(s.mean)}</p>
-        <div style="margin-top:var(--s3)"><Lane stat={s} /></div>
-        <p class="note">{pct(s.p5)} to {pct(s.p95)}. {like(s.mean, '10 years')}.</p>
-      </div>
+      <Trace history={famHistory} single={f.name} events={famEvents} />
     </div>
-
+  </div>
+  <div class="wrap">
+    <p class="dek" style="padding-top:var(--s6)">{f.summary}</p>
     <section style="padding-top:var(--s7)">
       <h2>Steps, each given the ones above</h2>
       <div class="yours" id="yours" hidden>

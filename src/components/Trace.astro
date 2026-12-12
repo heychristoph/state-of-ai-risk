@@ -4,8 +4,8 @@
 // one dot at the latest reading. Readings rebuilt after the fact are dashed.
 import { addDays, daysBetween, pct, shortDate } from '../lib/format';
 import type { Reading } from '../engine/types';
-interface Props { history: Reading[]; events?: { date: string; title: string; url?: string; step: string; href?: string; up: boolean }[]; /** Sources published once: drawn as one dot, not a line. */ once?: { who: string; read: string }[] }
-const { history, events = [], once = [] } = Astro.props;
+interface Props { history: Reading[]; events?: { date: string; title: string; url?: string; step: string; href?: string; up: boolean }[]; /** Sources published once: drawn as one dot, not a line. */ once?: { who: string; read: string }[]; /** One line only: `mean` of each reading, named `label`. */ single?: string }
+const { history, events = [], once = [], single } = Astro.props;
 
 const SHORT: Record<string, string> = {
   "This site's step model": 'Our step model',
@@ -16,12 +16,12 @@ const SHORT: Record<string, string> = {
 };
 const short = (w: string) => SHORT[w] ?? w;
 const votesOf = (h: Reading) => h.combined?.votes ?? [{ who: "This site's step model", value: h.mean, ours: true }];
-const pts = history.map((h) => ({ date: h.date, v: h.combined?.value ?? h.mean, rebuilt: !!h.reconstructed, votes: votesOf(h) }));
+const pts = history.map((h) => ({ date: h.date, v: single ? h.mean : h.combined?.value ?? h.mean, rebuilt: !!h.reconstructed, votes: votesOf(h) }));
 const first = pts[0].date, now = pts.at(-1)!;
 const days = daysBetween(first, now.date);
 const span = Math.max(days, 30);
 const names = [...new Set(pts.flatMap((p) => p.votes.map((v) => v.who)))];
-const series = names.map((who) => ({ who, ours: pts.some((p) => p.votes.find((v) => v.who === who)?.ours), pts: pts.flatMap((p) => { const v = p.votes.find((x) => x.who === who); return v ? [{ date: p.date, v: v.value }] : []; }) }));
+const series = (single ? [] : names).map((who) => ({ who, ours: pts.some((p) => p.votes.find((v) => v.who === who)?.ours), pts: pts.flatMap((p) => { const v = p.votes.find((x) => x.who === who); return v ? [{ date: p.date, v: v.value }] : []; }) }));
 
 // Each change in the headline, split exactly by source: the headline is the mean of log-odds.
 const lo = (p: number) => Math.log(p / (1 - p));
@@ -52,7 +52,7 @@ for (const e of events) {
   if (at >= 0) updates.set(at, [...(updates.get(at) ?? []), e]);
 }
 const all = pts.flatMap((p) => p.votes.map((v) => v.value));
-const TICKS = [0.001, 0.003, 0.01, 0.03, 0.1, 0.3];
+const TICKS = [0.00001, 0.00003, 0.0001, 0.0003, 0.001, 0.003, 0.01, 0.03, 0.1, 0.3];
 const yMin = TICKS.findLast((t) => t <= Math.min(...all) * 0.9) ?? TICKS[0];
 const yMax = TICKS.find((t) => t >= Math.max(...all) * 1.1) ?? TICKS.at(-1)!;
 const yt = TICKS.filter((t) => t >= yMin && t <= yMax);
@@ -68,7 +68,7 @@ else {
     if (i % every === 0) xt.push(d);
   }
 }
-const sizes = [{ cls: 'wide', W: 720, H: 360, L: 40, R: 170, T: 14, B: 30, skip: 1 }, { cls: 'narrow', W: 400, H: 330, L: 42, R: 14, T: 14, B: 30, skip: 2 }];
+const sizes = [{ cls: 'wide', W: 720, H: 360, L: single ? 56 : 40, R: 170, T: 14, B: 30, skip: 1 }, { cls: 'narrow', W: 400, H: 330, L: single ? 56 : 42, R: 14, T: 14, B: 30, skip: 2 }];
 const firstReal = pts.findIndex((p) => !p.rebuilt);
 const realFrom = firstReal < 0 ? now.date : pts[firstReal].date;
 const draw = ({ W, H, L, R, T, B }: (typeof sizes)[number]) => {
@@ -93,7 +93,7 @@ const split = (ps: { date: string; v: number }[]) => ({ old: ps.filter((p) => p.
     const tip = (label: string, tx0: number, ty: number, right = false) => { const tw = label.length * 7.9 + 16, tx = right ? Math.max(tx0 - tw, 2) : Math.min(Math.max(tx0, 2), Math.max(W - tw - 2, 2)); return <g class="tip"><rect x={tx} y={ty} width={tw} height="24" fill="var(--ink)" /><text x={tx + 8} y={ty + 16}>{label}</text></g>; };
     return (
   <svg class={z.cls} viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`The headline and each of its sources over time. Latest ${pct(now.v)}.`}>
-    {yt.map((t) => <><line x1={L} x2={W - R} y1={y(t)} y2={y(t)} stroke="var(--grid-strong)" /><text x={L - 8} y={y(t) + 4} text-anchor="end">{Number((t * 100).toPrecision(1))}%</text></>)}
+    {yt.map((t) => <><line x1={L} x2={W - R} y1={y(t)} y2={y(t)} stroke="var(--grid-strong)" /><text x={L - 8} y={y(t) + 4} text-anchor="end">{Number((t * 100).toPrecision(1)).toLocaleString('en', { maximumFractionDigits: 4 })}%</text></>)}
     {xt.filter((_, i) => i % z.skip === 0).map((d) => <text x={x(d)} y={H - B + 18} text-anchor="middle">{days < 60 ? shortDate(d, d === first) : shortDate(d, d.slice(5, 7) === '01').replace(/^1 /, '')}</text>)}
     {series.map((s) => {
       const p = split(s.pts), last = s.pts.at(-1)!;
@@ -121,31 +121,32 @@ const split = (ps: { date: string; v: number }[]) => ({ old: ps.filter((p) => p.
         </g>
       );
     })}
-    {[...updates].map(([at, es]) => {
-      const own = pts[at].votes.find((v) => v.ours);
-      if (!own) return null;
-      const ux = x(pts[at].date), uy = y(own.value);
-      const was = pts[at - 1]?.votes.find((v) => v.ours)?.value;
-      const card = { date: shortDate(pts[at].date, true), from: was === undefined ? '' : (was * 100).toFixed(2) + '%', to: (own.value * 100).toFixed(2) + '%', items: es.map((e) => ({ title: e.title, url: e.url, step: e.step, href: e.href, up: e.up })) };
-      return (
-        <g class="up" tabindex="0" role="button" aria-label={`${card.date}: ${es[0].title}`} data-card={JSON.stringify(card)}>
-          <circle cx={ux} cy={uy} r="12" fill="transparent" />
-          <circle class="dot" cx={ux} cy={uy} r="4" fill="var(--pen-2)" stroke="var(--chart)" stroke-width="1.5" />
-        </g>
-      );
-    })}
     <g class="avg" tabindex="0">
     {main.old.length > 1 && <path d={line(main.old)} fill="none" stroke="var(--pen)" stroke-width="3" stroke-dasharray="7 5" stroke-linejoin="round" />}
     {main.cur.length > 1 && <path class="trace-line" d={line(main.cur)} pathLength="1" fill="none" stroke="var(--pen)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />}
     <path class="hit" d={line(pts)} fill="none" stroke="transparent" stroke-width="16" />
     {(() => {
-      const label = `${pct(now.v)} Combined`, tw = label.length * 7.9 + 16;
+      const label = single ? pct(now.v) : `${pct(now.v)} Combined`, tw = label.length * 7.9 + 16;
       const tx = z.cls === 'wide' ? nx + 8 : Math.max(nx - tw, 2), ty = z.cls === 'wide' ? y(now.v) - 12 : y(now.v) - 34;
       return <g class="tip"><rect x={tx} y={ty} width={tw} height="24" fill="var(--pen)" /><text x={tx + 8} y={ty + 16}>{label}</text></g>;
     })()}
     </g>
+    {[...updates].map(([at, es]) => {
+      const own = single ? { value: pts[at].v } : pts[at].votes.find((v) => v.ours);
+      if (!own) return null;
+      const ux = x(pts[at].date), uy = y(own.value);
+      const was = single ? pts[at - 1]?.v : pts[at - 1]?.votes.find((v) => v.ours)?.value;
+      const digits = Math.max(2, 1 - Math.floor(Math.log10(own.value * 100)));
+      const card = { noun: single ? 'this path' : 'our model', date: shortDate(pts[at].date, true), from: was === undefined ? '' : (was * 100).toFixed(digits) + '%', to: (own.value * 100).toFixed(digits) + '%', items: es.map((e) => ({ title: e.title, url: e.url, step: e.step, href: e.href, up: e.up })) };
+      return (
+        <g class="up" tabindex="0" role="button" aria-label={`${card.date}: ${es[0].title}`} data-card={JSON.stringify(card)}>
+          <circle cx={ux} cy={uy} r="12" fill="transparent" />
+          <circle class="dot" cx={ux} cy={uy} r="4" fill="var(--ink-2)" stroke="var(--chart)" stroke-width="1.5" />
+        </g>
+      );
+    })}
     <circle class="pen-dot" cx={nx} cy={y(now.v)} r="5.5" fill="var(--pen)" stroke="var(--chart)" stroke-width="2" />
-    {z.cls === 'wide' && <text class="t-pen main" x={nx + 10} y={y(now.v) + 4}>Combined</text>}
+    {z.cls === 'wide' && !single && <text class="t-pen main" x={nx + 10} y={y(now.v) + 4}>Combined</text>}
   </svg>
     );
   })}
@@ -157,10 +158,10 @@ const split = (ps: { date: string; v: number }[]) => ({ old: ps.filter((p) => p.
   for (const fig of document.querySelectorAll<HTMLElement>('figure.plot')) {
     const box = fig.querySelector<HTMLElement>('.card')!;
     const show = (g: Element) => {
-      const c = JSON.parse((g as HTMLElement).dataset.card!) as { date: string; from: string; to: string; items: { title: string; url?: string; step: string; href?: string; up: boolean }[] };
+      const c = JSON.parse((g as HTMLElement).dataset.card!) as { noun: string; date: string; from: string; to: string; items: { title: string; url?: string; step: string; href?: string; up: boolean }[] };
       fig.querySelectorAll('.up.on').forEach((x) => x.classList.remove('on'));
       fig.querySelectorAll(`.up[data-card]`).forEach((x) => { if ((x as HTMLElement).dataset.card === (g as HTMLElement).dataset.card) x.classList.add('on'); });
-      box.innerHTML = `<p class="when">${esc(c.date)}${c.from && c.from !== c.to ? ` · our model ${c.from} to ${c.to}` : ''}</p>` + c.items.map((i) => `<p>${i.url ? `<a href="${esc(i.url)}">${esc(i.title)}</a>` : esc(i.title)}</p><p class="step">${i.up ? '↑' : '↓'} ${i.href ? `<a href="${esc(i.href)}">${esc(i.step)}</a>` : esc(i.step)}</p>`).join('');
+      box.innerHTML = `<p class="when">${esc(c.date)}${c.from && c.from !== c.to ? ` · ${c.noun} ${c.from} to ${c.to}` : ''}</p>` + c.items.map((i) => `<p>${i.url ? `<a href="${esc(i.url)}">${esc(i.title)}</a>` : esc(i.title)}</p><p class="step">${i.up ? '↑' : '↓'} ${i.href ? `<a href="${esc(i.href)}">${esc(i.step)}</a>` : esc(i.step)}</p>`).join('');
       box.hidden = false;
     };
     fig.querySelectorAll('.up').forEach((g) => { g.addEventListener('click', () => show(g)); g.addEventListener('focus', () => show(g)); g.addEventListener('mouseenter', () => show(g)); });

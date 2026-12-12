@@ -72,6 +72,9 @@ button, input { font: inherit; color: inherit; }
 .reading { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--s7); align-items: end; }
 .reading h1 { font-size: clamp(20px, 2vw, 24px); font-weight: 600; font-stretch: 100%; letter-spacing: 0; line-height: 1.3; max-width: 24ch; }
 .reading .value { font: 800 clamp(120px, 17vw, 232px)/0.84 var(--sans); font-stretch: 66%; letter-spacing: -0.02em; margin: var(--s4) 0 var(--s4) -0.03em; max-width: none; color: var(--pen); }
+.reading.fam .value { font-size: clamp(88px, 11vw, 150px); }
+.reading.fam .crumb { padding-top: 0; margin-bottom: var(--s3); }
+.reading .value.mine { color: var(--pen-2); }
 .reading .value small { font-size: 0.42em; font-weight: 700; margin-left: 0.04em; }
 .reading .band { font: 500 15px/1.5 var(--mono); color: var(--ink); max-width: 40ch; }
 .reading .meta { font: 400 12px/1.6 var(--mono); color: var(--ink-2); max-width: 46ch; margin-top: var(--s2); }
@@ -84,13 +87,10 @@ button, input { font: inherit; color: inherit; }
 .plot .src { outline: none; cursor: default; }
 .plot .src path:not(.hit) { stroke: var(--ink-3); }
 .plot .src circle:not(.hit) { fill: var(--ink-3); }
-.plot .src.own path:not(.hit) { stroke: var(--pen-2); stroke-width: 2; stroke-dasharray: none; }
-.plot .src.own circle:not(.hit) { fill: var(--pen-2); }
-.plot .src.own .tip rect { fill: var(--pen-2); }
 .plot .up { outline: none; cursor: pointer; }
 .plot .up:hover .dot, .plot .up.on .dot { r: 6px; }
 .plot .yr { font-size: 11px; fill: var(--ink-3); }
-.plot .card { margin-top: var(--s2); padding: 10px 12px; border-left: 3px solid var(--pen-2); background: var(--paper); font-size: 15px; line-height: 1.35; }
+.plot .card { margin-top: var(--s2); padding: 10px 12px; border-left: 3px solid var(--ink); background: var(--paper); font-size: 15px; line-height: 1.35; }
 .plot .card p { margin: 0; }
 .plot .card .when, .plot .card .step { font: 400 12px/1.6 var(--mono); color: var(--ink-2); }
 .plot .card .step + p { margin-top: 8px; }
@@ -98,8 +98,8 @@ button, input { font: inherit; color: inherit; }
 .plot .mk:hover .tip, .plot .mk:focus .tip { opacity: 1; }
 .plot .tip { opacity: 0; pointer-events: none; }
 .plot .tip text { fill: var(--paper); }
-.plot .src:not(.own):hover path:not(.hit), .plot .src:not(.own):focus path:not(.hit) { stroke: var(--ink); stroke-width: 2; }
-.plot .src:not(.own):hover circle:not(.hit), .plot .src:not(.own):focus circle:not(.hit) { fill: var(--ink); }
+.plot .src:hover path:not(.hit), .plot .src:focus path:not(.hit) { stroke: var(--ink); stroke-width: 2; }
+.plot .src:hover circle:not(.hit), .plot .src:focus circle:not(.hit) { fill: var(--ink); }
 .plot .src:hover .tip, .plot .src:focus .tip, .plot .avg:hover .tip, .plot .avg:focus .tip { opacity: 1; }
 .plot .avg { outline: none; cursor: default; }
 .plot svg:has(.avg:hover) .main, .plot svg:has(.avg:focus) .main { opacity: 0; }
@@ -168,8 +168,6 @@ a.row:hover h3, a.row:hover h4 { text-decoration: underline; text-decoration-thi
 
 /* votes: the sources behind the headline */
 .votes { margin-top: var(--s5); }
-.votes .row.ours h3 { color: var(--pen-2); }
-.votes .row.ours .num b { color: var(--pen-2); }
 .like { font: 400 12px/1.5 var(--mono); color: var(--ink-2); margin-top: var(--s2); }
 .like:empty { display: none; }
 .basis { font: 400 12px/1.5 var(--mono); color: var(--ink-2); margin-top: var(--s4); }
@@ -419,5 +417,5 @@ details[open] > summary { margin-bottom: var(--s3); }
 .evi li { display: grid; grid-template-columns: 16px minmax(0, 1fr); gap: 0 6px; padding: 4px 0; }
 .evi li > span:first-child { font-weight: 700; }
 .evi .up { color: var(--pen); }
-.evi .down { color: var(--pen-2); }
+.evi .down { color: var(--ink); }
 .evi .src { grid-column: 2; font: 400 12px/1.5 var(--mono); color: var(--ink-2); }
