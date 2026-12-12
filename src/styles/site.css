@@ -151,7 +151,8 @@ button, input { font: inherit; color: inherit; }
 /* sections */
 section { padding: var(--s8) 0 0; }
 .dek { font-size: 20px; line-height: 1.45; color: var(--ink-2); max-width: 60ch; }
-h2 + .dek, h1 + .dek { margin-top: var(--s3); }
+h2 + .dek { margin-top: var(--s3); }
+h1 + .dek, h1 + .by { margin-top: var(--s4); }
 .note { font: 400 12px/1.6 var(--mono); color: var(--ink-3); max-width: 78ch; }
 .note a { color: var(--ink-2); }
 .sec-head { border-bottom: 2px solid var(--ink); padding-bottom: var(--s4); }
@@ -304,7 +305,7 @@ p.formula.eq { font: 500 13px/1.7 var(--mono); }
 
 /* prose pages */
 .prose { padding-top: var(--s7); }
-.prose h1 + .dek { margin-top: var(--s4); }
+.prose h1 + p { margin-top: var(--s4); }
 .prose h2 { margin-top: var(--s7); font-size: 26px; scroll-margin-top: var(--s5); }
 .prose h3 { margin-top: var(--s5); font-size: 18px; }
 .prose h2 + p, .prose h2 + ol, .prose h2 + ul, .prose h2 + dl, .prose h3 + p, .prose h3 + ul { margin-top: var(--s3); }
@@ -312,7 +313,6 @@ p.formula.eq { font: 500 13px/1.7 var(--mono); }
 .prose li + li { margin-top: var(--s2); }
 .prose p + ol, .prose p + ul, .prose ol + p, .prose ul + p, .prose p + .formula, .prose .formula + p, .prose p + .tablewrap, .prose .tablewrap + p { margin-top: var(--s3); }
 .prose address { font-style: normal; margin-top: var(--s3); }
-.prose .updated { margin-top: var(--s3); }
 .vocab { margin: var(--s4) 0 0; border-top: 2px solid var(--ink); max-width: 940px; }
 .vocab div { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: var(--s5); padding: var(--s3) 0; border-bottom: 1px solid var(--grid-strong); }
 .vocab dt { font-weight: 650; }
