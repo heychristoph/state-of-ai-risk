@@ -127,10 +127,7 @@ const split = (ps: { date: string; v: number }[]) => ({ old: ps.filter((p) => p.
       // Redraws every line with each source's figures multiplied in odds by its factor: the bias
       // correction. `detail.f` maps a source's name to its factor; a missing name is left as read.
       const y = (p: number) => h.T + (1 - (Math.log(Math.min(Math.max(p, h.yMin), h.yMax)) - Math.log(h.yMin)) / (Math.log(h.yMax) - Math.log(h.yMin))) * (h.B - h.T);
-      const n = h.xs.length, asRead = h.rows.map((r) => [...r.ys]);
-      const ghosts = document.createElementNS('http://www.w3.org/2000/svg', 'g');
-      ghosts.setAttribute('class', 'ghosts');
-      svg.insertBefore(ghosts, svg.querySelector('text.end'));
+      const n = h.xs.length;
       fig.addEventListener('retrace', (e) => {
         const f = (e as CustomEvent<{ f: Record<string, number> }>).detail.f;
         const src = h.rows.slice(1), moved = src.map((r) => r.all.map((v) => (v === null ? null : adj(v, f[r.who] ?? 1))));
@@ -148,18 +145,6 @@ const split = (ps: { date: string; v: number }[]) => ({ old: ps.filter((p) => p.
             if (yy !== null && yy !== undefined) el.setAttribute(el instanceof SVGCircleElement ? 'cy' : 'y', String(yy + Number(el.dataset.dy ?? 0)));
           }
         }
-        // Where a figure moved, its place as read stays as a hollow dot joined to the new one.
-        ghosts.replaceChildren();
-        h.rows.forEach((r, k) => {
-          const i = r.dot >= 0 ? r.dot : n - 1, y0 = asRead[k][i], y1 = r.ys[i];
-          if (y0 === null || y1 === null || y0 === undefined || y1 === undefined || Math.abs(y0 - y1) < 2) return;
-          const cx = svg.querySelector(`circle[data-r="${k}"][data-i="${i}"]`)?.getAttribute('cx') ?? String(h.xs[i]);
-          const line = document.createElementNS('http://www.w3.org/2000/svg', 'line'), dot = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-          for (const [a, v] of [['x1', cx], ['x2', cx], ['y1', String(y0)], ['y2', String(y1)]]) line.setAttribute(a, v);
-          for (const [a, v] of [['cx', cx], ['cy', String(y0)], ['r', k ? '3' : '4.5']]) dot.setAttribute(a, v);
-          dot.setAttribute('class', r.kind); line.setAttribute('class', r.kind);
-          ghosts.append(line, dot);
-        });
         // The names at the right end follow their lines, pushed apart so none overlap.
         const own = svg.querySelector<SVGCircleElement>('.own-dot');
         const labels = [...svg.querySelectorAll<SVGTextElement>('text.end')].map((t) => ({ t, ly: Number(t.dataset.lr) < 0 ? Number(own?.getAttribute('cy') ?? 0) : h.rows[Number(t.dataset.lr)].ys[n - 1] ?? 0 })).sort((a, b) => a.ly - b.ly);

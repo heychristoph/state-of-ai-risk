@@ -25,7 +25,7 @@ function render() {
   }
   // On the charts, each hollow dot is its forecast times the factor for low forecasts.
   for (const fig of document.querySelectorAll<HTMLElement>('[data-calib]')) {
-    const k = JSON.parse(fig.dataset.scale!) as { L: number; R: number; W: number; MIN: number; MAX: number }, id = fig.dataset.calib!, f = toF(s.f[id] ?? defaults[id]);
+    const k = JSON.parse(fig.dataset.scale!) as { L: number; R: number; W: number; MIN: number; MAX: number }, f = fig.dataset.calib!.split(',').reduce((a, key) => a * toF(s.f[key] ?? defaults[key]), 1);
     const x = (p: number) => k.L + ((Math.log(Math.min(Math.max(p, k.MIN), k.MAX)) - Math.log(k.MIN)) / (Math.log(k.MAX) - Math.log(k.MIN))) * (k.W - k.L - k.R);
     for (const el of fig.querySelectorAll<SVGElement>('.to')) el.setAttribute(el instanceof SVGCircleElement ? 'cx' : 'x2', x(Number(el.dataset.p) * f).toFixed(1));
   }

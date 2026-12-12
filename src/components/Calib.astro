@@ -3,8 +3,8 @@
 // were right; below it they were too high.
 import { pct } from '../lib/format';
 import type { Bin } from '../lib/bias';
-interface Props { bins: Bin[]; /** The default factor for low forecasts: each dot gets a hollow twin with its forecast multiplied by it. */ factor: number; /** The source's id: the twins follow its slider. */ id: string; name: string; unit: string }
-const { bins, factor, id, name, unit } = Astro.props;
+interface Props { bins: Bin[]; /** The default factor for low forecasts: each dot gets a hollow twin with its forecast multiplied by it. */ factor: number; /** The factor keys whose sliders the twins follow, multiplied. */ keys: string[]; name: string; unit: string; caption: string }
+const { bins, factor, keys, name, unit, caption } = Astro.props;
 const W = 400, H = 320, L = 52, R = 14, T = 12, B = 44, MIN = 0.001, MAX = 0.3;
 const ticks = [0.001, 0.003, 0.01, 0.03, 0.1, 0.3];
 const f = (p: number) => (Math.log(Math.min(Math.max(p, MIN), MAX)) - Math.log(MIN)) / (Math.log(MAX) - Math.log(MIN));
@@ -13,7 +13,7 @@ const shown = bins.filter((b) => b.mean_pred > 0 && b.mean_pred <= MAX && b.n !=
 const lab = (t: number) => `${Number((t * 100).toPrecision(1))}%`;
 const tip = (b: Bin) => `Forecast ${pct(b.mean_pred)}, came true ${b.obs ? pct(b.obs) : '0%'}${b.n ? ` (${b.yes!.toLocaleString('en-US')} of ${b.n.toLocaleString('en-US')} ${unit})` : ''}`;
 ---
-<figure class="calib" data-calib={id} data-scale={JSON.stringify({ L, R, W, MIN, MAX })}>
+<figure class="calib" data-calib={keys.join(',')} data-scale={JSON.stringify({ L, R, W, MIN, MAX })}>
   <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${name}: forecasts against how often they came true.`}>
     {ticks.map((t) => <>
       <line x1={L} x2={W - R} y1={y(t)} y2={y(t)} stroke="var(--grid)" />
@@ -38,4 +38,5 @@ const tip = (b: Bin) => `Forecast ${pct(b.mean_pred)}, came true ${b.obs ? pct(b
       );
     })}
   </svg>
+  <figcaption>{caption}</figcaption>
 </figure>

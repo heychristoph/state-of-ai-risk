@@ -546,20 +546,20 @@ h1.with-logo img { flex: none; }
 .steps-head .fv [data-bias-fig]:not(.mine) { color: var(--ink); }
 .prose .steps-head + p { margin-top: 0; }
 .prose .rows.one .row p { max-width: 60ch; }
-/* bias controls: one factor each, as wide as the text */
-.prose .steps-head, .bctls, .calib { max-width: var(--measure); }
-.bctls { display: grid; gap: var(--s5); margin-top: var(--s4); padding: var(--s4) 0; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--grid-strong); }
+/* bias page: each factor is a pair, its evidence on the left, its slider and reasoning on the right */
+.bias-page .steps-head { border-bottom: 2px solid var(--ink); }
+.bpair { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--s6); align-items: start; padding: var(--s5) 0; border-bottom: 1px solid var(--grid-strong); }
+.bpair.solo { grid-template-columns: minmax(0, 1fr); }
+.bpair.solo > div { max-width: var(--measure); }
+.bpair .calib { margin: 0; max-width: none; }
+.calib figcaption { font: 400 12px/1.5 var(--mono); color: var(--ink-2); margin-top: var(--s2); }
 .bctl .bh { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s4); }
-.bctl h3 { margin: 0; font-size: 17px; }
-.bctl .num { font: 800 26px/1 var(--sans); font-stretch: 70%; }
-.bctl input[type='range'] { display: block; width: 100%; margin: var(--s2) 0; accent-color: var(--ink); }
+.bctl h3 { margin: 0; font-size: 19px; }
+.bctl .num { font: 800 34px/1 var(--sans); font-stretch: 70%; }
+.bctl input[type='range'] { display: block; width: 100%; margin: var(--s3) 0; accent-color: var(--ink); }
 .bctl.changed .num { color: var(--pen-2); }
 .bctl.changed input[type='range'] { accent-color: var(--pen-2); }
-.prose .bctl p { margin: 0; font-size: 15px; color: var(--ink-2); max-width: none; }
-.prose .bctls + p.mono { margin-top: var(--s3); }
-.bias-pending [data-headline], .bias-pending [data-headline-like], .bias-pending [data-bias-row] > .num, .bias-pending [data-bias-row] > .lane, .bias-pending figure.plot svg, .bias-pending .bias, .bias-pending [data-bias-fig], .bias-pending [data-bias-avg] { visibility: hidden; }
-.lane .was { position: absolute; top: 50%; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; box-sizing: border-box; border: 2px solid var(--pen); background: var(--chart); }
-.lane .was[hidden] { display: none; }
-.plot .ghosts circle { fill: var(--chart); stroke: var(--ink-3); stroke-width: 1.25; }
-.plot .ghosts line { stroke: var(--ink-3); stroke-width: 1; }
-.plot .ghosts .main { stroke: var(--pen); stroke-width: 2; }
+.prose .bctl p, .prose .bpair p { margin: 0; font-size: 15px; color: var(--ink-2); max-width: none; }
+.prose .bpair .bctl + p { margin-top: var(--s3); }
+.prose .bpair + p.mono { margin-top: var(--s3); max-width: none; }
+@media (max-width: 900px) { .bpair { grid-template-columns: minmax(0, 1fr); gap: var(--s4); } }

@@ -16,6 +16,7 @@ export interface Part {
 export interface BiasSource {
   label: string;
   low_prob: { lt10: (Bin & { ratio_ci: [number, number] }) | null; bins: Bin[] };
+  ai_domain: { ai?: { bins?: Bin[] } | Bin[] | null };
   adjustment: { low_prob: Part; ai_domain: Part; combined_default: number };
   citations: { title: string; url: string }[];
 }
