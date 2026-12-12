@@ -60,7 +60,7 @@ const linked = (t: string) => t.split(/(https?:\/\/\S+?)(?=[,.]?(?:\s|$))/).map(
     <ul>
       {bots.map((f) => <li>{botOf(f.id) ? <a href={`/forecasters/${botOf(f.id)!.id}`}>{f.who}</a> : f.who}: {pct(f.value!)}, {longDate(f.read)}. The full write-up is on its page.</li>)}
     </ul>
-  ) : <p>Nobody yet. <a href="https://autocast.metaculus.com/">Metaculus Autocast</a>, FutureSearch and Lightning Rod are next.</p>}
+  ) : <p>Nobody yet. <a href="https://autocast.metaculus.com/">Metaculus Autocast</a>, <a href="https://futuresearch.ai/">FutureSearch</a> and <a href="https://www.prophetarena.co/ask">Prophet Arena</a> are next.</p>}
 
   <h3>How the question was written</h3>
   <ul>

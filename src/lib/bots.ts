@@ -17,6 +17,28 @@ export const BOTS: Bot[] = [
       'We give it one question and nothing else from this site.',
     ],
   },
+  {
+    id: 'futuresearch',
+    name: 'FutureSearch',
+    url: 'https://futuresearch.ai/',
+    link: 'FutureSearch',
+    logo: { src: '/logos/futuresearch.png', w: 32, h: 28 },
+    about: [
+      'AI forecasting agents by FutureSearch that research a question on the web and return a probability with a rationale.',
+      'We give them one question and nothing else from this site.',
+    ],
+  },
+  {
+    id: 'prophet-arena',
+    name: 'Prophet Arena',
+    url: 'https://www.prophetarena.co/ask',
+    link: 'Prophet Arena Ask',
+    logo: { src: '/logos/prophet-arena.png', w: 28, h: 28 },
+    about: [
+      'A live benchmark that scores AI models on real forecasting questions. Its Ask tool has a chosen frontier model research one question live and give a probability.',
+      'We give it one question and nothing else from this site.',
+    ],
+  },
 ];
 
 export const runs = () => read<BotRun[]>('data/bot-runs.json');

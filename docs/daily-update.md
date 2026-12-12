@@ -80,11 +80,9 @@ No family or step questions. The wording lives in `scripts/bot-questions.ts`.
 - `npm run bot-questions` writes that question to `data/bot-questions.json`.
 - `python3 scripts/ask-futuresearch.py` asks FutureSearch. Needs `FUTURESEARCH_API_KEY` and
   `pip install futuresearch pandas`.
-- `python3 scripts/ask-bots.py [--dry]` asks Lightning Rod (`LIGHTNINGROD_API_KEY`) and frontier models
-  through Cloudflare AI Gateway (`CLOUDFLARE_AI_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`), each with the Metaculus
-  template bot's prompt. Check `BOT_MODELS` against the gateway's model catalog first.
-- Both skip a forecaster that has already answered, so they are not part of the daily run. Re-ask by
+- It skips a question it has already answered, so it is not part of the daily run. Re-ask by
   deleting the entries, at most monthly.
-- Metaculus Autocast (https://autocast.metaculus.com/) has no API we know of and blocks automated access. A person runs
-  the question there and the result is recorded by hand in `data/forecasts.json` and `data/bot-runs.json` (bot `autocast`).
+- Metaculus Autocast (https://autocast.metaculus.com/) and Prophet Arena Ask (https://www.prophetarena.co/ask) have no API
+  for asking a question. A person runs the question there and the result is recorded by hand in
+  `data/forecasts.json` and `data/bot-runs.json` (bot `autocast` or `prophet-arena`), with the model used.
 - Then `npm run compute`, `npm run check`, build as above.
