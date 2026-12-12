@@ -11,6 +11,7 @@
  "sources": {
   "airo": {
    "label": "AIRO (FRI AI forecasters)",
+   "record": "Record: no resolved yes/no record of its own. The line borrows FutureSearch's and Prophet Arena's (Gemini 4 Argon).",
    "status": "published data, no per-bin counts",
    "n_questions": 20111,
    "ai_classification_method": "none (no AI / non-AI split published)",
@@ -104,6 +105,7 @@
   },
   "xpt-supers": {
    "label": "XPT superforecasters",
+   "record": "Record: the panel's own forecasts on 7 resolved XPT questions.",
    "status": "published data, no bin calibration",
    "n_questions": null,
    "ai_classification_method": "source's own AI-progress question set",
@@ -144,6 +146,7 @@
   },
   "xpt-experts": {
    "label": "XPT experts",
+   "record": "Record: the panel's own forecasts on 7 resolved XPT questions.",
    "status": "published data, no bin calibration",
    "n_questions": null,
    "ai_classification_method": "source's own AI-progress question set",
@@ -184,6 +187,7 @@
   },
   "leap": {
    "label": "LEAP panel",
+   "record": "Record: the panel's own forecasts on resolved LEAP questions, which are amounts, not yes/no.",
    "status": "published data, 3 resolved questions",
    "n_questions": 3,
    "ai_classification_method": "all questions are about AI",
@@ -238,6 +242,7 @@
   },
   "metaculus-autocast": {
    "label": "Metaculus Autocast",
+   "record": "Record: none of its own that we found. The line borrows FutureSearch's and Prophet Arena's (Gemini 4 Argon).",
    "status": "researched 2026-12-12: no calibration data published",
    "n_questions": null,
    "ai_classification_method": null,

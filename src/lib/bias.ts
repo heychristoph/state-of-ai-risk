@@ -27,6 +27,8 @@ export interface Part {
 }
 export interface BiasSource {
   label: string;
+  /** Whose resolved forecasts the chart and the line come from. */
+  record?: string;
   ai_domain: { ai?: { bins?: Bin[] } | Bin[] | null };
   adjustment: { low_prob: Part; ai_domain: Part; combined_default: number; explain: { low_prob?: string; ai_domain?: string }; resolved_questions?: { question: string; forecast: number; outcome: number; ai: boolean }[]; resolved_amounts?: { question: string; forecast: number; actual: number; actual_text?: string }[] };
   low_prob: { lt10: (Bin & { ratio_ci: [number, number] }) | null; bins: Bin[]; points?: (Bin & { group: 'all' | 'ai' | 'non_ai' })[] };

@@ -230,7 +230,7 @@
 <line x1="1462.0" y1="484.0" x2="1778.7" y2="104.0" stroke="#666666" stroke-width="1" stroke-dasharray="2 3"/>
 <text x="1470.0" y="120.0" font-size="10" fill="#666666" text-anchor="start" font-weight="400">forecast too high</text>
 <text x="1834.0" y="474.0" font-size="10" fill="#666666" text-anchor="end" font-weight="400">forecast too low</text>
-<text x="1462.0" y="94.0" font-size="12.5" fill="#191919" text-anchor="start" font-weight="600">FutureSearch: benchmark forecast date</text>
+<text x="1462.0" y="94.0" font-size="12.5" fill="#191919" text-anchor="start" font-weight="600">FutureSearch (published benchmark forecaster): benchmark forecast date</text>
 <text x="1652.0" y="520.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">Observed: share that resolved YES</text>
 <text x="0.0" y="0.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400" transform="translate(1418.0 294.0) rotate(-90)">Predicted probability (mean forecast in bin)</text>
 </g>
@@ -238,7 +238,7 @@
 <line x1="1462.0" x2="1842.0" y1="484.0" y2="484.0" stroke="#008a17" stroke-width="1.5" stroke-opacity="0.9"/>
 <line x1="1462.0" x2="1462.0" y1="481.0" y2="487.0" stroke="#008a17" stroke-width="1.5" stroke-opacity="0.9"/>
 <line x1="1842.0" x2="1842.0" y1="481.0" y2="487.0" stroke="#008a17" stroke-width="1.5" stroke-opacity="0.9"/>
-<title>FutureSearch, forecast 0-1% (mean 0%): 0 of 2 resolved YES, observed 0% (95% interval 0% to 66%)</title>
+<title>FutureSearch (published benchmark forecaster), forecast 0-1% (mean 0%): 0 of 2 resolved YES, observed 0% (95% interval 0% to 66%)</title>
 <circle cx="1462.0" cy="484.0" r="4.5" fill="#ffffff" stroke="#008a17" stroke-width="2"/>
 <text x="1847.0" y="487.5" font-size="9.5" fill="#666666" text-anchor="start" font-weight="400">0/2</text>
 </g>
@@ -246,7 +246,7 @@
 <line x1="1462.0" x2="1842.0" y1="446.0" y2="446.0" stroke="#008a17" stroke-width="1.5" stroke-opacity="0.9"/>
 <line x1="1462.0" x2="1462.0" y1="443.0" y2="449.0" stroke="#008a17" stroke-width="1.5" stroke-opacity="0.9"/>
 <line x1="1842.0" x2="1842.0" y1="443.0" y2="449.0" stroke="#008a17" stroke-width="1.5" stroke-opacity="0.9"/>
-<title>FutureSearch, forecast 1-2% (mean 1%): 0 of 26 resolved YES, observed 0% (95% interval 0% to 13%)</title>
+<title>FutureSearch (published benchmark forecaster), forecast 1-2% (mean 1%): 0 of 26 resolved YES, observed 0% (95% interval 0% to 13%)</title>
 <circle cx="1462.0" cy="446.0" r="4.5" fill="#ffffff" stroke="#008a17" stroke-width="2"/>
 <text x="1847.0" y="449.5" font-size="9.5" fill="#666666" text-anchor="start" font-weight="400">0/26</text>
 </g>
@@ -254,7 +254,7 @@
 <line x1="1474.8" x2="1626.8" y1="371.7" y2="371.7" stroke="#008a17" stroke-width="1.5" stroke-opacity="0.9"/>
 <line x1="1474.8" x2="1474.8" y1="368.7" y2="374.7" stroke="#008a17" stroke-width="1.5" stroke-opacity="0.9"/>
 <line x1="1626.8" x2="1626.8" y1="368.7" y2="374.7" stroke="#008a17" stroke-width="1.5" stroke-opacity="0.9"/>
-<title>FutureSearch, forecast 2-5% (mean 3.0%): 2 of 136 resolved YES, observed 1.5% (95% interval 0.4% to 5.2%)</title>
+<title>FutureSearch (published benchmark forecaster), forecast 2-5% (mean 3.0%): 2 of 136 resolved YES, observed 1.5% (95% interval 0.4% to 5.2%)</title>
 <circle cx="1508.6" cy="371.7" r="4.5" fill="#008a17" stroke="#ffffff" stroke-width="1.5"/>
 <text x="1631.8" y="375.2" font-size="9.5" fill="#666666" text-anchor="start" font-weight="400">n=136</text>
 </g>
@@ -262,7 +262,7 @@
 <line x1="1504.3" x2="1638.0" y1="233.2" y2="233.2" stroke="#008a17" stroke-width="1.5" stroke-opacity="0.9"/>
 <line x1="1504.3" x2="1504.3" y1="230.2" y2="236.2" stroke="#008a17" stroke-width="1.5" stroke-opacity="0.9"/>
 <line x1="1638.0" x2="1638.0" y1="230.2" y2="236.2" stroke="#008a17" stroke-width="1.5" stroke-opacity="0.9"/>
-<title>FutureSearch, forecast 5-10% (mean 6.6%): 7 of 255 resolved YES, observed 2.7% (95% interval 1.3% to 5.6%)</title>
+<title>FutureSearch (published benchmark forecaster), forecast 5-10% (mean 6.6%): 7 of 255 resolved YES, observed 2.7% (95% interval 1.3% to 5.6%)</title>
 <circle cx="1548.9" cy="233.2" r="4.5" fill="#008a17" stroke="#ffffff" stroke-width="1.5"/>
 <text x="1643.0" y="236.7" font-size="9.5" fill="#666666" text-anchor="start" font-weight="400">n=255</text>
 </g>
@@ -296,41 +296,41 @@
 <line x1="1928.0" y1="484.0" x2="2244.7" y2="104.0" stroke="#666666" stroke-width="1" stroke-dasharray="2 3"/>
 <text x="1936.0" y="120.0" font-size="10" fill="#666666" text-anchor="start" font-weight="400">forecast too high</text>
 <text x="2300.0" y="474.0" font-size="10" fill="#666666" text-anchor="end" font-weight="400">forecast too low</text>
-<text x="1928.0" y="94.0" font-size="12.5" fill="#191919" text-anchor="start" font-weight="600">Prophet Arena Ask (recommended models): first forecast per event</text>
+<text x="1928.0" y="94.0" font-size="12.5" fill="#191919" text-anchor="start" font-weight="600">Prophet Arena (Gemini 4 Argon): first forecast per event</text>
 <text x="2118.0" y="520.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">Observed: share that resolved YES</text>
 <text x="0.0" y="0.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400" transform="translate(1884.0 294.0) rotate(-90)">Predicted probability (mean forecast in bin)</text>
 </g>
 <g>
-<line x1="1929.7" x2="1934.3" y1="478.3" y2="478.3" stroke="#c2185b" stroke-width="1.5" stroke-opacity="0.9"/>
-<line x1="1929.7" x2="1929.7" y1="475.3" y2="481.3" stroke="#c2185b" stroke-width="1.5" stroke-opacity="0.9"/>
-<line x1="1934.3" x2="1934.3" y1="475.3" y2="481.3" stroke="#c2185b" stroke-width="1.5" stroke-opacity="0.9"/>
-<title>Prophet Arena Ask (recommended models), forecast 0-1% (mean 0.15%): 9 of 8590 resolved YES, observed 0.1% (95% interval 0.055% to 0.2%)</title>
-<circle cx="1931.3" cy="478.3" r="4.5" fill="#c2185b" stroke="#ffffff" stroke-width="1.5"/>
-<text x="1941.3" y="481.8" font-size="9.5" fill="#666666" text-anchor="start" font-weight="400">n=8,590</text>
+<line x1="1928.4" x2="1941.0" y1="478.6" y2="478.6" stroke="#c2185b" stroke-width="1.5" stroke-opacity="0.9"/>
+<line x1="1928.4" x2="1928.4" y1="475.6" y2="481.6" stroke="#c2185b" stroke-width="1.5" stroke-opacity="0.9"/>
+<line x1="1941.0" x2="1941.0" y1="475.6" y2="481.6" stroke="#c2185b" stroke-width="1.5" stroke-opacity="0.9"/>
+<title>Prophet Arena (Gemini 4 Argon), forecast 0-1% (mean 0.14%): 1 of 1375 resolved YES, observed 0.073% (95% interval 0.013% to 0.41%)</title>
+<circle cx="1930.3" cy="478.6" r="4.5" fill="#c2185b" stroke="#ffffff" stroke-width="1.5"/>
+<text x="1946.0" y="482.1" font-size="9.5" fill="#666666" text-anchor="start" font-weight="400">n=1,375</text>
 </g>
 <g>
-<line x1="1957.7" x2="2000.0" y1="437.4" y2="437.4" stroke="#c2185b" stroke-width="1.5" stroke-opacity="0.9"/>
-<line x1="1957.7" x2="1957.7" y1="434.4" y2="440.4" stroke="#c2185b" stroke-width="1.5" stroke-opacity="0.9"/>
-<line x1="2000.0" x2="2000.0" y1="434.4" y2="440.4" stroke="#c2185b" stroke-width="1.5" stroke-opacity="0.9"/>
-<title>Prophet Arena Ask (recommended models), forecast 1-2% (mean 1.2%): 19 of 1298 resolved YES, observed 1.5% (95% interval 0.94% to 2.3%)</title>
-<circle cx="1974.4" cy="437.4" r="4.5" fill="#c2185b" stroke="#ffffff" stroke-width="1.5"/>
-<text x="2005.0" y="440.9" font-size="9.5" fill="#666666" text-anchor="start" font-weight="400">n=1,298</text>
+<line x1="1944.9" x2="2070.3" y1="437.4" y2="437.4" stroke="#c2185b" stroke-width="1.5" stroke-opacity="0.9"/>
+<line x1="1944.9" x2="1944.9" y1="434.4" y2="440.4" stroke="#c2185b" stroke-width="1.5" stroke-opacity="0.9"/>
+<line x1="2070.3" x2="2070.3" y1="434.4" y2="440.4" stroke="#c2185b" stroke-width="1.5" stroke-opacity="0.9"/>
+<title>Prophet Arena (Gemini 4 Argon), forecast 1-2% (mean 1.2%): 3 of 192 resolved YES, observed 1.6% (95% interval 0.53% to 4.5%)</title>
+<circle cx="1977.5" cy="437.4" r="4.5" fill="#c2185b" stroke="#ffffff" stroke-width="1.5"/>
+<text x="2075.3" y="440.9" font-size="9.5" fill="#666666" text-anchor="start" font-weight="400">n=192</text>
 </g>
 <g>
-<line x1="1977.7" x2="2024.4" y1="370.7" y2="370.7" stroke="#c2185b" stroke-width="1.5" stroke-opacity="0.9"/>
-<line x1="1977.7" x2="1977.7" y1="367.7" y2="373.7" stroke="#c2185b" stroke-width="1.5" stroke-opacity="0.9"/>
-<line x1="2024.4" x2="2024.4" y1="367.7" y2="373.7" stroke="#c2185b" stroke-width="1.5" stroke-opacity="0.9"/>
-<title>Prophet Arena Ask (recommended models), forecast 2-5% (mean 3.0%): 34 of 1553 resolved YES, observed 2.2% (95% interval 1.6% to 3.0%)</title>
-<circle cx="1997.3" cy="370.7" r="4.5" fill="#c2185b" stroke="#ffffff" stroke-width="1.5"/>
-<text x="2029.4" y="374.2" font-size="9.5" fill="#666666" text-anchor="start" font-weight="400">n=1,553</text>
+<line x1="1952.5" x2="2085.7" y1="367.6" y2="367.6" stroke="#c2185b" stroke-width="1.5" stroke-opacity="0.9"/>
+<line x1="1952.5" x2="1952.5" y1="364.6" y2="370.6" stroke="#c2185b" stroke-width="1.5" stroke-opacity="0.9"/>
+<line x1="2085.7" x2="2085.7" y1="364.6" y2="370.6" stroke="#c2185b" stroke-width="1.5" stroke-opacity="0.9"/>
+<title>Prophet Arena (Gemini 4 Argon), forecast 2-5% (mean 3.1%): 4 of 202 resolved YES, observed 2.0% (95% interval 0.77% to 5.0%)</title>
+<circle cx="1990.7" cy="367.6" r="4.5" fill="#c2185b" stroke="#ffffff" stroke-width="1.5"/>
+<text x="2090.7" y="371.1" font-size="9.5" fill="#666666" text-anchor="start" font-weight="400">n=202</text>
 </g>
 <g>
-<line x1="2057.4" x2="2141.2" y1="220.3" y2="220.3" stroke="#c2185b" stroke-width="1.5" stroke-opacity="0.9"/>
-<line x1="2057.4" x2="2057.4" y1="217.3" y2="223.3" stroke="#c2185b" stroke-width="1.5" stroke-opacity="0.9"/>
-<line x1="2141.2" x2="2141.2" y1="217.3" y2="223.3" stroke="#c2185b" stroke-width="1.5" stroke-opacity="0.9"/>
-<title>Prophet Arena Ask (recommended models), forecast 5-10% (mean 6.9%): 58 of 1104 resolved YES, observed 5.3% (95% interval 4.1% to 6.7%)</title>
-<circle cx="2094.4" cy="220.3" r="4.5" fill="#c2185b" stroke="#ffffff" stroke-width="1.5"/>
-<text x="2146.2" y="223.8" font-size="9.5" fill="#666666" text-anchor="start" font-weight="400">n=1,104</text>
+<line x1="2009.4" x2="2232.4" y1="223.3" y2="223.3" stroke="#c2185b" stroke-width="1.5" stroke-opacity="0.9"/>
+<line x1="2009.4" x2="2009.4" y1="220.3" y2="226.3" stroke="#c2185b" stroke-width="1.5" stroke-opacity="0.9"/>
+<line x1="2232.4" x2="2232.4" y1="220.3" y2="226.3" stroke="#c2185b" stroke-width="1.5" stroke-opacity="0.9"/>
+<title>Prophet Arena (Gemini 4 Argon), forecast 5-10% (mean 6.9%): 8 of 159 resolved YES, observed 5.0% (95% interval 2.6% to 9.6%)</title>
+<circle cx="2087.3" cy="223.3" r="4.5" fill="#c2185b" stroke="#ffffff" stroke-width="1.5"/>
+<text x="2237.4" y="226.8" font-size="9.5" fill="#666666" text-anchor="start" font-weight="400">n=159</text>
 </g>
 <text x="20.0" y="546.0" font-size="10.5" fill="#666666" text-anchor="start" font-weight="400">Dotted diagonal: forecast = outcome. Horizontal bars: Wilson 95% interval on the observed share. One forecast per question. Labels: questions in the bin (0/n = none resolved YES).</text>
 <text x="20.0" y="561.0" font-size="10.5" fill="#666666" text-anchor="start" font-weight="400">Intervals that run past 12% are cut at the right edge; full values are in bias.json.</text>

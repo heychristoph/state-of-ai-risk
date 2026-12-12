@@ -259,7 +259,8 @@ def _explain(s, b, inf, labels):
                % (len(rq), len(yes), ", ".join("%g%%" % (100 * q["forecast"]) for q in yes), len(no),
                   ", ".join("%g%%" % (100 * q["forecast"]) for q in no), _x((b.get("fitted") or b)["multiplier"])))
     elif b["basis"] == "inferred: pooled LLM forecasters":
-        txt = ("No track record of its own, so it uses the pooled line of %s, the AI forecasters that have one."
+        txt = ("We found no resolved record for the setup we ran, so it borrows the pooled line of %s, the AI "
+               "forecasters that have one. That is a stand-in, not this forecaster's own record."
                % " and ".join(labels.get(m, m) for m, _ in b.get("pool_members", [])))
     elif inf.get("plain", {}).get("low_prob"):
         txt = inf["plain"]["low_prob"]

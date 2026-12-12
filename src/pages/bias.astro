@@ -29,7 +29,7 @@ function chart(s: BiasSource, raw: number) {
   if (s.low_prob.points?.length) { bins = s.low_prob.points.filter((b) => b.group === 'all'); caption = 'All resolved questions.'; }
   else if (s.adjustment.resolved_questions) { bins = s.adjustment.resolved_questions.map(one); caption = 'One dot per resolved question, at 100% if it happened.'; }
   else if (members.length && s.low_prob.bins.length) { bins = s.low_prob.bins; caption = 'Its own published points, from simulated-world questions, without counts.'; }
-  else if (members.length) { bins = members.flatMap((m) => (m.low_prob.points ?? []).filter((b) => b.group === 'all')); caption = `No data of its own. Dots: ${members.map(short).join(' and ')}.`; }
+  else if (members.length) { bins = members.flatMap((m) => (m.low_prob.points ?? []).filter((b) => b.group === 'all')); caption = `Dots: ${members.map(short).join(' and ')}.`; }
   else if (s.adjustment.resolved_amounts) {
     bins = s.adjustment.resolved_amounts.map((q) => ({ ...one({ forecast: q.forecast, outcome: q.actual }), n: null, yes: null }));
     return { bins, faint: [] as boolean[], factors: undefined, caption: 'Amounts, not yes/no: forecast against actual. Above the diagonal is more AI progress than forecast. Not turned into a factor.', fit: [] as [number, number][], mark: undefined };
@@ -87,7 +87,7 @@ const cites = (ps: Part[], own: { title: string; url: string }[]) => [...new Map
             <div>
               <BiasRow k={v.id} title="Correction" def={v.def} label={`${v.who}, correction`} mark={lo.basis.startsWith('measured') ? 'fitted' : 'inferred'}>{say(s, v.raw, v.def)}</BiasRow>
             </div>
-            {cl.bins.length > 0 && <Calib bins={cl.bins} faint={cl.faint} factors={cl.factors} fit={cl.fit} mark={cl.mark} keys={[v.id]} def={toF(v.def)} name={v.who} unit={UNIT[v.id] ?? 'questions'} caption={cl.caption} />}
+            {cl.bins.length > 0 && <Calib bins={cl.bins} faint={cl.faint} factors={cl.factors} fit={cl.fit} mark={cl.mark} keys={[v.id]} def={toF(v.def)} name={v.who} unit={UNIT[v.id] ?? 'questions'} caption={s.record ? `${s.record} ${cl.caption}` : cl.caption} />}
           </div>
           <p class="mono">{cites([lo], s.citations).map((k, i) => <>{i > 0 && ' · '}<a href={k.url.replace('/{slug}/forecasts', '')}>{k.title}</a></>)}</p>
         </>

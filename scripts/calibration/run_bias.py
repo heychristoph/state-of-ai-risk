@@ -64,7 +64,7 @@ EXTRAPOLATION = (
 
 PLATFORMS = {
     "manifold": {
-        "label": "Manifold", "rows": "manifold-c7d.jsonl", "text": ["question"], "cluster": None,
+        "label": "Manifold", "record": "Record: Manifold's own resolved markets.", "rows": "manifold-c7d.jsonl", "text": ["question"], "cluster": None,
         "horizons": ["1d", "1m", "6m", "1y", "2y", "earliest", "c7d"], "primary": "c7d", "secondary": None,
         "fetch": ["fetch_manifold.py", "fetch_manifold_c7d.py"],
         "lists": ["manifold-markets.jsonl"],
@@ -87,7 +87,7 @@ PLATFORMS = {
             "that resolved early, which for 'by date' questions means YES. This inflates observed YES rates somewhat.",
         ]},
     "metaculus": {
-        "label": "Metaculus", "rows": "metaculus.jsonl", "text": ["title"], "cluster": "post_id",
+        "label": "Metaculus", "record": "Record: Metaculus community forecasts on its own resolved questions.", "rows": "metaculus.jsonl", "text": ["title"], "cluster": "post_id",
         "horizons": ["1d", "1m", "6m", "1y", "2y", "earliest"], "primary": "earliest", "secondary": None,
         "fetch": ["fetch_metaculus.py"],
         "lists": [os.path.join(".cache-metaculus", "metaculus_track_record.json")],
@@ -111,7 +111,7 @@ PLATFORMS = {
             "whole groups.",
         ]},
     "polymarket": {
-        "label": "Polymarket", "rows": "polymarket.jsonl", "text": ["question", "event_title"],
+        "label": "Polymarket", "record": "Record: Polymarket's own resolved markets.", "rows": "polymarket.jsonl", "text": ["question", "event_title"],
         "cluster": "event_id",
         "horizons": ["1d", "1m", "6m", "1y", "2y", "earliest"], "primary": "earliest", "secondary": "6m",
         "fetch": ["fetch_polymarket.py"],
@@ -141,7 +141,7 @@ PLATFORMS = {
             "Polymarket is not one of the site's pooled sources; it is here as a real-money comparison.",
         ]},
     "futuresearch": {
-        "label": "FutureSearch", "rows": "futuresearch.jsonl", "text": ["question"], "cluster": None,
+        "label": "FutureSearch (published benchmark forecaster)", "record": "Record: FutureSearch's published benchmark forecaster (BTF-3), not the public agent we ran, which has no published record.", "rows": "futuresearch.jsonl", "text": ["question"], "cluster": None,
         "horizons": ["btf"], "primary": "btf", "secondary": None,
         "fetch": ["fetch_futuresearch.py"], "lists": [],
         "primary_reason": (
@@ -151,6 +151,9 @@ PLATFORMS = {
                        "url": "https://huggingface.co/datasets/futuresearch-ai/BTF-3"},
                       {"title": "FutureSearch evals", "url": "https://evals.futuresearch.ai/"}],
         "caveats": [
+            "Not our run: our vote came from FutureSearch's public agent at high effort, which does not name its "
+            "model. This record is FutureSearch's published SOTA forecaster on BTF-3. FutureSearch does not publish "
+            "a resolved record for the public agent, so we cannot check that the two match.",
             "Self-reported: FutureSearch's own forecaster on FutureSearch's own question set.",
             "Past-casting: forecasts are made with a date cut-off on retrieved pages; leakage from later pages "
             "cannot be ruled out from the data.",
@@ -158,20 +161,22 @@ PLATFORMS = {
             "The SOTA ensemble includes recalibration on FutureSearch's historic curves.",
         ]},
     "prophet-arena-ask": {
-        "label": "Prophet Arena Ask (recommended models)", "rows": "prophetarena-ask.jsonl",
+        "label": "Prophet Arena (Gemini 4 Argon)", "record": "Record: Gemini 4 Argon's forecasts on Prophet Arena's benchmark, the model our Ask run used. The Ask run itself is not scored.", "rows": "prophetarena-ask.jsonl",
+        "agents": ["platform/gemini-4-argon"],
         "text": ["event_title"], "cluster": "event_id",
         "horizons": ["first"], "primary": "first", "secondary": None,
         "fetch": ["fetch_prophetarena.py", "rows_prophetarena.py"], "lists": [],
         "primary_reason": (
-            "first = each Ask-recommended model's first forecast on each event (the longest horizon available), "
-            "one row per resolved yes/no outcome."),
+            "first = Gemini 4 Argon's first forecast on each event (the longest horizon available), one row per "
+            "resolved yes/no outcome. Our Prophet Arena vote was produced by the Ask tool running Gemini 4 Argon, "
+            "so only that model's benchmark record is used."),
         "citations": [{"title": "Prophet Arena Ask", "url": "https://www.prophetarena.co/ask"},
                       {"title": "Prophet Arena leaderboard", "url": "https://www.prophetarena.co/leaderboard/forecast"},
                       {"title": "Prophet Arena paper (arXiv 2510.17638)", "url": "https://arxiv.org/abs/2510.17638"}],
         "caveats": [
-            "Ask is a model picker; Ask runs themselves are not scored. These are the recommended models' benchmark "
-            "forecasts (Gemini 4 Argon, GPT-6.1 Sol as stand-in for Sol Pro, Claude Fable 5.1; fixed and agentic).",
-            "Several models forecast the same event, and outcomes of one event resolve together: intervals and fits "
+            "Ask runs themselves are not scored. This is Gemini 4 Argon's record on the Prophet Arena benchmark "
+            "(the fixed-pipeline entry, platform/gemini-4-argon), the same model our Ask run used, not the Ask run itself.",
+            "Outcomes of one event resolve together: intervals and fits "
             "cluster on the event.",
             "Events are Kalshi/Polymarket markets resolving in days to about 3 months; many are sports.",
         ]},
@@ -297,6 +302,8 @@ def load(cfg):
             continue  # a truncated last line from an interrupted fetch
         if r.get("id") in seen or A.outcome(r) is None:
             continue
+        if cfg.get("agents") and r.get("agent") not in cfg["agents"]:
+            continue  # keep only the model that produced our vote
         seen.add(r["id"])
         rows.append(r)
     rows.sort(key=lambda r: str(r["id"]))
@@ -592,7 +599,7 @@ def analyse(pid, cfg):
     if sec:
         low["secondary_horizon"] = {"horizon": sec, "direction": direction(by_h[sec]["all"]["lt10"]),
                                     "lt10": by_h[sec]["all"]["lt10"], "lt02": by_h[sec]["all"]["lt02"]}
-    return {"label": cfg["label"], "kind": "platform", "status": "analysed",
+    return {"label": cfg["label"], "record": cfg["record"], "kind": "platform", "status": "analysed",
             "n_questions": len(rows),
             "n_yes": sum(A.outcome(r) for r in rows), "rows_file": "data/calibration/" + cfg["rows"],
             "correction_curves": llo_fit(P["all"], cfg),
