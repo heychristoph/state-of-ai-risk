@@ -630,7 +630,7 @@
     "url": "https://autocast.metaculus.com/questions/61550860-5f1a-4db7-966a-d1b6df4e718b",
     "ref": "headline",
     "value": 0.055,
-    "n": "3 forecasters, Claude Opus 5.5",
+    "n": "Claude, GPT and Gemini, averaged · 144 sources",
     "read": "2026-12-12",
     "maps": [
       "headline"
