@@ -16,7 +16,7 @@ const [whole, frac] = (c.value * 100).toPrecision(2).split('.');
 const votes = [...c.votes].sort((a, b) => b.value - a.value);
 // Sources published once, in an earlier year, carry that year.
 const yearOf = (v: (typeof c.votes)[number]) => { const f = own(v)[0]; return f?.source === 'panel' && f.read.slice(0, 4) < now.date.slice(0, 4) ? f.read.slice(0, 4) : null; };
-const like = (p: number, span?: string) => likeText(nearest(m.comparisons, p, span));
+const like = (p: number) => likeText(nearest(m.comparisons, p));
 const years = `${m.meta.windowYears} years`;
 const own = (v: (typeof votes)[number]) => v.from.map((id) => m.forecasts.find((f) => f.id === id)!).filter(Boolean).sort((a, b) => (a.by ?? 0) - (b.by ?? 0));
 // What a source really forecasts and how its 10-year figure is made from that. Markets ask

@@ -1,19 +1,16 @@
 // Real-world odds to set beside a probability. Works in Node and in the browser.
 // Each entry in data/comparisons.json is a measured frequency with its source. The one shown is the
-// nearest in log-odds. An entry over the preferred time span wins when it is nearly as close.
-export interface Comparison { p: number; text: string; span: string; source: string; url: string }
+// nearest in log-odds.
+export interface Comparison { p: number; text: string; span: string; source: string; url: string; accessed: string }
 
 const lo = (p: number) => Math.log(p / (1 - p));
 
-export function nearest(list: Comparison[], p: number, span?: string): Comparison | null {
+/** The entry nearest in log-odds. The library is dense from 0.01% to 10%; outside that range nothing is close enough to say. */
+export function nearest(list: Comparison[], p: number): Comparison | null {
   if (!(p > 0 && p < 1) || !list.length) return null;
   const d = (c: Comparison) => Math.abs(lo(c.p) - lo(p));
-  const best = list.reduce((a, b) => (d(b) < d(a) ? b : a));
-  const same = span ? list.filter((c) => c.span === span) : [];
-  const alt = same.length ? same.reduce((a, b) => (d(b) < d(a) ? b : a)) : null;
-  const pick = alt && d(alt) <= d(best) + 0.2 ? alt : best;
-  // Further than a factor of about 1.6 in odds is not a comparison worth making.
-  return d(pick) <= 0.47 ? pick : null;
+  const pick = list.reduce((a, b) => (d(b) < d(a) ? b : a));
+  return d(pick) <= 0.25 ? pick : null;
 }
 
 /** "about as likely as a US birth being twins" */

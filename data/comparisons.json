@@ -1,44 +1,338 @@
 [
  {
+  "p": 0.000126,
+  "text": "a boy born in the US in 2024 being named Ira",
+  "span": "event",
+  "source": "Social Security Administration, Popular Names in 2024, percent of total births by sex (0.0126%)",
+  "url": "https://www.ssa.gov/oact/babynames/",
+  "accessed": "2026-12-12"
+ },
+ {
+  "p": 0.00016,
+  "text": "a boy born in the US in 2024 being named Alfred",
+  "span": "event",
+  "source": "Social Security Administration, Popular Names in 2024, percent of total births by sex (0.0160%)",
+  "url": "https://www.ssa.gov/oact/babynames/",
+  "accessed": "2026-12-12"
+ },
+ {
+  "p": 0.000201,
+  "text": "a girl born in the US in 2024 being named Brittany",
+  "span": "event",
+  "source": "Social Security Administration, Popular Names in 2024, percent of total births by sex (0.0201%)",
+  "url": "https://www.ssa.gov/oact/babynames/",
+  "accessed": "2026-12-12"
+ },
+ {
+  "p": 0.000261,
+  "text": "a girl born in the US in 2024 being named Sasha",
+  "span": "event",
+  "source": "Social Security Administration, Popular Names in 2024, percent of total births by sex (0.0261%)",
+  "url": "https://www.ssa.gov/oact/babynames/",
+  "accessed": "2026-12-12"
+ },
+ {
+  "p": 0.000327,
+  "text": "a US birth being to a mother aged 50 or over",
+  "span": "event",
+  "source": "CDC National Center for Health Statistics, Births: Final Data for 2024 (1,188 of 3,628,934 births)",
+  "url": "https://www.cdc.gov/nchs/data/nvsr/nvsr75/nvsr75-02.pdf",
+  "accessed": "2026-12-12"
+ },
+ {
+  "p": 0.000431,
+  "text": "a boy born in the US in 2024 being named Winston",
+  "span": "event",
+  "source": "Social Security Administration, Popular Names in 2024, percent of total births by sex (0.0431%)",
+  "url": "https://www.ssa.gov/oact/babynames/",
+  "accessed": "2026-12-12"
+ },
+ {
+  "p": 0.000548,
+  "text": "a girl born in the US in 2024 being named Hope",
+  "span": "event",
+  "source": "Social Security Administration, Popular Names in 2024, percent of total births by sex (0.0548%)",
+  "url": "https://www.ssa.gov/oact/babynames/",
+  "accessed": "2026-12-12"
+ },
+ {
   "p": 0.000713,
   "text": "a US birth being triplets or more",
   "span": "event",
   "source": "CDC National Center for Health Statistics, Births: Final Data for 2024 (71.3 per 100,000 births)",
-  "url": "https://www.cdc.gov/nchs/data/nvsr/nvsr75/nvsr75-02.pdf"
+  "url": "https://www.cdc.gov/nchs/data/nvsr/nvsr75/nvsr75-02.pdf",
+  "accessed": "2026-12-12"
+ },
+ {
+  "p": 0.000901,
+  "text": "a boy born in the US in 2024 being named Oscar",
+  "span": "event",
+  "source": "Social Security Administration, Popular Names in 2024, percent of total births by sex (0.0901%)",
+  "url": "https://www.ssa.gov/oact/babynames/",
+  "accessed": "2026-12-12"
+ },
+ {
+  "p": 0.001092,
+  "text": "a boy born in the US in 2024 being named Maxwell",
+  "span": "event",
+  "source": "Social Security Administration, Popular Names in 2024, percent of total births by sex (0.1092%)",
+  "url": "https://www.ssa.gov/oact/babynames/",
+  "accessed": "2026-12-12"
+ },
+ {
+  "p": 0.001532,
+  "text": "a girl born in the US in 2024 being named Sarah",
+  "span": "event",
+  "source": "Social Security Administration, Popular Names in 2024, percent of total births by sex (0.1532%)",
+  "url": "https://www.ssa.gov/oact/babynames/",
+  "accessed": "2026-12-12"
+ },
+ {
+  "p": 0.001799,
+  "text": "a boy born in the US in 2024 being named Arthur",
+  "span": "event",
+  "source": "Social Security Administration, Popular Names in 2024, percent of total births by sex (0.1799%)",
+  "url": "https://www.ssa.gov/oact/babynames/",
+  "accessed": "2026-12-12"
  },
  {
   "p": 0.00222,
   "text": "a US vehicle being stolen within a year",
   "span": "1 year",
   "source": "National Insurance Crime Bureau, 659,880 thefts in 2025; Federal Highway Administration, 297.5 million registered vehicles in 2024",
-  "url": "https://www.nicb.org/news/news-releases/us-vehicle-thefts-experience-historic-decline"
+  "url": "https://www.nicb.org/news/news-releases/us-vehicle-thefts-experience-historic-decline",
+  "accessed": "2026-12-12"
+ },
+ {
+  "p": 0.0025,
+  "text": "a US baby being born at 42 weeks or later",
+  "span": "event",
+  "source": "CDC National Center for Health Statistics, Births: Final Data for 2024 (0.25% post-term)",
+  "url": "https://www.cdc.gov/nchs/data/nvsr/nvsr75/nvsr75-02.pdf",
+  "accessed": "2026-12-12"
+ },
+ {
+  "p": 0.00267,
+  "text": "a US birth being to a mother aged 45 to 49",
+  "span": "event",
+  "source": "CDC National Center for Health Statistics, Births: Final Data for 2024 (9,688 of 3,628,934 births)",
+  "url": "https://www.cdc.gov/nchs/data/nvsr/nvsr75/nvsr75-02.pdf",
+  "accessed": "2026-12-12"
+ },
+ {
+  "p": 0.003371,
+  "text": "a girl born in the US in 2024 being named Emily",
+  "span": "event",
+  "source": "Social Security Administration, Popular Names in 2024, percent of total births by sex (0.3371%)",
+  "url": "https://www.ssa.gov/oact/babynames/",
+  "accessed": "2026-12-12"
  },
  {
   "p": 0.0044,
   "text": "a US tax return being audited",
   "span": "event",
   "source": "IRS Data Book 2023: 0.44% of individual returns for tax years 2013 to 2021 examined",
-  "url": "https://content.govdelivery.com/accounts/USIRS/bulletins/397422c"
+  "url": "https://content.govdelivery.com/accounts/USIRS/bulletins/397422c",
+  "accessed": "2026-12-12"
+ },
+ {
+  "p": 0.006,
+  "text": "a person in the US having blood type AB negative",
+  "span": "event",
+  "source": "Stanford Blood Center, blood type frequencies in the US population (AABB Technical Manual, 18th edition) (0.6%)",
+  "url": "https://stanfordbloodcenter.org/donate-blood/blood-donation-facts/blood-types/",
+  "accessed": "2026-12-12"
+ },
+ {
+  "p": 0.007619,
+  "text": "a girl born in the US in 2024 being named Emma",
+  "span": "event",
+  "source": "Social Security Administration, Popular Names in 2024, percent of total births by sex (0.7619%)",
+  "url": "https://www.ssa.gov/oact/babynames/",
+  "accessed": "2026-12-12"
+ },
+ {
+  "p": 0.008,
+  "text": "a full-time US private-sector worker missing work days through a work injury or illness in a year",
+  "span": "1 year",
+  "source": "US Bureau of Labor Statistics, Employer-Reported Workplace Injuries and Illnesses, 2025 (0.8 cases per 100 full-time equivalent workers)",
+  "url": "https://www.bls.gov/news.release/osh.nr0.htm",
+  "accessed": "2026-12-12"
+ },
+ {
+  "p": 0.01,
+  "text": "a US worker being laid off or discharged in a given month",
+  "span": "1 month",
+  "source": "US Bureau of Labor Statistics, Job Openings and Labor Turnover, October 2026 (layoffs and discharges rate 1.0%)",
+  "url": "https://www.bls.gov/news.release/jolts.nr0.htm",
+  "accessed": "2026-12-12"
+ },
+ {
+  "p": 0.012006,
+  "text": "a boy born in the US in 2024 being named Liam",
+  "span": "event",
+  "source": "Social Security Administration, Popular Names in 2024, percent of total births by sex (1.2006%)",
+  "url": "https://www.ssa.gov/oact/babynames/",
+  "accessed": "2026-12-12"
+ },
+ {
+  "p": 0.0133,
+  "text": "a US baby being born at very low birthweight",
+  "span": "event",
+  "source": "CDC National Center for Health Statistics, Births: Final Data for 2024 (1.33% under 1,500 grams)",
+  "url": "https://www.cdc.gov/nchs/data/nvsr/nvsr75/nvsr75-02.pdf",
+  "accessed": "2026-12-12"
+ },
+ {
+  "p": 0.0136,
+  "text": "a data-centre hard drive failing within a year",
+  "span": "1 year",
+  "source": "Backblaze Drive Stats for 2025 (annualized failure rate 1.36% across 344,196 drives)",
+  "url": "https://www.backblaze.com/blog/backblaze-drive-stats-for-2025/",
+  "accessed": "2026-12-12"
  },
  {
   "p": 0.015,
   "text": "a US flight being cancelled",
   "span": "event",
   "source": "US Department of Transportation, Air Travel Consumer Report, full year 2025 (1.5%)",
-  "url": "https://www.businesstravelexecutive.com/news/us-air-cancellation-rates-up-in-december-and-for-all-of-2025-says-dot/"
+  "url": "https://www.businesstravelexecutive.com/news/us-air-cancellation-rates-up-in-december-and-for-all-of-2025-says-dot/",
+  "accessed": "2026-12-12"
+ },
+ {
+  "p": 0.015,
+  "text": "a person in the US having blood type B negative",
+  "span": "event",
+  "source": "Stanford Blood Center, blood type frequencies in the US population (AABB Technical Manual, 18th edition) (1.5%)",
+  "url": "https://stanfordbloodcenter.org/donate-blood/blood-donation-facts/blood-types/",
+  "accessed": "2026-12-12"
+ },
+ {
+  "p": 0.016,
+  "text": "a US birth happening at home",
+  "span": "event",
+  "source": "CDC National Center for Health Statistics, Births: Final Data for 2024 (1.6%)",
+  "url": "https://www.cdc.gov/nchs/data/nvsr/nvsr75/nvsr75-02.pdf",
+  "accessed": "2026-12-12"
+ },
+ {
+  "p": 0.021,
+  "text": "a US worker quitting their job in a given month",
+  "span": "1 month",
+  "source": "US Bureau of Labor Statistics, Job Openings and Labor Turnover, October 2026 (quits rate 2.1%)",
+  "url": "https://www.bls.gov/news.release/jolts.nr0.htm",
+  "accessed": "2026-12-12"
+ },
+ {
+  "p": 0.023,
+  "text": "a full-time US private-sector worker having a recordable work injury or illness in a year",
+  "span": "1 year",
+  "source": "US Bureau of Labor Statistics, Employer-Reported Workplace Injuries and Illnesses, 2025 (2.3 cases per 100 full-time equivalent workers)",
+  "url": "https://www.bls.gov/news.release/osh.nr0.htm",
+  "accessed": "2026-12-12"
+ },
+ {
+  "p": 0.026,
+  "text": "a US birth following infertility treatment",
+  "span": "event",
+  "source": "CDC National Center for Health Statistics, Births: Final Data for 2024 (2.6%)",
+  "url": "https://www.cdc.gov/nchs/data/nvsr/nvsr75/nvsr75-02.pdf",
+  "accessed": "2026-12-12"
+ },
+ {
+  "p": 0.0272,
+  "text": "a US baby being born before 34 weeks",
+  "span": "event",
+  "source": "CDC National Center for Health Statistics, Births: Final Data for 2024 (2.72% early preterm)",
+  "url": "https://www.cdc.gov/nchs/data/nvsr/nvsr75/nvsr75-02.pdf",
+  "accessed": "2026-12-12"
  },
  {
   "p": 0.0301,
   "text": "a US birth being twins",
   "span": "event",
   "source": "CDC National Center for Health Statistics, Births: Final Data for 2024 (30.1 per 1,000 births)",
-  "url": "https://www.cdc.gov/nchs/data/nvsr/nvsr75/nvsr75-02.pdf"
+  "url": "https://www.cdc.gov/nchs/data/nvsr/nvsr75/nvsr75-02.pdf",
+  "accessed": "2026-12-12"
+ },
+ {
+  "p": 0.034,
+  "text": "a person in the US having blood type AB positive",
+  "span": "event",
+  "source": "Stanford Blood Center, blood type frequencies in the US population (AABB Technical Manual, 18th edition) (3.4%)",
+  "url": "https://stanfordbloodcenter.org/donate-blood/blood-donation-facts/blood-types/",
+  "accessed": "2026-12-12"
+ },
+ {
+  "p": 0.03697,
+  "text": "an applicant to Harvard College being admitted",
+  "span": "event",
+  "source": "Harvard College, admissions statistics, class of 2030 (2,037 admitted of 55,104 applicants)",
+  "url": "https://college.harvard.edu/admissions/admissions-statistics",
+  "accessed": "2026-12-12"
+ },
+ {
+  "p": 0.039,
+  "text": "a US birth being to a mother aged 40 to 44",
+  "span": "event",
+  "source": "CDC National Center for Health Statistics, Births: Final Data for 2024 (141,515 of 3,628,934 births)",
+  "url": "https://www.cdc.gov/nchs/data/nvsr/nvsr75/nvsr75-02.pdf",
+  "accessed": "2026-12-12"
+ },
+ {
+  "p": 0.0447,
+  "text": "a US baby being born in week 41",
+  "span": "event",
+  "source": "CDC National Center for Health Statistics, Births: Final Data for 2024 (4.47% late-term)",
+  "url": "https://www.cdc.gov/nchs/data/nvsr/nvsr75/nvsr75-02.pdf",
+  "accessed": "2026-12-12"
+ },
+ {
+  "p": 0.063,
+  "text": "a person in the US having blood type A negative",
+  "span": "event",
+  "source": "Stanford Blood Center, blood type frequencies in the US population (AABB Technical Manual, 18th edition) (6.3%)",
+  "url": "https://stanfordbloodcenter.org/donate-blood/blood-donation-facts/blood-types/",
+  "accessed": "2026-12-12"
+ },
+ {
+  "p": 0.066,
+  "text": "a person in the US having blood type O negative",
+  "span": "event",
+  "source": "Stanford Blood Center, blood type frequencies in the US population (AABB Technical Manual, 18th edition) (6.6%)",
+  "url": "https://stanfordbloodcenter.org/donate-blood/blood-donation-facts/blood-types/",
+  "accessed": "2026-12-12"
+ },
+ {
+  "p": 0.085,
+  "text": "a person in the US having blood type B positive",
+  "span": "event",
+  "source": "Stanford Blood Center, blood type frequencies in the US population (AABB Technical Manual, 18th edition) (8.5%)",
+  "url": "https://stanfordbloodcenter.org/donate-blood/blood-donation-facts/blood-types/",
+  "accessed": "2026-12-12"
+ },
+ {
+  "p": 0.0852,
+  "text": "a US baby being born at low birthweight",
+  "span": "event",
+  "source": "CDC National Center for Health Statistics, Births: Final Data for 2024 (8.52% under 2,500 grams)",
+  "url": "https://www.cdc.gov/nchs/data/nvsr/nvsr75/nvsr75-02.pdf",
+  "accessed": "2026-12-12"
+ },
+ {
+  "p": 0.1041,
+  "text": "a US baby being born preterm",
+  "span": "event",
+  "source": "CDC National Center for Health Statistics, Births: Final Data for 2024 (10.41% of births before 37 weeks)",
+  "url": "https://www.cdc.gov/nchs/data/nvsr/nvsr75/nvsr75-02.pdf",
+  "accessed": "2026-12-12"
  },
  {
   "p": 0.106,
   "text": "a person being left-handed",
   "span": "event",
   "source": "Papadatou-Pastou et al., Human handedness: a meta-analysis, Psychological Bulletin 146(6), 2020",
-  "url": "https://research-repository.st-andrews.ac.uk/handle/10023/19889"
+  "url": "https://research-repository.st-andrews.ac.uk/handle/10023/19889",
+  "accessed": "2026-12-12"
  }
 ]
