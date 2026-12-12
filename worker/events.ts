@@ -4,7 +4,7 @@
 // identifies a person or device is written: no IP address, no user agent, no free text. The two random
 // ids (visitor, session) are only accepted when the event says the visitor opted in.
 
-export const EVENTS = ['page_view', 'session_start', 'step_change', 'model_reset', 'link_copy', 'propose_click', 'outbound_click'] as const;
+export const EVENTS = ['page_view', 'session_start', 'step_change', 'model_reset', 'link_copy', 'outbound_click'] as const;
 export type EventName = (typeof EVENTS)[number];
 
 /** The data point layout. Analytics Engine columns are positional, so this order is the schema. */

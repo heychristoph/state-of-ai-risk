@@ -68,7 +68,7 @@ export const factorAt = (part: Part, p: number) => Math.exp(shiftAt(part, p));
 export const inRange = (part: Part, p: number) => !!part.support && p >= part.support[0] && p <= part.support[1];
 export const biasOf = (who: string): BiasSource | undefined => data.sources[ID[who]];
 
-/** What the pages' scripts need: every source in the headline with its figure and its two default factors, as the whole numbers the sliders use. */
+/** What the pages' scripts need: every source in the headline with its figure and its default factor, as the whole number the slider uses. */
 export function biasData() {
   const m = load();
   return {
