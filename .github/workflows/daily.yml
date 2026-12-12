@@ -1,0 +1,81 @@
+# The daily reading, every morning at about 5:17 in Amsterdam (winter time). No judgment involved:
+# re-reads the live forecasts as published, recomputes the average, redraws the share image, commits
+# to main and deploys. See docs/daily-update.md.
+#
+# The job goes red, and GitHub emails the owner, when a check fails (nothing is published) or when a
+# source could not be read (the rest is published and that source keeps its last value).
+# Actions > Daily > Run workflow runs it by hand; "dry run" stops before committing and deploying.
+name: Daily
+
+on:
+  schedule:
+    - cron: '17 4 * * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Read and build only. No commit, no deploy.
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  daily:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Refuse refs other than main
+        if: github.ref != 'refs/heads/main'
+        run: |
+          echo "::error::The daily reading runs only from main."
+          exit 1
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Read the live forecasts
+        run: |
+          set -o pipefail
+          npm run --silent forecasts | tee forecasts.log
+          npm run --silent nuclear | tee nuclear.log
+      - name: Compute the reading
+        run: |
+          npm run compute
+          npm run check
+      - name: Build and redraw the share image
+        env:
+          CHROME: /usr/bin/google-chrome
+        run: |
+          npm run build
+          npm run og
+          npm run build
+      - name: What changed
+        run: git status --short && git diff --stat
+      - name: Commit
+        if: ${{ !inputs.dry_run }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data public/og.png
+          git diff --cached --quiet || git commit -m "Daily reading $(date -u +%F)"
+          git push origin main
+      - name: Deploy
+        if: ${{ !inputs.dry_run }}
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: npx wrangler deploy
+      - name: Fail if a source could not be read
+        run: |
+          if grep -h '^!' forecasts.log nuclear.log; then
+            echo "::error::A source could not be read. It keeps its last value. See the lines above."
+            exit 1
+          fi
