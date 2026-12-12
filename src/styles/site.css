@@ -570,11 +570,6 @@ h1.with-logo img { flex: none; }
 .prose .bpair .bctl + p { margin-top: var(--s3); }
 .prose .bpair + p.mono { margin-top: var(--s3); max-width: none; }
 @media (max-width: 900px) { .bpair { grid-template-columns: minmax(0, 1fr); gap: var(--s4); } }
-.prose .rows.fix { padding-left: 0; max-width: var(--measure); margin-top: var(--s3); }
-.prose .rows.fix li { padding: var(--s4) 0; margin: 0; }
-.prose .rows.fix h3 { margin: 0; font-size: 19px; }
-.prose .rows.fix p { margin: 4px 0 0; font-size: 15px; color: var(--ink-2); }
-.prose .rows.fix p.mono { font-size: 12px; }
 .prose .bctl p { margin: 0; font-size: 15px; color: var(--ink-2); max-width: none; }
 .bias-pending [data-headline], .bias-pending [data-headline-like], .bias-pending [data-bias-row] > .num, .bias-pending [data-bias-row] > .lane, .bias-pending figure.plot svg, .bias-pending .bias, .bias-pending [data-bias-fig], .bias-pending [data-bias-avg] { visibility: hidden; }
 .lane .was { position: absolute; top: 50%; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; box-sizing: border-box; border: 2px solid var(--pen); background: var(--chart); }
