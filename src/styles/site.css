@@ -588,7 +588,7 @@ body.nuclear { --pen: #a8490b; --pen-soft: #a8490b33; }
 .brand s { text-decoration-thickness: 2.5px; text-decoration-color: var(--pen); color: var(--ink-3); }
 .brand .trefoil { width: 18px; height: 18px; fill: var(--pen); vertical-align: -2px; margin-left: 5px; }
 /* On a Bias chart the corrected dot turns green once the visitor has moved that slider. */
-.calib.mine .fc.to, .calib.mine line.fc { stroke: var(--pen-2); }
+.calib.mine .fc.to { stroke: var(--pen-2); }
 
 /* The forecaster questions on the Method page: each folds open from its title. */
 .prose details.qfold { margin-top: var(--s4); border-left: 3px solid var(--ink); max-width: calc(var(--measure) + var(--s5)); }
