@@ -7,6 +7,7 @@ import { load } from '../lib/model';
 import { pct } from '../lib/format';
 import { review } from '../lib/site';
 import { biasData, biasDefaults } from '../lib/bias';
+import { MAX_H, MIN_H } from '../lib/adjust';
 const m = load();
 const bias = biasData();
 const data = { rows: m.engineRows, defaults: m.result, comparisons: m.comparisons, bias: biasDefaults() };
@@ -47,6 +48,13 @@ const data = { rows: m.engineRows, defaults: m.result, comparisons: m.comparison
         <p class="fv" data-bias-avg>{pct(m.combined.value)}</p>
       </div>
       <p class="own-line" style="margin-top:0">Set each source's correction on the <a href="/bias">Bias page</a>. Your settings travel in the link from this page.</p>
+      <div class="bctls">
+        <div class="bctl" data-half-life>
+          <div class="bh"><h3>Half-life of a forecast</h3><span class="num">{m.meta.halfLifeYears} years</span></div>
+          <input type="range" min={MIN_H} max={MAX_H} step="5" value={m.meta.halfLifeYears * 10} aria-label="Half-life of a forecast, in years" />
+          <p>A forecast's vote counts half after this many years. Default {m.meta.halfLifeYears} years.</p>
+        </div>
+      </div>
     </div>
   </div>
   <script type="application/json" id="bias-data" set:html={JSON.stringify(bias)} />

@@ -5,6 +5,8 @@
 // standard way to combine probability forecasts. Several questions from one source are averaged
 // into that source's single vote first, so no source counts twice.
 //
+// A vote loses weight with age: after one half-life it counts half, after two a quarter.
+//
 // Sources forecast to fixed years (2030, 2050, 2100), and the site reports a rolling window. A
 // source's figures are read at the window's end by drawing its cumulative hazard as straight lines
 // between the years it gives. A source with a single year borrows the average time shape of the
@@ -19,13 +21,15 @@ export interface Vote {
   ours?: boolean;
   /** Ids of the forecasts behind the vote. */
   from: string[];
+  /** How much the vote counts, 1 when fresh: it halves with every half-life of the forecast's age. Unset = 1. */
+  weight?: number;
 }
 export interface Pooled { value: number; low: number; high: number; votes: Vote[] }
 
 /** The geometric mean of odds. */
 export function pool(votes: Vote[]): Pooled {
-  const xs = votes.map((v) => logit(clamp(v.value, 1e-6, 1 - 1e-6)));
-  const value = expit(xs.reduce((a, b) => a + b, 0) / xs.length);
+  const total = votes.reduce((a, v) => a + (v.weight ?? 1), 0);
+  const value = expit(votes.reduce((a, v) => a + (v.weight ?? 1) * logit(clamp(v.value, 1e-6, 1 - 1e-6)), 0) / total);
   return { value, low: Math.min(...votes.map((v) => v.value)), high: Math.max(...votes.map((v) => v.value)), votes };
 }
 

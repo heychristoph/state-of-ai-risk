@@ -12,7 +12,7 @@ import type { Family, OutsideForecast, Reading, Step } from '../engine/types';
 export const root = process.cwd();
 export const read = <T>(p: string): T => JSON.parse(readFileSync(join(root, p), 'utf8'));
 
-export interface Meta { windowYears: number; draft: boolean; draftNote: string; firstReading: string }
+export interface Meta { windowYears: number; /** Years after which a forecast's vote counts half. */ halfLifeYears: number; draft: boolean; draftNote: string; firstReading: string }
 
 export interface RowView extends Step {
   key: string;
@@ -51,7 +51,7 @@ export function loadFamilies(): Family[] {
  * from `date`. AI forecasters are asked the window question directly (no `by`), so their answer is
  * the vote as it stands.
  */
-export function headlineVotes(forecasts: OutsideForecast[], date: string, windowYears: number): Vote[] {
+export function headlineVotes(forecasts: OutsideForecast[], date: string, windowYears: number, halfLife: number): Vote[] {
   const pooled = forecasts.filter((f) => f.pool?.includes('headline') && f.value !== null && f.read <= date);
   const mine = pooled.filter((f) => f.by);
   const curves: Curve[] = [...new Set(mine.map((f) => f.who))].map((who) => {
@@ -61,12 +61,14 @@ export function headlineVotes(forecasts: OutsideForecast[], date: string, window
   const now = decimalYear(date);
   const direct = pooled.filter((f) => !f.by && f.source === 'bot');
   const asked = [...new Set(direct.map((f) => f.who))].map((who) => sourceVote(who, direct.filter((f) => f.who === who).map((f) => ({ id: f.id, value: f.value! }))));
-  return [...readCurves(curves, now, now + windowYears), ...asked];
+  // Each vote's weight halves with every half-life since the source's forecast was made.
+  const made = (who: string) => decimalYear(pooled.filter((f) => f.who === who).map((f) => f.read).sort()[0]);
+  return [...readCurves(curves, now, now + windowYears), ...asked].map((v) => ({ ...v, weight: 0.5 ** (Math.max(0, now - made(v.who)) / halfLife) }));
 }
 
 /** The headline: the outside sources only. The step model is a tool for the reader, not a vote. */
-export function combine(forecasts: OutsideForecast[], date: string, windowYears: number): Pooled {
-  return pool(headlineVotes(forecasts, date, windowYears));
+export function combine(forecasts: OutsideForecast[], date: string, windowYears: number, halfLife: number): Pooled {
+  return pool(headlineVotes(forecasts, date, windowYears, halfLife));
 }
 
 let cached: Model | undefined;
@@ -93,7 +95,7 @@ export function load(): Model {
     rows,
     engineRows,
     result: run(engineRows),
-    combined: combine(forecasts, process.env.REPORT_DATE ?? history.at(-1)?.date ?? today(), meta.windowYears),
+    combined: combine(forecasts, process.env.REPORT_DATE ?? history.at(-1)?.date ?? today(), meta.windowYears, meta.halfLifeYears),
     forecasts,
     history,
     comparisons: read<Comparison[]>('data/comparisons.json'),

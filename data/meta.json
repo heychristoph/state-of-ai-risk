@@ -1,5 +1,6 @@
 {
   "windowYears": 10,
+  "halfLifeYears": 2,
   "draft": true,
   "draftNote": "Draft. Our step estimates are one AI model's first pass, not reviewed by people.",
   "firstReading": "2026-12-11"

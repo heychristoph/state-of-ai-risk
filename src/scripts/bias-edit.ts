@@ -1,9 +1,9 @@
 // The sliders that set a source's bias correction, on the Bias page. The same settings as the
 // "Correct for bias" switch: kept in this browser and in the link.
 import { pct } from '../engine/model';
-import { adj, factorOf, keep, pack, poolOf, settings, times, toF, unpack } from '../lib/adjust';
+import { adj, factorOf, keep, pack, poolOf, settings, times, toF, unpack, weightOf } from '../lib/adjust';
 
-type Data = { sources: { who: string; id: string; raw: number; def: number; defAi: number }[] };
+type Data = { sources: { who: string; id: string; raw: number; def: number; defAi: number; age: number }[]; halfLife: number };
 const data = JSON.parse(document.getElementById('bias-data')!.textContent!) as Data;
 const defaults = Object.fromEntries(data.sources.flatMap((s) => [[s.id, s.def], [`${s.id}+ai`, s.defAi]]));
 const linked = unpack(location.hash, defaults);
@@ -29,7 +29,14 @@ function render() {
     const x = (p: number) => k.L + ((Math.log(Math.min(Math.max(p, k.MIN), k.MAX)) - Math.log(k.MIN)) / (Math.log(k.MAX) - Math.log(k.MIN))) * (k.W - k.L - k.R);
     for (const el of fig.querySelectorAll<SVGElement>('.to')) el.setAttribute(el instanceof SVGCircleElement ? 'cx' : 'x2', x(Number(el.dataset.p) * f).toFixed(1));
   }
-  const mine = poolOf(data.sources.map((x) => adj(x.raw, factorOf(x.id, s.f, defaults)))), changed = Object.keys(s.f).length > 0;
+  const half = s.h ? s.h / 10 : data.halfLife;
+  const mine = poolOf(data.sources.map((x) => adj(x.raw, factorOf(x.id, s.f, defaults))), data.sources.map((x) => weightOf(x.age, half))), changed = Object.keys(s.f).length > 0 || !!s.h;
+  for (const row of document.querySelectorAll<HTMLElement>('[data-half-life]')) {
+    const slider = row.querySelector<HTMLInputElement>('input')!;
+    row.classList.toggle('changed', !!s.h);
+    if (document.activeElement !== slider) slider.value = String(s.h ?? data.halfLife * 10);
+    row.querySelector('.num')!.textContent = `${Number(half.toFixed(1))} years`;
+  }
   for (const el of document.querySelectorAll<HTMLElement>('[data-bias-avg]')) { el.textContent = pct(mine); el.classList.toggle('mine', changed); }
   if (reset) reset.disabled = !changed;
 }
@@ -43,7 +50,17 @@ for (const row of document.querySelectorAll<HTMLElement>('[data-bias-edit]')) {
     render();
   });
 }
-reset?.addEventListener('click', () => { s = { ...settings(), f: {} }; keep(s); render(); });
+for (const row of document.querySelectorAll<HTMLElement>('[data-half-life]')) {
+  const slider = row.querySelector<HTMLInputElement>('input')!;
+  slider.addEventListener('input', () => {
+    const i = Number(slider.value);
+    s = settings();
+    if (i === data.halfLife * 10) delete s.h; else s.h = i;
+    keep(s);
+    render();
+  });
+}
+reset?.addEventListener('click', () => { s = { on: settings().on, f: {} }; keep(s); render(); });
 copy?.addEventListener('click', async () => {
   try { await navigator.clipboard.writeText(`${location.origin}${location.pathname}#${pack(settings(), defaults)}`); copy.textContent = 'Link copied'; } catch { copy.textContent = 'Could not copy'; }
   setTimeout(() => (copy.textContent = 'Copy link'), 2000);

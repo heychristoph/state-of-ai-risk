@@ -41,8 +41,9 @@ export const biasOf = (who: string): BiasSource | undefined => data.sources[ID[w
 export function biasData() {
   const m = load();
   return {
-    sources: m.combined.votes.filter((v) => biasOf(v.who)).map((v) => { const a = biasOf(v.who)!.adjustment; return { who: v.who, id: biasId(v.who), raw: v.value, def: toI(a.low_prob.multiplier), defAi: toI(a.ai_domain.multiplier) }; }),
+    sources: m.combined.votes.filter((v) => biasOf(v.who)).map((v) => { const a = biasOf(v.who)!.adjustment; return { who: v.who, id: biasId(v.who), raw: v.value, def: toI(a.low_prob.multiplier), defAi: toI(a.ai_domain.multiplier), age: -Math.log2(v.weight ?? 1) * m.meta.halfLifeYears }; }),
     comparisons: m.comparisons,
+    halfLife: m.meta.halfLifeYears,
   };
 }
 export const biasDefaults = () => Object.fromEntries(biasData().sources.flatMap((s) => [[s.id, s.def], [`${s.id}+ai`, s.defAi]]));

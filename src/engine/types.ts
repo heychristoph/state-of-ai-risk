@@ -60,7 +60,7 @@ export interface OutsideForecast {
 /** One day's headline: the outside sources, averaged. */
 export interface Reading {
   date: string;
-  combined: { value: number; low: number; high: number; votes: { who: string; value: number }[] };
+  combined: { value: number; low: number; high: number; votes: { who: string; value: number; /** The vote's weight where an old forecast counts less than 1. */ w?: number }[] };
   /** True for readings rebuilt after the fact. */
   reconstructed?: boolean;
 }

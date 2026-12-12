@@ -2,11 +2,11 @@
 // with each source's factor: the default from the Bias page, or the visitor's own. The choice is
 // kept in this browser, so it holds across pages.
 import { pct } from '../engine/model';
-import { adj, factorOf, keep, poolOf, settings, unpack } from '../lib/adjust';
+import { adj, factorOf, keep, poolOf, settings, unpack, weightOf } from '../lib/adjust';
 import { likeText, nearest, type Comparison } from '../lib/compare';
 import { familyX } from '../lib/format';
 
-type Data = { sources: { who: string; id: string; raw: number; def: number; defAi: number }[]; comparisons: Comparison[] };
+type Data = { sources: { who: string; id: string; raw: number; def: number; defAi: number; age: number }[]; comparisons: Comparison[]; halfLife: number };
 const data = JSON.parse(document.getElementById('bias-data')!.textContent!) as Data;
 const defaults = Object.fromEntries(data.sources.flatMap((s) => [[s.id, s.def], [`${s.id}+ai`, s.defAi]]));
 // A shared link's settings win over what is stored.
@@ -42,14 +42,16 @@ function apply() {
     const sorted = [...list.children].sort((a, b) => val(b) - val(a));
     if (sorted.some((li, i) => li !== list.children[i])) list.append(...sorted);
   }
-  const head = poolOf(data.sources.map((x) => adj(x.raw, factor(x.id))));
+  // The visitor's own half-life counts with the switch on, like their own factors.
+  const half = s.on && s.h ? s.h / 10 : data.halfLife;
+  const head = poolOf(data.sources.map((x) => adj(x.raw, factor(x.id))), data.sources.map((x) => weightOf(x.age, half)));
   for (const el of document.querySelectorAll<HTMLElement>('[data-headline]')) {
     const [whole, frac] = (head * 100).toPrecision(2).split('.');
     el.firstChild!.textContent = frac ? `${whole}.${frac}` : whole;
   }
   for (const el of document.querySelectorAll<HTMLElement>('[data-headline-like]')) { const like = likeText(nearest(data.comparisons, head)); el.textContent = like ? `${like}.` : ''; }
   const f = Object.fromEntries(data.sources.map((x) => [x.who, factor(x.id)]));
-  for (const fig of document.querySelectorAll('figure.plot')) fig.dispatchEvent(new CustomEvent('retrace', { detail: { f } }));
+  for (const fig of document.querySelectorAll('figure.plot')) fig.dispatchEvent(new CustomEvent('retrace', { detail: { f, half } }));
 }
 box.addEventListener('change', () => { s.on = box.checked; keep({ ...settings(), on: s.on }); apply(); });
 // Changed on another page or tab: follow it.

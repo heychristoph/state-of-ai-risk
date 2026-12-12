@@ -19,6 +19,11 @@ const WHEN: Record<string, string> = {
   futuresearch: "FutureSearch's own published results on questions 30 to 60 days out",
   'prophet-arena-ask': "each model's first forecast per event on the Prophet Arena benchmark. Ask itself is not scored",
 };
+const POOLED: Record<string, string> = {
+  airo: 'Inferred. AIRO publishes four points from questions set in simulated worlds, without counts. They are shown, not used. Its factor is the pooled one of the AI forecasters with counted records, FutureSearch and Prophet Arena.',
+  'metaculus-autocast': 'Inferred. We found no published record for it. Its factor is the pooled one of the AI forecasters with counted records, FutureSearch and Prophet Arena.',
+};
+const CAPTION: Record<string, string> = { airo: "AIRO's own published points, from simulated-world questions, without counts" };
 const n = (v: number) => v.toLocaleString('en-US');
 const r2 = (v: number) => v.toFixed(2);
 const range = (p: Part) => (p.interval ? `, range ${times(p.interval[0])} to ${times(p.interval[1])}` : '');
@@ -43,7 +48,7 @@ const cites = (ps: Part[], own: { title: string; url: string }[]) => [...new Map
   <div class="wrap prose bias-page" style="padding-top:0">
     {sources.map((v) => {
       const s = biasOf(v.who)!, lt = s.low_prob.lt10, lo = s.adjustment.low_prob, ai = s.adjustment.ai_domain;
-      const why = (p: Part, measured: string | null) => (p.basis === 'measured' ? measured : p.basis === 'none' ? 'No record.' : p.basis.includes('pooled') ? 'Inferred. It has no record of its own and gets the pooled factor of the AI forecasters that do.' : `Inferred. ${p.reasoning!.join(' ')}`);
+      const why = (p: Part, measured: string | null) => (p.basis === 'measured' ? measured : p.basis === 'none' ? 'No record.' : p.basis.includes('pooled') ? POOLED[v.id] : `Inferred. ${p.reasoning!.join(' ')}`);
       const aiSet = s.ai_domain?.ai, aiBins = (Array.isArray(aiSet) ? aiSet : aiSet?.bins ?? []).filter((b) => b.n);
       return (
         <>
@@ -56,7 +61,7 @@ const cites = (ps: Part[], own: { title: string; url: string }[]) => [...new Map
               <BiasRow k={v.id} title="Low forecasts" def={v.def} label={`${v.who}, low forecasts`}>{why(lo, `Measured ${times(lo.measured?.value ?? 1)}, pulled toward ×1.`)} Default {times(lo.multiplier)}{range(lo)}.</BiasRow>
               {lt && <p>Below 10%, its average forecast was {pct(lt.mean_pred)} and {pct(lt.obs)} came true: {r2(lt.ratio)} of what was forecast (95% interval {r2(lt.ratio_ci[0])} to {r2(lt.ratio_ci[1])}, {n(lt.yes ?? 0)} of {n(lt.n!)} {UNIT[v.id]}). Measured on {WHEN[v.id]}.</p>}
             </div>
-            {s.low_prob.bins.length > 0 && <Calib bins={s.low_prob.bins} factor={lo.multiplier} keys={[v.id]} name={v.who} unit={UNIT[v.id]} caption="All questions" />}
+            {s.low_prob.bins.length > 0 && <Calib bins={s.low_prob.bins} factor={lo.multiplier} keys={[v.id]} name={v.who} unit={UNIT[v.id]} caption={CAPTION[v.id] ?? 'All questions'} />}
           </div>
           <div class="bpair">
             <div>

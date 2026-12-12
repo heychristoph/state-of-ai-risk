@@ -18,11 +18,11 @@ export function forecastsAt(forecasts: OutsideForecast[], history: ForecastHisto
 }
 
 export const r6 = (v: number) => Number(v.toPrecision(6));
-export const stored = (c: { value: number; low: number; high: number; votes: { who: string; value: number }[] }): Reading['combined'] =>
-  ({ value: r6(c.value), low: r6(c.low), high: r6(c.high), votes: c.votes.map((v) => ({ who: v.who, value: r6(v.value) })) });
+export const stored = (c: { value: number; low: number; high: number; votes: { who: string; value: number; weight?: number }[] }): Reading['combined'] =>
+  ({ value: r6(c.value), low: r6(c.low), high: r6(c.high), votes: c.votes.map((v) => ({ who: v.who, value: r6(v.value), ...((v.weight ?? 1) < 0.9995 ? { w: Number(v.weight!.toFixed(4)) } : {}) })) });
 
 export function readingAt(date: string): Reading {
   const meta = read<Meta>('data/meta.json');
   const forecasts = forecastsAt(read<OutsideForecast[]>('data/forecasts.json'), read<ForecastHistory>('data/forecast-history.json'), date);
-  return { date, combined: stored(combine(forecasts, date, meta.windowYears)), reconstructed: true };
+  return { date, combined: stored(combine(forecasts, date, meta.windowYears, meta.halfLifeYears)), reconstructed: true };
 }

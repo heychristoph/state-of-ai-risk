@@ -570,3 +570,4 @@ h1.with-logo img { flex: none; }
 .bias-pending [data-headline], .bias-pending [data-headline-like], .bias-pending [data-bias-row] > .num, .bias-pending [data-bias-row] > .lane, .bias-pending figure.plot svg, .bias-pending .bias, .bias-pending [data-bias-fig], .bias-pending [data-bias-avg] { visibility: hidden; }
 .lane .was { position: absolute; top: 50%; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; box-sizing: border-box; border: 2px solid var(--pen); background: var(--chart); }
 .lane .was[hidden] { display: none; }
+.bctls { max-width: var(--measure); padding: var(--s4) 0; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--grid-strong); }

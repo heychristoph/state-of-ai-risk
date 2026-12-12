@@ -21,6 +21,7 @@ const linked = (t: string) => t.split(/(https?:\/\/\S+?)(?=[,.]?(?:\s|$))/).map(
   <p>The headline is the average of the sources on the <a href="/#sources">main page</a>. Every source has one vote.</p>
   <ul>
     <li>A panel of hundreds and a small market count the same.</li>
+    <li>A vote loses weight with age. It counts half once the forecast is {m.meta.halfLifeYears} years old, a quarter at {m.meta.halfLifeYears * 2}. Sources re-read every day keep full weight.</li>
     <li>From each source, the single question closest to our event.</li>
     <li>Averaged in log-odds, the geometric mean of odds. One extreme source moves it less than in a plain average.</li>
     <li>Markets and platforms are re-read every day. Panels published once keep their figure.</li>

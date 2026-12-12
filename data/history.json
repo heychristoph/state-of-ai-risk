@@ -2,17 +2,19 @@
   {
     "date": "2026-01-02",
     "combined": {
-      "value": 0.00740369,
+      "value": 0.00889484,
       "low": 0.00165883,
       "high": 0.0655444,
       "votes": [
         {
           "who": "XPT domain experts",
-          "value": 0.013999
+          "value": 0.013999,
+          "w": 0.333
         },
         {
           "who": "XPT superforecasters",
-          "value": 0.00186711
+          "value": 0.00186711,
+          "w": 0.333
         },
         {
           "who": "Manifold",
@@ -29,17 +31,19 @@
   {
     "date": "2026-01-09",
     "combined": {
-      "value": 0.00734853,
+      "value": 0.00878989,
       "low": 0.00165396,
       "high": 0.0635254,
       "votes": [
         {
           "who": "XPT domain experts",
-          "value": 0.0140361
+          "value": 0.0140361,
+          "w": 0.3308
         },
         {
           "who": "XPT superforecasters",
-          "value": 0.00187379
+          "value": 0.00187379,
+          "w": 0.3308
         },
         {
           "who": "Manifold",
@@ -56,17 +60,19 @@
   {
     "date": "2026-01-16",
     "combined": {
-      "value": 0.00736742,
+      "value": 0.00881786,
       "low": 0.00165923,
       "high": 0.0635798,
       "votes": [
         {
           "who": "XPT domain experts",
-          "value": 0.0140732
+          "value": 0.0140732,
+          "w": 0.3286
         },
         {
           "who": "XPT superforecasters",
-          "value": 0.00188047
+          "value": 0.00188047,
+          "w": 0.3286
         },
         {
           "who": "Manifold",
@@ -83,17 +89,19 @@
   {
     "date": "2026-01-23",
     "combined": {
-      "value": 0.00733775,
+      "value": 0.00875842,
       "low": 0.00165343,
       "high": 0.0624595,
       "votes": [
         {
           "who": "XPT domain experts",
-          "value": 0.0141102
+          "value": 0.0141102,
+          "w": 0.3264
         },
         {
           "who": "XPT superforecasters",
-          "value": 0.00188715
+          "value": 0.00188715,
+          "w": 0.3264
         },
         {
           "who": "Manifold",
@@ -110,17 +118,19 @@
   {
     "date": "2026-01-30",
     "combined": {
-      "value": 0.00735534,
+      "value": 0.00878386,
       "low": 0.00165742,
       "high": 0.0625196,
       "votes": [
         {
           "who": "XPT domain experts",
-          "value": 0.0141473
+          "value": 0.0141473,
+          "w": 0.3243
         },
         {
           "who": "XPT superforecasters",
-          "value": 0.00189384
+          "value": 0.00189384,
+          "w": 0.3243
         },
         {
           "who": "Manifold",
@@ -137,17 +147,19 @@
   {
     "date": "2026-02-06",
     "combined": {
-      "value": 0.00737513,
+      "value": 0.00881325,
       "low": 0.00166191,
       "high": 0.0626333,
       "votes": [
         {
           "who": "XPT domain experts",
-          "value": 0.0141843
+          "value": 0.0141843,
+          "w": 0.3221
         },
         {
           "who": "XPT superforecasters",
-          "value": 0.00190052
+          "value": 0.00190052,
+          "w": 0.3221
         },
         {
           "who": "Manifold",
@@ -164,17 +176,19 @@
   {
     "date": "2026-02-13",
     "combined": {
-      "value": 0.00760916,
+      "value": 0.00923307,
       "low": 0.00172872,
       "high": 0.067514,
       "votes": [
         {
           "who": "XPT domain experts",
-          "value": 0.0142214
+          "value": 0.0142214,
+          "w": 0.32
         },
         {
           "who": "XPT superforecasters",
-          "value": 0.0019072
+          "value": 0.0019072,
+          "w": 0.32
         },
         {
           "who": "Manifold",
@@ -191,17 +205,19 @@
   {
     "date": "2026-02-20",
     "combined": {
-      "value": 0.00762274,
+      "value": 0.00925193,
       "low": 0.00173186,
       "high": 0.0674652,
       "votes": [
         {
           "who": "XPT domain experts",
-          "value": 0.0142585
+          "value": 0.0142585,
+          "w": 0.3179
         },
         {
           "who": "XPT superforecasters",
-          "value": 0.00191388
+          "value": 0.00191388,
+          "w": 0.3179
         },
         {
           "who": "Manifold",
@@ -218,17 +234,19 @@
   {
     "date": "2026-02-27",
     "combined": {
-      "value": 0.00761255,
+      "value": 0.009227,
       "low": 0.00171235,
       "high": 0.0674546,
       "votes": [
         {
           "who": "XPT domain experts",
-          "value": 0.0142955
+          "value": 0.0142955,
+          "w": 0.3158
         },
         {
           "who": "XPT superforecasters",
-          "value": 0.00192057
+          "value": 0.00192057,
+          "w": 0.3158
         },
         {
           "who": "Manifold",
@@ -245,17 +263,19 @@
   {
     "date": "2026-03-06",
     "combined": {
-      "value": 0.00765692,
+      "value": 0.00930246,
       "low": 0.00172021,
       "high": 0.0682598,
       "votes": [
         {
           "who": "XPT domain experts",
-          "value": 0.0143326
+          "value": 0.0143326,
+          "w": 0.3137
         },
         {
           "who": "XPT superforecasters",
-          "value": 0.00192725
+          "value": 0.00192725,
+          "w": 0.3137
         },
         {
           "who": "Manifold",
@@ -272,17 +292,19 @@
   {
     "date": "2026-03-13",
     "combined": {
-      "value": 0.00777017,
+      "value": 0.00950621,
       "low": 0.00174526,
       "high": 0.0707573,
       "votes": [
         {
           "who": "XPT domain experts",
-          "value": 0.0143696
+          "value": 0.0143696,
+          "w": 0.3116
         },
         {
           "who": "XPT superforecasters",
-          "value": 0.00193393
+          "value": 0.00193393,
+          "w": 0.3116
         },
         {
           "who": "Manifold",
@@ -299,17 +321,19 @@
   {
     "date": "2026-03-20",
     "combined": {
-      "value": 0.00777816,
+      "value": 0.00951482,
       "low": 0.0017506,
       "high": 0.0704301,
       "votes": [
         {
           "who": "XPT domain experts",
-          "value": 0.0144067
+          "value": 0.0144067,
+          "w": 0.3095
         },
         {
           "who": "XPT superforecasters",
-          "value": 0.00194061
+          "value": 0.00194061,
+          "w": 0.3095
         },
         {
           "who": "Manifold",
@@ -326,17 +350,19 @@
   {
     "date": "2026-03-27",
     "combined": {
-      "value": 0.0077355,
+      "value": 0.00942891,
       "low": 0.00175756,
       "high": 0.0683512,
       "votes": [
         {
           "who": "XPT domain experts",
-          "value": 0.0144437
+          "value": 0.0144437,
+          "w": 0.3075
         },
         {
           "who": "XPT superforecasters",
-          "value": 0.00194729
+          "value": 0.00194729,
+          "w": 0.3075
         },
         {
           "who": "Manifold",
@@ -353,17 +379,19 @@
   {
     "date": "2026-04-03",
     "combined": {
-      "value": 0.00777347,
+      "value": 0.00949315,
       "low": 0.00174086,
       "high": 0.069848,
       "votes": [
         {
           "who": "XPT domain experts",
-          "value": 0.0144808
+          "value": 0.0144808,
+          "w": 0.3055
         },
         {
           "who": "XPT superforecasters",
-          "value": 0.00195398
+          "value": 0.00195398,
+          "w": 0.3055
         },
         {
           "who": "Manifold",
@@ -380,17 +408,19 @@
   {
     "date": "2026-04-10",
     "combined": {
-      "value": 0.0077487,
+      "value": 0.00944026,
       "low": 0.00173554,
       "high": 0.0688277,
       "votes": [
         {
           "who": "XPT domain experts",
-          "value": 0.0145178
+          "value": 0.0145178,
+          "w": 0.3034
         },
         {
           "who": "XPT superforecasters",
-          "value": 0.00196066
+          "value": 0.00196066,
+          "w": 0.3034
         },
         {
           "who": "Manifold",
@@ -407,17 +437,19 @@
   {
     "date": "2026-04-17",
     "combined": {
-      "value": 0.00777585,
+      "value": 0.00948422,
       "low": 0.00174195,
       "high": 0.0691107,
       "votes": [
         {
           "who": "XPT domain experts",
-          "value": 0.0145549
+          "value": 0.0145549,
+          "w": 0.3014
         },
         {
           "who": "XPT superforecasters",
-          "value": 0.00196734
+          "value": 0.00196734,
+          "w": 0.3014
         },
         {
           "who": "Manifold",
@@ -434,17 +466,19 @@
   {
     "date": "2026-04-24",
     "combined": {
-      "value": 0.007793,
+      "value": 0.00950951,
       "low": 0.00174584,
       "high": 0.0691542,
       "votes": [
         {
           "who": "XPT domain experts",
-          "value": 0.0145919
+          "value": 0.0145919,
+          "w": 0.2994
         },
         {
           "who": "XPT superforecasters",
-          "value": 0.00197402
+          "value": 0.00197402,
+          "w": 0.2994
         },
         {
           "who": "Manifold",
@@ -461,17 +495,19 @@
   {
     "date": "2026-05-01",
     "combined": {
-      "value": 0.00784883,
+      "value": 0.00960753,
       "low": 0.00175821,
       "high": 0.0701747,
       "votes": [
         {
           "who": "XPT domain experts",
-          "value": 0.014629
+          "value": 0.014629,
+          "w": 0.2974
         },
         {
           "who": "XPT superforecasters",
-          "value": 0.0019807
+          "value": 0.0019807,
+          "w": 0.2974
         },
         {
           "who": "Manifold",
@@ -488,17 +524,19 @@
   {
     "date": "2026-05-08",
     "combined": {
-      "value": 0.00786582,
+      "value": 0.00963262,
       "low": 0.00176206,
       "high": 0.0702131,
       "votes": [
         {
           "who": "XPT domain experts",
-          "value": 0.014666
+          "value": 0.014666,
+          "w": 0.2955
         },
         {
           "who": "XPT superforecasters",
-          "value": 0.00198739
+          "value": 0.00198739,
+          "w": 0.2955
         },
         {
           "who": "Manifold",
@@ -515,17 +553,19 @@
   {
     "date": "2026-05-15",
     "combined": {
-      "value": 0.0078828,
+      "value": 0.00965766,
       "low": 0.0017659,
       "high": 0.0702516,
       "votes": [
         {
           "who": "XPT domain experts",
-          "value": 0.014703
+          "value": 0.014703,
+          "w": 0.2935
         },
         {
           "who": "XPT superforecasters",
-          "value": 0.00199407
+          "value": 0.00199407,
+          "w": 0.2935
         },
         {
           "who": "Manifold",
@@ -542,17 +582,19 @@
   {
     "date": "2026-05-22",
     "combined": {
-      "value": 0.0077942,
+      "value": 0.00948336,
       "low": 0.00174656,
       "high": 0.0676554,
       "votes": [
         {
           "who": "XPT domain experts",
-          "value": 0.0147401
+          "value": 0.0147401,
+          "w": 0.2916
         },
         {
           "who": "XPT superforecasters",
-          "value": 0.00200075
+          "value": 0.00200075,
+          "w": 0.2916
         },
         {
           "who": "Manifold",
@@ -569,17 +611,19 @@
   {
     "date": "2026-05-29",
     "combined": {
-      "value": 0.00782233,
+      "value": 0.00952898,
       "low": 0.00175285,
       "high": 0.0679734,
       "votes": [
         {
           "who": "XPT domain experts",
-          "value": 0.0147771
+          "value": 0.0147771,
+          "w": 0.2896
         },
         {
           "who": "XPT superforecasters",
-          "value": 0.00200743
+          "value": 0.00200743,
+          "w": 0.2896
         },
         {
           "who": "Manifold",
@@ -596,17 +640,19 @@
   {
     "date": "2026-06-05",
     "combined": {
-      "value": 0.00783973,
+      "value": 0.0095544,
       "low": 0.00175679,
       "high": 0.0680267,
       "votes": [
         {
           "who": "XPT domain experts",
-          "value": 0.0148142
+          "value": 0.0148142,
+          "w": 0.2877
         },
         {
           "who": "XPT superforecasters",
-          "value": 0.00201411
+          "value": 0.00201411,
+          "w": 0.2877
         },
         {
           "who": "Manifold",
@@ -623,17 +669,19 @@
   {
     "date": "2026-06-12",
     "combined": {
-      "value": 0.00785813,
+      "value": 0.0095817,
       "low": 0.00176163,
       "high": 0.06808,
       "votes": [
         {
           "who": "XPT domain experts",
-          "value": 0.0148512
+          "value": 0.0148512,
+          "w": 0.2858
         },
         {
           "who": "XPT superforecasters",
-          "value": 0.00202079
+          "value": 0.00202079,
+          "w": 0.2858
         },
         {
           "who": "Manifold",
@@ -650,21 +698,24 @@
   {
     "date": "2026-06-19",
     "combined": {
-      "value": 0.0078736,
+      "value": 0.00908542,
       "low": 0.001723,
       "high": 0.0714085,
       "votes": [
         {
           "who": "LEAP expert panel",
-          "value": 0.00766544
+          "value": 0.00766544,
+          "w": 0.9962
         },
         {
           "who": "XPT domain experts",
-          "value": 0.0148882
+          "value": 0.0148882,
+          "w": 0.2839
         },
         {
           "who": "XPT superforecasters",
-          "value": 0.00202748
+          "value": 0.00202748,
+          "w": 0.2839
         },
         {
           "who": "Manifold",
@@ -681,21 +732,24 @@
   {
     "date": "2026-06-26",
     "combined": {
-      "value": 0.00788589,
+      "value": 0.00910242,
       "low": 0.00172474,
       "high": 0.0714439,
       "votes": [
         {
           "who": "LEAP expert panel",
-          "value": 0.00766923
+          "value": 0.00766923,
+          "w": 0.9896
         },
         {
           "who": "XPT domain experts",
-          "value": 0.0149253
+          "value": 0.0149253,
+          "w": 0.282
         },
         {
           "who": "XPT superforecasters",
-          "value": 0.00203416
+          "value": 0.00203416,
+          "w": 0.282
         },
         {
           "who": "Manifold",
@@ -712,21 +766,24 @@
   {
     "date": "2026-07-03",
     "combined": {
-      "value": 0.00785397,
+      "value": 0.00904756,
       "low": 0.00171809,
       "high": 0.0699413,
       "votes": [
         {
           "who": "LEAP expert panel",
-          "value": 0.00767302
+          "value": 0.00767302,
+          "w": 0.9831
         },
         {
           "who": "XPT domain experts",
-          "value": 0.0149623
+          "value": 0.0149623,
+          "w": 0.2802
         },
         {
           "who": "XPT superforecasters",
-          "value": 0.00204084
+          "value": 0.00204084,
+          "w": 0.2802
         },
         {
           "who": "Manifold",
@@ -743,21 +800,24 @@
   {
     "date": "2026-07-10",
     "combined": {
-      "value": 0.00793427,
+      "value": 0.00917531,
       "low": 0.00177537,
       "high": 0.0707344,
       "votes": [
         {
           "who": "LEAP expert panel",
-          "value": 0.00767682
+          "value": 0.00767682,
+          "w": 0.9765
         },
         {
           "who": "XPT domain experts",
-          "value": 0.0149993
+          "value": 0.0149993,
+          "w": 0.2783
         },
         {
           "who": "XPT superforecasters",
-          "value": 0.00204752
+          "value": 0.00204752,
+          "w": 0.2783
         },
         {
           "who": "Manifold",
@@ -774,21 +834,24 @@
   {
     "date": "2026-07-17",
     "combined": {
-      "value": 0.00790321,
+      "value": 0.00912146,
       "low": 0.00176876,
       "high": 0.0692829,
       "votes": [
         {
           "who": "LEAP expert panel",
-          "value": 0.00768061
+          "value": 0.00768061,
+          "w": 0.9701
         },
         {
           "who": "XPT domain experts",
-          "value": 0.0150363
+          "value": 0.0150363,
+          "w": 0.2765
         },
         {
           "who": "XPT superforecasters",
-          "value": 0.0020542
+          "value": 0.0020542,
+          "w": 0.2765
         },
         {
           "who": "Manifold",
@@ -805,21 +868,24 @@
   {
     "date": "2026-07-24",
     "combined": {
-      "value": 0.00791771,
+      "value": 0.00914201,
       "low": 0.00177212,
       "high": 0.069353,
       "votes": [
         {
           "who": "LEAP expert panel",
-          "value": 0.0076844
+          "value": 0.0076844,
+          "w": 0.9636
         },
         {
           "who": "XPT domain experts",
-          "value": 0.0150734
+          "value": 0.0150734,
+          "w": 0.2746
         },
         {
           "who": "XPT superforecasters",
-          "value": 0.00206088
+          "value": 0.00206088,
+          "w": 0.2746
         },
         {
           "who": "Manifold",
@@ -836,21 +902,24 @@
   {
     "date": "2026-07-31",
     "combined": {
-      "value": 0.0079322,
+      "value": 0.00916258,
       "low": 0.00177548,
       "high": 0.0694231,
       "votes": [
         {
           "who": "LEAP expert panel",
-          "value": 0.00768819
+          "value": 0.00768819,
+          "w": 0.9573
         },
         {
           "who": "XPT domain experts",
-          "value": 0.0151104
+          "value": 0.0151104,
+          "w": 0.2728
         },
         {
           "who": "XPT superforecasters",
-          "value": 0.00206756
+          "value": 0.00206756,
+          "w": 0.2728
         },
         {
           "who": "Manifold",
@@ -867,21 +936,24 @@
   {
     "date": "2026-08-07",
     "combined": {
-      "value": 0.0078924,
+      "value": 0.00909361,
       "low": 0.00176725,
       "high": 0.0677045,
       "votes": [
         {
           "who": "LEAP expert panel",
-          "value": 0.00769199
+          "value": 0.00769199,
+          "w": 0.9509
         },
         {
           "who": "XPT domain experts",
-          "value": 0.0151474
+          "value": 0.0151474,
+          "w": 0.271
         },
         {
           "who": "XPT superforecasters",
-          "value": 0.00207424
+          "value": 0.00207424,
+          "w": 0.271
         },
         {
           "who": "Manifold",
@@ -898,21 +970,24 @@
   {
     "date": "2026-08-14",
     "combined": {
-      "value": 0.00787574,
+      "value": 0.00906251,
       "low": 0.0017356,
       "high": 0.0677839,
       "votes": [
         {
           "who": "LEAP expert panel",
-          "value": 0.00769578
+          "value": 0.00769578,
+          "w": 0.9446
         },
         {
           "who": "XPT domain experts",
-          "value": 0.0151844
+          "value": 0.0151844,
+          "w": 0.2692
         },
         {
           "who": "XPT superforecasters",
-          "value": 0.00208093
+          "value": 0.00208093,
+          "w": 0.2692
         },
         {
           "who": "Manifold",
@@ -929,21 +1004,24 @@
   {
     "date": "2026-08-21",
     "combined": {
-      "value": 0.00786849,
+      "value": 0.00904675,
       "low": 0.00173227,
       "high": 0.0672235,
       "votes": [
         {
           "who": "LEAP expert panel",
-          "value": 0.00769957
+          "value": 0.00769957,
+          "w": 0.9384
         },
         {
           "who": "XPT domain experts",
-          "value": 0.0152215
+          "value": 0.0152215,
+          "w": 0.2674
         },
         {
           "who": "XPT superforecasters",
-          "value": 0.00208761
+          "value": 0.00208761,
+          "w": 0.2674
         },
         {
           "who": "Manifold",
@@ -960,21 +1038,24 @@
   {
     "date": "2026-08-28",
     "combined": {
-      "value": 0.00794174,
+      "value": 0.00916449,
       "low": 0.00174824,
       "high": 0.069216,
       "votes": [
         {
           "who": "LEAP expert panel",
-          "value": 0.00770336
+          "value": 0.00770336,
+          "w": 0.9321
         },
         {
           "who": "XPT domain experts",
-          "value": 0.0152585
+          "value": 0.0152585,
+          "w": 0.2657
         },
         {
           "who": "XPT superforecasters",
-          "value": 0.00209429
+          "value": 0.00209429,
+          "w": 0.2657
         },
         {
           "who": "Manifold",
@@ -991,7 +1072,7 @@
   {
     "date": "2026-09-04",
     "combined": {
-      "value": 0.0083535,
+      "value": 0.00949637,
       "low": 0.00171947,
       "high": 0.0692824,
       "votes": [
@@ -1001,15 +1082,18 @@
         },
         {
           "who": "LEAP expert panel",
-          "value": 0.00770716
+          "value": 0.00770716,
+          "w": 0.926
         },
         {
           "who": "XPT domain experts",
-          "value": 0.0152955
+          "value": 0.0152955,
+          "w": 0.2639
         },
         {
           "who": "XPT superforecasters",
-          "value": 0.00210097
+          "value": 0.00210097,
+          "w": 0.2639
         },
         {
           "who": "Manifold",
@@ -1026,7 +1110,7 @@
   {
     "date": "2026-09-11",
     "combined": {
-      "value": 0.00935005,
+      "value": 0.0110519,
       "low": 0.00173197,
       "high": 0.0698138,
       "votes": [
@@ -1036,15 +1120,18 @@
         },
         {
           "who": "LEAP expert panel",
-          "value": 0.00771095
+          "value": 0.00771095,
+          "w": 0.9198
         },
         {
           "who": "XPT domain experts",
-          "value": 0.0153325
+          "value": 0.0153325,
+          "w": 0.2622
         },
         {
           "who": "XPT superforecasters",
-          "value": 0.00210765
+          "value": 0.00210765,
+          "w": 0.2622
         },
         {
           "who": "Manifold",
@@ -1061,7 +1148,7 @@
   {
     "date": "2026-09-18",
     "combined": {
-      "value": 0.0106682,
+      "value": 0.0132069,
       "low": 0.00211433,
       "high": 0.06987,
       "votes": [
@@ -1071,15 +1158,18 @@
         },
         {
           "who": "LEAP expert panel",
-          "value": 0.00771474
+          "value": 0.00771474,
+          "w": 0.9137
         },
         {
           "who": "XPT domain experts",
-          "value": 0.0153695
+          "value": 0.0153695,
+          "w": 0.2604
         },
         {
           "who": "XPT superforecasters",
-          "value": 0.00211433
+          "value": 0.00211433,
+          "w": 0.2604
         },
         {
           "who": "Manifold",
@@ -1096,7 +1186,7 @@
   {
     "date": "2026-09-25",
     "combined": {
-      "value": 0.0112398,
+      "value": 0.014179,
       "low": 0.00212101,
       "high": 0.0742895,
       "votes": [
@@ -1106,15 +1196,18 @@
         },
         {
           "who": "LEAP expert panel",
-          "value": 0.00771853
+          "value": 0.00771853,
+          "w": 0.9077
         },
         {
           "who": "XPT domain experts",
-          "value": 0.0154066
+          "value": 0.0154066,
+          "w": 0.2587
         },
         {
           "who": "XPT superforecasters",
-          "value": 0.00212101
+          "value": 0.00212101,
+          "w": 0.2587
         },
         {
           "who": "Manifold",
@@ -1131,7 +1224,7 @@
   {
     "date": "2026-10-02",
     "combined": {
-      "value": 0.011271,
+      "value": 0.0142407,
       "low": 0.00212769,
       "high": 0.0739186,
       "votes": [
@@ -1141,15 +1234,18 @@
         },
         {
           "who": "LEAP expert panel",
-          "value": 0.00772232
+          "value": 0.00772232,
+          "w": 0.9017
         },
         {
           "who": "XPT domain experts",
-          "value": 0.0154436
+          "value": 0.0154436,
+          "w": 0.257
         },
         {
           "who": "XPT superforecasters",
-          "value": 0.00212769
+          "value": 0.00212769,
+          "w": 0.257
         },
         {
           "who": "Manifold",
@@ -1166,7 +1262,7 @@
   {
     "date": "2026-10-09",
     "combined": {
-      "value": 0.011249,
+      "value": 0.0142112,
       "low": 0.00213437,
       "high": 0.0740326,
       "votes": [
@@ -1176,15 +1272,18 @@
         },
         {
           "who": "LEAP expert panel",
-          "value": 0.00772612
+          "value": 0.00772612,
+          "w": 0.8957
         },
         {
           "who": "XPT domain experts",
-          "value": 0.0154806
+          "value": 0.0154806,
+          "w": 0.2553
         },
         {
           "who": "XPT superforecasters",
-          "value": 0.00213437
+          "value": 0.00213437,
+          "w": 0.2553
         },
         {
           "who": "Manifold",
@@ -1201,7 +1300,7 @@
   {
     "date": "2026-10-16",
     "combined": {
-      "value": 0.0114519,
+      "value": 0.0145694,
       "low": 0.00214105,
       "high": 0.0732928,
       "votes": [
@@ -1211,15 +1310,18 @@
         },
         {
           "who": "LEAP expert panel",
-          "value": 0.00772991
+          "value": 0.00772991,
+          "w": 0.8898
         },
         {
           "who": "XPT domain experts",
-          "value": 0.0155176
+          "value": 0.0155176,
+          "w": 0.2536
         },
         {
           "who": "XPT superforecasters",
-          "value": 0.00214105
+          "value": 0.00214105,
+          "w": 0.2536
         },
         {
           "who": "Manifold",
@@ -1236,7 +1338,7 @@
   {
     "date": "2026-10-23",
     "combined": {
-      "value": 0.0121595,
+      "value": 0.0158194,
       "low": 0.00214773,
       "high": 0.0721685,
       "votes": [
@@ -1246,15 +1348,18 @@
         },
         {
           "who": "LEAP expert panel",
-          "value": 0.0077337
+          "value": 0.0077337,
+          "w": 0.8839
         },
         {
           "who": "XPT domain experts",
-          "value": 0.0155546
+          "value": 0.0155546,
+          "w": 0.2519
         },
         {
           "who": "XPT superforecasters",
-          "value": 0.00214773
+          "value": 0.00214773,
+          "w": 0.2519
         },
         {
           "who": "Manifold",
@@ -1271,7 +1376,7 @@
   {
     "date": "2026-10-30",
     "combined": {
-      "value": 0.0120342,
+      "value": 0.0156092,
       "low": 0.00215441,
       "high": 0.0767021,
       "votes": [
@@ -1281,15 +1386,18 @@
         },
         {
           "who": "LEAP expert panel",
-          "value": 0.00773749
+          "value": 0.00773749,
+          "w": 0.878
         },
         {
           "who": "XPT domain experts",
-          "value": 0.0155916
+          "value": 0.0155916,
+          "w": 0.2502
         },
         {
           "who": "XPT superforecasters",
-          "value": 0.00215441
+          "value": 0.00215441,
+          "w": 0.2502
         },
         {
           "who": "Manifold",
@@ -1306,7 +1414,7 @@
   {
     "date": "2026-11-06",
     "combined": {
-      "value": 0.0120956,
+      "value": 0.0157297,
       "low": 0.0021611,
       "high": 0.076089,
       "votes": [
@@ -1316,15 +1424,18 @@
         },
         {
           "who": "LEAP expert panel",
-          "value": 0.00774129
+          "value": 0.00774129,
+          "w": 0.8722
         },
         {
           "who": "XPT domain experts",
-          "value": 0.0156286
+          "value": 0.0156286,
+          "w": 0.2486
         },
         {
           "who": "XPT superforecasters",
-          "value": 0.0021611
+          "value": 0.0021611,
+          "w": 0.2486
         },
         {
           "who": "Manifold",
@@ -1341,7 +1452,7 @@
   {
     "date": "2026-11-13",
     "combined": {
-      "value": 0.0125632,
+      "value": 0.0165812,
       "low": 0.00216778,
       "high": 0.076106,
       "votes": [
@@ -1351,15 +1462,18 @@
         },
         {
           "who": "LEAP expert panel",
-          "value": 0.00774508
+          "value": 0.00774508,
+          "w": 0.8664
         },
         {
           "who": "XPT domain experts",
-          "value": 0.0156656
+          "value": 0.0156656,
+          "w": 0.2469
         },
         {
           "who": "XPT superforecasters",
-          "value": 0.00216778
+          "value": 0.00216778,
+          "w": 0.2469
         },
         {
           "who": "Manifold",
@@ -1376,7 +1490,7 @@
   {
     "date": "2026-11-20",
     "combined": {
-      "value": 0.0112278,
+      "value": 0.0142206,
       "low": 0.00217446,
       "high": 0.0717546,
       "votes": [
@@ -1386,15 +1500,18 @@
         },
         {
           "who": "LEAP expert panel",
-          "value": 0.00774887
+          "value": 0.00774887,
+          "w": 0.8607
         },
         {
           "who": "XPT domain experts",
-          "value": 0.0157026
+          "value": 0.0157026,
+          "w": 0.2453
         },
         {
           "who": "XPT superforecasters",
-          "value": 0.00217446
+          "value": 0.00217446,
+          "w": 0.2453
         },
         {
           "who": "Manifold",
@@ -1411,7 +1528,7 @@
   {
     "date": "2026-11-27",
     "combined": {
-      "value": 0.0113303,
+      "value": 0.0144069,
       "low": 0.00218114,
       "high": 0.0717987,
       "votes": [
@@ -1421,15 +1538,18 @@
         },
         {
           "who": "LEAP expert panel",
-          "value": 0.00775266
+          "value": 0.00775266,
+          "w": 0.855
         },
         {
           "who": "XPT domain experts",
-          "value": 0.0157396
+          "value": 0.0157396,
+          "w": 0.2437
         },
         {
           "who": "XPT superforecasters",
-          "value": 0.00218114
+          "value": 0.00218114,
+          "w": 0.2437
         },
         {
           "who": "Manifold",
@@ -1446,7 +1566,7 @@
   {
     "date": "2026-12-04",
     "combined": {
-      "value": 0.0116795,
+      "value": 0.0150309,
       "low": 0.00218782,
       "high": 0.0718427,
       "votes": [
@@ -1456,15 +1576,18 @@
         },
         {
           "who": "LEAP expert panel",
-          "value": 0.00775645
+          "value": 0.00775645,
+          "w": 0.8493
         },
         {
           "who": "XPT domain experts",
-          "value": 0.0157766
+          "value": 0.0157766,
+          "w": 0.2421
         },
         {
           "who": "XPT superforecasters",
-          "value": 0.00218782
+          "value": 0.00218782,
+          "w": 0.2421
         },
         {
           "who": "Manifold",
@@ -1481,7 +1604,7 @@
   {
     "date": "2026-12-11",
     "combined": {
-      "value": 0.0116873,
+      "value": 0.0150537,
       "low": 0.0021945,
       "high": 0.0715544,
       "votes": [
@@ -1491,15 +1614,18 @@
         },
         {
           "who": "LEAP expert panel",
-          "value": 0.00776025
+          "value": 0.00776025,
+          "w": 0.8437
         },
         {
           "who": "XPT domain experts",
-          "value": 0.0158136
+          "value": 0.0158136,
+          "w": 0.2405
         },
         {
           "who": "XPT superforecasters",
-          "value": 0.0021945
+          "value": 0.0021945,
+          "w": 0.2405
         },
         {
           "who": "Manifold",
@@ -1515,25 +1641,29 @@
   {
     "date": "2026-12-12",
     "combined": {
-      "value": 0.0205672,
+      "value": 0.0271116,
       "low": 0.00219545,
       "high": 0.15,
       "votes": [
         {
           "who": "AIRO, frontier AI models",
-          "value": 0.0266678
+          "value": 0.0266678,
+          "w": 0.9991
         },
         {
           "who": "LEAP expert panel",
-          "value": 0.00776079
+          "value": 0.00776079,
+          "w": 0.8429
         },
         {
           "who": "XPT domain experts",
-          "value": 0.0158189
+          "value": 0.0158189,
+          "w": 0.2402
         },
         {
           "who": "XPT superforecasters",
-          "value": 0.00219545
+          "value": 0.00219545,
+          "w": 0.2402
         },
         {
           "who": "Manifold",

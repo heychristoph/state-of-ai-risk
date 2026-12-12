@@ -141,7 +141,7 @@ for (const el of document.querySelectorAll<HTMLElement>('[data-row]')) {
 }
 reset.addEventListener('click', () => {
   mine.clear();
-  if (data.bias) { keep({ ...settings(), f: {} }); dispatchEvent(new Event('storage')); }
+  if (data.bias) { keep({ on: settings().on, f: {} }); dispatchEvent(new Event('storage')); }
   save();
   render();
   track('model_reset');

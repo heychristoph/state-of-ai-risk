@@ -45,7 +45,7 @@ const big = (n: number) => (n >= 1e6 ? `${(n / 1e6).toPrecision(2)} million` : n
 const cred = (v: (typeof votes)[number]) => {
   const fs = own(v), vol = fs.reduce((a, f) => a + (f.volume ?? 0), 0);
   const n = fs.map((f) => f.n).filter(Boolean).sort((a, b) => parseInt(b.replace(/,/g, '')) - parseInt(a.replace(/,/g, '')))[0];
-  return [n, vol > 0 && `${big(vol)} play-money traded`].filter(Boolean).join(' · ');
+  return [n, vol > 0 && `${big(vol)} play-money traded`, (v.weight ?? 1) < 0.95 && `counts as ${Number((v.weight ?? 1).toFixed(2))} of a vote, by age`].filter(Boolean).join(' · ');
 };
 const FRI = { src: '/logos/fri.png', alt: '', w: 30, h: 30 };
 const LOGO: Record<string, { src: string; alt: string; w: number; h: number }> = {
@@ -61,7 +61,7 @@ const LOGO: Record<string, { src: string; alt: string; w: number; h: number }> =
         <p class="value" data-headline>{whole}{frac && <>.{frac}</>}<small>%</small></p>
         <p class="meta" data-headline-like>{like(c.value) && `${like(c.value)}.`}</p>
       </div>
-      <Trace history={m.history} own={t} once={[...new Map(m.forecasts.filter((f) => f.source === 'panel' && f.pool?.includes('headline')).map((f) => [f.who, { who: f.who, read: f.read }])).values()]} />
+      <Trace halfLife={m.meta.halfLifeYears} history={m.history} own={t} once={[...new Map(m.forecasts.filter((f) => f.source === 'panel' && f.pool?.includes('headline')).map((f) => [f.who, { who: f.who, read: f.read }])).values()]} />
     </div>
   </div>
   <section id="sources" style="padding-top:var(--s6)">
