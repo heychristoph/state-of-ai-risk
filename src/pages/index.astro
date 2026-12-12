@@ -89,7 +89,7 @@ const cred = (v: (typeof votes)[number]) => {
         <li>
           <Row value={t} low={m.result.low} high={m.result.high} mine live="total">
             <div class="src"><h3>Your model</h3><span class="by">based on <img src="/logos/ero.png" alt="Existential Risk Observatory" width="125" height="30" /></span></div>
-            <p>A step model of eight paths. Not part of the average. Starting numbers set by Claude, not reviewed by a person.</p>
+            <p>A step model of eight paths. Not part of the average.</p>
             <Fragment slot="explain">
               <div class="explain wide"><p>Between <span data-live-low>{pct(m.result.low)}</span> and <span data-live-high>{pct(m.result.high)}</span>, depending on how the paths overlap. We show the geometric midpoint.</p></div>
               <ul class="rows sub">

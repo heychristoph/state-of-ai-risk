@@ -9,7 +9,7 @@ const { ask = true } = Astro.props;
 <dialog class="consent" id="consent" aria-labelledby="consent-title" aria-describedby="consent-text" data-ask={ask ? '' : undefined}>
   <h2 id="consent-title">May we count your visit?</h2>
   <p id="consent-text">
-    This page view is already counted, without an id. Accept, and a random id in this browser connects the pages of your visit. No cookies, no names, no ads. Decline, and we count nothing more.
+    Accept, and a random id in this browser connects the pages of your visit. No cookies, no names, no ads. Decline, and we count nothing more.
     <a href="/privacy#analytics">How it works</a>
   </p>
   <p class="consent-state" id="consent-state" aria-live="polite"></p>

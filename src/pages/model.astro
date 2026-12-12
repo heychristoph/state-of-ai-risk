@@ -16,7 +16,7 @@ const data = { rows: m.engineRows, defaults: m.result, comparisons: m.comparison
     <div class="wrap">
       <h1>Your model</h1>
       <p class="by">based on <a href={review.url}><img src="/logos/ero.png" alt="Existential Risk Observatory" width="125" height="30" /></a></p>
-      <p class="own-line">The paths and steps come from <a href={review.url}>{review.title}</a> ({review.year}). It sorts 95 published scenarios into eight families, each a premise and a chain of steps, and gives no probabilities. The starting numbers were set by Claude, an AI model. No person has reviewed them.</p>
+      <p class="own-line">The paths and steps come from <a href={review.url}>{review.title}</a> ({review.year}). It sorts 95 published scenarios into eight families, each a premise and a chain of steps, and gives no probabilities. The numbers are ours.</p>
       <p class="own-line">Between <span data-live-low>{pct(m.result.low)}</span> and <span data-live-high>{pct(m.result.high)}</span>, depending on how the paths overlap. We show the geometric midpoint.</p>
     </div>
   </section>
