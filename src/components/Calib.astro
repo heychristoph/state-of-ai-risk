@@ -1,0 +1,42 @@
+---
+// Forecast against outcome for one source, both on a log scale. On the diagonal the forecasts
+// were right; below it they were too high.
+import { pct } from '../lib/format';
+import type { Bin, Curve } from '../lib/bias';
+import { onCurve } from '../lib/bias';
+interface Props { bins: Bin[]; curve?: Curve | null; name: string; unit: string }
+const { bins, curve, name, unit } = Astro.props;
+const W = 400, H = 320, L = 52, R = 14, T = 12, B = 44, MIN = 0.001, MAX = 0.3;
+const ticks = [0.001, 0.003, 0.01, 0.03, 0.1, 0.3];
+const f = (p: number) => (Math.log(Math.min(Math.max(p, MIN), MAX)) - Math.log(MIN)) / (Math.log(MAX) - Math.log(MIN));
+const x = (p: number) => L + f(p) * (W - L - R), y = (p: number) => H - B - f(p) * (H - T - B);
+const shown = bins.filter((b) => b.mean_pred > 0 && b.mean_pred <= MAX && b.n !== 0);
+const line = curve ? Array.from({ length: 41 }, (_, i) => 0.002 * (0.2 / 0.002) ** (i / 40)).map((p, i) => `${i ? 'L' : 'M'}${x(p).toFixed(1)} ${y(onCurve(curve, p)).toFixed(1)}`).join('') : null;
+const lab = (t: number) => `${Number((t * 100).toPrecision(1))}%`;
+const tip = (b: Bin) => `Forecast ${pct(b.mean_pred)}, came true ${b.obs ? pct(b.obs) : '0%'}${b.n ? ` (${b.yes!.toLocaleString('en-US')} of ${b.n.toLocaleString('en-US')} ${unit})` : ''}`;
+---
+<figure class="calib">
+  <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${name}: forecasts against how often they came true.`}>
+    {ticks.map((t) => <>
+      <line x1={L} x2={W - R} y1={y(t)} y2={y(t)} stroke="var(--grid)" />
+      <line x1={x(t)} x2={x(t)} y1={T} y2={H - B} stroke="var(--grid)" />
+      <text x={L - 8} y={y(t) + 4} text-anchor="end">{lab(t)}</text>
+      <text x={x(t)} y={H - B + 16} text-anchor="middle">{lab(t)}</text>
+    </>)}
+    <text x={(L + W - R) / 2} y={H - 6} text-anchor="middle">Forecast</text>
+    <text transform={`translate(12 ${(T + H - B) / 2}) rotate(-90)`} text-anchor="middle">Came true</text>
+    <line x1={x(MIN)} y1={y(MIN)} x2={x(MAX)} y2={y(MAX)} stroke="var(--ink-3)" stroke-dasharray="4 4" />
+    {line && <path d={line} fill="none" stroke="var(--pen)" stroke-width="2" />}
+    {shown.map((b) => {
+      const zero = b.obs < MIN;
+      return (
+        <g>
+          <title>{tip(b)}</title>
+          {b.ci_hi !== null && b.ci_lo !== null && <line x1={x(b.mean_pred)} x2={x(b.mean_pred)} y1={y(Math.max(b.ci_lo, MIN))} y2={y(b.ci_hi)} stroke="var(--ink-2)" stroke-width="1.5" />}
+          <circle cx={x(b.mean_pred)} cy={y(b.obs)} r="4.5" fill={zero ? 'var(--paper)' : 'var(--ink)'} stroke={zero ? 'var(--ink)' : 'var(--paper)'} stroke-width="1.5" />
+          <circle cx={x(b.mean_pred)} cy={y(b.obs)} r="12" fill="transparent" />
+        </g>
+      );
+    })}
+  </svg>
+</figure>

@@ -5,6 +5,8 @@ import LaneScale from '../components/LaneScale.astro';
 import Trace from '../components/Trace.astro';
 import { conversion, load, voteDetail } from '../lib/model';
 import { BOTS, runs } from '../lib/bots';
+import { biasId, correctedPool, correctVotes } from '../lib/bias';
+import { pool } from '../engine/pool';
 import { pct } from '../lib/format';
 import { likeText, nearest } from '../lib/compare';
 import { site } from '../lib/site';
@@ -13,8 +15,13 @@ const m = load();
 const t = m.result.total;
 const c = m.combined;
 const now = m.history.at(-1)!;
-const [whole, frac] = (c.value * 100).toPrecision(2).split('.');
 const votes = [...c.votes].sort((a, b) => b.value - a.value);
+// The same page with each source's bias correction applied, shown when the visitor asks for it.
+const fixed = correctedPool(c);
+const fixedHistory = m.history.map((h) => { const p = pool(correctVotes(h.combined.votes).map((v) => ({ ...v, from: [] }))); return { ...h, combined: { value: p.value, low: p.low, high: p.high, votes: p.votes.map((v) => ({ who: v.who, value: v.value })) } }; });
+const raw = (who: string) => c.votes.find((v) => v.who === who)!;
+const views = [{ cls: 'bias-off', c, history: m.history }, { cls: 'bias-on', c: fixed, history: fixedHistory }];
+const digits = (p: number) => (p * 100).toPrecision(2).split('.');
 // Sources published once, in an earlier year, carry that year.
 const yearOf = (v: (typeof c.votes)[number]) => { const f = own(v)[0]; return f?.source === 'panel' && f.read.slice(0, 4) < now.date.slice(0, 4) ? f.read.slice(0, 4) : null; };
 const like = (p: number) => likeText(nearest(m.comparisons, p));
@@ -57,26 +64,28 @@ const LOGO: Record<string, { src: string; alt: string; w: number; h: number }> =
     <div class="wrap reading">
       <div>
         <h1>Chance that AI causes an existential catastrophe within {years}</h1>
-        <p class="value">{whole}{frac && <>.{frac}</>}<small>%</small></p>
-        {like(c.value) && <p class="meta">{like(c.value)}.</p>}
+        {views.map((w) => { const [whole, frac] = digits(w.c.value); return <p class:list={['value', w.cls]}>{whole}{frac && <>.{frac}</>}<small>%</small></p>; })}
+        {views.map((w) => like(w.c.value) && <p class:list={['meta', w.cls]}>{like(w.c.value)}.</p>)}
       </div>
-      <Trace history={m.history} own={t} once={[...new Map(m.forecasts.filter((f) => f.source === 'panel' && f.pool?.includes('headline')).map((f) => [f.who, { who: f.who, read: f.read }])).values()]} />
+      {views.map((w) => <div class={w.cls}><Trace history={w.history} own={t} once={[...new Map(m.forecasts.filter((f) => f.source === 'panel' && f.pool?.includes('headline')).map((f) => [f.who, { who: f.who, read: f.read }])).values()]} /></div>)}
     </div>
   </div>
   <section id="sources" style="padding-top:var(--s6)">
     <div class="wrap">
-      <LaneScale />
-      <ul class="rows votes">
-        {votes.map((v) => {
+      <LaneScale><label class="bias"><input type="checkbox" id="bias" /><span>Correct for <a href="/bias">bias</a></span></label></LaneScale>
+      {views.map((w) => (
+      <ul class:list={['rows votes', w.cls]}>
+        {[...w.c.votes].sort((a, b) => b.value - a.value).map((v) => {
           const d = voteDetail(m, v), run = latestRun(v), bot = run && BOTS.find((b) => b.id === run.bot);
           const logo = (bot?.logo && { ...bot.logo, alt: '' }) ?? LOGO[v.who] ?? (v.who.startsWith('XPT') || v.who.startsWith('LEAP') || v.who.startsWith('AIRO') ? FRI : null);
           return (
             <li>
               <Row value={v.value}>
                 <div class="src">{logo && <img src={logo.src} alt={logo.alt} width={logo.w} height={logo.h} />}{!logo?.alt && <h3>{bot?.name ?? v.who}{yearOf(v) && <span class="pill">{yearOf(v)}</span>}</h3>}{logo?.alt && yearOf(v) && <span class="pill">{yearOf(v)}</span>}</div>
-                <p>{d!.event}. {basis(v)}{run?.model && `, ${run.model}`}.</p>
+                <p>{d!.event}. {basis(raw(v.who))}{run?.model && `, ${run.model}`}.</p>
                 <div class="explain" slot="explain">
-                  {how(v) && <p>{how(v)}</p>}
+                  {how(raw(v.who)) && <p>{how(raw(v.who))}</p>}
+                  {v.value !== raw(v.who).value && <p>Corrected for <a href={`/bias#${biasId(v.who)}`}>bias</a>: {pct(v.value)}.</p>}
                   {run?.summary && <p>{run.summary}</p>}
                   <p class="mono">{cred(v)}</p>
                   {conversion(m, v) ? <a class="btn" href={d!.url}>See full model</a> : <a class="btn" href={bot ? `/forecasters/${bot.id}` : '/method#question'}>See full model</a>}
@@ -86,6 +95,7 @@ const LOGO: Record<string, { src: string; alt: string; w: number; h: number }> =
           );
         })}
       </ul>
+      ))}
       <ul class="rows votes own">
         <li>
           <Row value={t} low={m.result.low} high={m.result.high} mine live="total">

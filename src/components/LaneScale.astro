@@ -1,6 +1,7 @@
 ---
 import { FAMILY_TICKS, familyX, tick } from '../lib/format';
 ---
-<div class="scale" aria-hidden="true">
-  <div class="ticks">{FAMILY_TICKS.map((t) => <span style={`left:${(familyX(t) * 100).toFixed(2)}%`}>{tick(t)}</span>)}</div>
+<div class="scale">
+  <slot />
+  <div class="ticks" aria-hidden="true">{FAMILY_TICKS.map((t) => <span style={`left:${(familyX(t) * 100).toFixed(2)}%`}>{tick(t)}</span>)}</div>
 </div>

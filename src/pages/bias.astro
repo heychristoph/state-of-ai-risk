@@ -1,0 +1,49 @@
+---
+// How each source's low forecasts have turned out, and the correction the main page can apply.
+import Prose from '../layouts/Prose.astro';
+import Calib from '../components/Calib.astro';
+import { load } from '../lib/model';
+import { biasId, biasOf, corrected } from '../lib/bias';
+import { pct } from '../lib/format';
+import { repo } from '../lib/site';
+const m = load();
+const votes = [...m.combined.votes].sort((a, b) => b.value - a.value);
+const UNIT: Record<string, string> = { manifold: 'markets', metaculus: 'questions', futuresearch: 'questions', airo: 'questions', 'prophet-arena-ask': 'forecasts' };
+const WHEN: Record<string, string> = {
+  manifold: 'the price a week after a market opened, on resolved markets with 15 or more traders',
+  metaculus: 'the community prediction a week after a question opened',
+  futuresearch: "FutureSearch's own published results on questions 30 to 60 days out",
+  'prophet-arena-ask': "each model's first forecast per event on the Prophet Arena benchmark. Ask itself is not scored",
+};
+const NONE: Record<string, string> = {
+  airo: 'Published for questions set in simulated worlds, without counts or intervals.',
+  'xpt-supers': 'Its accuracy report gives no record by probability.',
+  'xpt-experts': 'Its accuracy report gives no record by probability.',
+  leap: 'Three of its questions have resolved. None was a low forecast.',
+  'metaculus-autocast': 'We found no published record of how its low forecasts turned out.',
+};
+const n = (v: number) => v.toLocaleString('en-US');
+const r2 = (v: number) => v.toFixed(2);
+---
+<Prose title="Bias" description="How each source's low forecasts have turned out, and the correction that follows." current="/">
+  <p>Forecasts of rare events tend to run high. For each source we compare what it forecast below 10% with how often those things happened. On the charts, a dot on the dashed line means the forecasts were right, and a dot below it means they were too high. The bars are 95% intervals.</p>
+  <p>A source is corrected only if the 95% interval on its record below 10% excludes a perfect score, at least 30 of those forecasts came true, and a curve can be fitted to its own questions. These records come from questions that resolved within about a year. Using them on a {m.meta.windowYears}-year forecast is an extrapolation.</p>
+  {votes.map((v) => {
+    const id = biasId(v.who), s = biasOf(v.who);
+    if (!s) return null;
+    const lt = s.low_prob.lt10, c = s.correction, yes = lt?.yes ?? 0;
+    return (
+      <>
+        <h2 id={id}>{v.who}</h2>
+        {lt && <p>Below 10%, its average forecast was {pct(lt.mean_pred)} and {pct(lt.obs)} came true: {r2(lt.ratio)} of what was forecast (95% interval {r2(lt.ratio_ci[0])} to {r2(lt.ratio_ci[1])}, {n(yes)} of {n(lt.n!)} {UNIT[id]}). Measured on {WHEN[id]}.</p>}
+        {s.low_prob.bins.length > 0 && <Calib bins={s.low_prob.bins} curve={c} name={v.who} unit={UNIT[id]} />}
+        {c
+          ? <p><strong>Corrected.</strong> The line is the curve fitted to {n(c.fit_on.n)} forecasts below 20%. It moves this source's {m.meta.windowYears}-year figure from {pct(v.value)} to {pct(corrected(v.who, v.value))}.</p>
+          : <p><strong>Not corrected.</strong> {lt ? (yes < 30 ? `${n(yes)} came true, and the rule needs 30.` : 'We have its totals but not its single forecasts, so no curve can be fitted.') : NONE[id]}</p>}
+        <p class="mono">{s.citations.map((k, i) => <>{i > 0 && ' · '}<a href={k.url.replace('/{slug}/forecasts', '')}>{k.title}</a></>)}</p>
+      </>
+    );
+  })}
+  <h2>Check it yourself</h2>
+  <p>The data, the code and every number on this page are in <a href={`${repo}/tree/main/data/calibration`}>data/calibration</a>.</p>
+</Prose>
