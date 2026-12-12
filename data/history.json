@@ -4261,5 +4261,94 @@
         }
       ]
     }
+  },
+  {
+    "date": "2026-12-12",
+    "mean": 0.02437111177133214,
+    "p5": 0.00501298,
+    "p25": 0.0107176,
+    "p50": 0.0180286,
+    "p75": 0.0305172,
+    "p95": 0.0651768,
+    "point": 0.0130832,
+    "families": {
+      "unilateral-takeover": {
+        "mean": 0.00318665,
+        "p5": 0.0000687906,
+        "p95": 0.012679
+      },
+      "dispersed-takeover": {
+        "mean": 0.0048348,
+        "p5": 0.000173954,
+        "p95": 0.0185592
+      },
+      "coordinated-takeover": {
+        "mean": 0.0031142,
+        "p5": 0.0000854938,
+        "p95": 0.012203
+      },
+      "incremental-handover": {
+        "mean": 0.00732006,
+        "p5": 0.000321283,
+        "p95": 0.0276629
+      },
+      "entrenched-totalitarianism": {
+        "mean": 0.00253174,
+        "p5": 0.0000846877,
+        "p95": 0.00952745
+      },
+      "economic-stratification": {
+        "mean": 0.00190788,
+        "p5": 0.0000795485,
+        "p95": 0.00710728
+      },
+      "catastrophic-invention": {
+        "mean": 0.00147089,
+        "p5": 0.0000465505,
+        "p95": 0.005636
+      },
+      "automated-warfare": {
+        "mean": 0.000331005,
+        "p5": 0.0000075876,
+        "p95": 0.00131798
+      }
+    },
+    "inputs": "e86f923dd90e",
+    "combined": {
+      "value": 0.015466,
+      "low": 0.00219545,
+      "high": 0.0761339,
+      "votes": [
+        {
+          "who": "This site's step model",
+          "value": 0.0243711,
+          "ours": true
+        },
+        {
+          "who": "AIRO, frontier AI models",
+          "value": 0.0707824
+        },
+        {
+          "who": "LEAP expert panel",
+          "value": 0.00776079
+        },
+        {
+          "who": "XPT domain experts",
+          "value": 0.0158189
+        },
+        {
+          "who": "XPT superforecasters",
+          "value": 0.00219545
+        },
+        {
+          "who": "Manifold",
+          "value": 0.0761339
+        },
+        {
+          "who": "Metaculus",
+          "value": 0.00541287
+        }
+      ]
+    }
   }
 ]
