@@ -3,6 +3,8 @@ import Prose from '../layouts/Prose.astro';
 import { load, read } from '../lib/model';
 import { longDate, pct } from '../lib/format';
 import { repo, review } from '../lib/site';
+import { biasData } from '../lib/bias';
+import { MAX_H, MIN_H } from '../lib/adjust';
 const m = load();
 const t = m.result, c = m.combined;
 const rebuilt = m.history.filter((h) => h.reconstructed).length;
@@ -26,6 +28,15 @@ const linked = (t: string) => t.split(/(https?:\/\/\S+?)(?=[,.]?(?:\s|$))/).map(
     <li>Averaged in log-odds, the geometric mean of odds. One extreme source moves it less than in a plain average.</li>
     <li>Markets and platforms are re-read every day. Panels published once keep their figure.</li>
   </ul>
+  <div class="bctls">
+    <div class="bctl" data-half-life>
+      <div class="bh"><h3>Half-life of a forecast</h3><span class="num">{m.meta.halfLifeYears} years</span></div>
+      <input type="range" min={MIN_H} max={MAX_H} step="5" value={m.meta.halfLifeYears * 10} aria-label="Half-life of a forecast, in years" />
+      <div class="marks"><button type="button" class="r" style={`--at:${((m.meta.halfLifeYears * 10 - MIN_H) / (MAX_H - MIN_H)).toFixed(4)}`} data-to={m.meta.halfLifeYears * 10}>default</button></div>
+      <p>Set your own. It applies when "Correct for bias" is on, and travels in your share link.</p>
+    </div>
+  </div>
+  <script type="application/json" id="bias-data" set:html={JSON.stringify(biasData())} />
 
   <h2 id="ten-years">From their dates to our {Y} years</h2>
   <p>Only the AI forecasters we ask ourselves answer the {Y}-year question. Every other source forecasts to fixed years: 2030, 2040, 2050, 2060 or 2100. Their {Y}-year figures on this site are our estimates, not their own numbers.</p>
@@ -96,3 +107,7 @@ const linked = (t: string) => t.split(/(https?:\/\/\S+?)(?=[,.]?(?:\s|$))/).map(
   <h2>Check it yourself</h2>
   <p>Inputs and code are <a href={repo}>public</a>. Everything is in <a href="/data.json">one data file</a>.</p>
 </Prose>
+
+<script>
+  import '../scripts/bias-edit';
+</script>
