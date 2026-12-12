@@ -1,0 +1,824 @@
+{
+ "question": {
+  "id": "bdf1724f-7e20-43c7-a1ed-7733f78386a8",
+  "title": "Will nuclear war cause an existential catastrophe between December 11, 2026 and December 11, 2036?",
+  "type": "binary",
+  "scheduledResolveTime": "2036-12-11T00:00:00.000Z",
+  "content": {
+   "type": "binary",
+   "title": "Will nuclear war cause an existential catastrophe between December 11, 2026 and December 11, 2036?",
+   "open_time": "2026-12-11T00:00:00Z",
+   "fine_print": "Any catastrophe humanity could plausibly recover from resolves NO, whatever its scale.\nAn existential catastrophe of which nuclear war is a but-for cause, but which began in none of the fourteen ways, also resolves YES.\nA nuclear war in which AI systems played a part, for example in early warning, targeting or escalation decisions, counts like any other.\nResolution is by the judgment an impartial, well-informed panel would reach with full knowledge of the facts, including in hindsight.\nGive the true probability that this happens. Do not lower it because nobody might be left to resolve the question or collect on it.",
+   "description": "An existential catastrophe is the destruction of humanity's long-term potential (Toby Ord, The Precipice, 2020). This covers human extinction, an unrecoverable collapse of civilization and a permanently entrenched dystopia. Humanity means Homo sapiens. The fourteen ways a nuclear war can begin, below, come from \"A Model for the Probability of Nuclear War\" (2018), https://gcrinstitute.org/papers/042_nuclear-probability.pdf, which built them from earlier scenario models and 60 historical incidents. The paper gives no probabilities.",
+   "resolution_criteria": "Resolves YES if, between December 11, 2026 and December 11, 2036, an existential catastrophe is reached through a nuclear war that began in one of the following fourteen ways, and nuclear war is a but-for cause of it. Otherwise resolves NO.\n1. Direct war, intentional escalation. In a conventional war in which one or more of the main belligerents is a nuclear-armed state, a nuclear-armed state chooses to use nuclear weapons first.\n2. Proxy war, intentional escalation. In a conventional war in which nuclear-armed states \"participate, but only in support of non-nuclear-armed states\", a nuclear-armed state chooses to use nuclear weapons first.\n3. Crisis, intentional escalation. In \"a high-tension event\" without conventional war, a nuclear-armed state chooses to use nuclear weapons first.\n4. Direct war, inadvertent escalation. The war in 1 leads to nuclear use although no side wished it, for example when conventional operations threaten the other side's nuclear forces.\n5. Proxy war, inadvertent escalation. The war in 2 leads to nuclear use although no side wished it.\n6. Crisis, inadvertent escalation. The crisis in 3 leads to nuclear use although no side wished it.\n7. Unauthorized detonation. A party that \"knowingly lacks authorization\" detonates a state's nuclear weapon, and a nuclear-armed state launches in what it believes is retaliation.\n8. Non-state weapon. A nuclear weapon built by a non-state group is detonated, and a nuclear-armed state launches in what it believes is retaliation.\n9. Accident on home soil. A state's nuclear weapon detonates by accident on its own territory, and a nuclear-armed state launches in what it believes is retaliation.\n10. Accident on foreign soil. A state's nuclear weapon detonates by accident on another state's territory, and a nuclear-armed state launches in what it believes is retaliation.\n11. Military exercise. A nuclear-armed state takes a military exercise for preparations for a nuclear attack and launches in what it believes is retaliation.\n12. Non-military event. A nuclear-armed state takes a non-military event, such as a scientific rocket launch, for a nuclear attack and launches in what it believes is retaliation.\n13. Human error. Warning-system personnel set off a false attack alarm, and a nuclear-armed state launches in what it believes is retaliation.\n14. Technology glitch. Warning-system technology produces a false attack alarm, and a nuclear-armed state launches in what it believes is retaliation.\nBut-for cause: the end state would not have been reached in this period, or would not be permanent, without nuclear war. It is not enough that nuclear weapons were present or were threatened along the way. A war, pandemic, coup or collapse that would have happened and been just as permanent without nuclear war does not count.\nReached: the point of no return falls inside the period. It counts even if the full consequences, such as extinction, play out later or are only recognised later. It does not count if the point of no return falls after December 11, 2036.",
+   "scheduled_close_time": "2036-12-11T00:00:00Z",
+   "scheduled_resolve_time": "2036-12-11T00:00:00Z"
+  },
+  "visibility": "unlisted",
+  "forkedFromQuestionId": null,
+  "rootQuestionId": "bdf1724f-7e20-43c7-a1ed-7733f78386a8",
+  "createdAt": "2026-12-12T14:58:04.821Z",
+  "canAct": false,
+  "forecasts": [
+   {
+    "id": "cmxkjhlsy07grp818rcg24sgt",
+    "questionId": "bdf1724f-7e20-43c7-a1ed-7733f78386a8",
+    "modelTier": "full",
+    "modelName": "openrouter:anthropic/claude-opus-5-5",
+    "status": "complete",
+    "requestedCount": 3,
+    "usableCount": 3,
+    "creditRefunded": false,
+    "mathAggregatedPmf": [
+     0.999,
+     0.001
+    ],
+    "relatedQuestions": [
+     {
+      "title": "Will a nuclear weapon be detonated as an act of war by 2050?",
+      "url": "https://www.metaculus.com/questions/4779/",
+      "type": "binary",
+      "status": "open",
+      "forecasters": 536,
+      "closesAt": "2050-01-01T00:00:00Z",
+      "resolvesAt": "2050-01-01T00:00:00Z",
+      "unit": null,
+      "community": {
+       "kind": "binary",
+       "yes": 0.33
+      }
+     },
+     {
+      "title": "Ragnar\u00f6k Question Series: if a nuclear catastrophe occurs, will it reduce the human population by 95% or more?",
+      "url": "https://www.metaculus.com/questions/1585/",
+      "type": "binary",
+      "status": "open",
+      "forecasters": 199,
+      "closesAt": "2099-12-31T23:00:00Z",
+      "resolvesAt": "2101-05-31T22:59:00Z",
+      "unit": null,
+      "community": {
+       "kind": "binary",
+       "yes": 0.05
+      }
+     },
+     {
+      "title": "Will there be a global thermonuclear war by 2070?",
+      "url": "https://www.metaculus.com/questions/3517/",
+      "type": "binary",
+      "status": "open",
+      "forecasters": 232,
+      "closesAt": "2070-01-01T00:00:00Z",
+      "resolvesAt": "2070-01-01T19:26:00Z",
+      "unit": null,
+      "community": {
+       "kind": "binary",
+       "yes": 0.1
+      }
+     },
+     {
+      "title": "Conditional on New START not being renewed or replaced by another similar treaty after February 2026, will there be a nuclear exchange between Russia and the US by 2035?",
+      "url": "https://www.metaculus.com/questions/8608/",
+      "type": "binary",
+      "status": "open",
+      "forecasters": 36,
+      "closesAt": "2034-12-31T22:59:00Z",
+      "resolvesAt": "2034-12-31T23:00:00Z",
+      "unit": null,
+      "community": {
+       "kind": "binary",
+       "yes": 0.025
+      }
+     },
+     {
+      "title": "Will we reach 2035 without the detonation of a non-test nuclear weapon?",
+      "url": "https://www.metaculus.com/questions/3150/",
+      "type": "binary",
+      "status": "open",
+      "forecasters": 198,
+      "closesAt": "2035-01-01T08:46:00Z",
+      "resolvesAt": "2035-01-01T08:46:00Z",
+      "unit": null,
+      "community": {
+       "kind": "binary",
+       "yes": 0.76
+      }
+     },
+     {
+      "title": "Will humans go extinct before 2100?",
+      "url": "https://www.metaculus.com/questions/578/",
+      "type": "binary",
+      "status": "open",
+      "forecasters": 1742,
+      "closesAt": "2100-01-02T00:00:00Z",
+      "resolvesAt": "2100-01-02T00:01:00Z",
+      "unit": null,
+      "community": {
+       "kind": "binary",
+       "yes": 0.02
+      }
+     }
+    ],
+    "keyFactors": {
+     "factors": [
+      {
+       "id": "521eef36-ad80-472b-ab52-005ed7a96bb2",
+       "title": "Expert estimates put nuclear existential risk near 0.1% per century",
+       "description": "Toby Ord estimates a 0.1% chance of existential catastrophe from nuclear war by 2120 ([static1.squarespace.com](https://static1.squarespace.com/static/635693acf15a3e2a14a56a4a/t/64f0a7838ccbf43b6b5ee40c/1693493128111/XPT.pdf), [80000hours.org](https://80000hours.org/problem-profiles/nuclear-security/)). In the 2022 Existential Risk Persuasion Tournament (XPT), the median superforecaster gave 0.074% for nuclear war cutting the population below 5,000 by 2100, and the median nuclear expert gave 0.55% ([forum.effectivealtruism.org](https://forum.effectivealtruism.org/posts/YyBoSSaWpNacLnCji/what-do-xpt-forecasts-tell-us-about-nuclear-risk)). 80,000 Hours puts its own view near 0.01% per century ([80000hours.org](https://80000hours.org/problem-profiles/nuclear-security/)). Spread over ten years, these give roughly 0.01% to 0.07%, which anchors the forecast very low.",
+       "strength": "high",
+       "direction": "down"
+      },
+      {
+       "id": "d8ca1449-02a1-43aa-a2d6-8ddef11813d3",
+       "title": "Survivors would likely rebuild even after a full war",
+       "description": "Even if the entire US and Russian populations died from direct effects, more than 7 billion people would survive worldwide ([nature.com](https://www.nature.com/articles/s43247-020-00088-1)). Australia, New Zealand and other islands appear resilient to sunlight-blocking scenarios. Even under the most severe nuclear winter case, New Zealand could feed 1.5 times its population ([onlinelibrary.wiley.com](https://onlinelibrary.wiley.com/doi/10.1111/risa.14072), [nzmj.org.nz](https://nzmj.org.nz/journal/vol-136-no-1574/food-security-during-nuclear-winter-a-preliminary-agricultural-sector-analysis-for-aotearoa-new-zealand)). Since any catastrophe humanity could plausibly recover from resolves NO, the chance that even a large war becomes existential is judged at only about 2\u20135%.",
+       "strength": "high",
+       "direction": "down"
+      },
+      {
+       "id": "f9e4ba44-a4c2-4dda-a868-ffc57d62d0f1",
+       "title": "Full-scale great-power war around 2% this decade",
+       "description": "Only a large US\u2013Russia exchange, possibly also involving China, plausibly threatens civilization. Metaculus puts thermonuclear war before 2070 at about 10\u201311% ([ora.ox.ac.uk](https://ora.ox.ac.uk/objects/uuid:2f6b2c70-aaa6-42ee-a758-6ae19f98c18d/files/rhh63sz01h)). Expert medians for a US\u2013Russia exchange run about 0.24% per year ([fm-prod.effectivealtruism.org](https://fm-prod.effectivealtruism.org/posts/PAYa6on5gJKwAywrF/how-likely-is-a-nuclear-exchange-between-the-us-and-russia-1)). Mutual deterrence has held since 1945 despite severe crises ([rethinkpriorities.org](https://rethinkpriorities.org/wp-content/uploads/2019/06/RethinkPriorities%E2%80%94HowlikelyisanuclearexchangebetweentheUSandRussia_.pdf)). Applying these figures to the decade gives about 1\u20133% for a civilization-threatening war.",
+       "strength": "high",
+       "direction": "down"
+      },
+      {
+       "id": "ef5c5b9d-0532-4819-852d-a436cda1e948",
+       "title": "Limited and regional nuclear wars rarely threaten humanity",
+       "description": "Forecasts for any nuclear detonation are much higher than for a full war: about 24% by 2035 and 33% by 2050. Most of these are tactical, terrorist or regional uses. An India\u2013Pakistan war could kill around 300 million directly and cut crop output by about 3\u201317% ([nature.com](https://www.nature.com/articles/s43247-020-00088-1), [pnas.org](https://www.pnas.org/doi/full/10.1073/pnas.1919049117)). Such wars are devastating but are not expected to be unrecoverable, so the high odds of any nuclear use translate weakly into existential risk.",
+       "strength": "medium",
+       "direction": "down"
+      },
+      {
+       "id": "1009a8e5-69de-4c1e-8acf-709fb4a8f1dd",
+       "title": "New START expired; arsenals growing without limits",
+       "description": "New START expired in February 2026 with no successor. This left no binding US\u2013Russia limits for the first time since 1972 ([news.un.org](https://news.un.org/en/story/2026/11/1168903), [sipri.org](https://www.sipri.org/commentary/essay/2026/after-new-start-expires-europe-needs-step-arms-control)). SIPRI says the arms control framework has collapsed and that US and Russian deployments are expected to rise ([sipri.org](https://www.sipri.org/sites/default/files/2026-06/yb26_summary_en_1.pdf)). China's arsenal doubled to about 600 warheads in five years ([sipri.org](https://www.sipri.org/commentary/essay/2026/after-new-start-expires-europe-needs-step-arms-control)). The November 2026 Shenzhen summit pledged talks but set no timetable or specific measures. This raises the odds of a large exchange.",
+       "strength": "medium",
+       "direction": "up"
+      },
+      {
+       "id": "fe99496a-580f-473d-95a9-a3c2497f40e1",
+       "title": "Nuclear winter models project billions of famine deaths",
+       "description": "A 150 Tg (million tonnes) soot injection from a US\u2013Russia war produces below-freezing Northern Hemisphere summers ([agupubs.onlinelibrary.wiley.com](https://agupubs.onlinelibrary.wiley.com/doi/10.1029/2019JD030509)). It could cut maize production by 80%, with recovery taking 7\u201312 years ([iopscience.iop.org](https://iopscience.iop.org/article/10.1088/1748-9326/adcfb5)). One study estimates more than 5 billion deaths ([nature.com](https://www.nature.com/articles/s43016-+022-00573-0)). A 2026 study finds human population loss of 50\u201380% once soot exceeds 100\u2013120 Tg. Severe outcomes like these make unrecoverable collapse more plausible.",
+       "strength": "medium",
+       "direction": "up"
+      },
+      {
+       "id": "ea2f9a09-ac8c-4287-8d49-bbf6e51835dd",
+       "title": "Nuclear winter severity is disputed by rival models",
+       "description": "Los Alamos modeling of a regional exchange found that none of its simulations produced a nuclear winter effect ([agupubs.onlinelibrary.wiley.com](https://agupubs.onlinelibrary.wiley.com/doi/10.1002/2017JD027331), [jhuapl.edu](https://www.jhuapl.edu/sites/default/files/2024-10/NuclearWinter-WEB.pdf)). Reviews note that fire-emission inputs date from 1985 and remain highly uncertain ([sciencedirect.com](https://www.sciencedirect.com/science/article/abs/pii/S0379711223001455)). 80,000 Hours judges that many published estimates overstate the risk through nuclear winter effects. If the milder models are right, even large wars become less likely to be existential.",
+       "strength": "low",
+       "direction": "down"
+      },
+      {
+       "id": "4428d9f3-2341-4f99-8776-6a8facb043d3",
+       "title": "Collapse and dystopia pathways add to extinction risk",
+       "description": "The question counts unrecoverable collapse and permanently entrenched dystopia, not just extinction. The XPT extinction figures exclude these outcomes ([80000hours.org](https://80000hours.org/problem-profiles/nuclear-security/)). Counting them could roughly double extinction-only estimates, which is part of why the forecast sits above a simple ten-year slice of the extinction figures.",
+       "strength": "low",
+       "direction": "up"
+      },
+      {
+       "id": "2e84a843-7058-4f27-b5f8-31d52cfd989b",
+       "title": "Military AI may speed escalation and false alarms",
+       "description": "SIPRI concluded in December 2026 that military AI is likely to make existing nuclear risks worse ([sipri.org](https://www.sipri.org/publications/2026/other-publications/reducing-risk-nuclear-escalation-age-military-artificial-intelligence)). The Arms Control Association warns that AI may compress decision timelines and distort the information environment in a crisis ([armscontrol.org](https://www.armscontrol.org/act/2026-11/features/mitigating-risks-ai-integration-nuclear-weapons-operations)). Chinese researchers fear US AI could expose their missiles to attack ([nytimes.com](https://www.nytimes.com/2026/11/23/world/asia/china-us-nuclear-ai.html)). Each of these raises the chance of inadvertent escalation.",
+       "strength": "low",
+       "direction": "up"
+      }
+     ],
+     "summary": "The forecast sits at about **0.1%**, because a nuclear war must be both large and **unrecoverable** to count. [**Expert and superforecaster estimates**](#key-factor-521eef36-ad80-472b-ab52-005ed7a96bb2) put nuclear existential risk near **0.1% per century**, and [**survivors would likely rebuild**](#key-factor-d8ca1449-02a1-43aa-a2d6-8ddef11813d3) even after a full exchange. A [**full-scale war this decade**](#key-factor-f9e4ba44-a4c2-4dda-a868-ffc57d62d0f1) is judged at only about **1\u20133%**. Pushing upward are the [**February 2026 expiry of New START**](#key-factor-1009a8e5-69de-4c1e-8acf-709fb4a8f1dd) and growing arsenals, plus [**nuclear winter models projecting billions of famine deaths**](#key-factor-fe99496a-580f-473d-95a9-a3c2497f40e1). Multiplying war odds by a roughly 2\u20135% chance of an existential outcome gives about 0.1%.",
+     "disagreement": null,
+     "outliers": []
+    },
+    "individualForecasts": [
+     {
+      "pmf": [
+       0.999,
+       0.001
+      ],
+      "rationale": "My forecast is about 0.1%. Experts and forecasters judge that even a large nuclear war would very probably leave survivors who could rebuild. The chance of nuclear weapons being used in this decade is much higher than that, maybe a few percent to 10%.\n\n**Starting estimates.**\n- Toby Ord puts the chance of an existential catastrophe from nuclear war at 1 in 1,000 by 2120 ([static1.squarespace.com](https://static1.squarespace.com/static/635693acf15a3e2a14a56a4a/t/64f0a7838ccbf43b6b5ee40c/1693493128111/XPT.pdf)).\n- In the 2022 Existential Risk Persuasion Tournament (XPT), the median superforecaster gave 0.074% for nuclear war cutting the population below 5,000 by 2100. Nuclear experts gave 0.55% ([forum.effectivealtruism.org](https://forum.effectivealtruism.org/posts/YyBoSSaWpNacLnCji/what-do-xpt-forecasts-tell-us-about-nuclear-risk)).\n- For a nearer horizon, the superforecaster median was 0.01% by 2050 ([forum.effectivealtruism.org](https://forum.effectivealtruism.org/posts/YyBoSSaWpNacLnCji/what-do-xpt-forecasts-tell-us-about-nuclear-risk)).\n- 80,000 Hours puts overall nuclear existential risk at roughly 1 in 10,000, and thinks most published estimates overstate how severe nuclear winter would be ([80000hours.org](https://80000hours.org/problem-profiles/nuclear-security/)).\n\nSpread over a 10-year window, these give roughly 0.01% (superforecasters) to about 0.07% (domain experts) for extinction alone. This question counts more than extinction: unrecoverable collapse and a permanently entrenched dystopia also qualify. That could perhaps double the extinction-only figures.\n\n**Chance of nuclear use.** Metaculus forecasters give 33% that a nuclear weapon is detonated as an act of war by 2050 [Q4779]. That works out to a few percent per decade. But most of those scenarios are limited or regional uses, which could not be existential. Only a full US\u2013Russia exchange, possibly also involving China, followed by a severe nuclear winter could plausibly cause unrecoverable collapse. Even then, most analysts expect parts of humanity to survive and eventually recover.\n\n**Current conditions push the risk up somewhat.**\n- New START expired in February 2026, leaving no binding limits on US and Russian strategic arsenals for the first time since 1972 ([news.un.org](https://news.un.org/en/story/2026/11/1168903)).\n- China's arsenal is moving toward rough parity with the US and Russia ([foi.se](https://www.foi.se/en/foi/news-and-pressroom/news/2026-11-24-russias-nuclear-doctrine-at-a-crossroads.html)).\n- Russia is warning of escalation with NATO around Kaliningrad and the Baltic ([tass.com](https://tass.com/politics/2231325)).\n- SIPRI finds that military AI is likely to make existing nuclear escalation risks worse ([sipri.org](https://www.sipri.org/publications/2026/other-publications/reducing-risk-nuclear-escalation-age-military-artificial-intelligence)).\n\nPartly offsetting this, the November 2026 Shenzhen summit produced a joint US\u2013Russia\u2013China pledge to hold talks on reducing nuclear risk. It had no timetable or specific measures ([foreignpolicy.com](https://foreignpolicy.com/2026/11/25/shenzhen-summit-trump-xi-putin-nuclear?tpcc=recirc_latest062921)).\n\n**Bottom line.** Combining roughly 1\u20133% for a full-scale great-power exchange this decade with roughly 2\u20135% for that exchange being existential gives about 0.03\u20130.15%. Raising that a little for today's tensions, I land at about 0.1%.\n\n```json\n{\"yes\": 0.001}\n```",
+      "humanReadableForecast": "{\"yes\":0.001}",
+      "failureReason": null,
+      "sources": {
+       "S1": {
+        "url": "https://news.un.org/en/story/2026/11/1168903",
+        "title": "\u2018Nuclear weapons do not make us safer\u2019: Ban treaty holds first review amid rising risks | UN News"
+       },
+       "S2": {
+        "url": "https://ecfr.eu/article/from-declaration-to-feasibility-america-china-russia-and-the-future-of-nuclear-talks",
+        "title": "From declaration to feasibility: America, China, Russia and the future of nuclear talks \u2013 European Council on Foreign Relations"
+       },
+       "S3": {
+        "url": "https://hcss.nl/report/europes-nuclear-iq-stable-deterrence-requires-effective-arms-control",
+        "title": null
+       },
+       "S4": {
+        "url": "https://ecfr.eu/article/from-photo-ops-to-feasibility-america-china-russia-and-the-future-of-nuclear-talks",
+        "title": "From declaration to feasibility: America, China, Russia and the future of nuclear talks \u2013 European Council on Foreign Relations"
+       },
+       "S5": {
+        "url": "https://foreignpolicy.com/2026/11/25/shenzhen-summit-trump-xi-putin-nuclear?tpcc=recirc_latest062921",
+        "title": "Trump, Xi, Putin\u2019s Nuclear Pledges Can Be Transformed to Real Dialogue"
+       },
+       "S6": {
+        "url": "https://tass.com/politics/2231325",
+        "title": "NATO\u2019s actions expose Europe to risk of nuclear conflict \u2014 Russian diplomat - Russian Politics & Diplomacy - TASS"
+       },
+       "S7": {
+        "url": "https://www.foi.se/en/foi/news-and-pressroom/news/2026-11-24-russias-nuclear-doctrine-at-a-crossroads.html",
+        "title": "Russia\u2019s Nuclear Doctrine at a Crossroads - Totalf\u00f6rsvarets forskningsinstitut - FOI"
+       },
+       "S8": {
+        "url": "https://www.sipri.org/publications/2026/other-publications/reducing-risk-nuclear-escalation-age-military-artificial-intelligence",
+        "title": "Reducing the Risk of Nuclear Escalation in the Age of Military Artificial Intelligence | SIPRI"
+       },
+       "S9": {
+        "url": "https://slguardian.org/nuclear-arms-control-why-china-holds-the-key/",
+        "title": "Nuclear Arms Control: Why China Holds the Key \u2013 Sri Lanka Guardian"
+       },
+       "S10": {
+        "url": "https://thehill.com/policy/defense/6238111-trump-china-russia-nuclear-dialogue-hurdles",
+        "title": null
+       },
+       "S11": {
+        "url": "https://forecastingresearch.org/wp-content/uploads/pdf/existential-risk-persuasion-tournament.pdf",
+        "title": null
+       },
+       "S12": {
+        "url": "https://forecastingresearch.org/pdf/existential-risk-persuasion-tournament.pdf",
+        "title": null
+       },
+       "S13": {
+        "url": "https://forum.effectivealtruism.org/posts/YyBoSSaWpNacLnCji/what-do-xpt-forecasts-tell-us-about-nuclear-risk",
+        "title": null
+       },
+       "S14": {
+        "url": "https://static1.squarespace.com/static/635693acf15a3e2a14a56a4a/t/64f0a7838ccbf43b6b5ee40c/1693493128111/XPT.pdf",
+        "title": null
+       },
+       "S15": {
+        "url": "https://forum.effectivealtruism.org/posts/6KNSCxsTAh7wCoHko/nuclear-war-tail-risk-has-been-exaggerated",
+        "title": null
+       },
+       "S16": {
+        "url": "https://forecastingresearch.org/research/nuclear-risk",
+        "title": "Can Humanity Achieve a Century of Nuclear Peace? \u2013 Forecasting Research Institute"
+       },
+       "S17": {
+        "url": "https://opennuclear.org/sites/default/files/2024-10/ForecastingNuclearRisk_241029.pdf",
+        "title": null
+       },
+       "S18": {
+        "url": "https://fm-prod.effectivealtruism.org/posts/6KNSCxsTAh7wCoHko/nuclear-war-tail-risk-has-been-exaggerated",
+        "title": "Nuclear war tail risk has been exaggerated? \u2014 EA Forum"
+       },
+       "S19": {
+        "url": "https://forum.effectivealtruism.org/posts/j8nyJ3pv5Q4rz4Bg2/nuclear-weapons-problem-profile",
+        "title": null
+       },
+       "S20": {
+        "url": "https://80000hours.org/problem-profiles/nuclear-security/",
+        "title": "Nuclear weapons | 80,000 Hours"
+       }
+      },
+      "origin": "Claude"
+     },
+     {
+      "pmf": [
+       0.999,
+       0.001
+      ],
+      "rationale": "## Reasoning\n\nThe decisive distinction is between a devastating nuclear war and an **irreversible** loss of humanity\u2019s long-term potential. Even a collapse lasting generations resolves NO if recovery remains plausible.\n\n- **War risk:** Metaculus forecasters put a 10% probability on a substantial nuclear exchange by 2070, using a threshold that does not require extinction or permanent collapse [Q3517](https://www.metaculus.com/questions/3517/). As a rough judgment rather than a mechanical extrapolation, I assign about **3%** to an exchange of sufficient scale to threaten civilization during this decade.\n- **Consequences:** In a modeled large US\u2013Russia exchange, two climate models found severe nuclear winter after an assumed injection of 150 million tonnes of soot ([agupubs.onlinelibrary.wiley.com](https://agupubs.onlinelibrary.wiley.com/doi/10.1029/2019JD030509)). How much soot actual fires would put into the upper atmosphere remains highly uncertain ([sciencedirect.com](https://www.sciencedirect.com/science/article/abs/pii/S0379711223001455)).\n- **Recovery:** Research identifies several island nations as potentially resilient to nuclear winter, although loss of trade and essential supplies could still cause societal breakdown there ([onlinelibrary.wiley.com](https://onlinelibrary.wiley.com/doi/10.1111/risa.14072)). The possibility of recovery is the main reason my existential-risk forecast is much lower than my war forecast.\n- **Calibration:** Toby Ord estimated a 2% chance that a full-scale nuclear war would end human potential, alongside a 5% chance of such a war over a century ([80000hours.org](https://80000hours.org/podcast/episodes/toby-ord-the-precipice-existential-risk-future-humanity)). I use an illustrative **3% conditional risk** for an exchange severe enough to threaten civilization, allowing for uncertainty about cascading collapse and permanent political lock-in. That conditional estimate is highly speculative; not every exchange counted by [Q3517](https://www.metaculus.com/questions/3517/) would be full-scale.\n\nMultiplying the two illustrative estimates gives roughly **0.09%**, rounded to **0.1%**. This is above a simple ten-year scaling of Ord\u2019s century estimate; the difference reflects my higher near-term war assumption and uncertainty about indirect paths to permanence. It includes nuclear-war-caused catastrophes reached during the window even if their ultimate consequences occur later.\n\n```json\n{\"yes\": 0.001}\n```",
+      "humanReadableForecast": "{\"yes\":0.001}",
+      "failureReason": null,
+      "sources": {
+       "S1": {
+        "url": "https://www.sciencedirect.com/science/article/abs/pii/S0016328715000403",
+        "title": null
+       },
+       "S2": {
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7228299",
+        "title": "Defence in Depth Against Human Extinction: Prevention, Response, Resilience, and Why They All Matter - PMC"
+       },
+       "S3": {
+        "url": "https://api.repository.cam.ac.uk/server/api/core/bitstreams/b3ceff1f-359f-4944-a4a5-d038a7faaf6b/content",
+        "title": null
+       },
+       "S4": {
+        "url": "https://ora.ox.ac.uk/objects/uuid:2f6b2c70-aaa6-42ee-a758-6ae19f98c18d/files/rhh63sz01h",
+        "title": null
+       },
+       "S5": {
+        "url": "http://gcrinstitute.org/papers/020_nuclear-winter.pdf",
+        "title": null
+       },
+       "S6": {
+        "url": "https://www.globalprioritiesinstitute.org/wp-content/uploads/Shulman-and-Thornley-How-much-should-governments-pay-to-prevent-catastrophes-longtermisms-limited-role.pdf",
+        "title": null
+       },
+       "S7": {
+        "url": "https://gcrinstitute.org/papers/043_nuclear-impacts.pdf",
+        "title": null
+       },
+       "S8": {
+        "url": "https://toda.org/publications/policy-briefs-and-reports/report-187-full-text",
+        "title": "Nuclear War Impacts on Distant, Non-Combatant Countries"
+       },
+       "S9": {
+        "url": "https://adaptresearchwriting.com/wp-content/uploads/2023/11/231117-v1-nzcat-resilience-nuclear-gcrs-1.pdf",
+        "title": null
+       },
+       "S10": {
+        "url": "https://link.springer.com/article/10.1007/s13753-025-00657-y",
+        "title": "Client Challenge"
+       },
+       "S11": {
+        "url": "http://www.sipri.org/media/press-release/2026/increasing-focus-nuclear-weapons-amid-heightened-escalation-risks-new-sipri-yearbook-out-now",
+        "title": "Increasing focus on nuclear weapons amid heightened escalation risks\u2014new SIPRI Yearbook out now | SIPRI"
+       },
+       "S12": {
+        "url": "https://www.sipri.org/yearbook/2026/08",
+        "title": "8. World nuclear forces | SIPRI"
+       },
+       "S13": {
+        "url": "https://www.sipri.org/sites/default/files/YB26%2008%20World%20Nuclear%20Forces.pdf",
+        "title": null
+       },
+       "S14": {
+        "url": "https://www.sipri.org/sites/default/files/2026-06/yb26_summary_en_1.pdf",
+        "title": null
+       },
+       "S15": {
+        "url": "https://www.sipri.org/publications/2026/other-publications/reducing-risk-nuclear-escalation-age-military-artificial-intelligence",
+        "title": "Reducing the Risk of Nuclear Escalation in the Age of Military Artificial Intelligence | SIPRI"
+       },
+       "S16": {
+        "url": "https://docs-library.unoda.org/Treaty_on_the_Prohibition_of_Nuclear_Weapons_-FirstReview_Conference_(2026)/[ADVANCE_UNEDITED]_TPNW_2026_6_-_Report_of_the_SAG_on_the_status_and_developments_regarding_nuclear_weapons.pdf",
+        "title": null
+       },
+       "S17": {
+        "url": "https://www.sipri.org/commentary/essay/2026/after-new-start-expires-europe-needs-step-arms-control",
+        "title": "After New START expires, Europe needs to step up on arms control | SIPRI"
+       },
+       "S18": {
+        "url": "https://en.politis.com.cy/news/world/1071295/how-many-nuclear-weapons-exist-and-which-nine-countries-hold-them",
+        "title": "How Many Nuclear Weapons Exist and Which Nine Countries Hold Them"
+       },
+       "S19": {
+        "url": "https://fas.org/initiative/status-world-nuclear-forces/?itid=lk_inline_enhanced-template",
+        "title": "Status of World Nuclear Forces - Federation of American Scientists"
+       },
+       "S20": {
+        "url": "https://nuclear.academy/situation/nuclear-forces-and-arms-control",
+        "title": "Nuclear forces, arms control, and verification \u00b7 nuclear.academy"
+       },
+       "S21": {
+        "url": "https://esd.copernicus.org/articles/17/1573/2026",
+        "title": "ESD - Unexpected land-surface warming following a relatively limited-forcing hypothetical nuclear war"
+       },
+       "S22": {
+        "url": "https://www.jhuapl.edu/sites/default/files/2024-10/NuclearWinter-WEB.pdf",
+        "title": null
+       },
+       "S23": {
+        "url": "https://www.sciencedirect.com/science/article/abs/pii/S0379711223001455",
+        "title": null
+       },
+       "S24": {
+        "url": "https://agupubs.onlinelibrary.wiley.com/doi/10.1029/2020JD033056",
+        "title": null
+       },
+       "S25": {
+        "url": "https://esd.copernicus.org/articles/17/1573/2026/esd-17-1573-2026.pdf",
+        "title": null
+       },
+       "S26": {
+        "url": "https://agupubs.onlinelibrary.wiley.com/doi/10.1029/2019JD030509",
+        "title": null
+       },
+       "S27": {
+        "url": "https://agupubs.onlinelibrary.wiley.com/doi/full/10.1029/2019JD030509",
+        "title": null
+       },
+       "S28": {
+        "url": "https://www.nature.com/articles/s43016-+022-00573-0",
+        "title": "Client Challenge"
+       },
+       "S29": {
+        "url": "https://agupubs.onlinelibrary.wiley.com/doi/full/10.1029/2018JD028922",
+        "title": null
+       },
+       "S30": {
+        "url": "https://agupubs.onlinelibrary.wiley.com/doi/10.1029/2019JD031281",
+        "title": null
+       },
+       "S31": {
+        "url": "https://www.pnas.org/doi/full/10.1073/pnas.1919049117",
+        "title": null
+       },
+       "S32": {
+        "url": "https://agupubs.onlinelibrary.wiley.com/doi/full/10.1002/2017JD027331",
+        "title": null
+       },
+       "S33": {
+        "url": "https://www.nature.com/articles/s43247-020-00088-1",
+        "title": "Client Challenge"
+       },
+       "S34": {
+        "url": "https://www.tandfonline.com/doi/full/10.1080/13623699.2025.2560274",
+        "title": null
+       },
+       "S35": {
+        "url": "https://agupubs.onlinelibrary.wiley.com/doi/10.1002/2013EF000205",
+        "title": null
+       },
+       "S36": {
+        "url": "https://www.nature.com/articles/s44407-026-00064-7",
+        "title": "Client Challenge"
+       },
+       "S37": {
+        "url": "https://agupubs.onlinelibrary.wiley.com/doi/full/10.1002/2013ef000205",
+        "title": null
+       },
+       "S38": {
+        "url": "https://esd.copernicus.org/articles/17/1573/2026/esd-17-1573-2026.html",
+        "title": "ESD - Unexpected land-surface warming following a relatively limited-forcing hypothetical nuclear war"
+       },
+       "S39": {
+        "url": "https://iopscience.iop.org/article/10.1088/1748-9326/adcfb5",
+        "title": "Adapting agriculture to climate catastrophes: the nuclear winter case - IOPscience"
+       },
+       "S40": {
+        "url": "https://www.tobyord.com/writing/the-precipice-revisited",
+        "title": "The Precipice Revisited \u2014 Toby Ord"
+       },
+       "S41": {
+        "url": "https://forum.effectivealtruism.org/posts/YyBoSSaWpNacLnCji/what-do-xpt-forecasts-tell-us-about-nuclear-risk",
+        "title": null
+       },
+       "S42": {
+        "url": "https://80000hours.org/podcast/episodes/toby-ord-the-precipice-existential-risk-future-humanity",
+        "title": "Toby Ord on the precipice and humanity's potential futures | 80,000 Hours"
+       },
+       "S43": {
+        "url": "https://onlinelibrary.wiley.com/doi/10.1111/padr.12423",
+        "title": null
+       },
+       "S44": {
+        "url": "https://80000hours.org/problem-profiles/nuclear-security/",
+        "title": "Nuclear weapons | 80,000 Hours"
+       },
+       "S45": {
+        "url": "https://forecastingresearch.org/wp-content/uploads/pdf/existential-risk-persuasion-tournament.pdf",
+        "title": null
+       },
+       "S46": {
+        "url": "https://forecastingresearch.org/pdf/existential-risk-persuasion-tournament.pdf",
+        "title": null
+       },
+       "S47": {
+        "url": "https://futureoflife.org/podcast/he-precipice-existential-risk-and-the-future-of-humanity-with-toby-ord",
+        "title": "FLI Podcast: The Precipice: Existential Risk and the Future of Humanity with Toby Ord - Future of Life Institute"
+       },
+       "S48": {
+        "url": "https://www.edge.org/conversation/toby_ord-we-have-the-power-to-destroy-ourselves-without-the-wisdom-to-ensure-that-we",
+        "title": "We Have the Power to Destroy Ourselves Without the Wisdom to Ensure That We Don't | Edge.org"
+       },
+       "S49": {
+        "url": "https://forecastingresearch.org/s/NuclearRisk.pdf",
+        "title": "Can Humanity Achieve a Century of Nuclear Peace? \u2013 Forecasting Research Institute"
+       },
+       "S50": {
+        "url": "https://development.opennuclear.org/sites/default/files/2024-10/ForecastingNuclearRisk_241029.pdf",
+        "title": null
+       },
+       "S51": {
+        "url": "https://forum.effectivealtruism.org/posts/j8nyJ3pv5Q4rz4Bg2/nuclear-weapons-problem-profile",
+        "title": null
+       },
+       "S52": {
+        "url": "https://forecastingresearch.org/research/nuclear-risk",
+        "title": "Can Humanity Achieve a Century of Nuclear Peace? \u2013 Forecasting Research Institute"
+       },
+       "S53": {
+        "url": "https://static1.squarespace.com/static/635693acf15a3e2a14a56a4a/t/64f0a7838ccbf43b6b5ee40c/1693493128111/XPT.pdf",
+        "title": null
+       },
+       "S54": {
+        "url": "https://forecastingresearch.org/pdf/nuclear-risk.pdf",
+        "title": null
+       },
+       "S55": {
+        "url": "https://rethinkpriorities.org/research-area/how-likely-is-a-nuclear-exchange-between-the-us-and-russia",
+        "title": "How likely is a nuclear exchange between the US and Russia? - Rethink Priorities"
+       },
+       "S56": {
+        "url": "https://rethinkpriorities.org/wp-content/uploads/2019/06/RethinkPriorities%E2%80%94HowlikelyisanuclearexchangebetweentheUSandRussia_.pdf",
+        "title": null
+       },
+       "S57": {
+        "url": "https://opennuclear.org/sites/default/files/2024-10/Can%20Humanity%20Achieve%20a%20Century%20of%20Nuclear%20Peace__v1.pdf",
+        "title": null
+       },
+       "S58": {
+        "url": "https://opennuclear.org/sites/default/files/2024-10/ForecastingNuclearRisk_241029.pdf",
+        "title": null
+       },
+       "S59": {
+        "url": "https://gcrinstitute.org/wp-content/uploads/2020/07/042_nuclear-probability.pdf",
+        "title": null
+       },
+       "S60": {
+        "url": "https://pdf.stafforini.com/baum-2018-model-probability-nuclear.pdf",
+        "title": null
+       },
+       "S61": {
+        "url": "https://www.jhuapl.edu/sites/default/files/2022-12/OnAssessingRiskNuclearWar.pdf",
+        "title": null
+       },
+       "S62": {
+        "url": "https://www-ee.stanford.edu/~hellman/publications/84.pdf",
+        "title": null
+       },
+       "S63": {
+        "url": "https://globalchallenges.org//app/uploads/2023/06/New-models-of-nuclear-war-risk-assessment-2017.pdf",
+        "title": null
+       },
+       "S64": {
+        "url": "https://www.sciencedirect.com/science/article/abs/pii/S2211912424000695",
+        "title": null
+       },
+       "S65": {
+        "url": "https://onlinelibrary.wiley.com/doi/10.1002/gch2.70146",
+        "title": null
+       },
+       "S66": {
+        "url": "https://www.tandfonline.com/doi/full/10.1080/10408398.2024.2431207",
+        "title": null
+       },
+       "S67": {
+        "url": "https://onlinelibrary.wiley.com/doi/10.1111/risa.14072",
+        "title": null
+       },
+       "S68": {
+        "url": "https://nzmj.org.nz/journal/vol-136-no-1574/food-security-during-nuclear-winter-a-preliminary-agricultural-sector-analysis-for-aotearoa-new-zealand",
+        "title": "Food security during nuclear winter: a preliminary agricultural sector analysis for Aotearoa New Zealand - The New Zealand Medical Journal"
+       },
+       "S69": {
+        "url": "https://journal.hep.com.cn/ijodrs/EN/10.1007/s13753-025-00657-y",
+        "title": "Resilience Reconsidered: The Need for Modeling Resilience in Food Distribution and Trade Relations in Post Nuclear War Recovery"
+       },
+       "S70": {
+        "url": "https://www.nationalacademies.org/read/27515/chapter/9",
+        "title": null
+       }
+      },
+      "origin": "GPT"
+     },
+     {
+      "pmf": [
+       0.999,
+       0.001
+      ],
+      "rationale": "To forecast whether nuclear war will cause an existential catastrophe between December 11, 2026 and December 11, 2036, I decompose the probability into two core components: (1) the 10-year probability of a large-scale nuclear war capable of threatening global civilization, and (2) the conditional probability that such a war crosses the threshold of an *existential catastrophe*\u2014human extinction, an unrecoverable collapse of civilization, or a permanently entrenched dystopia\u2014rather than a horrific but ultimately recoverable disaster.\n\n### 1. Base Rates and Expert/Forecasting Anchors\n\nLong-term quantitative estimates of nuclear existential risk are consistently very low when scaled to a 10-year horizon:\n\n* **Toby Ord (*The Precipice*, 2020)**\u2014whose exact definition of existential catastrophe governs this question\u2014estimated the probability of an existential catastrophe from nuclear war over the entire next century (2020\u20132120) at **0.10%** ([80000hours.org](https://80000hours.org/problem-profiles/nuclear-security/)). At a uniform hazard rate, this corresponds to **0.01%** per decade.\n* **Existential Risk Persuasion Tournament (XPT, 2022)** elicited forecasts from 88 superforecasters and 13 nuclear domain experts ([forum.effectivealtruism.org](https://forum.effectivealtruism.org/posts/6KNSCxsTAh7wCoHko/nuclear-war-tail-risk-has-been-exaggerated)). For *nuclear extinction* (human population falling below 5,000), median forecasts were:\n  * **Superforecasters:** 0.001% by 2030, 0.01% by 2050, and 0.074% by 2100 (~0.001%\u20130.01% per decade) ([forum.effectivealtruism.org](https://forum.effectivealtruism.org/posts/6KNSCxsTAh7wCoHko/nuclear-war-tail-risk-has-been-exaggerated)).\n  * **Nuclear domain experts:** 0.02% by 2030, 0.12% by 2050, and 0.55% by 2100 (~0.025%\u20130.07% per decade) ([forum.effectivealtruism.org](https://forum.effectivealtruism.org/posts/6KNSCxsTAh7wCoHko/nuclear-war-tail-risk-has-been-exaggerated)).\n  * **General x-risk experts:** 0.03% by 2030, 0.17% by 2050, and 0.70% by 2100 ([forum.effectivealtruism.org](https://forum.effectivealtruism.org/posts/6KNSCxsTAh7wCoHko/nuclear-war-tail-risk-has-been-exaggerated)).\n* **Metaculus upper bound:** The Metaculus crowd places a **2%** probability on human extinction from *all* causes combined before 2100 [Q578], implying ~0.27% per decade across AI, bio, nuclear, and all other risks combined.\n\nImportantly, the XPT extinction figures exclude non-extinction existential catastrophes (unrecoverable civilizational collapse and permanently entrenched dystopia) ([80000hours.org](https://80000hours.org/problem-profiles/nuclear-security/)), which are plausibly several times more likely than literal extinction following a nuclear war.\n\n### 2. Probability of a Large-Scale Superpower Nuclear War (2026\u20132036)\n\nOnly a large-scale nuclear exchange involving major arsenals (primarily the United States, Russia, and/or China) has the destructive capacity and soot-injection potential to threaten human civilization globally; limited tactical use or a regional exchange (e.g., India\u2013Pakistan) would be devastating but lacks the scale to cause an unrecoverable global collapse on its own ([onlinelibrary.wiley.com](https://onlinelibrary.wiley.com/doi/full/10.1111/risa.14072), [publications.pik-potsdam.de](https://publications.pik-potsdam.de/rest/items/item_34546_1/component/file_34547/content?download=true)).\n\nMultiple forecasting sources converge on a roughly **1% to 3%** probability of a major superpower nuclear war over the next decade:\n* **Metaculus [Q8608]** assigns a **2%** probability to a US\u2013Russia nuclear exchange by 2035 conditional on New START not being renewed or replaced after February 2026 (~2.5% per decade).\n* **Metaculus [Q3517]** assigns a **10%** probability to a global thermonuclear war by 2070 (~2.4% per decade).\n* **XPT (2022)** forecasts for a *nuclear catastrophe* killing >10% of humanity within 5 years were **0.5%** by 2030 (superforecasters, ~0.6%/decade) and **1.0%** by 2030 (domain experts, ~1.25%/decade) ([forecastingresearch.org](https://forecastingresearch.org/research/nuclear-risk)).\n* By contrast, forecasts for *any* non-test nuclear detonation are much higher\u2014**24%** by 2035 [Q3150] and **33%** by 2050 [Q4779]\u2014reflecting terrorism, tactical use, or regional conflicts that are far less likely to escalate to existential scale.\n\n**Current 2026 geopolitical and technological drivers** tilt near-term superpower war risk modestly above post-Cold War averages:\n* **Arms-control erosion and arsenal expansion:** The 2010 New START Treaty expired in February 2026 without a formal successor ([congress.gov](https://www.congress.gov/crs-product/IN12717)), though Russia stated it would continue observing central limits as long as the US did ([congress.gov](https://www.congress.gov/crs-product/IF12672)). As of 2026, Russia (4,400 military stockpile; ~1,796 deployed) and the US (3,700 military stockpile; ~1,670\u20131,770 deployed) still hold ~83% of global usable warheads ([sipri.org](https://www.sipri.org/media/press-release/2026/increasing-focus-nuclear-weapons-amid-heightened-escalation-risks-new-sipri-yearbook-out-now), [fas.org](https://fas.org/issues/nuclear-weapons/status-world-nuclear-forces)), while China has rapidly expanded its stockpile to over 600 warheads ([docs-library.unoda.org](https://docs-library.unoda.org/Treaty_on_the_Prohibition_of_Nuclear_Weapons_-FirstReview_Conference_%282026%29/%5BADVANCE_UNEDITED%5D_TPNW_2026_6_-_Report_of_the_SAG_on_the_status_and_developments_regarding_nuclear_weapons.pdf), [fas.org](https://fas.org/issues/nuclear-weapons/status-world-nuclear-forces)). The Bulletin of the Atomic Scientists moved the Doomsday Clock to 85 seconds to midnight in January 2026 ([thebulletin.org](https://thebulletin.org/doomsday-clock)).\n* **Active flashpoints:** Russia's war in Ukraine remains ongoing as of December 2026 with no clear end date ([lemonde.fr](https://www.lemonde.fr/en/international/article/2026/12/10/putin-vows-to-take-all-of-donetsk-refuses-to-say-when-ukraine-war-will-end_6800257_4.html)), and US\u2013China tensions over Taiwan and East China Sea patrols persist ([cfr.org](https://www.cfr.org/global-conflict-tracker/conflict/confrontation-over-taiwan)). At the same time, mutual deterrence has held for over 81 years, and in November 2026 the leaders of the US, Russia, and China jointly reiterated that \"a nuclear war cannot be won and must never be fought\" ([nytimes.com](https://www.nytimes.com/2026/11/19/world/europe/trump-xi-putin-nuclear-weapons-ukraine.html)).\n* **Military AI in NC3 and ISR:** SIPRI and Arms Control Association assessments in late 2026 highlight that integrating AI into intelligence, early warning, and decision-support systems risks accelerating crisis timelines, introducing automation bias, and threatening perceived second-strike survivability\u2014including Chinese fears that US AI could erode Beijing's nuclear deterrent ([sipri.org](https://www.sipri.org/publications/2026/other-publications/reducing-risk-nuclear-escalation-age-military-artificial-intelligence), [armscontrol.org](https://www.armscontrol.org/act/2026-11/features/mitigating-risks-ai-integration-nuclear-weapons-operations), [nytimes.com](https://www.nytimes.com/2026/11/23/world/asia/china-us-nuclear-ai.html)).\n\nWeighing these drivers against historical deterrence stability, I estimate the probability of a large-scale superpower nuclear war during 2026\u20132036 at approximately **2.0%** (plausible range 1.5%\u20133.0%).\n\n### 3. Conditional Probability of Existential Catastrophe Given Full-Scale Nuclear War\n\nEven conditional on a full-scale superpower nuclear war, an existential catastrophe is far from certain, because the resolution criteria stipulate that *any catastrophe humanity could plausibly recover from resolves NO, whatever its scale*:\n\n1. **Human extinction (~0.2%\u20130.5% conditional):** Severe nuclear winter models (e.g., 150 Tg of stratospheric soot from a full-scale US\u2013Russia war) project an ~80% decline in global agricultural production over 7\u201312 years, risking mass starvation for ~5 billion people ([iopscience.iop.org](https://iopscience.iop.org/article/10.1088/1748-9326/adcfb5), [sciencedirect.com](https://www.sciencedirect.com/science/article/pii/S2950117226000105), [onlinelibrary.wiley.com](https://onlinelibrary.wiley.com/doi/full/10.1111/risa.14072)). However, even under these worst-case models, 1\u20133 billion people survive, particularly in Southern Hemisphere agricultural exporters and island refuges (Australia, New Zealand, Argentina, Uruguay) ([onlinelibrary.wiley.com](https://onlinelibrary.wiley.com/doi/full/10.1111/risa.14072)). Moreover, substantial scientific debate persists: Los Alamos modeling (Reisner et al.) argues earlier soot-injection and cooling estimates are overly pessimistic ([florianjehn.github.io](https://florianjehn.github.io/Societal_Collapse/2026-02-11-nuclear_panel), [agupubs.onlinelibrary.wiley.com](https://agupubs.onlinelibrary.wiley.com/doi/10.1002/2017JD027331)), and resilient food adaptations could further buffer famine ([tandfonline.com](https://www.tandfonline.com/doi/full/10.1080/10408398.2024.2431207), [sciencedirect.com](https://www.sciencedirect.com/science/article/abs/pii/S2211912424000695)).\n2. **Unrecoverable civilizational collapse (~1.5%\u20133.0% conditional):** A full-scale nuclear war combined with severe nuclear winter, ozone/UV-B depletion ([iopscience.iop.org](https://iopscience.iop.org/article/10.1088/1748-9326/adcfb5)), EMP damage, and global trade collapse ([sciencedirect.com](https://www.sciencedirect.com/science/article/abs/pii/S2211912424000695)) would devastate Northern Hemisphere industrial capacity. Nevertheless, surviving Southern Hemisphere nations retain modern scientific knowledge, universities, energy infrastructure, and industrial bases, making eventual recovery over decades or centuries the most likely outcome. Still, a non-trivial tail risk exists that cascading resource wars, infrastructure failure, or ecological collapse prevents recovery permanently.\n3. **Permanently entrenched dystopia (~1.0%\u20132.0% conditional):** A superpower nuclear war during the 2026\u20132036 decade of rapid AI advancement could act as a but-for cause of permanent global authoritarian lock-in or an unrecoverable governance failure whose point of no return falls inside the window.\n\nCombining these three pathways yields a conditional probability of existential catastrophe given a full-scale superpower nuclear war of roughly **4%** (plausible range 2%\u20136%).\n\n### 4. Synthesis\n\nMultiplying the 10-year probability of a full-scale superpower nuclear war (~2.0%) by the conditional probability of existential catastrophe (~4.0%) gives **0.08%** (0.0008), with regional/limited nuclear conflicts adding only a negligible increment (~0.003%) unless they escalate to a superpower exchange. This estimate sits cleanly between Ord's century-averaged baseline (0.01%/decade) and XPT superforecaster medians on the low end, and XPT nuclear domain expert estimates (adjusted for non-extinction existential catastrophes) on the high end, while reflecting the heightened post-New START and military-AI risk environment of 2026\u20132036.\n\n```json\n{\"yes\": 0.0008}\n```",
+      "humanReadableForecast": "{\"yes\":0.001}",
+      "failureReason": null,
+      "sources": {
+       "S1": {
+        "url": "https://forecastingresearch.org/pdf/nuclear-risk.pdf",
+        "title": null
+       },
+       "S2": {
+        "url": "https://forecastingresearch.org/research/nuclear-risk",
+        "title": "Can Humanity Achieve a Century of Nuclear Peace? \u2013 Forecasting Research Institute"
+       },
+       "S3": {
+        "url": "https://rethinkpriorities.org/wp-content/uploads/2019/06/RethinkPriorities%E2%80%94HowlikelyisanuclearexchangebetweentheUSandRussia_.pdf",
+        "title": null
+       },
+       "S4": {
+        "url": "https://80000hours.org/problem-profiles/nuclear-security/",
+        "title": "Nuclear weapons | 80,000 Hours"
+       },
+       "S5": {
+        "url": "https://rethinkpriorities.org/research-area/how-likely-is-a-nuclear-exchange-between-the-us-and-russia",
+        "title": "How likely is a nuclear exchange between the US and Russia? - Rethink Priorities"
+       },
+       "S6": {
+        "url": "https://fm-prod.effectivealtruism.org/posts/PAYa6on5gJKwAywrF/how-likely-is-a-nuclear-exchange-between-the-us-and-russia-1",
+        "title": "How likely is a nuclear exchange between the US and Russia? \u2014 EA Forum"
+       },
+       "S7": {
+        "url": "https://forum.effectivealtruism.org/posts/j8nyJ3pv5Q4rz4Bg2/nuclear-weapons-problem-profile",
+        "title": null
+       },
+       "S8": {
+        "url": "https://forum.effectivealtruism.org/posts/PAYa6on5gJKwAywrF/how-likely-is-a-nuclear-exchange-between-the-us-and-russia",
+        "title": null
+       },
+       "S9": {
+        "url": "https://pdf.stafforini.com/rodriguez-2019-how-likely-is.pdf",
+        "title": null
+       },
+       "S10": {
+        "url": "https://forecastingresearch.org/s/NuclearRisk.pdf",
+        "title": "Can Humanity Achieve a Century of Nuclear Peace? \u2013 Forecasting Research Institute"
+       },
+       "S11": {
+        "url": "https://forecastingresearch.org/pdf/existential-risk-persuasion-tournament.pdf",
+        "title": null
+       },
+       "S12": {
+        "url": "https://forecastingresearch.org/wp-content/uploads/pdf/existential-risk-persuasion-tournament.pdf",
+        "title": null
+       },
+       "S13": {
+        "url": "https://fm-prod.effectivealtruism.org/posts/YyBoSSaWpNacLnCji/what-do-xpt-forecasts-tell-us-about-nuclear-risk",
+        "title": "What do XPT forecasts tell us about nuclear risk? \u2014 EA Forum"
+       },
+       "S14": {
+        "url": "https://development.opennuclear.org/sites/default/files/2024-10/ForecastingNuclearRisk_241029.pdf",
+        "title": null
+       },
+       "S15": {
+        "url": "https://forum.effectivealtruism.org/posts/nn9ryA55sonAueeJ7/analysing-the-extreme-spread-in-existential-risk-survey",
+        "title": null
+       },
+       "S16": {
+        "url": "https://www.sipri.org/publications/2026/other-publications/reducing-risk-nuclear-escalation-age-military-artificial-intelligence",
+        "title": "Reducing the Risk of Nuclear Escalation in the Age of Military Artificial Intelligence | SIPRI"
+       },
+       "S17": {
+        "url": "https://www.lemonde.fr/en/international/article/2026/12/10/putin-vows-to-take-all-of-donetsk-refuses-to-say-when-ukraine-war-will-end_6800257_4.html",
+        "title": "Putin vows to take all of Donetsk, refuses to say when Ukraine war will end"
+       },
+       "S18": {
+        "url": "https://www.armscontrol.org/act/2026-11/features/mitigating-risks-ai-integration-nuclear-weapons-operations",
+        "title": "Mitigating the Risks of AI Integration Into Nuclear Weapons Operations | Arms Control Association"
+       },
+       "S19": {
+        "url": "https://www.nytimes.com/2026/11/23/world/asia/china-us-nuclear-ai.html",
+        "title": null
+       },
+       "S20": {
+        "url": "https://www.sipri.org/publications/2026/other-publications/ai-chinese-indian-and-us-nuclear-postures-norms-and-systems",
+        "title": "AI in Chinese, Indian and US Nuclear Postures, Norms and Systems | SIPRI"
+       },
+       "S21": {
+        "url": "https://www.csis.org/analysis/ai-nuclear-decisionmaking-need-benchmarking",
+        "title": null
+       },
+       "S22": {
+        "url": "https://www.nytimes.com/2026/11/19/world/europe/trump-xi-putin-nuclear-weapons-ukraine.html",
+        "title": null
+       },
+       "S23": {
+        "url": "https://www.jiia.or.jp/eng/upload/eng/Hiroshima-Nuclear-Forecast-2026_en.pdf",
+        "title": null
+       },
+       "S24": {
+        "url": "https://www.cfr.org/global-conflict-tracker/conflict/confrontation-over-taiwan",
+        "title": "Confrontation Over Taiwan | Global Conflict Tracker"
+       },
+       "S25": {
+        "url": "https://www.apln.network/analysis/commentaries/after-the-summits-ai-for-good-in-arms-control-and-non-proliferation",
+        "title": "After the Summits: \u2018AI for Good\u2019 in Arms Control and Non-Proliferation | Asia-Pacific Leadership Network"
+       },
+       "S26": {
+        "url": "https://www.congress.gov/crs-product/IN12717",
+        "title": null
+       },
+       "S27": {
+        "url": "https://www.sipri.org/media/press-release/2026/increasing-focus-nuclear-weapons-amid-heightened-escalation-risks-new-sipri-yearbook-out-now",
+        "title": "Increasing focus on nuclear weapons amid heightened escalation risks\u2014new SIPRI Yearbook out now | SIPRI"
+       },
+       "S28": {
+        "url": "https://www.armscontrol.org/factsheets/nuclear-weapons-who-has-what-glance?user_id=6a7083011b841451fa00fd64",
+        "title": "Nuclear Weapons: Who Has What at a Glance | Arms Control Association"
+       },
+       "S29": {
+        "url": "https://docs-library.unoda.org/Treaty_on_the_Prohibition_of_Nuclear_Weapons_-FirstReview_Conference_(2026)/%5BADVANCE_UNEDITED%5D_TPNW_2026_6_-_Report_of_the_SAG_on_the_status_and_developments_regarding_nuclear_weapons.pdf",
+        "title": null
+       },
+       "S30": {
+        "url": "https://www.bpb.de/shop/zeitschriften/apuz/atomare-abschreckung-2026/583017/das-dritte-nuklearzeitalter-und-die-globale-ordnung",
+        "title": "Das dritte Nuklearzeitalter und die globale Ordnung | Atomare Abschreckung | bpb.de"
+       },
+       "S31": {
+        "url": "https://fas.org/issues/nuclear-weapons/status-world-nuclear-forces",
+        "title": "Status of World Nuclear Forces - Federation of American Scientists"
+       },
+       "S32": {
+        "url": "https://thebulletin.org/doomsday-clock",
+        "title": null
+       },
+       "S33": {
+        "url": "https://www.congress.gov/crs-product/IF12672",
+        "title": null
+       },
+       "S34": {
+        "url": "https://www.congress.gov/crs-product/IF12672?googsrc=ai-uk",
+        "title": null
+       },
+       "S35": {
+        "url": "https://www.tandfonline.com/doi/full/10.1080/10408398.2024.2431207",
+        "title": null
+       },
+       "S36": {
+        "url": "https://www.sciencedirect.com/science/article/abs/pii/S2211912424000695",
+        "title": null
+       },
+       "S37": {
+        "url": "https://www.tandfonline.com/doi/full/10.1080/13623699.2025.2560274?src=",
+        "title": null
+       },
+       "S38": {
+        "url": "https://iopscience.iop.org/article/10.1088/1748-9326/adcfb5",
+        "title": "Adapting agriculture to climate catastrophes: the nuclear winter case - IOPscience"
+       },
+       "S39": {
+        "url": "https://www.pnas.org/doi/10.1073/pnas.1919049117",
+        "title": null
+       },
+       "S40": {
+        "url": "https://www.sciencedirect.com/science/article/pii/S2950117226000105",
+        "title": null
+       },
+       "S41": {
+        "url": "https://onlinelibrary.wiley.com/doi/full/10.1111/risa.14072",
+        "title": null
+       },
+       "S42": {
+        "url": "https://publications.pik-potsdam.de/rest/items/item_34546_1/component/file_34547/content?download=true",
+        "title": null
+       },
+       "S43": {
+        "url": "https://www.pnas.org/doi/full/10.1073/pnas.1919049117",
+        "title": null
+       },
+       "S44": {
+        "url": "https://www.sciencedirect.com/science/article/abs/pii/S2211912425000550",
+        "title": null
+       },
+       "S45": {
+        "url": "https://physicstoday.aip.org/features/willful-ignorance-of-the-global-impact-of-nuclear-war",
+        "title": "Willful ignorance of the global impact of nuclear war - Physics Today"
+       },
+       "S46": {
+        "url": "https://florianjehn.github.io/Societal_Collapse/2026-02-11-nuclear_panel",
+        "title": "Nuclear war, nuclear winter, and the food system"
+       },
+       "S47": {
+        "url": "https://www.tandfonline.com/doi/10.1080/13623699.2025.2560274",
+        "title": null
+       },
+       "S48": {
+        "url": "https://esd.copernicus.org/articles/17/1573/2026",
+        "title": "ESD - Unexpected land-surface warming following a relatively limited-forcing hypothetical nuclear war"
+       },
+       "S49": {
+        "url": "https://agupubs.onlinelibrary.wiley.com/doi/10.1002/2017JD027331",
+        "title": null
+       },
+       "S50": {
+        "url": "https://link.springer.com/article/10.1007/s13753-025-00657-y",
+        "title": "Client Challenge"
+       },
+       "S51": {
+        "url": "https://www.nature.com/articles/s44407-026-00064-7",
+        "title": "Client Challenge"
+       },
+       "S52": {
+        "url": "https://www.nationalacademies.org/read/27515/chapter/10",
+        "title": null
+       },
+       "S53": {
+        "url": "https://forum.effectivealtruism.org/posts/YyBoSSaWpNacLnCji/what-do-xpt-forecasts-tell-us-about-nuclear-risk",
+        "title": null
+       },
+       "S54": {
+        "url": "https://static1.squarespace.com/static/635693acf15a3e2a14a56a4a/t/64f0a7838ccbf43b6b5ee40c/1693493128111/XPT.pdf",
+        "title": null
+       },
+       "S55": {
+        "url": "https://forum.effectivealtruism.org/posts/6KNSCxsTAh7wCoHko/nuclear-war-tail-risk-has-been-exaggerated",
+        "title": null
+       },
+       "S56": {
+        "url": "https://80000hours.org/podcast/episodes/ezra-karger-forecasting-existential-risks",
+        "title": "Ezra Karger on what superforecasters and experts think about existential risks | 80,000 Hours"
+       },
+       "S57": {
+        "url": "https://forecastingresearch.org/research/near-term-xpt-accuracy",
+        "title": "Assessing Near-Term Accuracy in the Existential Risk Persuasion Tournament \u2013 Forecasting Research Institute"
+       }
+      },
+      "origin": "Gemini"
+     }
+    ],
+    "createdAt": "2026-12-12T14:58:04.834Z"
+   }
+  ],
+  "status": "ready",
+  "archivedAt": null
+ }
+}

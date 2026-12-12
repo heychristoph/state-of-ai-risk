@@ -393,7 +393,7 @@ h2.src img { flex: none; display: block; mix-blend-mode: multiply; }
 h1.with-logo { display: flex; align-items: center; gap: var(--s4); }
 h1.with-logo img { flex: none; }
 .prose .links { display: flex; flex-wrap: wrap; gap: var(--s2); margin-top: var(--s4); }
-.writeup { max-width: 80ch; }
+.writeup { max-width: 80ch; grid-template-columns: minmax(0, 1fr); }
 .writeup h4 { font: 650 16px/1.3 var(--sans); margin: var(--s3) 0 0; }
 .writeup h4.part { font: 500 12px/1.4 var(--mono); color: var(--ink-2); border-top: 1px solid var(--grid-strong); padding-top: var(--s3); width: 100%; }
 .writeup ul { margin: 0; padding-left: 1.2em; font-size: 15px; color: var(--ink-2); display: grid; gap: 4px; }
@@ -403,8 +403,8 @@ h1.with-logo img { flex: none; }
 .prose blockquote.question { margin: var(--s4) 0 0; padding: var(--s2) 0 var(--s2) var(--s5); border-left: 3px solid var(--ink); max-width: calc(var(--measure) + var(--s5)); }
 .prose blockquote.question > * + * { margin-top: var(--s3); }
 
-.writeup table { border-collapse: collapse; font-size: 15px; color: var(--ink-2); }
-.writeup th, .writeup td { padding: 6px var(--s4) 6px 0; }
+.writeup table { border-collapse: collapse; font-size: 15px; color: var(--ink-2); width: 100%; min-width: 0; }
+.writeup th, .writeup td { padding: 6px var(--s3) 6px 0; overflow-wrap: break-word; vertical-align: top; text-align: left; }
 .writeup p, .writeup li { overflow-wrap: anywhere; }
 
 .writeup blockquote { margin: 0; padding-left: var(--s4); border-left: 3px solid var(--ink); font-size: 15px; color: var(--ink-2); }

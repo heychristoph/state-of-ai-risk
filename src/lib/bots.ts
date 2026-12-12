@@ -11,7 +11,7 @@ export const BOTS: Bot[] = [
     url: 'https://autocast.metaculus.com/',
     link: 'Autocast',
     logo: { src: '/logos/autocast.svg', w: 28, h: 28 },
-    about: 'The AI forecasting agent Metaculus opened to the public on 2 December 2026. Claude, GPT and Gemini each research the question and forecast it, and Autocast averages the three.',
+    about: 'The AI forecasting agent Metaculus opened to the public on 2 December 2026. In our runs three forecasters, labelled Claude, GPT and Gemini, each researched the question and forecast it, and the result is their average.',
   },
   {
     id: 'futuresearch',
