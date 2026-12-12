@@ -38,10 +38,9 @@ const data = {
   <div class="paper">
     <div class="wrap reading fam">
       <div>
-        <p class="crumb"><a href="/#sources">Our step model</a> / {group.name}</p>
         <h1>{f.name}</h1>
         <p class="value" data-fam-figure>{pct(s.mean)}</p>
-        <p class="meta">{like(s.mean, '10 years')}. {longDate(m.history.at(-1)!.date)}.</p>
+        <p class="meta">{like(s.mean) && <>{like(s.mean)}. </>}{longDate(m.history.at(-1)!.date)}.</p>
       </div>
       <Trace history={famHistory} single={f.name} events={famEvents} />
     </div>
@@ -119,9 +118,7 @@ const data = {
                 <label class="best"><input type="number" min="0.1" max="99.9" step="any" inputmode="decimal" aria-label={`${r.name}, percent`} value={Number((r.range.best * 100).toPrecision(3))} data-number />%</label>
                 <input type="range" min="0" max="1000" step="1" aria-label={`${r.name}, slider`} data-slider />
                 <Strip range={r.range} />
-                <p class="basis">{r.votes.length > 1
-                  ? <>Average: {r.votes.map((v, i) => <>{i > 0 && ', '}{v.ours ? 'ours' : v.who} {pct(v.value)}</>)}</>
-                  : <>Our judgment only</>}</p>
+                {r.votes.length > 1 && <p class="basis">Average: {r.votes.map((v, i) => <>{i > 0 && ', '}{v.ours ? 'ours' : v.who} {pct(v.value)}</>)}</p>}
               </div>
             </article>
           );

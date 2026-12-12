@@ -26,6 +26,8 @@ const open = m.rows
 const [whole, frac] = (c.value * 100).toPrecision(2).split('.');
 const outside = c.votes.filter((v) => !v.ours);
 const votes = [...c.votes].sort((a, b) => b.value - a.value);
+// Sources published once, in an earlier year, carry that year.
+const yearOf = (v: (typeof c.votes)[number]) => { const f = own(v)[0]; return f?.source === 'panel' && f.read.slice(0, 4) < now.date.slice(0, 4) ? f.read.slice(0, 4) : null; };
 const like = (p: number, span?: string) => likeText(nearest(m.comparisons, p, span));
 const years = `${m.meta.windowYears} years`;
 const own = (v: (typeof votes)[number]) => v.from.map((id) => m.forecasts.find((f) => f.id === id)!).filter(Boolean).sort((a, b) => (a.by ?? 0) - (b.by ?? 0));
@@ -47,7 +49,7 @@ const LOGO: Record<string, { src: string; alt: string; w: number; h: number }> =
       <div>
         <h1>Chance that AI causes an existential catastrophe within {years}</h1>
         <p class="value">{whole}{frac && <>.{frac}</>}<small>%</small></p>
-        <p class="meta">{like(c.value, '10 years')}. {longDate(now.date)}.</p>
+        <p class="meta">{like(c.value) && <>{like(c.value)}. </>}{longDate(now.date)}.</p>
       </div>
       <Trace history={m.history} once={[...new Map(m.forecasts.filter((f) => f.source === 'panel' && f.pool?.includes('headline')).map((f) => [f.who, { who: f.who, read: f.read }])).values()]} events={[...m.backfill, ...m.log.filter((e) => e.status === 'applied')].map((e) => { const r = m.rows.find((x) => x.key === e.step), f = m.families.find((x) => x.id === e.step.split('.')[0]); return { date: e.kind === 'evidence' ? (e.published ?? e.date) : e.date, title: e.title, url: e.url, step: [f?.name, r?.name].filter(Boolean).join(': '), href: f ? `/families/${f.id}` : undefined, up: e.direction !== 'down' }; })} />
     </div>
@@ -86,7 +88,7 @@ const LOGO: Record<string, { src: string; alt: string; w: number; h: number }> =
             <li>
               <details class="fold">
                 <summary class="row">
-                  <div><div class="src">{logo && <img src={logo.src} alt={logo.alt} width={logo.w} height={logo.h} />}{!logo?.alt && <h3>{v.who}</h3>}</div><p>{d!.event}</p></div>
+                  <div><div class="src">{logo && <img src={logo.src} alt={logo.alt} width={logo.w} height={logo.h} />}{!logo?.alt && <h3>{v.who}{yearOf(v) && <span class="pill">{yearOf(v)}</span>}</h3>}{logo?.alt && yearOf(v) && <span class="pill">{yearOf(v)}</span>}</div><p>{d!.event}</p></div>
                   <Lane stat={{ mean: v.value, p5: sp?.low ?? v.value, p95: sp?.high ?? v.value }} />
                   <div class="num"><b>{pct(v.value)}</b></div>
                 </summary>

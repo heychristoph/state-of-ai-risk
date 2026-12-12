@@ -2,7 +2,7 @@
 import Prose from '../layouts/Prose.astro';
 import { publisher } from '../lib/site';
 ---
-<Prose title="Privacy" description="What data State of AI Risk collects, why, and how to say no." updated="2026-12-11" dek="No accounts, no cookies, no third-party scripts.">
+<Prose title="Privacy" description="What data State of AI Risk collects, why, and how to say no." updated="2026-12-12" dek="No accounts, no ads, no third-party scripts.">
   <h2>Who is responsible</h2>
   <address>
     {publisher.name}<br />
@@ -10,20 +10,24 @@ import { publisher } from '../lib/site';
     <a href={`mailto:${publisher.email}`}>{publisher.email}</a>
   </address>
 
-  <h2>Your numbers</h2>
-  <p>Numbers you set on the model page are kept in the page address, so you can share them as a link. They are not sent to us. Anyone you send the link to sees them.</p>
+  <h2>What is kept in your browser</h2>
+  <p>The site sets no cookies. It uses your browser's local storage for three things:</p>
+  <ul>
+    <li>Numbers you change in the model, so they are still there on your next visit. Reset removes them.</li>
+    <li>Your choice on visitor statistics, so we do not ask on every page.</li>
+    <li>Only if you accept statistics: two random ids, one for the browser and one for the open tab.</li>
+  </ul>
 
   <h2 id="analytics">Visitor statistics</h2>
-  <p>We count which pages are read and which steps of the model people change. The page sends small events to our own server, which stores them in Cloudflare Workers Analytics Engine. There are two levels, and you choose on your first visit.</p>
-  <h3>Before you choose: anonymous counts</h3>
-  <p>Each event records what happened, on which page, and when: a page view (with the name of the site you came from), a step of the model changed (which one and the rounded value), a reset, a copied link, a click on "Propose these changes", a click to another site (its name).</p>
-  <p>Nothing is stored on your device. No identifier, IP address, browser details or location is recorded, so no two events can be connected to each other or to you. Dutch law allows this without consent (Article 11.7a(3)(b) Telecommunicatiewet), and the events are not personal data. If you decline, or your browser sends Global Privacy Control or Do Not Track, we send nothing.</p>
-  <h3>If you accept: visits connected</h3>
-  <p>The same events, plus two random ids that mean nothing outside this site: one in your browser's local storage, one for the open tab. They let us follow one visit from page to page. Your country, as Cloudflare sees it, is added. No names, emails, IP addresses or free text. The ids are personal data, so we use them only with your consent (Article 6(1)(a) GDPR, Article 11.7a(1) Telecommunicatiewet). We ask again after a year.</p>
-  <h3 id="changing">Changing your mind</h3>
-  <p><button type="button" class="linkbtn" data-consent-open>Change your choice</button> at any time. Declining stops all statistics from your browser and deletes both ids. The choice itself is kept in local storage so we do not ask on every page.</p>
-  <h3>Where it is kept, and for how long</h3>
-  <p>Cloudflare stores the events as our processor and deletes them after three months. Only we can query them. We do not sell them, share them, combine them with other data or use them for advertising.</p>
+  <p>The page sends small events to our own server, which stores them in Cloudflare Workers Analytics Engine. You choose on your first visit.</p>
+  <ul>
+    <li><b>Before you choose:</b> anonymous events. Each records what happened, on which page and when: a page view (with the site you came from), a step changed (which one and the rounded value), a reset, a copied link, a click to another site. No id, IP address, browser details or location, so events cannot be connected to each other or to you.</li>
+    <li><b>If you accept:</b> the same events plus the two random ids and your country as Cloudflare sees it. This lets us follow one visit from page to page. We ask again after a year.</li>
+    <li><b>If you decline,</b> or your browser sends Global Privacy Control or Do Not Track: we send nothing, and both ids are deleted.</li>
+  </ul>
+  <p id="changing"><button type="button" class="linkbtn" data-consent-open>Change your choice</button> at any time.</p>
+  <p>Cloudflare stores the events as our processor and deletes them after three months. Only we can query them. We do not sell them, share them or use them for advertising.</p>
+  <p>Legal basis: anonymous events under Article 11.7a(3)(b) Telecommunicatiewet; ids with your consent under Article 6(1)(a) GDPR and Article 11.7a(1) Telecommunicatiewet.</p>
 
   <h2>Hosting</h2>
   <p>Cloudflare serves the site and, like any host, briefly processes your IP address to deliver pages and stop abuse. We keep no server logs. Fonts and scripts come from this site only.</p>

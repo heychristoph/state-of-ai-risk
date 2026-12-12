@@ -1,226 +1,44 @@
 [
  {
-  "p": 0.00001526,
-  "text": "a coin landing heads 16 times in a row",
-  "span": "event",
-  "source": "Exact odds",
-  "url": ""
- },
- {
-  "p": 0.00003052,
-  "text": "a coin landing heads 15 times in a row",
-  "span": "event",
-  "source": "Exact odds",
-  "url": ""
- },
- {
-  "p": 0.00006104,
-  "text": "a coin landing heads 14 times in a row",
-  "span": "event",
-  "source": "Exact odds",
-  "url": ""
- },
- {
-  "p": 0.0001221,
-  "text": "a coin landing heads 13 times in a row",
-  "span": "event",
-  "source": "Exact odds",
-  "url": ""
- },
- {
-  "p": 0.0002441,
-  "text": "a coin landing heads 12 times in a row",
-  "span": "event",
-  "source": "Exact odds",
-  "url": ""
- },
- {
-  "p": 0.0004883,
-  "text": "a coin landing heads 11 times in a row",
-  "span": "event",
-  "source": "Exact odds",
-  "url": ""
- },
- {
   "p": 0.000713,
   "text": "a US birth being triplets or more",
   "span": "event",
-  "source": "CDC National Center for Health Statistics, births 2024",
-  "url": "https://www.cdc.gov/nchs/fastats/multiple.htm"
+  "source": "CDC National Center for Health Statistics, Births: Final Data for 2024 (71.3 per 100,000 births)",
+  "url": "https://www.cdc.gov/nchs/data/nvsr/nvsr75/nvsr75-02.pdf"
  },
  {
-  "p": 0.0007716,
-  "text": "rolling four sixes with four dice",
-  "span": "event",
-  "source": "Exact odds",
-  "url": ""
+  "p": 0.00222,
+  "text": "a US vehicle being stolen within a year",
+  "span": "1 year",
+  "source": "National Insurance Crime Bureau, 659,880 thefts in 2025; Federal Highway Administration, 297.5 million registered vehicles in 2024",
+  "url": "https://www.nicb.org/news/news-releases/us-vehicle-thefts-experience-historic-decline"
  },
  {
-  "p": 0.0009766,
-  "text": "a coin landing heads 10 times in a row",
+  "p": 0.0044,
+  "text": "a US tax return being audited",
   "span": "event",
-  "source": "Exact odds",
-  "url": ""
+  "source": "IRS Data Book 2023: 0.44% of individual returns for tax years 2013 to 2021 examined",
+  "url": "https://content.govdelivery.com/accounts/USIRS/bulletins/397422c"
  },
  {
-  "p": 0.001953,
-  "text": "a coin landing heads 9 times in a row",
+  "p": 0.015,
+  "text": "a US flight being cancelled",
   "span": "event",
-  "source": "Exact odds",
-  "url": ""
- },
- {
-  "p": 0.003906,
-  "text": "a coin landing heads 8 times in a row",
-  "span": "event",
-  "source": "Exact odds",
-  "url": ""
- },
- {
-  "p": 0.00463,
-  "text": "rolling three sixes with three dice",
-  "span": "event",
-  "source": "Exact odds",
-  "url": ""
- },
- {
-  "p": 0.007813,
-  "text": "a coin landing heads 7 times in a row",
-  "span": "event",
-  "source": "Exact odds",
-  "url": ""
- },
- {
-  "p": 0.01563,
-  "text": "a coin landing heads 6 times in a row",
-  "span": "event",
-  "source": "Exact odds",
-  "url": ""
- },
- {
-  "p": 0.01923,
-  "text": "drawing the ace of spades from a shuffled deck",
-  "span": "event",
-  "source": "Exact odds",
-  "url": ""
- },
- {
-  "p": 0.02778,
-  "text": "rolling a double six",
-  "span": "event",
-  "source": "Exact odds",
-  "url": ""
+  "source": "US Department of Transportation, Air Travel Consumer Report, full year 2025 (1.5%)",
+  "url": "https://www.businesstravelexecutive.com/news/us-air-cancellation-rates-up-in-december-and-for-all-of-2025-says-dot/"
  },
  {
   "p": 0.0301,
   "text": "a US birth being twins",
   "span": "event",
-  "source": "CDC National Center for Health Statistics, births 2024",
-  "url": "https://www.cdc.gov/nchs/fastats/multiple.htm"
+  "source": "CDC National Center for Health Statistics, Births: Final Data for 2024 (30.1 per 1,000 births)",
+  "url": "https://www.cdc.gov/nchs/data/nvsr/nvsr75/nvsr75-02.pdf"
  },
  {
-  "p": 0.03125,
-  "text": "a coin landing heads 5 times in a row",
+  "p": 0.106,
+  "text": "a person being left-handed",
   "span": "event",
-  "source": "Exact odds",
-  "url": ""
- },
- {
-  "p": 0.0625,
-  "text": "a coin landing heads 4 times in a row",
-  "span": "event",
-  "source": "Exact odds",
-  "url": ""
- },
- {
-  "p": 0.07692,
-  "text": "drawing an ace from a shuffled deck",
-  "span": "event",
-  "source": "Exact odds",
-  "url": ""
- },
- {
-  "p": 0.125,
-  "text": "a coin landing heads 3 times in a row",
-  "span": "event",
-  "source": "Exact odds",
-  "url": ""
- },
- {
-  "p": 0.1667,
-  "text": "rolling a six",
-  "span": "event",
-  "source": "Exact odds",
-  "url": ""
- },
- {
-  "p": 0.25,
-  "text": "a coin landing heads 2 times in a row",
-  "span": "event",
-  "source": "Exact odds",
-  "url": ""
- },
- {
-  "p": 0.3333,
-  "text": "rolling a one or a two",
-  "span": "event",
-  "source": "Exact odds",
-  "url": ""
- },
- {
-  "p": 0.5,
-  "text": "a coin landing heads",
-  "span": "event",
-  "source": "Exact odds",
-  "url": ""
- },
- {
-  "p": 0.6667,
-  "text": "rolling a three or higher",
-  "span": "event",
-  "source": "Exact odds",
-  "url": ""
- },
- {
-  "p": 0.75,
-  "text": "2 coin flips not all landing heads",
-  "span": "event",
-  "source": "Exact odds",
-  "url": ""
- },
- {
-  "p": 0.8333,
-  "text": "not rolling a six",
-  "span": "event",
-  "source": "Exact odds",
-  "url": ""
- },
- {
-  "p": 0.875,
-  "text": "3 coin flips not all landing heads",
-  "span": "event",
-  "source": "Exact odds",
-  "url": ""
- },
- {
-  "p": 0.9375,
-  "text": "4 coin flips not all landing heads",
-  "span": "event",
-  "source": "Exact odds",
-  "url": ""
- },
- {
-  "p": 0.9688,
-  "text": "5 coin flips not all landing heads",
-  "span": "event",
-  "source": "Exact odds",
-  "url": ""
- },
- {
-  "p": 0.9844,
-  "text": "6 coin flips not all landing heads",
-  "span": "event",
-  "source": "Exact odds",
-  "url": ""
+  "source": "Papadatou-Pastou et al., Human handedness: a meta-analysis, Psychological Bulletin 146(6), 2020",
+  "url": "https://research-repository.st-andrews.ac.uk/handle/10023/19889"
  }
 ]

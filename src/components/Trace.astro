@@ -86,7 +86,7 @@ const draw = ({ W, H, L, R, T, B }: (typeof sizes)[number]) => {
 };
 const split = (ps: { date: string; v: number }[]) => ({ old: ps.filter((p) => p.date <= realFrom), cur: ps.filter((p) => p.date >= realFrom) });
 ---
-<figure class="plot" style="margin:0">
+<figure class="plot" style="margin:0;position:relative">
   {sizes.map((z) => {
     const { W, H, L, R, T, B } = z, { x, y, line, labels, nx } = draw(z);
     const main = split(pts);
@@ -163,7 +163,18 @@ const split = (ps: { date: string; v: number }[]) => ({ old: ps.filter((p) => p.
       fig.querySelectorAll(`.up[data-card]`).forEach((x) => { if ((x as HTMLElement).dataset.card === (g as HTMLElement).dataset.card) x.classList.add('on'); });
       box.innerHTML = `<p class="when">${esc(c.date)}${c.from && c.from !== c.to ? ` · ${c.noun} ${c.from} to ${c.to}` : ''}</p>` + c.items.map((i) => `<p>${i.url ? `<a href="${esc(i.url)}">${esc(i.title)}</a>` : esc(i.title)}</p><p class="step">${i.up ? '↑' : '↓'} ${i.href ? `<a href="${esc(i.href)}">${esc(i.step)}</a>` : esc(i.step)}</p>`).join('');
       box.hidden = false;
+      // Over the chart, beside the dot, kept inside the figure. Nothing below moves.
+      const F = fig.getBoundingClientRect(), D = g.getBoundingClientRect(), w = box.offsetWidth, h = box.offsetHeight;
+      const cx = D.left + D.width / 2 - F.left, cy = D.top + D.height / 2 - F.top;
+      const left = Math.min(Math.max(cx - w / 2, 8), Math.max(F.width - w - 8, 8));
+      const top = cy - 14 - h >= 0 ? cy - 14 - h : Math.min(cy + 14, Math.max(F.height - h, 0));
+      box.style.left = `${left}px`; box.style.top = `${top}px`;
     };
-    fig.querySelectorAll('.up').forEach((g) => { g.addEventListener('click', () => show(g)); g.addEventListener('focus', () => show(g)); g.addEventListener('mouseenter', () => show(g)); });
+    const hide = () => { box.hidden = true; fig.querySelectorAll('.up.on').forEach((x) => x.classList.remove('on')); };
+    fig.querySelectorAll('.up').forEach((g) => { g.addEventListener('click', (e) => { e.stopPropagation(); show(g); }); g.addEventListener('focus', () => show(g)); g.addEventListener('mouseenter', () => show(g)); });
+    box.addEventListener('click', (e) => e.stopPropagation());
+    fig.addEventListener('mouseleave', hide);
+    document.addEventListener('click', hide);
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') hide(); });
   }
 </script>
