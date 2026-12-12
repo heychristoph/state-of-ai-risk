@@ -50,7 +50,7 @@ const mine = runs().filter((r) => r.bot === bot.id).sort((a, b) => b.date.locale
                 </ul>
               )}
               {r.answer && <><h4 class="part">Write-up</h4><Fragment set:html={md(r.answer)} /></>}
-              {r.link && (r.private ? <p class="mono">Private record on {bot.link}, not open to the public.</p> : <a class="btn" href={r.link}>Record on {bot.link}</a>)}
+              {r.link && (r.private ? <p class="mono">Private record on {bot.link}, not open to the public.</p> : <a class="btn" href={r.link}>{r.link.startsWith("/") ? "Full record" : `Record on ${bot.link}`}</a>)}
             </div>
           </Row>
         </li>
