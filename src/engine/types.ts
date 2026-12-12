@@ -47,7 +47,7 @@ export interface OutsideForecast {
   note: string;
   /** The last year the forecast covers: "by 2050" and "before 2051" are both 2050. */
   by?: number;
-  /** Where it counts as an independent vote: "headline". Elsewhere it is context. */
+  /** Where it counts as a vote: "headline". Elsewhere it is context. */
   pool?: string[];
   event?: string;
   /** The source's own spread around its value, where it publishes one. */

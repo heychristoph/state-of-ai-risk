@@ -3,7 +3,7 @@
 The chance that AI causes an existential catastrophe within the next 10 years, as one number that
 updates daily.
 
-- **The headline** is the average of every independent forecast we can find (FRI's AIRO AI
+- **The headline** is the average of every outside forecast we can find (FRI's AIRO AI
   forecasters, the LEAP and XPT panels, Metaculus, Manifold, and three AI forecasters we ask
   ourselves: Metaculus Autocast, FutureSearch and Prophet Arena). One vote each, weighted by age
   (a vote halves every 2 years), averaged in log-odds.
@@ -16,7 +16,7 @@ Live at https://stateofairisk.org.
 
 ```
 data/families/*.json        the step model's eight paths: steps, each with one default, its reasoning and date
-data/forecasts.json         independent forecasts, where each one counts, refreshed daily
+data/forecasts.json         outside forecasts, where each one counts, refreshed daily
 data/forecast-history.json  weekly past values of the pooled forecasts
 data/history.json           the headline per day, plus rebuilt weekly readings before the first
 data/comparisons.json       real-world odds shown beside probabilities, with sources

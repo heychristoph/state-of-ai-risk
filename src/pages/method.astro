@@ -16,7 +16,7 @@ const questions = read<{ key: string; question: string; background: string; reso
 });
 const linked = (t: string, label: string) => t.split(/(https?:\/\/\S+?)(?=[,.]?(?:\s|$))/).map((x) => (x.startsWith('http') ? `<a href="${x}">${label}</a>` : x)).join('');
 ---
-<Prose title="Method" description="How the number is built: an average of independent forecasts, each with one vote." current="/method">
+<Prose title="Method" description="How the number is built: an average of published forecasts, one vote per source." current="/method">
   <h2>The event</h2>
   <p>An existential catastrophe is the destruction of humanity's long-term potential: extinction, an unrecoverable collapse of civilization, or a permanently entrenched dystopia. The definition is Toby Ord's, as used in <a href={review.url}>{review.title}</a> ({review.year}). The number is the chance that AI causes one within {Y} years of today. The window rolls forward.</p>
 

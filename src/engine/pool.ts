@@ -1,7 +1,7 @@
-// Pooling independent forecasts. Plain TypeScript, no dependencies.
+// Pooling outside forecasts. Plain TypeScript, no dependencies.
 //
-// The rule is the same at every level. Each independent source gets one vote, and so does this
-// site's own estimate. Votes are averaged in log-odds (the geometric mean of odds), which is the
+// Each source gets one vote. The sources are not independent of each other: several read the
+// same evidence and cite each other. Votes are averaged in log-odds (the geometric mean of odds), which is the
 // standard way to combine probability forecasts. Several questions from one source are averaged
 // into that source's single vote first, so no source counts twice.
 //
