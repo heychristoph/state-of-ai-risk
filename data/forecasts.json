@@ -96,7 +96,7 @@
     "note": "Median of frontier AI models with web search, run by the Forecasting Research Institute and refreshed about weekly.",
     "by": 2028,
     "event": "AI causes human extinction",
-    "low": 0.00001,
+    "low": 1e-05,
     "high": 0.00136
   },
   {
@@ -258,7 +258,7 @@
     "title": "AI-caused catastrophe by 2030",
     "url": "https://forecastingresearch.substack.com/p/automating-catastrophic-risk-forecasts",
     "value": 0.003,
-    "n": "339 experts",
+    "n": "192 experts",
     "read": "2026-06-15",
     "maps": [
       "headline"
@@ -278,7 +278,7 @@
     "title": "AI-caused catastrophe by 2050",
     "url": "https://forecastingresearch.substack.com/p/automating-catastrophic-risk-forecasts",
     "value": 0.02,
-    "n": "339 experts",
+    "n": "192 experts",
     "read": "2026-06-15",
     "maps": [
       "headline"
@@ -298,7 +298,7 @@
     "title": "AI-caused catastrophe by 2100",
     "url": "https://forecastingresearch.substack.com/p/automating-catastrophic-risk-forecasts",
     "value": 0.05,
-    "n": "339 experts",
+    "n": "192 experts",
     "read": "2026-06-15",
     "maps": [
       "headline"
@@ -318,7 +318,7 @@
     "title": "AI-caused catastrophe by 2030",
     "url": "https://forum.effectivealtruism.org/posts/K2xQrrXn5ZSgtntuT/what-do-xpt-forecasts-tell-us-about-ai-risk-1",
     "value": 0.0035,
-    "n": "89 experts",
+    "n": "30 AI experts",
     "read": "2022-10-31",
     "maps": [
       "headline"
@@ -338,7 +338,7 @@
     "title": "AI-caused catastrophe by 2050",
     "url": "https://forum.effectivealtruism.org/posts/K2xQrrXn5ZSgtntuT/what-do-xpt-forecasts-tell-us-about-ai-risk-1",
     "value": 0.05,
-    "n": "89 experts",
+    "n": "30 AI experts",
     "read": "2022-10-31",
     "maps": [
       "headline"
@@ -358,7 +358,7 @@
     "title": "AI-caused catastrophe by 2100",
     "url": "https://forum.effectivealtruism.org/posts/K2xQrrXn5ZSgtntuT/what-do-xpt-forecasts-tell-us-about-ai-risk-1",
     "value": 0.12,
-    "n": "89 experts",
+    "n": "30 AI experts",
     "read": "2022-10-31",
     "maps": [
       "headline"
@@ -378,7 +378,7 @@
     "title": "AI-caused catastrophe by 2030",
     "url": "https://forum.effectivealtruism.org/posts/K2xQrrXn5ZSgtntuT/what-do-xpt-forecasts-tell-us-about-ai-risk-1",
     "value": 0.0001,
-    "n": "80 superforecasters",
+    "n": "88 superforecasters",
     "read": "2022-10-31",
     "maps": [
       "headline"
@@ -398,7 +398,7 @@
     "title": "AI-caused catastrophe by 2050",
     "url": "https://forum.effectivealtruism.org/posts/K2xQrrXn5ZSgtntuT/what-do-xpt-forecasts-tell-us-about-ai-risk-1",
     "value": 0.0073,
-    "n": "80 superforecasters",
+    "n": "88 superforecasters",
     "read": "2022-10-31",
     "maps": [
       "headline"
@@ -418,7 +418,7 @@
     "title": "AI-caused catastrophe by 2100",
     "url": "https://forum.effectivealtruism.org/posts/K2xQrrXn5ZSgtntuT/what-do-xpt-forecasts-tell-us-about-ai-risk-1",
     "value": 0.0213,
-    "n": "80 superforecasters",
+    "n": "88 superforecasters",
     "read": "2022-10-31",
     "maps": [
       "headline"
