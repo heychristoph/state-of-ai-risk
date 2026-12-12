@@ -38,9 +38,8 @@ const rebuilt = m.history.filter((h) => h.reconstructed).length;
   <ul>
     <li>Each step has a best guess, a low and a high: the chance it holds within the window, given every step above it. Low to high is a 90% range.</li>
     <li>Where an independent forecast of the same thing exists, the step is the average of that and our guess. That is true of {covered} of {steps.length} steps. The rest are our judgment.</li>
-    <li>A family's chance is the product of its steps. The model's total is the chance that at least one family completes.</li>
-    <li>Every step is drawn from its range {DRAWS.toLocaleString('en-US')} times. The total is the mean, {pct(t.mean)}, with a 90% range of {pct(t.p5)} to {pct(t.p95)}.</li>
-    <li>Steps that depend on the same thing are drawn together, correlation {RHO}.</li>
+    <li>A family's chance is the product of its steps. Every step is drawn from its range {DRAWS.toLocaleString('en-US')} times, and the family's figure is the mean. Steps that depend on the same thing are drawn together, correlation {RHO}.</li>
+    <li>The model's total is the chance that at least one family completes. We do not know how the families depend on each other, so we do not assume. The total cannot be below the largest family, {pct(t.p5)}, or above the sum of all of them, {pct(t.p95)}. We take the geometric midpoint of those two, {pct(t.mean)}, in line with how the outside sources are averaged.</li>
   </ul>
 
   <h2>Changing a step</h2>

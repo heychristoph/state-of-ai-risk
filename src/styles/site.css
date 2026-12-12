@@ -88,7 +88,7 @@ button, input { font: inherit; color: inherit; }
 .plot .src circle:not(.hit) { fill: var(--ink-3); }
 .plot .up { outline: none; cursor: pointer; }
 .plot .up:hover .dot, .plot .up.on .dot { r: 6px; }
-.plot .yr { font-size: 11px; fill: var(--ink-3); }
+.plot .yr { font-size: 11px; fill: var(--ink-3); paint-order: stroke; stroke: var(--chart); stroke-width: 5px; stroke-linejoin: round; }
 .plot .card { position: absolute; z-index: 5; width: max-content; max-width: min(320px, calc(100% - 16px)); padding: 10px 12px; border: 1px solid var(--ink); background: var(--paper); box-shadow: 0 6px 18px rgb(0 0 0 / 0.12); font-size: 14px; line-height: 1.35; text-align: left; }
 .plot .card[hidden] { display: none; }
 .plot .card p { margin: 0; }

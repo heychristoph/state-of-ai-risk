@@ -3,8 +3,8 @@
 //
 // Each family is a chain of rows (premises, then steps). A row has a chance that it holds within the
 // window, given every row above it: a best guess with a low and a high, read as a 90% range. A
-// family's chance is the product of its rows. The headline is the chance that at least one family
-// completes.
+// family's chance is the product of its rows. The total is the chance that at least one family
+// completes: see `between`.
 //
 // Uncertainty: every row is drawn from its range (two-sided normal in log-odds), the chains are
 // multiplied, and this is repeated. Rows that depend on the same thing are drawn together: rows
@@ -116,17 +116,21 @@ export function run(rows: Row[], opts: Options = {}): Result {
     for (let i = 0; i < n; i++) f[i] *= expit(m + z[i] * (z[i] < 0 ? sl : sh));
     point[r.family] = (point[r.family] ?? 1) * best;
   }
-  const none = new Float64Array(n).fill(1);
-  let pointNone = 1;
   const out: Record<string, Stat> = {};
-  for (const [id, f] of Object.entries(families)) {
-    for (let i = 0; i < n; i++) none[i] *= 1 - f[i];
-    pointNone *= 1 - point[id];
-    out[id] = stat(f);
-  }
-  const total = new Float64Array(n);
-  for (let i = 0; i < n; i++) total[i] = 1 - none[i];
-  return { total: stat(total), families: out, point: { total: 1 - pointNone, families: point } };
+  for (const [id, f] of Object.entries(families)) out[id] = stat(f);
+  return { total: between(Object.values(out).map((s) => s.mean)), families: out, point: { total: between(Object.values(point)).mean, families: point } };
+}
+
+/**
+ * The chance that at least one family completes, when nothing is assumed about how the families
+ * depend on each other. It cannot be below the largest family (they all happen together) or above
+ * their sum (they never overlap). The figure is the geometric midpoint of those two bounds; p5 and
+ * p95 carry the bounds themselves.
+ */
+export function between(families: number[]): Stat {
+  const low = Math.max(...families), high = Math.min(1, families.reduce((a, b) => a + b, 0));
+  const mid = Math.sqrt(low * high);
+  return { mean: mid, p5: low, p25: mid, p50: mid, p75: mid, p95: high };
 }
 
 export interface Sensitivity { key: string; atLow: number; atHigh: number; swing: number }

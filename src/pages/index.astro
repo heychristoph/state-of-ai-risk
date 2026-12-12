@@ -78,6 +78,7 @@ const LOGO: Record<string, { src: string; alt: string; w: number; h: number }> =
                   <Lane stat={{ mean: v.value, p5: sp!.low, p95: sp!.high }} />
                   <div class="num"><b>{pct(v.value)}</b></div>
                 </summary>
+                <div class="explain"><p>We do not know how the eight paths depend on each other. The total lies between the largest one, {pct(t.p5)}, and their sum, {pct(t.p95)}. We take the geometric midpoint, {pct(t.mean)}, as we do when averaging the outside sources.</p></div>
                 <ul class="rows sub">
                   {m.families.map((f) => {
                     const s = m.result.families[f.id];

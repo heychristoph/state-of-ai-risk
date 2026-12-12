@@ -20,7 +20,6 @@ const data = {
   <section style="padding-top:var(--s7)">
     <div class="wrap">
       <h1>Your numbers</h1>
-      <p class="note" style="margin-top:var(--s3)">Change any step. Each is the chance it holds within {m.meta.windowYears} years, given the steps above.</p>
     </div>
   </section>
   <div class="bench" style="margin-top:var(--s5)">
@@ -56,7 +55,6 @@ const data = {
         ))}
       </div>
     ))}
-    <p class="note" style="margin-top:var(--s6)">Our step model is one of {m.combined.votes.length} votes in the <a href="/#sources">headline</a>.</p>
   </div>
   <script type="application/json" id="model-data" set:html={JSON.stringify(data)} />
 </Base>
@@ -110,7 +108,7 @@ const data = {
     const res = changed ? run(rows, { draws: 10_000 }) : undefined;
     out.textContent = pct(res ? res.total.mean : data.published.total.mean);
     hint.textContent = res
-      ? `${sayLike(res.total.mean)}90% range ${pct(res.total.p5)} to ${pct(res.total.p95)}. ${mine.size} step${mine.size === 1 ? '' : 's'} changed.`
+      ? `${sayLike(res.total.mean)}Between ${pct(res.total.p5)} and ${pct(res.total.p95)}. ${mine.size} step${mine.size === 1 ? '' : 's'} changed.`
       : `${sayLike(data.published.total.mean)}No changes yet.`;
     reset.disabled = copy.disabled = !changed;
     for (const el of document.querySelectorAll<HTMLElement>('[data-family]')) {
