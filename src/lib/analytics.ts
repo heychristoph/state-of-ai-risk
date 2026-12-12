@@ -49,8 +49,8 @@ export function privacySignal(): boolean {
   return n.globalPrivacyControl === true || n.doNotTrack === '1';
 }
 
-/** Whether to ask on page load: no choice yet, and the browser does not already ask not to be tracked. */
-export const shouldAsk = () => getConsent() === undefined && !privacySignal();
+/** Whether to ask on page load: no choice yet. Asked even with a privacy signal, which only stops counting before the choice. */
+export const shouldAsk = () => getConsent() === undefined;
 
 export function setConsent(analytics: boolean) {
   const was = getConsent();
