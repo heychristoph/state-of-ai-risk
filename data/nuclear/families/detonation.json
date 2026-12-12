@@ -1,0 +1,45 @@
+{
+  "id": "detonation",
+  "name": "Detonation outside war",
+  "short": "Detonation",
+  "group": "destruction",
+  "scenarios": 4,
+  "order": 4,
+  "summary": "A nuclear bomb goes off outside any war, by terrorists, a rogue unit or accident, and a state blames another and strikes.",
+  "end": null,
+  "steps": [
+    {
+      "id": "P1",
+      "name": "A bomb goes off outside war",
+      "text": "A nuclear weapon is detonated by terrorists, a rogue military unit or accident.",
+      "value": 0.05,
+      "why": "Metaculus gives 1% that a non-state actor's detonation kills someone by 2030 (question 7406), about 3% over ten years, and 10% that the first detonation of a state's weapon is accidental or unauthorised (question 8645), about 2%. Read 12 December 2026.",
+      "updated": "2026-12-12"
+    },
+    {
+      "id": "C1",
+      "name": "A state blames another and strikes",
+      "text": "A nuclear-armed state holds another state responsible and launches nuclear weapons at it.",
+      "value": 0.05,
+      "why": "Ours. No forecast exists. GCRI notes that large attacks are usually traced to their authors, and that a state able to defeat them with conventional force, and wary of breaking the taboo on nuclear use, is less inclined to launch.",
+      "updated": "2026-12-12"
+    },
+    {
+      "id": "C2",
+      "name": "Use grows into a large exchange",
+      "text": "First use grows into a war of dozens to hundreds of warheads between major powers.",
+      "value": null,
+      "why": "The same step as in War goes nuclear.",
+      "sameAs": "war.C2"
+    },
+    {
+      "id": "C3",
+      "name": "No recovery",
+      "text": "Humanity does not recover, through extinction or a collapse it cannot rebuild from.",
+      "endState": true,
+      "value": null,
+      "why": "The same step as in War goes nuclear.",
+      "sameAs": "war.C3"
+    }
+  ]
+}

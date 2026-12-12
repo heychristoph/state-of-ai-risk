@@ -1,0 +1,50 @@
+---
+// Your model for nuclear war: the same page and engine as the AI one, over the nuclear paths in
+// data/nuclear/families. A visitor's numbers stay in their browser, under their own key.
+import Base from '../../layouts/Base.astro';
+import Steps from '../../components/Steps.astro';
+import { read } from '../../lib/model';
+import { loadNuclear } from '../../lib/nuclear';
+import { pct } from '../../lib/format';
+import { gcri } from '../../lib/site';
+import type { Comparison } from '../../lib/compare';
+const { steps: m } = loadNuclear();
+const data = { rows: m.engineRows, defaults: m.result, comparisons: read<Comparison[]>('data/comparisons.json'), store: 'stateofairisk:nuclear-mine' };
+---
+<Base title="Your nuclear model" description="Change any step of the nuclear war model and see what it does to the total. Your numbers stay in your browser and in the link you share." current="/nuclear" nuclear>
+  <section style="padding-top:var(--s7)">
+    <div class="wrap">
+      <h1>Your model</h1>
+      <p class="by">based on <a href={gcri.url}><img src="/logos/gcri.png" alt="Global Catastrophic Risk Institute" width="92" height="30" /></a></p>
+      <p class="own-line">The paths and steps come from <a href={gcri.url}>{gcri.title}</a> ({gcri.year}). It sorts {m.families.reduce((a, f) => a + f.scenarios, 0)} ways nuclear war can start into two branches, and gives no probabilities. The last two steps and the numbers are ours.</p>
+      <p class="own-line">Between <span data-live-low>{pct(m.result.low)}</span> and <span data-live-high>{pct(m.result.high)}</span>, depending on how the paths overlap. We show the geometric midpoint.</p>
+    </div>
+  </section>
+  <div class="bench" style="margin-top:var(--s5)">
+    <div class="wrap">
+      <div><div class="k">Default</div><div class="v pub">{pct(m.result.total)}</div></div>
+      <div><div class="k">Yours</div><div class="v mine" data-total aria-live="polite">{pct(m.result.total)}</div></div>
+      <p class="note hint" data-hint></p>
+      <div class="acts">
+        <button type="button" class="btn" id="reset" disabled>Reset</button>
+        <button type="button" class="btn" id="copy">Copy link</button>
+      </div>
+    </div>
+  </div>
+  <div class="wrap">
+    {m.families.map((f) => (
+      <div class="edit">
+        <div class="steps-head">
+          <h2>{f.name}</h2>
+          <p class="fv" data-fam-value={f.id}>{pct(m.result.families[f.id])}</p>
+        </div>
+        <Steps f={f} />
+      </div>
+    ))}
+  </div>
+  <script type="application/json" id="model-data" set:html={JSON.stringify(data)} />
+</Base>
+
+<script>
+  import '../../scripts/edit';
+</script>

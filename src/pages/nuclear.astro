@@ -1,6 +1,6 @@
 ---
-// The same exercise for nuclear war, for comparison: outside forecasts only, pooled exactly as on
-// the report page. No step model.
+// The same exercise for nuclear war, for comparison: outside forecasts, pooled exactly as on the
+// report page, and below them the nuclear step model, as on the report page.
 import { logoOf } from '../lib/logos';
 import { BOTS } from '../lib/bots';
 import Base from '../layouts/Base.astro';
@@ -13,7 +13,8 @@ import { likeText, nearest, type Comparison } from '../lib/compare';
 import { biasData, biasOf, biasId, factorAt } from '../lib/bias';
 import { toI } from '../lib/adjust';
 
-const { meta, forecasts, history, combined: c, model: m, runs } = loadNuclear();
+const { meta, forecasts, history, combined: c, model: m, runs, steps } = loadNuclear();
+const words = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine'];
 const comparisons = read<Comparison[]>('data/comparisons.json');
 const now = history.at(-1)!;
 const votes = [...c.votes].sort((a, b) => b.value - a.value);
@@ -93,11 +94,50 @@ const links = (v: (typeof votes)[number]) => { const f = own(v)[0], run = runOf(
           );
         })}
       </ul>
+      <ul class="rows votes own">
+        <li>
+          <Row value={steps.result.total} low={steps.result.low} high={steps.result.high} mine live="total">
+            <div class="src"><h3>Your model</h3><span class="by">based on <img src="/logos/gcri.png" alt="Global Catastrophic Risk Institute" width="92" height="30" /></span></div>
+            <p>A step model of {words[steps.families.length] ?? steps.families.length} paths. Not part of the average.</p>
+            <Fragment slot="explain">
+              <div class="explain wide"><p>Between <span data-live-low>{pct(steps.result.low)}</span> and <span data-live-high>{pct(steps.result.high)}</span>, depending on how the paths overlap. We show the geometric midpoint.</p></div>
+              <ul class="rows sub">
+                {steps.families.map((f) => <li><Row value={steps.result.families[f.id]} mine live={f.id}><h4>{f.name}</h4></Row></li>)}
+              </ul>
+              <div class="explain"><a class="btn" href="/nuclear/model">Change the numbers</a></div>
+            </Fragment>
+          </Row>
+        </li>
+      </ul>
     </div>
   </section>
 </Base>
 
 <script type="application/json" id="nuclear-bias-data" set:html={JSON.stringify({ sources: biasSources, ages, comparisons, halfLife: meta.halfLifeYears })} />
+<script type="application/json" id="own-data" set:html={JSON.stringify({ rows: steps.engineRows })} />
 <script>
   import '../scripts/nuclear-bias';
+  // A visitor who changed steps of the nuclear model sees their own total here.
+  import { run, pct, type Row as R } from '../engine/model';
+  import { familyX } from '../lib/format';
+  const { rows } = JSON.parse(document.getElementById('own-data')!.textContent!) as { rows: R[] };
+  let mine: Record<string, number> = {};
+  try { mine = JSON.parse(localStorage.getItem('stateofairisk:nuclear-mine') ?? '{}'); } catch { /* nothing stored */ }
+  const ok = (r: R) => !r.sameAs && mine[r.key] > 0 && mine[r.key] < 1;
+  if (rows.some(ok)) {
+    const res = run(rows.map((r) => (ok(r) ? { ...r, value: mine[r.key] } : r)));
+    const x = (p: number) => `${(familyX(p) * 100).toFixed(2)}%`;
+    const live = (key: string, v: number, low = v, high = v) => {
+      document.querySelectorAll(`[data-live="${key}"]`).forEach((el) => (el.textContent = pct(v)));
+      for (const lane of document.querySelectorAll<HTMLElement>(`[data-live-lane="${key}"]`)) {
+        lane.querySelector<HTMLElement>('.at')!.style.left = x(v);
+        const r = lane.querySelector<HTMLElement>('.r90')!;
+        r.style.left = x(low); r.style.width = `${((familyX(high) - familyX(low)) * 100).toFixed(2)}%`;
+      }
+    };
+    live('total', res.total, res.low, res.high);
+    for (const [id, v] of Object.entries(res.families)) live(id, v);
+    document.querySelectorAll('[data-live-low]').forEach((el) => (el.textContent = pct(res.low)));
+    document.querySelectorAll('[data-live-high]').forEach((el) => (el.textContent = pct(res.high)));
+  }
 </script>
