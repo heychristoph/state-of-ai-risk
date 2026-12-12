@@ -51,18 +51,16 @@ function chart(s: BiasSource, kind: Kind, raw: number) {
   const curve: [number, number][] = Array.from({ length: 41 }, (_, i) => { const a = Math.max(part.support![0], 0.001), b = Math.min(part.support![1], 0.999), p = Math.min(b, Math.exp(Math.log(a) + (i / 40) * Math.log(b / a))); return [p, at(p)]; });
   return { bins, factors: bins.map(k), caption: `${caption} Line: fitted curve. Purple dot: its forecast here.`, curve, mark };
 }
-/** One plain sentence on the value at this source's own forecast, after the evidence sentence from bias.json. */
-function level(s: BiasSource, kind: Kind, raw: number, defI: number) {
-  const part = partOf(s, kind), f = times(toF(defI));
-  if (!part.support) return '';
-  if (!inRange(part, raw)) return `Its forecast of ${pct(raw)} is outside the ${range(part)} range its data covers, so no correction.`;
-  const cover = `Its data covers forecasts from ${range(part)}. `;
-  if (part.pool_members) return `${cover}At its forecast of ${pct(raw)}: ${part.pool_members.map(([m]) => `${sourceById(m)!.label} ${times(factorAt(partOf(sourceById(m)!, kind), raw))}`).join(', ')}; pooled ${f}.`;
-  const b = s.low_prob.points?.find((x) => x.group === group(kind) && raw >= x.lo && raw < x.hi);
-  const near = b ? `Its ${kind === 'low' ? 'non-AI' : 'AI'} questions forecast ${pct(b.lo)} to ${pct(b.hi)} averaged ${pct(b.mean_pred)} and came true ${pct(b.obs)} (${b.yes!.toLocaleString('en-US')} of ${b.n!.toLocaleString('en-US')}). ` : '';
-  return `${cover}${near}At its forecast of ${pct(raw)}, the curve gives ${f}.`;
+/** One plain sentence per slider: which way the record points at this source's own forecast. The chart carries the numbers. */
+const short = (m: BiasSource) => m.label.split(' (')[0].replace(/ Ask$/, '');
+function say(s: BiasSource, kind: Kind, raw: number, defI: number) {
+  const part = partOf(s, kind), f = toF(defI);
+  if (!part.support) return kind === 'ai' && s.adjustment.resolved_amounts ? `Its ${s.adjustment.resolved_amounts.length} resolved AI questions are about amounts, not yes or no, so they give no factor.` : 'No resolved yes-or-no questions to measure against, so no correction.';
+  if (!inRange(part, raw)) return `Its ${pct(raw)} forecast is ${raw < part.support[0] ? `below its data, which starts at ${pct(part.support[0])}` : `above its data, which ends at ${pct(part.support[1])}`}. No correction.`;
+  if (part.pool_members) return `No counted record of its own, so it gets the average of ${part.pool_members.map(([m]) => short(sourceById(m)!)).join(' and ')}.`;
+  const way = times(f) === '×1' ? 'about as often as' : f < 1 ? 'less often than' : 'more often than';
+  return kind === 'low' ? `Around ${pct(raw)}, its past forecasts came true ${way} forecast.` : `Around ${pct(raw)}, its AI questions came true ${way} its other questions.`;
 }
-const say = (s: BiasSource, kind: Kind, raw: number, defI: number) => [s.adjustment.explain[kind === 'low' ? 'low_prob' : 'ai_domain'] ?? '', level(s, kind, raw, defI)].filter(Boolean).join(' ');
 const n = (v: number) => v.toLocaleString('en-US');
 const cites = (ps: Part[], own: { title: string; url: string }[]) => [...new Map([...own, ...ps.flatMap((p) => p.citations ?? [])].map((k) => [k.url, k])).values()];
 ---
