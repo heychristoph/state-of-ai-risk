@@ -1,4 +1,5 @@
 ---
+import { logoOf } from '../lib/logos';
 // How each source's low forecasts have turned out, the two factors that follow for it, and the
 // sliders to set them yourself.
 import Base from '../layouts/Base.astro';
@@ -35,8 +36,7 @@ const cites = (ps: Part[], own: { title: string; url: string }[]) => [...new Map
 <Base title="Bias" description="How each source's low forecasts have turned out, and the correction that follows." current="/bias">
   <div class="wrap prose">
     <h1>Bias</h1>
-    <p>Two factors multiply each source's odds. The first is how often its forecasts below 10% came true, against what they said. The second is how its AI questions did against its other questions, at every forecast level. Both are pulled toward ×1 where data is thin.</p>
-    <p>Black dots are its record, purple is its forecast here, hollow is after correction.</p>
+    <p>Two factors on each source's odds: low forecasts and AI questions.</p>
   </div>
   <div class="bench" style="margin-top:var(--s5)">
     <div class="wrap">
@@ -53,23 +53,24 @@ const cites = (ps: Part[], own: { title: string; url: string }[]) => [...new Map
     {sources.map((v) => {
       const s = biasOf(v.who)!, lt = s.low_prob.lt10, lo = s.adjustment.low_prob, ai = s.adjustment.ai_domain;
       const aiSet = s.ai_domain?.ai, aiBins = (Array.isArray(aiSet) ? aiSet : aiSet?.bins ?? []).filter((b) => b.n);
+      const logo = logoOf(v.who);
       return (
         <>
           <div class="steps-head" style="margin-top:var(--s7)">
-            <h2 id={v.id} style="margin-top:0">{v.who}</h2>
+            <h2 id={v.id} class="src" style="margin-top:0">{logo && <img src={logo.src} alt={logo.alt} width={logo.w} height={logo.h} />}{!logo?.alt && v.who}</h2>
             <p class="fv"><s hidden={pct(byDefault(v.who, v.raw)) === pct(v.raw)}>{pct(v.raw)}</s> <span data-bias-fig={v.id}>{pct(byDefault(v.who, v.raw))}</span></p>
           </div>
           <div class="bpair">
             <div>
               <BiasRow k={v.id} title="Low forecasts" def={v.def} label={`${v.who}, low forecasts`}>{say(lo, 'low', v.id)}</BiasRow>
             </div>
-            {s.low_prob.bins.length > 0 && <Calib bins={s.low_prob.bins} factor={lo.multiplier} keys={[v.id]} name={v.who} unit={UNIT[v.id]} caption={CAPTION[v.id] ?? 'All questions. Faint dots are above 10% and not used.'} forecast={v.raw} used={0.1} />}
+            {s.low_prob.bins.length > 0 && <Calib bins={s.low_prob.bins} factor={lo.multiplier} keys={[v.id]} name={v.who} unit={UNIT[v.id]} caption={CAPTION[v.id] ?? 'All questions. Hollow is after correction. Faint is above 10%, not used.'} used={0.1} />}
           </div>
           <div class="bpair">
             <div>
               <BiasRow k={`${v.id}+ai`} title="AI questions" def={v.defAi} label={`${v.who}, AI questions`}>{say(ai, 'ai', v.id)}</BiasRow>
             </div>
-            {aiBins.length > 0 && <Calib bins={aiBins} factor={lo.multiplier * ai.multiplier} keys={[v.id, `${v.id}+ai`]} name={`${v.who}, AI questions`} unit={UNIT[v.id]} max={1} caption="AI questions only. Hollow carries both factors." forecast={v.raw} />}
+            {aiBins.length > 0 && <Calib bins={aiBins} factor={lo.multiplier * ai.multiplier} keys={[v.id, `${v.id}+ai`]} name={`${v.who}, AI questions`} unit={UNIT[v.id]} max={1} caption="AI questions only. Hollow carries both factors." />}
           </div>
           <p class="mono">{cites([lo, ai], s.citations).map((k, i) => <>{i > 0 && ' · '}<a href={k.url.replace('/{slug}/forecasts', '')}>{k.title}</a></>)}</p>
         </>

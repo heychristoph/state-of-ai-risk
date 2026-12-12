@@ -30,7 +30,6 @@ function render() {
     const k = JSON.parse(fig.dataset.scale!) as { L: number; R: number; W: number; MIN: number; MAX: number }, f = fig.dataset.calib!.split(',').reduce((a, key) => a * toF(s.f[key] ?? defaults[key]), 1);
     const x = (p: number) => k.L + ((Math.log(Math.min(Math.max(p, k.MIN), k.MAX)) - Math.log(k.MIN)) / (Math.log(k.MAX) - Math.log(k.MIN))) * (k.W - k.L - k.R);
     for (const el of fig.querySelectorAll<SVGElement>('.to')) el.setAttribute(el instanceof SVGCircleElement ? 'cx' : 'x2', x(Number(el.dataset.p) * f).toFixed(1));
-    for (const el of fig.querySelectorAll<SVGElement>('.fo')) el.setAttribute(el instanceof SVGCircleElement ? 'cx' : 'x2', x(adj(Number(el.dataset.p), f)).toFixed(1));
   }
   const half = s.h ? s.h / 10 : data.halfLife;
   const mine = poolOf(data.sources.map((x) => adj(x.raw, factorOf(x.id, s.f, defaults))), data.sources.map((x) => weightOf(x.age, half))), changed = Object.keys(s.f).length > 0 || !!s.h;

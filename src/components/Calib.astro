@@ -3,8 +3,8 @@
 // were right; below it they were too high.
 import { pct } from '../lib/format';
 import type { Bin } from '../lib/bias';
-interface Props { bins: Bin[]; /** The default factor for low forecasts: each dot gets a hollow twin with its forecast multiplied by it. */ factor: number; /** The factor keys whose sliders the twins follow, multiplied. */ keys: string[]; name: string; unit: string; caption: string; /** The source's own forecast on this site: drawn on the forecast axis, before and after correction. */ forecast: number; /** Only dots at or below this forecast go into the factor; the rest are drawn faint, without a twin. */ used?: number; /** The top of both axes: 0.3 by default, 1 for a chart of every forecast. */ max?: number }
-const { bins, factor, keys, name, unit, caption, forecast, used = 1, max = 0.3 } = Astro.props;
+interface Props { bins: Bin[]; /** The default factor for low forecasts: each dot gets a hollow twin with its forecast multiplied by it. */ factor: number; /** The factor keys whose sliders the twins follow, multiplied. */ keys: string[]; name: string; unit: string; caption: string; /** Only dots at or below this forecast go into the factor; the rest are drawn faint, without a twin. */ used?: number; /** The top of both axes: 0.3 by default, 1 for a chart of every forecast. */ max?: number }
+const { bins, factor, keys, name, unit, caption, used = 1, max = 0.3 } = Astro.props;
 const odds = (p: number, k: number) => { const o = (p / (1 - p)) * k; return o / (1 + o); };
 const W = 400, H = 320, L = 52, R = 22, T = 12, B = 44, MIN = 0.001, MAX = max;
 const ticks = [0.001, 0.003, 0.01, 0.03, 0.1, 0.3, 1].filter((t) => t <= MAX);
@@ -38,12 +38,6 @@ const tip = (b: Bin) => `Forecast ${pct(b.mean_pred)}, came true ${b.obs ? pct(b
         </g>
       );
     })}
-    <g>
-      <title>{`Its forecast here: ${pct(forecast)}`}</title>
-      <line class="fo" x1={x(forecast)} x2={x(odds(forecast, factor))} y1={H - B} y2={H - B} stroke="var(--pen)" stroke-width="2" data-p={forecast} />
-      <circle class="fo" cx={x(odds(forecast, factor))} cy={H - B} r="5" fill="var(--chart)" stroke="var(--pen)" stroke-width="2" data-p={forecast} />
-      <circle cx={x(forecast)} cy={H - B} r="5" fill="var(--pen)" stroke="var(--chart)" stroke-width="1.5" />
-    </g>
   </svg>
   <figcaption>{caption}</figcaption>
 </figure>
