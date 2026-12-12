@@ -26,9 +26,11 @@ const FROM: Record<string, string> = {
   'xpt-experts:ai': 'Inferred from its resolved AI-progress questions.',
   'leap:ai': 'Inferred from its three resolved AI-progress questions.',
 };
-const share = (r: number, than: string) => (r < 1 ? `about ${Math.round((1 - r) * 100)}% less often than ${than}` : r < 2 ? `about ${Math.round((r - 1) * 100)}% more often than ${than}` : `about ${Number(r.toPrecision(2))} times as often as ${than}`);
+// The sentence says which way; the slider carries the number. Where the measured ratio is more than a
+// tenth away from the fitted factor, it is named as measured.
+const raw = (p: Part) => (Math.abs(Math.log(p.measured!.value / p.multiplier)) < 0.1 ? '' : ` Measured ${times(p.measured!.value)}, scaled back for thin data.`);
 const say = (p: Part, kind: 'low' | 'ai', id: string) =>
-  p.basis === 'measured' ? (kind === 'low' ? `Its long shots came true ${share(p.measured!.value, 'forecast')}.` : `Its AI questions came true ${share(p.measured!.value, 'its other questions at the same forecast')}.`)
+  p.basis === 'measured' ? `${kind === 'low' ? `Its long shots came true ${p.multiplier < 1 ? 'less' : 'more'} often than forecast.` : `Its AI questions came true ${p.multiplier < 1 ? 'less' : 'more'} often than its other questions.`}${raw(p)}`
   : p.basis === 'none' ? 'No record on AI questions.' : FROM[`${id}:${kind}`];
 const n = (v: number) => v.toLocaleString('en-US');
 const cites = (ps: Part[], own: { title: string; url: string }[]) => [...new Map([...own, ...ps.flatMap((p) => p.citations ?? [])].map((k) => [k.url, k])).values()];

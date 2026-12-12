@@ -31,8 +31,8 @@ const tip = (b: Bin) => `Forecast ${pct(b.mean_pred)}, came true ${b.obs ? pct(b
         <g opacity={on ? 1 : 0.3}>
           <title>{tip(b)}</title>
           {b.ci_hi !== null && b.ci_lo !== null && <line x1={x(b.mean_pred)} x2={x(b.mean_pred)} y1={y(Math.max(b.ci_lo, MIN))} y2={y(b.ci_hi)} stroke="var(--ink-2)" stroke-width="1.5" />}
-          {on && !zero && <line class="to" x1={x(b.mean_pred)} x2={x(b.mean_pred * factor)} y1={y(b.obs)} y2={y(b.obs)} stroke="var(--ink)" stroke-width="1.5" data-p={b.mean_pred} />}
-          {on && !zero && <circle class="to" cx={x(b.mean_pred * factor)} cy={y(b.obs)} r="4.5" fill="var(--chart)" stroke="var(--ink)" stroke-width="2" data-p={b.mean_pred} />}
+          {on && !zero && <line class="to" x1={x(b.mean_pred)} x2={x(b.mean_pred * factor)} y1={y(b.obs)} y2={y(b.obs)} stroke="var(--pen)" stroke-width="1.5" data-p={b.mean_pred} />}
+          {on && !zero && <circle class="to" cx={x(b.mean_pred * factor)} cy={y(b.obs)} r="4.5" fill="var(--chart)" stroke="var(--pen)" stroke-width="2" data-p={b.mean_pred} />}
           <circle cx={x(b.mean_pred)} cy={y(b.obs)} r="4.5" fill={zero ? 'var(--chart)' : 'var(--ink)'} stroke={zero ? 'var(--ink)' : 'var(--chart)'} stroke-width="1.5" />
           <circle cx={x(b.mean_pred)} cy={y(b.obs)} r="12" fill="transparent" />
         </g>
