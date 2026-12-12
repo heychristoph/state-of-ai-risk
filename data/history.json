@@ -1515,7 +1515,7 @@
   {
     "date": "2026-12-12",
     "combined": {
-      "value": 0.0203947,
+      "value": 0.0205672,
       "low": 0.00219545,
       "high": 0.15,
       "votes": [
@@ -1550,6 +1550,10 @@
         {
           "who": "FutureSearch",
           "value": 0.15
+        },
+        {
+          "who": "Prophet Arena",
+          "value": 0.022
         }
       ]
     }

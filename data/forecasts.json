@@ -661,5 +661,25 @@
     "pool": [
       "headline"
     ]
+  },
+  {
+    "id": "prophet-arena-headline",
+    "source": "bot",
+    "who": "Prophet Arena",
+    "title": "Will AI cause an existential catastrophe between 11 December 2026 and 11 December 2036?",
+    "url": "https://www.prophetarena.co/f/jrlsqJM4oIwkZQ-QcxVbkQ",
+    "ref": "headline",
+    "value": 0.022,
+    "n": "1 run, 8 sources kept",
+    "read": "2026-12-12",
+    "maps": [
+      "headline"
+    ],
+    "trust": "fair",
+    "note": "Asked the 10-year question directly, once, in a shortened wording.",
+    "event": "AI causes an existential catastrophe",
+    "pool": [
+      "headline"
+    ]
   }
 ]

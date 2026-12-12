@@ -27,7 +27,7 @@ export const BOTS: Bot[] = [
     url: 'https://www.prophetarena.co/ask',
     link: 'Prophet Arena Ask',
     logo: { src: '/logos/prophet-arena.png', w: 28, h: 28 },
-    about: 'A live benchmark that scores AI models on real forecasting questions. Its Ask tool has one chosen model research a question and give a probability.',
+    about: 'A live benchmark that scores AI models on real forecasting questions. Its Ask tool has one model research a question on the web and give a probability.',
   },
 ];
 
