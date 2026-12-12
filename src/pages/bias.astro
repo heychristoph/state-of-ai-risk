@@ -27,8 +27,7 @@ const cites = (ps: Part[], own: { title: string; url: string }[]) => [...new Map
 <Base title="Bias" description="How each source's low forecasts have turned out, and the correction that follows." current="/bias">
   <div class="wrap prose">
     <h1>Bias</h1>
-    <p>Forecasts of rare events tend to run high. Each source gets two factors on its odds: one for how its forecasts below 10% have turned out, one for how its AI questions turned out against its other questions. A measured factor is pulled toward ×1, further the less data is behind it. Where a source has no record of its own, the factor is inferred from the literature or from similar forecasters, and is marked as inferred.</p>
-    <p>The records come from questions that resolved within about a year. Using them on a {m.meta.windowYears}-year forecast is an extrapolation. On the charts, a dot on the dashed line means the forecasts were right, a dot below it means they were too high, and the bars are 95% intervals. A hollow dot is the same forecast after the correction for low forecasts.</p>
+    <p>Each source gets two factors on its odds: one for forecasts below 10%, one for AI questions. Hollow dots are the same forecasts after correction.</p>
   </div>
   <div class="bench" style="margin-top:var(--s5)">
     <div class="wrap">
