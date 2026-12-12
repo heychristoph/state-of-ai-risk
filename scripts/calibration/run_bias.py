@@ -44,6 +44,8 @@ FIT_BELOW = 0.20                     # correction curve is fitted on forecasts b
 MIN_EVENTS = 30                      # YES outcomes needed below 10% before a correction is emitted
 BOOT_B = 2000
 BOOT_SEED = 20261212
+KNOTS = [0.02, 0.1, 0.3, 0.6, 0.9, 0.98]  # anchor forecasts of the correction curves
+RIDGE_SD = 2.0                       # weak Normal(0, 2^2) prior on each knot's log-odds shift: keeps sparse knots finite
 CENTER = math.log(0.05 / 0.95)       # the AI-interaction model centres logit(p) at a 5% forecast
 Z = A.Z
 
@@ -226,16 +228,19 @@ def sig(x, k=3):
     return None if x is None else float("%.*g" % (k, x))
 
 
-def logistic(X, y, clusters):
+def logistic(X, y, clusters, offset=None, ridge_sd=None):
     """Logistic regression by Newton-Raphson with cluster-robust (sandwich) covariance.
-    clusters: one key per row; rows sharing a key are treated as one unit. Returns (beta, cov) or (None, reason)."""
+    clusters: one key per row; rows sharing a key are treated as one unit. Returns (beta, cov) or (None, reason).
+    offset: fixed term added to each row's linear predictor. ridge_sd: Normal(0, sd^2) prior on every coefficient."""
     k = len(X[0])
     beta = [0.0] * k
+    off = offset or [0.0] * len(X)
+    pen = 1.0 / ridge_sd ** 2 if ridge_sd else 0.0
     for _ in range(60):
-        g = [0.0] * k
-        H = [[0.0] * k for _ in range(k)]
-        for x, yi in zip(X, y):
-            m = expit(sum(b * v for b, v in zip(beta, x)))
+        g = [-pen * b for b in beta]
+        H = [[pen if i == j else 0.0 for j in range(k)] for i in range(k)]
+        for x, yi, o in zip(X, y, off):
+            m = expit(o + sum(b * v for b, v in zip(beta, x)))
             w = m * (1 - m)
             for i in range(k):
                 g[i] += (yi - m) * x[i]
@@ -256,8 +261,8 @@ def logistic(X, y, clusters):
     else:
         return None, "did not converge"
     score = collections.defaultdict(lambda: [0.0] * k)
-    for x, yi, c in zip(X, y, clusters):
-        m = expit(sum(b * v for b, v in zip(beta, x)))
+    for x, yi, c, o in zip(X, y, clusters, off):
+        m = expit(o + sum(b * v for b, v in zip(beta, x)))
         s = score[c]
         for i in range(k):
             s[i] += (yi - m) * x[i]
@@ -479,6 +484,61 @@ def interaction_fit(ps, cfg):
                 else "robust sandwich, questions independent")
 
 
+KX = [math.log(q / (1 - q)) for q in KNOTS]
+
+
+def hats(x):
+    """Linear-interpolation weights of logit forecast x on the knots (flat beyond the end knots); they sum to 1."""
+    h = [0.0] * len(KX)
+    if x <= KX[0]:
+        h[0] = 1.0
+    elif x >= KX[-1]:
+        h[-1] = 1.0
+    else:
+        i = max(j for j in range(len(KX) - 1) if KX[j] <= x)
+        t = (x - KX[i]) / (KX[i + 1] - KX[i])
+        h[i], h[i + 1] = 1 - t, t
+    return h
+
+
+def curve_fit(ps, cfg):
+    """Correction curves on ALL forecasts at the primary horizon:
+    logit P(YES) = logit(p) + sum_k g_k h_k(p) + AI * sum_k e_k h_k(p)
+    g_k = log-odds shift of non-AI questions at knot k (general curve), e_k = extra shift of AI questions at knot k
+    (AI curve). h_k = linear interpolation weights on logit(p). Weak ridge prior, cluster-robust covariance."""
+    n_ai = sum(1 for x in ps if x[2]["_ai"])
+    k_ai = sum(x[1] for x in ps if x[2]["_ai"])
+    with_ai = n_ai >= 30 and 0 < k_ai < n_ai
+    X, off = [], []
+    for p, _, r in ps:
+        x = logit(p)
+        h = hats(x)
+        X.append(h + ([v * (1.0 if r["_ai"] else 0.0) for v in h] if with_ai else []))
+        off.append(x)
+    beta, cov = logistic(X, [y for _, y, _ in ps], [cluster_key(r, cfg) for _, _, r in ps], off, RIDGE_SD)
+    base = {"knots": KNOTS, "n": len(ps), "n_ai": n_ai, "yes_ai": k_ai, "ridge_sd": RIDGE_SD,
+            "model": "logit P(YES) = logit(p) + sum_k general_k h_k(p) + AI x sum_k ai_extra_k h_k(p); h_k = linear "
+                     "interpolation weights on logit(p) between knots, flat beyond the end knots"}
+    if beta is None:
+        return dict(base, fitted=False, note="not fitted: " + cov)
+    K = len(KNOTS)
+
+    def part(i0):
+        return {"delta": [rnd(beta[i0 + i], 5) for i in range(K)],
+                "se": [rnd(math.sqrt(cov[i0 + i][i0 + i]), 5) for i in range(K)],
+                "n_near": [sum(1 for p, _, r in ps if hats(logit(p))[i] > 0.5 and (i0 == 0 or r["_ai"]))
+                           for i in range(K)],
+                "cov": [[rnd(cov[i0 + i][i0 + j], 8) for j in range(K)] for i in range(K)]}
+    out = dict(base, fitted=True, general=part(0))
+    out["general"]["questions"] = "non-AI (AI questions get their own extra terms, so they do not move this curve)"
+    if with_ai:
+        out["ai_extra"] = part(K)
+    else:
+        out["ai_extra"] = None
+        out["ai_note"] = "AI terms not fitted: fewer than 30 AI forecasts or no variation in AI outcomes"
+    return out
+
+
 def ratio_of_ratios(ps, cfg, label):
     """(AI observed/predicted) / (non-AI observed/predicted) below 10%, with a cluster bootstrap interval."""
     units = collections.OrderedDict()
@@ -539,14 +599,17 @@ def analyse(pid, cfg):
         by_h[h] = {k: summary(v, h, k) for k, v in s.items()}
         by_h[h]["n_forecasts"] = len(s["all"])
     P = subsets(prim)
-    fit20 = recal_fit([x for x in P["all"] if x[0] < FIT_BELOW], cfg, pid)
-    fit_all = recal_fit(P["all"], cfg, pid)
-    fit20_ps = [x for x in P["all"] if x[0] < FIT_BELOW]
-    for f, ps in ((fit20, fit20_ps), (fit_all, P["all"])):
+    # The general (low-probability) factor is fitted on NON-AI questions only, so AI questions do not feed both
+    # factors; the AI factor is then the extra effect on AI questions relative to that non-AI baseline.
+    fit20_ps = [x for x in P["non_ai"] if x[0] < FIT_BELOW]
+    fit20 = recal_fit(fit20_ps, cfg, pid)
+    fit_all = recal_fit(P["non_ai"], cfg, pid)
+    for f, ps in ((fit20, fit20_ps), (fit_all, P["non_ai"])):
         if f.get("a") is not None:
             f["points"] = curve_points(f, ps)
+            f["questions"] = "non-AI only"
 
-    lt10 = by_h[prim]["all"]["lt10"]
+    lt10 = by_h[prim]["non_ai"]["lt10"]
     dirn = direction(lt10)
     reasons = []
     if not lt10["ratio_ci"] or lt10["ratio_ci"][0] <= 1 <= lt10["ratio_ci"][1]:
@@ -560,7 +623,7 @@ def analyse(pid, cfg):
         reasons.append("the %s reading has a known selection effect in the same direction as the measured bias (%s)"
                        % (prim, sel["why"]))
     if sec:
-        s10 = by_h[sec]["all"]["lt10"]
+        s10 = by_h[sec]["non_ai"]["lt10"]
         if direction(s10) != dirn or s10["yes"] < MIN_EVENTS:
             reasons.append("the second primary horizon (%s) does not meet the rule in the same direction "
                            "(direction %s, %d YES)" % (sec, direction(s10), s10["yes"]))
@@ -572,7 +635,7 @@ def analyse(pid, cfg):
                       "fit_on": {"source": pid, "horizon": prim, "range": "raw < %g" % FIT_BELOW, "n": fit20["n"],
                                  "yes": fit20["yes"], "clip": list(A.CLIP), "cov_type": fit20["cov_type"]},
                       "points": fit20["points"], "extrapolation_warning": EXTRAPOLATION}
-        reason = ("rule met: below 10%% at %s, observed/predicted %.2f (95%% interval %.2f-%.2f, %s), %d YES"
+        reason = ("rule met: non-AI questions below 10%% at %s, observed/predicted %.2f (95%% interval %.2f-%.2f, %s), %d YES"
                   % (prim, lt10["ratio"], lt10["ratio_ci"][0], lt10["ratio_ci"][1], lt10["ratio_ci_method"],
                      lt10["yes"]))
 
@@ -602,6 +665,7 @@ def analyse(pid, cfg):
                      "'ai' is the log-odds shift for AI questions at a 5% forecast",
             "lt20": interaction_fit([x for x in P["all"] if x[0] < FIT_BELOW], cfg),
             "all_p": interaction_fit(P["all"], cfg)},
+        "curve": "see correction_curves (the AI curve used for adjustment)",
         "evidence_strength": strength(ai10),
         "classification": {
             "rule": "AI if the platform's own category list contains '%s' (Metaculus only; Manifold and Polymarket "
@@ -615,20 +679,33 @@ def analyse(pid, cfg):
         ai_domain["secondary_horizon"] = {"horizon": sec, "ai": {"lt10": by_h[sec]["ai"]["lt10"]},
                                           "non_ai": {"lt10": by_h[sec]["non_ai"]["lt10"]}}
 
-    low = {"direction": dirn, "primary_horizon": prim, "primary_horizon_reason": cfg["primary_reason"],
-           "lt10": lt10, "lt02": by_h[prim]["all"]["lt02"], "bins": by_h[prim]["all"]["bins"],
+    lp_all = by_h[prim]["all"]
+    points = ([dict(b, group="non_ai", apply=["low_prob"]) for b in by_h[prim]["non_ai"]["bins"] if b["n"]] +
+              [dict(b, group="ai", apply=["low_prob", "ai_domain"]) for b in by_h[prim]["ai"]["bins"] if b["n"]])
+    low = {"direction": dirn, "direction_basis": "non-AI questions below 10%",
+           "primary_horizon": prim, "primary_horizon_reason": cfg["primary_reason"],
+           "lt10": lp_all["lt10"], "lt02": lp_all["lt02"], "bins": lp_all["bins"],
+           "non_ai": {"lt10": lt10, "lt02": by_h[prim]["non_ai"]["lt02"], "bins": by_h[prim]["non_ai"]["bins"],
+                      "n_questions": sum(1 for r in rows if not r["_ai"]),
+                      "note": "the general (low_prob) adjustment is measured on this subset"},
+           "points": points,
+           "points_meaning": "All-questions chart split by question type. Each point is one bin of one group; "
+                             "'apply' names the adjustment multipliers to apply to it: non-AI points get low_prob "
+                             "only, AI points get low_prob x ai_domain.",
            "recalibration": {"lt20": fit20, "all_p": fit_all, "extrapolation_warning": EXTRAPOLATION},
            "by_horizon": {h: {"n_forecasts": by_h[h]["n_forecasts"], "lt10": by_h[h]["all"]["lt10"],
                               "lt02": by_h[h]["all"]["lt02"], "bins": by_h[h]["all"]["bins"]}
                           for h in cfg["horizons"]}}
     if sec:
-        low["secondary_horizon"] = {"horizon": sec, "direction": direction(by_h[sec]["all"]["lt10"]),
-                                    "lt10": by_h[sec]["all"]["lt10"], "lt02": by_h[sec]["all"]["lt02"]}
+        low["secondary_horizon"] = {"horizon": sec, "direction": direction(by_h[sec]["non_ai"]["lt10"]),
+                                    "lt10": by_h[sec]["all"]["lt10"], "lt02": by_h[sec]["all"]["lt02"],
+                                    "lt10_non_ai": by_h[sec]["non_ai"]["lt10"]}
     return {"label": cfg["label"], "kind": "platform", "status": "analysed",
             "n_questions": len(rows), "n_ai_questions": sum(1 for r in rows if r["_ai"]),
             "n_yes": sum(A.outcome(r) for r in rows), "rows_file": "data/calibration/" + cfg["rows"],
             "ai_classification_method": "platform category OR shared keyword regex"
             if ai_domain["classification"]["platform_categories_available"] else "shared keyword regex",
+            "correction_curves": curve_fit(P["all"], cfg),
             "low_prob": low, "ai_domain": ai_domain, "correction": correction, "correction_reason": reason,
             "evidence_strength": strength(lt10), "citations": cfg["citations"],
             "caveats": cfg["caveats"] + [EXTRAPOLATION]}
@@ -728,7 +805,7 @@ def main():
     adjustment_method = adjust.compute(out_sources, json.load(open(LITERATURE)).get("inferred", {}))
 
     out = {
-        "version": 2, "run_date": run_date,
+        "version": 3, "run_date": run_date,
         "generated_by": "python3 -I scripts/calibration/run_bias.py",
         "method": {
             "bins": "Fixed bins [lo, hi) on the forecast, edges %s. One forecast per question per horizon. "
@@ -744,11 +821,18 @@ def main():
                                  "than %d, moderate = %d-99, strong = 100+. Literature entries are graded by hand "
                                  "with the reason given in the entry." % (MIN_EVENTS, MIN_EVENTS),
             "recalibration": "logit(P(YES)) = a + b * logit(forecast), forecast clipped to [%g, %g], fitted by "
-                             "maximum likelihood at the primary horizon on forecasts below %g%% (lt20) and on all "
-                             "forecasts (all_p). Covariance is a robust sandwich, clustered on the platform's "
+                             "maximum likelihood at the primary horizon on NON-AI questions, forecasts below %g%% "
+                             "(lt20) and all forecasts (all_p). Covariance is a robust sandwich, clustered on the platform's "
                              "question groups where they exist. Point intervals use the delta method on the logit "
                              "scale. within_fit_support is false where fewer than 30 fitted forecasts are at or "
                              "below the raw value." % (A.CLIP[0], A.CLIP[1], FIT_BELOW * 100),
+            "split": "The two factors do not overlap. The general low-probability factor (adjustment.low_prob, "
+                     "the recalibration curves and the direction rule) uses non-AI questions only "
+                     "(low_prob.non_ai). The AI factor is the extra effect on AI questions relative to non-AI "
+                     "questions at the same forecast. low_prob.lt10/lt02/bins still describe all questions for "
+                     "display; low_prob.points gives the All-questions chart split into non-AI and AI bins, each "
+                     "with the multipliers to apply ('apply'). Literature entries have no AI/non-AI split and use "
+                     "their published all-question figures.",
             "ai_domain": "The AI factor used for adjustment comes from interaction.all_p: a calibration fit on ALL "
                          "forecasts (0-100%) with an AI intercept and an AI x logit(p) slope, read off as an odds "
                          "multiplier at fixed forecasts (ai_odds_multiplier_at; the adjustment uses 2%). AI bias is "

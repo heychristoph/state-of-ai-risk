@@ -3,16 +3,16 @@
 // were right; below it they were too high.
 import { pct } from '../lib/format';
 import type { Bin } from '../lib/bias';
-interface Props { bins: Bin[]; /** The default factor for low forecasts: each dot gets a hollow twin with its forecast multiplied by it. */ factor: number; /** The factor keys whose sliders the twins follow, multiplied. */ keys: string[]; name: string; unit: string; caption: string; /** Only dots at or below this forecast go into the factor; the rest are drawn faint, without a twin. */ used?: number; /** The top of both axes: 0.3 by default, 1 for a chart of every forecast. */ max?: number }
-const { bins, factor, keys, name, unit, caption, used = 1, max = 0.3 } = Astro.props;
-const odds = (p: number, k: number) => { const o = (p / (1 - p)) * k; return o / (1 + o); };
+import { adj } from '../lib/adjust';
+interface Props { bins: Bin[]; /** Each dot's default factor on the odds: the fitted curve at that dot's own forecast. null = outside the range the data covers: drawn faint, no twin. Left out: no twins at all. */ factors?: (number | null)[]; /** The factor keys whose sliders the twins follow, multiplied. */ keys: string[]; /** Those sliders' defaults, multiplied: a slider moved away from its default scales every twin by the same ratio. */ def?: number; name: string; unit: string; caption: string; /** The top of both axes. */ max?: number }
+const { bins, factors, keys, def = 1, name, unit, caption, max = 1 } = Astro.props;
 const W = 400, H = 320, L = 52, R = 22, T = 12, B = 44, MIN = 0.001, MAX = max;
 const ticks = [0.001, 0.003, 0.01, 0.03, 0.1, 0.3, 1].filter((t) => t <= MAX);
 const f = (p: number) => (Math.log(Math.min(Math.max(p, MIN), MAX)) - Math.log(MIN)) / (Math.log(MAX) - Math.log(MIN));
 const x = (p: number) => L + f(p) * (W - L - R), y = (p: number) => H - B - f(p) * (H - T - B);
-const shown = bins.filter((b) => b.mean_pred > 0 && b.mean_pred <= MAX && b.n !== 0);
+const shown = bins.map((b, i) => ({ b, k: factors ? factors[i] : undefined })).filter(({ b }) => b.mean_pred > 0 && b.mean_pred <= MAX && b.n !== 0);
 const lab = (t: number) => `${Number((t * 100).toPrecision(1))}%`;
-const tip = (b: Bin) => `Forecast ${pct(b.mean_pred)}, came true ${b.obs ? pct(b.obs) : '0%'}${b.n ? ` (${b.yes!.toLocaleString('en-US')} of ${b.n.toLocaleString('en-US')} ${unit})` : ''}`;
+const tip = (b: Bin, k: number | null | undefined) => `Forecast ${pct(b.mean_pred)}, came true ${b.obs ? pct(b.obs) : '0%'}${b.n ? ` (${b.yes!.toLocaleString('en-US')} of ${b.n.toLocaleString('en-US')} ${unit})` : ''}${k === null ? '. Outside the range the data covers: not corrected' : k !== undefined ? `. Corrected: ${pct(adj(b.mean_pred, k))}` : ''}`;
 ---
 <figure class="calib" data-calib={keys.join(',')} data-scale={JSON.stringify({ L, R, W, MIN, MAX })}>
   <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${name}: forecasts against how often they came true.`}>
@@ -25,14 +25,14 @@ const tip = (b: Bin) => `Forecast ${pct(b.mean_pred)}, came true ${b.obs ? pct(b
     <text x={(L + W - R) / 2} y={H - 6} text-anchor="middle">Forecast</text>
     <text transform={`translate(12 ${(T + H - B) / 2}) rotate(-90)`} text-anchor="middle">Came true</text>
     <line x1={x(MIN)} y1={y(MIN)} x2={x(MAX)} y2={y(MAX)} stroke="var(--ink-3)" stroke-dasharray="4 4" />
-    {shown.map((b) => {
-      const zero = b.obs < MIN, on = b.lo < used;
+    {shown.map(({ b, k }) => {
+      const zero = b.obs < MIN, twin = typeof k === 'number' && !zero, cx = twin ? x(adj(b.mean_pred, k)) : 0;
       return (
-        <g opacity={on ? 1 : 0.3}>
-          <title>{tip(b)}</title>
+        <g opacity={k === null ? 0.3 : 1}>
+          <title>{tip(b, k)}</title>
           {b.ci_hi !== null && b.ci_lo !== null && <line x1={x(b.mean_pred)} x2={x(b.mean_pred)} y1={y(Math.max(b.ci_lo, MIN))} y2={y(b.ci_hi)} stroke="var(--ink-2)" stroke-width="1.5" />}
-          {on && !zero && <line class="to" x1={x(b.mean_pred)} x2={x(b.mean_pred * factor)} y1={y(b.obs)} y2={y(b.obs)} stroke="var(--ink)" stroke-width="1.5" data-p={b.mean_pred} />}
-          {on && !zero && <circle class="to" cx={x(b.mean_pred * factor)} cy={y(b.obs)} r="4.5" fill="var(--chart)" stroke="var(--ink)" stroke-width="2" data-p={b.mean_pred} />}
+          {twin && <line class="to" x1={x(b.mean_pred)} x2={cx} y1={y(b.obs)} y2={y(b.obs)} stroke="var(--ink)" stroke-width="1.5" data-p={b.mean_pred} data-k={k! / def} />}
+          {twin && <circle class="to" cx={cx} cy={y(b.obs)} r="4.5" fill="var(--chart)" stroke="var(--ink)" stroke-width="2" data-p={b.mean_pred} data-k={k! / def} />}
           <circle cx={x(b.mean_pred)} cy={y(b.obs)} r="4.5" fill={zero ? 'var(--chart)' : 'var(--ink)'} stroke={zero ? 'var(--ink)' : 'var(--chart)'} stroke-width="1.5" />
           <circle cx={x(b.mean_pred)} cy={y(b.obs)} r="12" fill="transparent" />
         </g>
