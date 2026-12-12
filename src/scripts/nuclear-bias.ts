@@ -1,6 +1,5 @@
-// "Correct for bias" on the Nuclear page. The same switch and settings as the report page, but only
-// each source's low-probability factor: the AI factor is about AI questions and does not apply here.
-// A source's default is its low-probability curve at its own nuclear figure; a visitor who moved its
+// "Correct for bias" on the Nuclear page. The same switch and settings as the report page.
+// A source's default is its correction curve at its own nuclear figure; a visitor who moved its
 // slider on the Bias page shifts that curve by the same amount.
 import { pct } from '../engine/model';
 import { adj, keep, poolOf, settings, toF, weightOf } from '../lib/adjust';

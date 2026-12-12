@@ -6,7 +6,7 @@ import { expit, logit } from '../engine/model';
 const IDS = ['manifold', 'metaculus', 'airo', 'futuresearch', 'xpt-supers', 'xpt-experts', 'leap', 'metaculus-autocast', 'prophet-arena-ask'];
 /** One factor per source, keyed by its id. The id + "+ai" entries are retired and stay only so old links still decode. */
 export const SOURCES = [...IDS, ...IDS.map((id) => `${id}+ai`)];
-/** A source's whole factor: both of its factors multiplied, each the visitor's or the default. */
+/** A source's factor: the visitor's setting, or the default. */
 export const factorOf = (id: string, f: Record<string, number>, defaults: Record<string, number>) => toF(f[id] ?? defaults[id] ?? ONE);
 
 // A factor is stored as a whole number: 2000 is x1, every 1000 is a factor of ten.

@@ -32,4 +32,3 @@ export const BOTS: Bot[] = [
 ];
 
 export const runs = () => read<BotRun[]>('data/bot-runs.json');
-export const botOf = (forecastId: string) => { const r = runs().find((x) => x.id === forecastId); return r ? BOTS.find((b) => b.id === r.bot) : undefined; };

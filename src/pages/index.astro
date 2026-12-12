@@ -23,7 +23,7 @@ const like = (p: number) => likeText(nearest(m.comparisons, p));
 const years = `${m.meta.windowYears} years`;
 const own = (v: (typeof votes)[number]) => v.from.map((id) => m.forecasts.find((f) => f.id === id)!).filter(Boolean).sort((a, b) => (a.by ?? 0) - (b.by ?? 0));
 // What a source really forecasts and how its 10-year figure is made from that. Markets ask
-// "before 2030", panels "by 2030"; no source asks about the next ten years.
+// "before 2030", panels "by 2030". Only the AI forecasters we ask ourselves answer the ten-year question.
 const market = (f: { source: string }) => ['manifold', 'metaculus'].includes(f.source);
 const yr = (f: { source: string; by?: number }) => `${market(f) ? 'before' : 'by'} ${f.by! + (market(f) ? 1 : 0)}`;
 const endMonth = (t: number) => { const y = Math.floor(t), mo = Math.min(11, Math.floor((t - y) * 12)); return `${['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][mo]} ${y}`; };
