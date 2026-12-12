@@ -16,29 +16,30 @@ const sources = [...data.sources].sort((a, b) => b.raw - a.raw);
 const UNIT: Record<string, string> = { manifold: 'markets', metaculus: 'questions', futuresearch: 'questions', airo: 'questions', 'prophet-arena-ask': 'forecasts' };
 const CAPTION: Record<string, string> = { airo: "AIRO's own published points, from simulated-world questions, without counts" };
 // One plain sentence per factor: what it means for this source, or where it is inferred from.
+const POOL = 'It has no counted record, so it gets the average factor of FutureSearch and Prophet Arena.';
 const FROM: Record<string, string> = {
-  'airo:low': 'Inferred from FutureSearch and Prophet Arena. Its own published points, on simulated-world questions, come without counts.',
-  'metaculus-autocast:low': 'Inferred from FutureSearch and Prophet Arena.',
-  'xpt-supers:low': "Inferred from superforecasters' published track record.",
-  'xpt-experts:low': 'Inferred from how the panel was recruited and how much survey wording moves such answers.',
-  'leap:low': 'Inferred from how the panel was recruited and how much survey wording moves such answers.',
-  'xpt-supers:ai': 'Inferred from how far it underestimated AI progress in the same tournament.',
-  'xpt-experts:ai': 'Inferred from its resolved AI-progress questions.',
-  'leap:ai': 'Inferred from its three resolved AI-progress questions.',
+  'airo:low': POOL,
+  'metaculus-autocast:low': POOL,
+  'xpt-supers:low': "Superforecasters' published record shows no excess on long shots, so no correction.",
+  'xpt-experts:low': 'Recruited partly through x-risk groups, which pushes high, but nothing measures by how much. No correction.',
+  'leap:low': '28% of respondents had effective-altruism ties, which may push high, but nothing measures by how much. No correction.',
+  'xpt-supers:ai': 'On the AI-progress questions that resolved, it gave 9.7% to what happened, the experts 24.6%. The factor goes halfway to the experts.',
+  'xpt-experts:ai': 'It underestimated AI progress too, less than the superforecasters. Nothing sizes it, so no correction.',
+  'leap:ai': 'Its three resolved AI questions all came in above forecast. Too few to size, so no correction.',
 };
 // The sentence says which way; the slider carries the number. Where the measured ratio is more than a
 // tenth away from the fitted factor, it is named as measured.
 const raw = (p: Part) => (Math.abs(Math.log(p.measured!.value / p.multiplier)) < 0.1 ? '' : ` Measured ${times(p.measured!.value)}, scaled back for thin data.`);
 const say = (p: Part, kind: 'low' | 'ai', id: string) =>
   p.basis === 'measured' ? `${kind === 'low' ? `Its long shots came true ${p.multiplier < 1 ? 'less' : 'more'} often than forecast.` : `Its AI questions came true ${p.multiplier < 1 ? 'less' : 'more'} often than its other questions.`}${raw(p)}`
-  : p.basis === 'none' ? 'No record on AI questions.' : FROM[`${id}:${kind}`];
+  : p.basis === 'none' ? 'No record on AI questions, so no correction.' : FROM[`${id}:${kind}`];
 const n = (v: number) => v.toLocaleString('en-US');
 const cites = (ps: Part[], own: { title: string; url: string }[]) => [...new Map([...own, ...ps.flatMap((p) => p.citations ?? [])].map((k) => [k.url, k])).values()];
 ---
 <Base title="Bias" description="How each source's low forecasts have turned out, and the correction that follows." current="/bias">
   <div class="wrap prose">
     <h1>Bias</h1>
-    <p>Two factors on each source's odds: low forecasts and AI questions.</p>
+    <p>How each source's past forecasts turned out, and the correction that follows.</p>
   </div>
   <div class="bench" style="margin-top:var(--s5)">
     <div class="wrap">
@@ -64,13 +65,13 @@ const cites = (ps: Part[], own: { title: string; url: string }[]) => [...new Map
           </div>
           <div class="bpair">
             <div>
-              <BiasRow k={v.id} title="Low forecasts" def={v.def} label={`${v.who}, low forecasts`}>{say(lo, 'low', v.id)}</BiasRow>
+              <BiasRow k={v.id} title="Long shots" def={v.def} label={`${v.who}, long shots`} mark={lo.basis === 'measured' ? 'fitted' : 'inferred'}>{say(lo, 'low', v.id)}</BiasRow>
             </div>
             {s.low_prob.bins.length > 0 && <Calib bins={s.low_prob.bins} factor={lo.multiplier} keys={[v.id]} name={v.who} unit={UNIT[v.id]} caption={CAPTION[v.id] ?? 'All questions. Hollow is after correction. Faint is above 10%, not used.'} used={0.1} />}
           </div>
           <div class="bpair">
             <div>
-              <BiasRow k={`${v.id}+ai`} title="AI questions" def={v.defAi} label={`${v.who}, AI questions`}>{say(ai, 'ai', v.id)}</BiasRow>
+              <BiasRow k={`${v.id}+ai`} title="AI questions" def={v.defAi} label={`${v.who}, AI questions`} mark={ai.basis === 'measured' ? 'fitted' : 'inferred'}>{say(ai, 'ai', v.id)}</BiasRow>
             </div>
             {aiBins.length > 0 && <Calib bins={aiBins} factor={lo.multiplier * ai.multiplier} keys={[v.id, `${v.id}+ai`]} name={`${v.who}, AI questions`} unit={UNIT[v.id]} max={1} caption="AI questions only. Hollow carries both factors." />}
           </div>
