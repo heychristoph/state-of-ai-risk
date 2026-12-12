@@ -39,6 +39,7 @@ EDGES = A.EDGES                      # 0, .01, .02, .05, .10, .20, .40, .60, .80
 AI_REGEX = A.AI_REGEX                # the ONE keyword rule, defined in analyze.py and reused everywhere
 AI_CATEGORY = "Artificial Intelligence"
 POINTS = [0.002, 0.005, 0.01, 0.02, 0.05, 0.08]
+AI_EVAL_POINTS = [0.005, 0.01, 0.02, 0.05, 0.08, 0.2, 0.5]  # where the AI factor is read off the all-p fit
 FIT_BELOW = 0.20                     # correction curve is fitted on forecasts below this
 MIN_EVENTS = 30                      # YES outcomes needed below 10% before a correction is emitted
 BOOT_B = 2000
@@ -138,6 +139,41 @@ PLATFORMS = {
             "prices above the true probability; the data cannot separate this from belief.",
             "Minimum tick is 1 cent (0.1 cent near the extremes), so forecasts below 1% are tick-limited.",
             "Polymarket is not one of the site's pooled sources; it is here as a real-money comparison.",
+        ]},
+    "futuresearch": {
+        "label": "FutureSearch", "rows": "futuresearch.jsonl", "text": ["question"], "cluster": None,
+        "horizons": ["btf"], "primary": "btf", "secondary": None,
+        "fetch": ["fetch_futuresearch.py"], "lists": [],
+        "primary_reason": (
+            "btf = FutureSearch's SOTA forecast on its BTF-3 past-casting benchmark, made 30-60 days before "
+            "resolution. One forecast per question; there is no other horizon."),
+        "citations": [{"title": "BTF-3 dataset (per-question forecasts and resolutions)",
+                       "url": "https://huggingface.co/datasets/futuresearch-ai/BTF-3"},
+                      {"title": "FutureSearch evals", "url": "https://evals.futuresearch.ai/"}],
+        "caveats": [
+            "Self-reported: FutureSearch's own forecaster on FutureSearch's own question set.",
+            "Past-casting: forecasts are made with a date cut-off on retrieved pages; leakage from later pages "
+            "cannot be ruled out from the data.",
+            "Questions resolve 30-60 days after the forecast date.",
+            "The SOTA ensemble includes recalibration on FutureSearch's historic curves.",
+        ]},
+    "prophet-arena-ask": {
+        "label": "Prophet Arena Ask (recommended models)", "rows": "prophetarena-ask.jsonl",
+        "text": ["event_title"], "cluster": "event_id",
+        "horizons": ["first"], "primary": "first", "secondary": None,
+        "fetch": ["fetch_prophetarena.py", "rows_prophetarena.py"], "lists": [],
+        "primary_reason": (
+            "first = each Ask-recommended model's first forecast on each event (the longest horizon available), "
+            "one row per resolved yes/no outcome."),
+        "citations": [{"title": "Prophet Arena Ask", "url": "https://www.prophetarena.co/ask"},
+                      {"title": "Prophet Arena leaderboard", "url": "https://www.prophetarena.co/leaderboard/forecast"},
+                      {"title": "Prophet Arena paper (arXiv 2510.17638)", "url": "https://arxiv.org/abs/2510.17638"}],
+        "caveats": [
+            "Ask is a model picker; Ask runs themselves are not scored. These are the recommended models' benchmark "
+            "forecasts (Gemini 4 Argon, GPT-6.1 Sol as stand-in for Sol Pro, Claude Fable 5.1; fixed and agentic).",
+            "Several models forecast the same event, and outcomes of one event resolve together: intervals and fits "
+            "cluster on the event.",
+            "Events are Kalshi/Polymarket markets resolving in days to about 3 months; many are sports.",
         ]},
 }
 
@@ -427,7 +463,17 @@ def interaction_fit(ps, cfg):
     if sub:
         w = sum(beta[2 + i] * sub[i][j] * beta[2 + j] for i in range(2) for j in range(2))
         joint = {"wald_chi2_2df": rnd(w, 3), "p": sig(math.exp(-w / 2))}
+    mult = []
+    for q in AI_EVAL_POINTS:
+        x = logit(q) - CENTER
+        m = beta[2] + beta[3] * x
+        v = cov[2][2] + 2 * x * cov[2][3] + x * x * cov[3][3]
+        s = math.sqrt(max(v, 0))
+        mult.append({"forecast": q, "ai_odds_multiplier": rnd(math.exp(m), 4),
+                     "ci": [rnd(math.exp(m - Z * s), 4), rnd(math.exp(m + Z * s), 4)], "se_log": rnd(s, 4)})
     return dict(base, fitted=True, coefficients=coefs, joint_test_ai_terms=joint,
+                cov_ai_terms=[[rnd(cov[2][2], 8), rnd(cov[2][3], 8)], [rnd(cov[3][2], 8), rnd(cov[3][3], 8)]],
+                ai_odds_multiplier_at=mult,
                 p_interaction=coefs["ai_x_logit_p"]["p"],
                 se_type="cluster-robust sandwich on %s" % cfg["cluster"] if cfg["cluster"]
                 else "robust sandwich, questions independent")
@@ -703,7 +749,11 @@ def main():
                              "question groups where they exist. Point intervals use the delta method on the logit "
                              "scale. within_fit_support is false where fewer than 30 fitted forecasts are at or "
                              "below the raw value." % (A.CLIP[0], A.CLIP[1], FIT_BELOW * 100),
-            "ai_domain": "AI and non-AI questions are compared inside the same bins and below 10%. "
+            "ai_domain": "The AI factor used for adjustment comes from interaction.all_p: a calibration fit on ALL "
+                         "forecasts (0-100%) with an AI intercept and an AI x logit(p) slope, read off as an odds "
+                         "multiplier at fixed forecasts (ai_odds_multiplier_at; the adjustment uses 2%). AI bias is "
+                         "not assumed to be limited to low probabilities; the slope term lets it differ by level. "
+                         "For reference, AI and non-AI questions are also compared inside the same bins and below 10%. "
                          "ratio_of_ratios_lt10 = (AI obs/pred) / (non-AI obs/pred) with a bootstrap interval. The "
                          "interaction model adds an AI indicator and AI x logit(p) to the recalibration model.",
             "adjustment": adjustment_method,
