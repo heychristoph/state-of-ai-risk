@@ -349,7 +349,7 @@ def _explain(k, s, adj, inf):
         out["low_prob"] = ("Only %d resolved yes/no questions outside AI, and neither happened: %s. Fitted the same way "
                            "as the platforms, with the same pull toward \u00d71, that gives %s."
                            % (len(non), "; ".join("%s, forecast %s" % (q["question"].split(". ", 1)[1], _pct(q["forecast"]))
-                                                  for q in non), _x(lp["multiplier"])))
+                                                  for q in non), _x((lp.get("fitted") or lp)["multiplier"])))
         yes = [q for q in ai if q["outcome"] == 1]
         no = [q for q in ai if q["outcome"] == 0]
         short = lambda q: q["question"].split(". ", 1)[1].split(" (")[0].replace(" benchmark score reached", "") \
@@ -358,7 +358,7 @@ def _explain(k, s, adj, inf):
                             "the same way as the platforms, with the same pull toward \u00d71, that gives %s."
                             % (", ".join(_pct(q["forecast"]) for q in yes), len(yes), ", ".join(short(q) for q in yes),
                                _pct(no[0]["forecast"]) if no else "", short(no[0]) if no else "",
-                               _x(ad["multiplier"])))
+                               _x((ad.get("fitted") or ad)["multiplier"])))
     for part in ("low_prob", "ai_domain"):
         if part in (inf.get("plain") or {}):
             out[part] = inf["plain"][part]
@@ -372,6 +372,76 @@ def _explain(k, s, adj, inf):
 
 
 sources_label = {}
+
+CV_KEY = {"low_prob": "long_shot", "ai_domain": "ai"}
+Z_APPLY = 1.0   # a term is applied only if its out-of-sample gain exceeds one standard error
+
+
+def _loo(pts, off_fn, tau2):
+    """Leave-one-out log-score gain of a prior-shrunk shift over no shift, for a handful of questions."""
+    diffs = []
+    for i in range(len(pts)):
+        rest = pts[:i] + pts[i + 1:]
+        d, _ = _fit1(rest, 0.0, tau2) if off_fn is None else _fit1(rest, off_fn, tau2)
+        p, y = pts[i]
+        base = _lg(p) + (off_fn or 0.0)
+        ll = lambda x: math.log(1 / (1 + math.exp(-x))) if y else math.log(1 - 1 / (1 + math.exp(-x)))
+        diffs.append(ll(base + d) - ll(base))
+    n = len(diffs)
+    tot = sum(diffs)
+    m = tot / n
+    se = math.sqrt(n * sum((x - m) ** 2 for x in diffs) / (n - 1)) if n > 1 else 0.0
+    return {"n": n, "gain_per_1000": round(1000 * m, 3), "se_per_1000": round(1000 * se / n, 3),
+            "z": round(tot / se, 3) if se else None, "total_gain": round(tot, 4), "total_se": round(se, 4),
+            "method": "leave-one-out"}
+
+
+def _combine(tests):
+    tests = [t for t in tests if t]
+    if not tests:
+        return None
+    tot = sum(t["total_gain"] for t in tests)
+    se = math.sqrt(sum(t["total_se"] ** 2 for t in tests))
+    n = sum(t["n"] for t in tests)
+    return {"n": n, "gain_per_1000": round(1000 * tot / n, 3), "se_per_1000": round(1000 * se / n, 3),
+            "z": round(tot / se, 3) if se else None, "total_gain": round(tot, 4), "total_se": round(se, 4)}
+
+
+MIN_TEST_N = 5   # fewer held-out questions than this cannot show an improvement
+
+
+def _passes(t):
+    return bool(t and t["n"] >= MIN_TEST_N and t.get("z") is not None and t["total_gain"] > 0 and t["z"] > Z_APPLY)
+
+
+def _not_applied(b, test):
+    out = dict(b)
+    out["applied"] = False
+    out["fitted"] = {"multiplier": b["multiplier"], "interval": b.get("interval"), "curve": b.get("curve")}
+    out["multiplier"] = 1.0
+    out["curve"] = {"knots": KNOTS, "delta": [0.0] * len(KNOTS), "multiplier": [1.0] * len(KNOTS),
+                    "interval": (b.get("curve") or {}).get("interval"), "flat": True}
+    sl = dict(b.get("slider") or {})
+    sl["default"] = 1.0
+    sl["min"], sl["max"] = min(sl.get("min", 1.0), 1.0), max(sl.get("max", 1.0), 1.0)
+    out["slider"] = sl
+    out["test"] = test
+    return out
+
+
+def _test_sentence(blk, part="low_prob"):
+    t = blk.get("test")
+    than = "no correction" if part == "low_prob" else "the long-shot correction alone"
+    if not t:
+        return ""
+    num = "%+.1f per 1,000 questions, give or take %.1f" % (t["gain_per_1000"], t["se_per_1000"])
+    if blk.get("applied") is False and t["n"] < MIN_TEST_N:
+        return (" With only %d resolved questions it cannot be tested on held-out questions, so it is not applied: "
+                "default \u00d71." % t["n"])
+    if blk.get("applied") is False:
+        return (" Tested on questions held out of the fit, it did not predict better than %s (log score "
+                "%s), so it is not applied: default \u00d71." % (than, num))
+    return " Tested on questions held out of the fit, it predicted better than %s (log score %s)." % (than, num)
 
 
 def compute(sources, inferred_cfg):
@@ -416,6 +486,8 @@ def compute(sources, inferred_cfg):
                                                                 "prior_sd": round(math.sqrt(tau2_ai[REF_I]), 4)})
             adj["low_prob"]["support"] = [min(p for p, _ in non), max(p for p, _ in non)]
             adj["ai_domain"]["support"] = [min(p for p, _ in ai), max(p for p, _ in ai)]
+            s["cv"] = {"long_shot": _loo(non, None, tau2_low[REF_I]), "ai": _loo(ai, g, tau2_ai[REF_I]),
+                       "note": "leave-one-out over the resolved questions; the AI test holds the general shift fixed"}
             s["adjustment"] = adj
             continue
         if ai_c[k]:
@@ -459,12 +531,27 @@ def compute(sources, inferred_cfg):
                               "multiplier": [round(math.exp(x), 4) for x in pl["curve_delta"]],
                               "interval": pl["curve_interval"], "flat": False}
                 s["adjustment"][part] = b
+        for part in ("low_prob", "ai_domain"):
+            b = s["adjustment"].get(part)
+            if not b:
+                continue
+            if b["basis"].startswith("measured") and (s.get("cv") or {}).get(CV_KEY[part]):
+                t = s["cv"][CV_KEY[part]]
+            elif b["basis"] == "inferred: pooled LLM forecasters":
+                t = _combine([(sources[m].get("cv") or {}).get(CV_KEY[part]) for m, _ in b.get("pool_members", [])])
+            else:
+                continue
+            if t:
+                s["adjustment"][part] = dict(b, test=t, applied=True) if _passes(t) else _not_applied(b, t)
         if s["adjustment"]["low_prob"] is None:
             s["adjustment"]["low_prob"] = _flat(_none("no measurement and no inferred value"))
         if s["adjustment"]["ai_domain"] is None:
             s["adjustment"]["ai_domain"] = _flat(_none("no measurement and no inferred value"))
         a = s["adjustment"]
         a["explain"] = _explain(k, s, a, inf)
+        for part in ("low_prob", "ai_domain"):
+            if part in a["explain"]:
+                a["explain"][part] += _test_sentence(a[part], part)
         if inf.get("resolved_questions"):
             a["resolved_questions"] = inf["resolved_questions"]
             a["resolved_questions_selection"] = inf.get("selection")
@@ -504,6 +591,16 @@ def compute(sources, inferred_cfg):
                          "factor, fitted by maximum a posteriori with prior Normal(0, tau^2) at the 2%% knot, the same "
                          "pull toward no correction as the platforms. General shift from non-AI questions; AI shift "
                          "from AI questions on top of it. Flat curve.",
+        "out_of_sample": "Each measured term is tested on questions held out of its fit (5 folds by question group "
+                         "for platforms, fitted with the same shrinkage as applied; leave-one-out for XPT). Gain = "
+                         "log-score improvement over no correction (long-shot term, on non-AI questions) or over the "
+                         "long-shot curve alone (AI term, on AI questions). A term is applied only if its total gain "
+                         "is positive and more than %g standard error, with at least 5 held-out questions; otherwise the default is x1 and the fitted "
+                         "value stays in 'fitted' for the slider. Pooled sources use their members' summed tests."
+                         % Z_APPLY,
+        "pooled_tests": {part: _combine([(s.get("cv") or {}).get(CV_KEY[part]) for s in sources.values()
+                                         if (s.get("adjustment") or {}).get(part, {}).get("basis", "").startswith("measured")])
+                         for part in ("low_prob", "ai_domain")},
         "explain": "adjustment.explain: one plain sentence per slider with the numbers behind its value.",
         "check": "adjustment.check: after the default correction, how many of the source's measured points "
                  "(low_prob.points) still sit outside their bin's 95% interval, against the raw forecasts.",

@@ -45,6 +45,7 @@ function chart(s: BiasSource, kind: Kind, raw: number) {
   // The curve across the range the data covers, and where this source's own forecast sits on it. Where
   // the forecast lies outside that range nothing is corrected, so the chart shows the record alone.
   const at = (p: number) => factorAt(lo, p) * (kind === 'ai' ? factorAt(ai, p) : 1);
+  if (part.applied === false) return { bins, factors: undefined, caption: `${caption.split('. Hollow')[0].split('. Faint')[0]}. Not applied: on held-out questions it did not predict better than no correction.`, curve: [] as [number, number][], mark: undefined };
   if (plain || !part.support) return { bins, factors: plain ? undefined : bins.map(k), caption, curve: [] as [number, number][], mark: undefined };
   const mark = { p: raw, k: at(raw), outside: !inRange(part, raw) };
   if (mark.outside) return { bins, factors: undefined, caption: `${caption.split('. Hollow')[0].split('. Faint')[0]}. Its ${pct(raw)} forecast is ${raw < part.support[0] ? 'below' : 'above'} this data, so no correction.`, curve: [] as [number, number][], mark };
@@ -54,7 +55,7 @@ function chart(s: BiasSource, kind: Kind, raw: number) {
 /** One plain sentence on the value at this source's own forecast, after the evidence sentence from bias.json. */
 function level(s: BiasSource, kind: Kind, raw: number, defI: number) {
   const part = partOf(s, kind), f = times(toF(defI));
-  if (!part.support) return '';
+  if (!part.support || part.applied === false) return '';
   if (!inRange(part, raw)) return `Its forecast of ${pct(raw)} is outside the ${range(part)} range its data covers, so no correction.`;
   const cover = `Its data covers forecasts from ${range(part)}. `;
   if (part.pool_members) return `${cover}At its forecast of ${pct(raw)}: ${part.pool_members.map(([m]) => `${sourceById(m)!.label} ${times(factorAt(partOf(sourceById(m)!, kind), raw))}`).join(', ')}; pooled ${f}.`;

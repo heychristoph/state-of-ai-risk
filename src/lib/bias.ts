@@ -14,6 +14,8 @@ export interface Part {
   /** The forecast range the data covers. Outside it there is no correction. */
   support: [number, number] | null;
   pool_members?: [string, number][];
+  /** false: tested on held-out questions it did not predict better than no correction, so the default is x1. */
+  applied?: boolean;
   interval: [number, number] | null;
   measured?: { value: number; ci: [number, number]; n?: number; yes?: number; n_ai?: number; yes_ai?: number };
   reasoning?: string[];
