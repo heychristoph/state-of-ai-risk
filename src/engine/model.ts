@@ -41,7 +41,7 @@ export function between(families: number[]): { total: number; low: number; high:
 
 /** Percent with two significant figures: 2.5%, 0.73%, 0.048%. */
 export function pct(p: number, digits = 2): string {
-  const v = p * 100;
+  const v = Number((p * 100).toPrecision(12));
   if (v === 0) return '0%';
   if (v >= 99.5) return '>99%';
   const d = Math.max(0, digits - 1 - Math.floor(Math.log10(Math.abs(v))));

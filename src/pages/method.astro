@@ -9,11 +9,12 @@ const m = load();
 const t = m.result, c = m.combined;
 const rebuilt = m.history.filter((h) => h.reconstructed).length;
 const Y = m.meta.windowYears;
-const q = read<{ question: string; background: string; resolution_criteria: string; fine_print: string }[]>('data/bot-questions.json')[0];
-const crit = q.resolution_criteria.split('\n');
-const numbered = crit.filter((l) => /^\d+\. /.test(l)).map((l) => l.replace(/^\d+\. /, ''));
-const lead = crit[0], after = crit.filter((l, i) => i > 0 && !/^\d+\. /.test(l));
-const linked = (t: string) => t.split(/(https?:\/\/\S+?)(?=[,.]?(?:\s|$))/).map((x) => (x.startsWith('http') ? `<a href="${x}">the report</a>` : x)).join('');
+// The AI question, then the nuclear question for the Nuclear page: the same text with only what must change.
+const questions = read<{ key: string; question: string; background: string; resolution_criteria: string; fine_print: string }[]>('data/bot-questions.json').map((q) => {
+  const crit = q.resolution_criteria.split('\n');
+  return { ...q, lead: crit[0], numbered: crit.filter((l) => /^\d+\. /.test(l)).map((l) => l.replace(/^\d+\. /, '')), after: crit.filter((l, i) => i > 0 && !/^\d+\. /.test(l)), source: q.key === 'nuclear' ? 'the paper' : 'the report' };
+});
+const linked = (t: string, label: string) => t.split(/(https?:\/\/\S+?)(?=[,.]?(?:\s|$))/).map((x) => (x.startsWith('http') ? `<a href="${x}">${label}</a>` : x)).join('');
 ---
 <Prose title="Method" description="How the number is built: an average of independent forecasts, each with one vote." current="/method">
   <h2>The event</h2>
@@ -55,21 +56,26 @@ const linked = (t: string) => t.split(/(https?:\/\/\S+?)(?=[,.]?(?:\s|$))/).map(
     <li><strong>Short questions, long forecast.</strong> The records come from questions that resolved within about a year. Using them on a {Y}-year forecast is an extrapolation.</li>
   </ul>
 
-  <h2 id="question">The question we ask AI forecasters</h2>
-  <p>Each AI forecaster we ask gets this one question and nothing else from this site. Where a tool limits the length, it gets a shortened version. The exact text used is shown with each forecast.</p>
-  <blockquote class="question">
-  <p><strong>{q.question}</strong></p>
-  <p><strong>Background.</strong> <Fragment set:html={linked(q.background)} /></p>
-  <p><strong>Resolution criteria.</strong> {lead}</p>
-  <ol>{numbered.map((l) => <li>{l}</li>)}</ol>
-  {after.map((l) => <p>{l}</p>)}
-  <p><strong>Fine print.</strong></p>
-  <ul>{q.fine_print.split('\n').map((l) => <li>{l}</li>)}</ul>
-  </blockquote>
+  <h2 id="question">The questions we ask AI forecasters</h2>
+  <p>Each AI forecaster we ask gets one question and nothing else from this site: the AI question, and for the <a href="/nuclear">Nuclear page</a> the same question about nuclear war. Where a tool limits the length, it gets a shortened version. The exact text used is shown with each forecast.</p>
+  {questions.map((q) => (
+    <details class="qfold" id={`question-${q.key}`}>
+      <summary><strong>{q.question}</strong></summary>
+      <blockquote class="question">
+      <p><strong>Background.</strong> <Fragment set:html={linked(q.background, q.source)} /></p>
+      <p><strong>Resolution criteria.</strong> {q.lead}</p>
+      <ol>{q.numbered.map((l) => <li>{l}</li>)}</ol>
+      {q.after.map((l) => <p>{l}</p>)}
+      <p><strong>Fine print.</strong></p>
+      <ul>{q.fine_print.split('\n').map((l) => <li>{l}</li>)}</ul>
+      </blockquote>
+    </details>
+  ))}
 
   <h3>How the question was written</h3>
   <ul>
     <li>Definition and the eight end states: <a href={review.url}>{review.title}</a>, which quotes Toby Ord, <a href="https://theprecipice.com/">The Precipice</a> (2020).</li>
+    <li>Nuclear version: the AI question's text, with the fourteen ways a nuclear war can begin from Baum, de Neufville and Barrett, <a href="https://gcrinstitute.org/papers/042_nuclear-probability.pdf">A Model for the Probability of Nuclear War</a> (2018), in place of the eight end states.</li>
     <li>AI's role: the but-for standard, as in the <a href="https://airo.forecastingresearch.org/">AIRO</a> questions of the Forecasting Research Institute. Without it, a coup or war that merely used AI would count.</li>
     <li>Criteria that can resolve only one way, absolute dates, and a title that claims no more than the criteria: FutureSearch, <a href="https://futuresearch.ai/docs/forecast-with-resolution-criteria/">Write Resolution Criteria That Hold Up</a>, and the Metaculus <a href="https://www.metaculus.com/question-writing/">question writing guide</a>.</li>
   </ul>

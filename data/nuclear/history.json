@@ -1702,7 +1702,7 @@
   {
     "date": "2026-12-12",
     "combined": {
-      "value": 0.0207003,
+      "value": 0.00407972,
       "low": 0.000226917,
       "high": 0.0331297,
       "votes": [
@@ -1728,6 +1728,18 @@
         {
           "who": "Metaculus",
           "value": 0.0331297
+        },
+        {
+          "who": "Metaculus Autocast",
+          "value": 0.001
+        },
+        {
+          "who": "FutureSearch",
+          "value": 0.001
+        },
+        {
+          "who": "Prophet Arena",
+          "value": 0.001
         }
       ]
     }
