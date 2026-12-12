@@ -81,6 +81,10 @@ If nothing moved and nothing waits, one line.
 
 ## AI forecasters
 
+Asked every week, all three, for both the AI question and the nuclear question. Each new run is
+added to `data/bot-runs.json` (or `data/nuclear/bot-runs.json`) with its date; the forecast entry
+takes the new value and `read` date. Earlier runs stay on the forecaster's page.
+
 Each outside AI forecaster is asked one question: will AI cause an existential catastrophe within
 10 years. It carries the review's definition, the eight end states, a but-for test for AI's role, and
 a rule for when an end state counts as reached. Each answer is one source in the headline average.
@@ -90,7 +94,7 @@ No family or step questions. The wording lives in `scripts/bot-questions.ts`.
 - `python3 scripts/ask-futuresearch.py` asks FutureSearch. Needs `FUTURESEARCH_API_KEY` and
   `pip install futuresearch pandas`.
 - It skips a question it has already answered, so it is not part of the daily run. Re-ask by
-  deleting the entries, at most monthly.
+  deleting the entries.
 - Metaculus Autocast (https://autocast.metaculus.com/) and Prophet Arena Ask (https://www.prophetarena.co/ask) have no API
   for asking a question. A person runs the question there and the result is recorded by hand in
   `data/forecasts.json` and `data/bot-runs.json` (bot `autocast` or `prophet-arena`), with the model used.

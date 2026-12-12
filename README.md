@@ -5,7 +5,7 @@ average of forecasts, re-read daily since 11 December 2026.
 
 - **The headline** is the average of nine sources: FRI's AIRO AI
   forecasters, the LEAP and XPT panels, Metaculus, Manifold, and three AI forecasters we ask
-  ourselves, once each: Metaculus Autocast, FutureSearch and Prophet Arena. The sources overlap
+  ourselves, every week: Metaculus Autocast, FutureSearch and Prophet Arena. The sources overlap
   and are not independent. One vote each, weighted by age
   (a vote halves every 2 years), averaged in log-odds.
 - **The step model** lets you work out your own number from eight paths, taken from a 2026 review of 95 published scenarios.
