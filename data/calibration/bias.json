@@ -2551,7 +2551,7 @@
    ],
    "caveats": [
     "Play money. Holding a 1-2% market at its true value ties up mana for a small return, so a floor of roughly 1-3% on long-dated prices is expected for structural reasons.",
-    "Creators resolve their own markets; joke, personal and self-referential markets are included. The only quality filter is 15+ traders.",
+    "Creators resolve their own markets; joke, personal and self-referential markets are included. The only quality filter is 15+ traders. Sweepcash markets are left out, and so are markets that closed before day 7.",
     "Markets are treated as independent (no event grouping is available), so intervals are too narrow by an unknown factor.",
     "Only markets already resolved are in the sample; long-dated markets that are present tend to be ones that resolved early, which for 'by date' questions means YES. This inflates observed YES rates somewhat.",
     "The curve is fitted on forecasts that resolved within days to about a year (the questions' own horizons). Applying it to 10-year forecasts is an extrapolation: nothing in this data tests calibration at 10 years."
@@ -7297,7 +7297,7 @@
     "direction": "over",
     "direction_basis": "all questions below 10%",
     "primary_horizon": "btf",
-    "primary_horizon_reason": "btf = FutureSearch's SOTA forecast on its BTF-3 past-casting benchmark, made 30-60 days before resolution. One forecast per question; there is no other horizon.",
+    "primary_horizon_reason": "btf = FutureSearch's SOTA forecast on its BTF-3 past-casting benchmark, made up to 54 days before the expected resolution date, 31 at the median. One forecast per question; there is no other horizon.",
     "lt10": {
      "n": 419,
      "yes": 9,
@@ -8208,8 +8208,8 @@
     "Not our run: our vote came from FutureSearch's public agent at high effort, which does not name its model. This record is FutureSearch's published SOTA forecaster on BTF-3. FutureSearch does not publish a resolved record for the public agent, so we cannot check that the two match.",
     "Self-reported: FutureSearch's own forecaster on FutureSearch's own question set.",
     "Past-casting: forecasts are made with a date cut-off on retrieved pages; leakage from later pages cannot be ruled out from the data.",
-    "Questions resolve 30-60 days after the forecast date.",
-    "The SOTA ensemble includes recalibration on FutureSearch's historic curves.",
+    "Expected resolution is 0 to 54 days after the forecast date, median 31.",
+    "Yes/no questions without a forecast from this system (89 of 1,471) are left out.",
     "The curve is fitted on forecasts that resolved within days to about a year (the questions' own horizons). Applying it to 10-year forecasts is an extrapolation: nothing in this data tests calibration at 10 years."
    ],
    "analysed_on": "2026-12-12",
@@ -9431,7 +9431,8 @@
    ],
    "caveats": [
     "Ask runs themselves are not scored. This is Gemini 4 Argon's record on the Prophet Arena benchmark (the fixed-pipeline entry, platform/gemini-4-argon), the same model our Ask run used, not the Ask run itself.",
-    "Outcomes of one event resolve together: intervals and fits cluster on the event.",
+    "Each row is one outcome of an event, about nine per event. Outcomes of one event resolve together: intervals and fits cluster on the event.",
+    "The agentic benchmark entry (platform/oc-gemini-4-argon) is not used, although the Ask run did searches.",
     "Events are Kalshi/Polymarket markets resolving in days to about 3 months; many are sports.",
     "The curve is fitted on forecasts that resolved within days to about a year (the questions' own horizons). Applying it to 10-year forecasts is an extrapolation: nothing in this data tests calibration at 10 years."
    ],
@@ -9593,7 +9594,7 @@
   "airo": {
    "label": "AIRO (FRI AI forecasters)",
    "record": "Record: no resolved yes/no record of its own. The line borrows FutureSearch's and Prophet Arena's (Gemini 4 Argon).",
-   "status": "published data, no per-bin counts",
+   "status": "published data, pooled over 16 models",
    "n_questions": 20111,
    "ai_classification_method": "none (no AI / non-AI split published)",
    "low_prob": {
@@ -9666,17 +9667,8 @@
     ],
     "note": "Tail benchmark embedded in the AIRO page: 16 models, 20,111 simulated questions, base rate 5.27%, pooled by stated forecast. ForecastBench-Sim reports that every model overestimates rare events."
    },
-   "ai_domain": {
-    "direction": "unknown",
-    "vs_non_ai": "unknown",
-    "ai": null,
-    "non_ai": null,
-    "interaction": null,
-    "evidence_strength": "none",
-    "note": "No data on AI questions versus other questions."
-   },
    "evidence_strength": "weak",
-   "evidence_strength_reason": "Large question count, but outcomes come from simulated worlds, and the source gives no per-bin counts or intervals, so the rule cannot be checked.",
+   "evidence_strength_reason": "Large question count, but outcomes come from simulated worlds, and the points pool 16 models answering the same questions, so the rule cannot be checked.",
    "citations": [
     {
      "title": "AIRO: AI Risk Observatory (tail benchmark on the page)",
@@ -9690,8 +9682,8 @@
    "caveats": [
     "Outcomes are from simulated worlds, not resolved real-world questions.",
     "Pooled over 16 models; the AIRO headline uses its own model mix, which may differ.",
-    "No count per bin is published, so no interval and no correction.",
-    "No question-level rows: nothing can be fitted, and nothing here tests calibration at a 10-year horizon."
+    "No question-level rows: nothing can be fitted, and nothing here tests calibration at a 10-year horizon.",
+    "The points pool 16 models answering the same questions, so the forecasts are not independent. We fit no interval and no correction to them."
    ],
    "kind": "literature",
    "correction": null,
@@ -9792,7 +9784,7 @@
       ]
      ],
      "reasoning": [
-      "AIRO's own simulated tail benchmark (16 models, 20,111 questions): stated 5-10% forecasts resolved 3.6% (mean stated 7.1%); stated 2-5% resolved 2.5% (3.2%); stated <2% about right (0.8% vs 0.7%). No per-bin counts, so not used as a measurement.",
+      "AIRO's own simulated tail benchmark (16 models, 20,111 questions): stated 5-10% forecasts resolved 3.6% (mean stated 7.1%); stated 2-5% resolved 2.5% (3.2%); stated <2% about right (0.8% vs 0.7%). Pooled over 16 models on the same simulated questions, so not used as a measurement.",
       "ForecastBench-Sim: 'Every model overestimates the probability of rare events.'"
      ],
      "citations": [
@@ -9823,7 +9815,7 @@
   },
   "xpt-supers": {
    "label": "XPT superforecasters",
-   "record": "Record: the panel's own forecasts on 7 resolved XPT questions.",
+   "record": "Record: 7 resolved XPT items from FRI's accuracy report. Four are FRI's figures for the chance the group gave to AI progress reaching the level it then reached, so they count as happened by construction.",
    "status": "published data, no bin calibration",
    "n_questions": null,
    "ai_classification_method": "source's own AI-progress question set",
@@ -9834,19 +9826,6 @@
     "lt02": null,
     "bins": [],
     "note": "No calibration by probability bin is published. 90% intervals contained the outcome 68.0% of the time (too narrow), which says nothing direct about low probabilities."
-   },
-   "ai_domain": {
-    "direction": "under",
-    "vs_non_ai": "unknown",
-    "ai": null,
-    "non_ai": null,
-    "interaction": null,
-    "evidence_strength": "weak",
-    "note": "AI-progress outcomes that did occur had been given 9.7% on average by superforecasters: AI progress was underestimated (forecasts too low). The size of the bias on low-probability catastrophe questions is not quantified.",
-    "published": {
-     "mean_forecast_on_ai_progress_outcomes_that_occurred": 0.09699999999999999,
-     "coverage_of_90pct_intervals": 0.68
-    }
    },
    "evidence_strength": "none",
    "evidence_strength_reason": "No low-probability calibration data. AI-domain evidence is directional only.",
@@ -10060,35 +10039,35 @@
       "forecast": 0.093,
       "outcome": 1,
       "ai": true,
-      "note": "probability the group gave to AI progress reaching at least the observed level by the deadline; it did, so outcome = 1"
+      "note": "FRI's published probability, from the group's forecast distribution, that AI progress would reach at least the observed level by the deadline; it did, so outcome = 1 by construction"
      },
      {
       "question": "40. MMLU benchmark score reached (88.7%, June 2024)",
       "forecast": 0.072,
       "outcome": 1,
       "ai": true,
-      "note": "probability the group gave to AI progress reaching at least the observed level by the deadline; it did, so outcome = 1"
+      "note": "FRI's published probability, from the group's forecast distribution, that AI progress would reach at least the observed level by the deadline; it did, so outcome = 1 by construction"
      },
      {
       "question": "41. QuALITY hard-subset score reached (69.3, by June 2024)",
       "forecast": 0.201,
       "outcome": 1,
       "ai": true,
-      "note": "probability the group gave to AI progress reaching at least the observed level by the deadline; it did, so outcome = 1"
+      "note": "FRI's published probability, from the group's forecast distribution, that AI progress would reach at least the observed level by the deadline; it did, so outcome = 1 by construction"
      },
      {
       "question": "42. AI wins IMO gold by 2025",
       "forecast": 0.023,
       "outcome": 1,
       "ai": true,
-      "note": "probability the group gave to AI progress reaching at least the observed level by the deadline; it did, so outcome = 1"
+      "note": "FRI's published probability, from the group's forecast distribution, that AI progress would reach at least the observed level by the deadline; it did, so outcome = 1 by construction"
      },
      {
-      "question": "35. GPT revenue reaches $1B (Hanson bet)",
+      "question": "35. Hanson wins his bet that GPT revenue stays under $1B",
       "forecast": 0.535,
       "outcome": 0,
       "ai": true,
-      "note": "group median; Hanson lost the bet, so it did not happen"
+      "note": "group median; Hanson lost the bet (revenue passed $1B), so it did not happen"
      },
      {
       "question": "14. Novel infectious disease surveillance system established by 2024",
@@ -10117,7 +10096,7 @@
   },
   "xpt-experts": {
    "label": "XPT experts",
-   "record": "Record: the panel's own forecasts on 7 resolved XPT questions.",
+   "record": "Record: 7 resolved XPT items from FRI's accuracy report. Four are FRI's figures for the chance the group gave to AI progress reaching the level it then reached, so they count as happened by construction.",
    "status": "published data, no bin calibration",
    "n_questions": null,
    "ai_classification_method": "source's own AI-progress question set",
@@ -10128,19 +10107,6 @@
     "lt02": null,
     "bins": [],
     "note": "No calibration by probability bin is published. 90% intervals contained the outcome 77.5% of the time (too narrow), which says nothing direct about low probabilities."
-   },
-   "ai_domain": {
-    "direction": "under",
-    "vs_non_ai": "unknown",
-    "ai": null,
-    "non_ai": null,
-    "interaction": null,
-    "evidence_strength": "weak",
-    "note": "AI-progress outcomes that did occur had been given 24.6% on average by domain experts: AI progress was underestimated (forecasts too low). The size of the bias on low-probability catastrophe questions is not quantified.",
-    "published": {
-     "mean_forecast_on_ai_progress_outcomes_that_occurred": 0.24600000000000002,
-     "coverage_of_90pct_intervals": 0.775
-    }
    },
    "evidence_strength": "none",
    "evidence_strength_reason": "No low-probability calibration data. AI-domain evidence is directional only.",
@@ -10354,35 +10320,35 @@
       "forecast": 0.214,
       "outcome": 1,
       "ai": true,
-      "note": "probability the group gave to AI progress reaching at least the observed level by the deadline; it did, so outcome = 1"
+      "note": "FRI's published probability, from the group's forecast distribution, that AI progress would reach at least the observed level by the deadline; it did, so outcome = 1 by construction"
      },
      {
       "question": "40. MMLU benchmark score reached (88.7%, June 2024)",
       "forecast": 0.25,
       "outcome": 1,
       "ai": true,
-      "note": "probability the group gave to AI progress reaching at least the observed level by the deadline; it did, so outcome = 1"
+      "note": "FRI's published probability, from the group's forecast distribution, that AI progress would reach at least the observed level by the deadline; it did, so outcome = 1 by construction"
      },
      {
       "question": "41. QuALITY hard-subset score reached (69.3, by June 2024)",
       "forecast": 0.435,
       "outcome": 1,
       "ai": true,
-      "note": "probability the group gave to AI progress reaching at least the observed level by the deadline; it did, so outcome = 1"
+      "note": "FRI's published probability, from the group's forecast distribution, that AI progress would reach at least the observed level by the deadline; it did, so outcome = 1 by construction"
      },
      {
       "question": "42. AI wins IMO gold by 2025",
       "forecast": 0.086,
       "outcome": 1,
       "ai": true,
-      "note": "probability the group gave to AI progress reaching at least the observed level by the deadline; it did, so outcome = 1"
+      "note": "FRI's published probability, from the group's forecast distribution, that AI progress would reach at least the observed level by the deadline; it did, so outcome = 1 by construction"
      },
      {
-      "question": "35. GPT revenue reaches $1B (Hanson bet)",
+      "question": "35. Hanson wins his bet that GPT revenue stays under $1B",
       "forecast": 0.45,
       "outcome": 0,
       "ai": true,
-      "note": "group median; Hanson lost the bet, so it did not happen"
+      "note": "group median; Hanson lost the bet (revenue passed $1B), so it did not happen"
      },
      {
       "question": "14. Novel infectious disease surveillance system established by 2024",
@@ -10411,8 +10377,8 @@
   },
   "leap": {
    "label": "LEAP panel",
-   "record": "Record: the panel's own forecasts on resolved LEAP questions, which are amounts, not yes/no.",
-   "status": "published data, 3 resolved questions",
+   "record": "Record: three resolved amounts from FRI's accuracy update on LEAP forecasts. They are amounts, not yes/no.",
+   "status": "published data, 3 resolved amounts",
    "n_questions": 3,
    "ai_classification_method": "all questions are about AI",
    "low_prob": {
@@ -10423,35 +10389,8 @@
     "bins": [],
     "note": "No low-probability data."
    },
-   "ai_domain": {
-    "direction": "under",
-    "vs_non_ai": "unknown",
-    "ai": null,
-    "non_ai": null,
-    "interaction": null,
-    "evidence_strength": "weak",
-    "note": "All 3 resolved questions came in above the panel's forecasts (AI progress underestimated).",
-    "published": [
-     {
-      "question": "FrontierMath",
-      "forecasts": "31% / 30%",
-      "outcome": "40.7%"
-     },
-     {
-      "question": "AI-assisted work hours",
-      "forecasts": "4% / 3.6%",
-      "outcome": "5.7%"
-     },
-     {
-      "question": "Data-centre ballot",
-      "forecasts": "75% / 80%",
-      "outcome": "39 of 39"
-     }
-    ],
-    "published_note": "Each question has two forecast values as reported by the source; see the source for which group or statistic each one is."
-   },
    "evidence_strength": "none",
-   "evidence_strength_reason": "No low-probability data; 3 resolved questions in total.",
+   "evidence_strength_reason": "No low-probability data; 3 resolved amounts.",
    "citations": [
     {
      "title": "FRI: LEAP AI progress accuracy update",
@@ -10459,7 +10398,9 @@
     }
    ],
    "caveats": [
-    "3 resolved questions.",
+    "3 resolved amounts, picked from FRI's accuracy update. It reports others.",
+    "For work hours, FRI gave forecasters a baseline of 2% that was later revised to 3.35%.",
+    "FRI says its method is biased toward finding underestimates of AI progress.",
     "Underestimating AI progress is not the same as underestimating AI catastrophe.",
     "No question-level rows: nothing can be fitted, and nothing here tests calibration at a 10-year horizon."
    ],
@@ -10556,15 +10497,14 @@
       "actual": 0.407
      },
      {
-      "question": "AI-assisted share of work hours",
+      "question": "AI-assisted share of US work hours",
       "forecast": 0.04,
       "actual": 0.057
      },
      {
-      "question": "Data-centre ballot measures passing",
-      "forecast": 0.75,
-      "actual": 1.0,
-      "actual_text": "39 of 39"
+      "question": "Open-weight models, mean benchmark performance",
+      "forecast": 0.2,
+      "actual": 0.227
      }
     ],
     "combined_default": 1.0
@@ -10583,15 +10523,6 @@
     "lt02": null,
     "bins": [],
     "note": "No calibration data published. autocast.metaculus.com blocked automated reading (HTTP 403); per-question bot forecasts need a Metaculus API token or the FutureEval data-request form."
-   },
-   "ai_domain": {
-    "direction": "unknown",
-    "vs_non_ai": "unknown",
-    "ai": null,
-    "non_ai": null,
-    "interaction": null,
-    "evidence_strength": "none",
-    "note": "No topic breakdown published."
    },
    "evidence_strength": "none",
    "evidence_strength_reason": "Only a launch claim ('comparable to Pro-level forecasters') and short-horizon peer-score standings; no calibration or bin data.",

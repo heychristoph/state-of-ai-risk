@@ -15,10 +15,11 @@ const d = (pts: [number, number][]) => pts.map(([p, v], i) => `${i ? 'L' : 'M'}$
 const fitPath = d(fit);
 const my = mark && y(mark.y);
 const lab = (t: number) => `${Number((t * 100).toPrecision(1))}%`;
-const tip = (b: Bin, k: number | null | undefined) => `Forecast ${pct(b.mean_pred)}, came true ${b.obs ? pct(b.obs) : '0%'}${b.n ? ` (${b.yes!.toLocaleString('en-US')} of ${b.n.toLocaleString('en-US')} ${unit})` : ''}${k === null ? '. Outside the range the fit covers' : ''}`;
+const share = (v: number) => (v === 1 ? '100%' : v ? pct(v) : '0%');
+const tip = (b: Bin, k: number | null | undefined) => `Forecast ${pct(b.mean_pred)}, ${still ? 'actual' : 'came true'} ${share(b.obs)}${b.n ? ` (${b.yes!.toLocaleString('en-US')} of ${b.n.toLocaleString('en-US')} ${unit})` : ''}${k === null ? '. Outside the range the fit covers' : ''}`;
 ---
 <figure class="calib" data-calib={keys.join(',')} data-scale={JSON.stringify({ L, R, W, H, T, B, MIN, MAX })}>
-  <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${name}: forecasts against how often they came true.`}>
+  <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={still ? `${name}: forecast amounts against actual amounts.` : `${name}: forecasts against how often they came true.`}>
     {ticks.map((t) => <>
       <line x1={L} x2={W - R} y1={y(t)} y2={y(t)} stroke="var(--grid)" />
       <line x1={x(t)} x2={x(t)} y1={T} y2={H - B} stroke="var(--grid)" />
@@ -26,7 +27,7 @@ const tip = (b: Bin, k: number | null | undefined) => `Forecast ${pct(b.mean_pre
       <text x={x(t)} y={H - B + 16} text-anchor="middle">{lab(t)}</text>
     </>)}
     <text x={(L + W - R) / 2} y={H - 6} text-anchor="middle">Forecast</text>
-    <text transform={`translate(12 ${(T + H - B) / 2}) rotate(-90)`} text-anchor="middle">Came true</text>
+    <text transform={`translate(12 ${(T + H - B) / 2}) rotate(-90)`} text-anchor="middle">{still ? 'Actual' : 'Came true'}</text>
     <line x1={x(MIN)} y1={y(MIN)} x2={x(MAX)} y2={y(MAX)} stroke="var(--ink-3)" stroke-dasharray="4 4" />
     {fitPath && <path d={fitPath} fill="none" stroke="var(--ink)" stroke-width="2" />}
     {beyond.map((pts) => <path d={d(pts)} fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="2 4" />)}

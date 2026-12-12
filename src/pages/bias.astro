@@ -6,12 +6,17 @@ import Base from '../layouts/Base.astro';
 import BiasRow from '../components/BiasRow.astro';
 import Calib from '../components/Calib.astro';
 import { load } from '../lib/model';
+import { pool } from '../engine/pool';
 import { biasData, biasOf, byDefault, factorAt, inRange, sourceById, type Bin, type BiasSource, type Part } from '../lib/bias';
 import { times, toF } from '../lib/adjust';
 import { pct } from '../lib/format';
 const m = load();
 const data = biasData();
 const sources = [...data.sources].sort((a, b) => b.raw - a.raw);
+// The average with every default correction applied: what the page shows before a visitor moves a slider.
+const corrected = pool(m.combined.votes.map((v) => ({ ...v, value: byDefault(v.who, v.value) }))).value;
+// What a fitted record covers, said in the caption.
+const SAMPLE: Record<string, string> = { manifold: 'markets with 15 or more traders, at their day-7 price', metaculus: 'questions open 30 days or more', futuresearch: 'benchmark questions', 'prophet-arena-ask': 'forecasts, one per outcome of an event' };
 const UNIT: Record<string, string> = { manifold: 'markets', metaculus: 'questions', futuresearch: 'questions', airo: 'questions', 'prophet-arena-ask': 'forecasts', 'xpt-supers': 'question', 'xpt-experts': 'question' };
 const range = (p: Part) => (p.support ? `${pct(p.support[0])} to ${pct(p.support[1])}` : '');
 const one = (q: { forecast: number; outcome: number }): Bin => ({ lo: q.forecast, hi: q.forecast, n: 1, yes: q.outcome, mean_pred: q.forecast, obs: q.outcome, ci_lo: null, ci_hi: null, ratio: 0, ratio_ci: null });
@@ -22,18 +27,18 @@ function line(s: BiasSource): { a: number; b: number } | undefined {
   return part.llo ?? (ms.length ? { a: ms.reduce((t, l) => t + l.a, 0) / ms.length, b: ms.reduce((t, l) => t + l.b, 0) / ms.length } : undefined);
 }
 /** A source's chart: its record, the fitted line, its own forecast on that line, and what the correction does to every dot. */
-function chart(s: BiasSource, raw: number) {
+function chart(s: BiasSource, raw: number, id: string) {
   const part = s.adjustment.low_prob, members = part.pool_members?.map(([m]) => sourceById(m)!) ?? [];
   let bins: Bin[] = [], caption = '';
   // Every chart carries the source's own forecast; with no fit it sits on the diagonal.
   const none = { faint: [] as boolean[], factors: undefined as number[] | undefined, fit: [] as [number, number][], beyond: [] as [number, number][][], still: false, mark: { p: raw, y: raw, k: 1 } };
-  if (s.low_prob.points?.length) { bins = s.low_prob.points.filter((b) => b.group === 'all'); caption = 'All resolved questions.'; }
-  else if (s.adjustment.resolved_questions) { bins = s.adjustment.resolved_questions.map(one); caption = 'One dot per resolved question, at 100% if it happened.'; }
-  else if (members.length && s.low_prob.bins.length) { bins = s.low_prob.bins; caption = 'Its own published points, from simulated-world questions, without counts.'; }
+  if (s.low_prob.points?.length) { bins = s.low_prob.points.filter((b) => b.group === 'all'); caption = `All topics, not only AI: ${n(bins.reduce((t, b) => t + (b.n ?? 0), 0))} resolved ${SAMPLE[id] ?? 'questions'}.`; }
+  else if (s.adjustment.resolved_questions) { bins = s.adjustment.resolved_questions.map(one); caption = 'One dot per item, at 100% if it happened.'; }
+  else if (members.length && s.low_prob.bins.length) { bins = s.low_prob.bins; caption = 'Its own published points, from simulated-world questions, pooled over 16 models.'; }
   else if (members.length) { bins = members.flatMap((m) => (m.low_prob.points ?? []).filter((b) => b.group === 'all')); caption = `Dots: ${members.map(short).join(' and ')}.`; }
   else if (s.adjustment.resolved_amounts) {
     bins = s.adjustment.resolved_amounts.map((q) => ({ ...one({ forecast: q.forecast, outcome: q.actual }), n: null, yes: null }));
-    return { ...none, bins, still: true, caption: 'Forecast against actual. Above the diagonal the actual came in higher than forecast. No fit. Purple: its forecast here.' };
+    return { ...none, bins, still: true, caption: 'Forecast amount against actual amount. Above the diagonal the actual came in higher than forecast. No fit. Purple: its forecast here.' };
   }
   if (!part.support) return { ...none, bins, caption: `${caption} Purple: its forecast here.` };
   const lo = Math.max(part.support[0], 0.001), hi = Math.min(part.support[1], 0.999), l = line(s), on = (p: number) => expit(l!.a + l!.b * logit(p));
@@ -48,18 +53,19 @@ function chart(s: BiasSource, raw: number) {
 function short(m: BiasSource) { return m.label.split(' (')[0].replace(/ Ask$/, ''); }
 function say(s: BiasSource, raw: number, defI: number) {
   const part = s.adjustment.low_prob, f = toF(defI);
-  if (!part.support) return s.adjustment.resolved_amounts ? `Its ${s.adjustment.resolved_amounts.length} resolved questions are about amounts, not yes or no, so they give no correction.` : 'No resolved yes-or-no questions to measure against, so no correction.';
-  if (part.applied === false && (part.test?.n ?? 0) < 5) return `With only ${part.test?.n ?? 0} resolved questions it cannot be tested on held-out questions, so no correction.`;
-  if (part.applied === false) return 'On questions held out of the fit, the correction did not predict better than none, so none is applied.';
+  if (!part.support) return s.adjustment.resolved_amounts ? `The ${s.adjustment.resolved_amounts.length} resolved forecasts we have for it are amounts, not yes or no, so they give no correction.` : 'No resolved yes-or-no questions to measure against, so no correction.';
+  if (part.applied === false && part.test?.method === 'leave-one-out') return `With only ${part.test.n} resolved items, tested by leaving each out in turn, the correction did not clearly beat none, so none is applied.`;
+  if (part.applied === false) return 'On questions held out of the fit, the correction did not clearly predict better than none, so none is applied.';
   if (!inRange(part, raw)) return `Its ${pct(raw)} forecast is ${raw < part.support[0] ? `below its data, which starts at ${pct(part.support[0])}` : `above its data, which ends at ${pct(part.support[1])}`}. No correction.`;
-  if (part.pool_members) return `No counted record of its own, so it gets the average of ${part.pool_members.map(([m]) => short(sourceById(m)!)).join(' and ')}.`;
+  if (part.pool_members) { const ms = part.pool_members.map(([m]) => sourceById(m)!), off = ms.filter((x) => x.adjustment.low_prob.applied === false).map(short); return `No record of its own, so it gets the average of the lines fitted for ${ms.map(short).join(' and ')}.${off.length ? ` ${off.join(' and ')}'s line is not applied to ${off.join(' and ')} itself.` : ''} Weak evidence.`; }
   const way = times(f) === '×1' ? 'about as often as' : f < 1 ? 'less often than' : 'more often than';
-  return `Around ${pct(raw)}, its past forecasts came true ${way} forecast.`;
+  const z = part.test?.z ?? null, weak = z !== null && z < 2 ? ` Weak evidence: on held-out questions the correction beat none by ${z.toFixed(1)} standard errors.` : '';
+  return `Around ${pct(raw)}, ${/\(Gemini/.test(s.label) ? 'the benchmark forecasts of the model it ran' : 'its past forecasts'} came true ${way} forecast.${weak}`;
 }
 const n = (v: number) => v.toLocaleString('en-US');
 const cites = (ps: Part[], own: { title: string; url: string }[]) => [...new Map([...own, ...ps.flatMap((p) => p.citations ?? [])].map((k) => [k.url, k])).values()];
 ---
-<Base title="Bias" description="How each source's low forecasts have turned out, and the correction that follows." current="/bias">
+<Base title="Bias" description="How each source's low forecasts have turned out, and the correction, where the record supports one." current="/bias">
   <div class="wrap prose">
     <h1>Bias</h1>
     <p>Do the forecasters systematically over- or underestimate probabilities?</p>
@@ -67,7 +73,7 @@ const cites = (ps: Part[], own: { title: string; url: string }[]) => [...new Map
   <div class="bench" style="margin-top:var(--s5)">
     <div class="wrap">
       <div><div class="k">Published</div><div class="v pub">{pct(m.combined.value)}</div></div>
-      <div><div class="k">Corrected</div><div class="v" data-bias-avg aria-live="polite">{pct(m.combined.value)}</div></div>
+      <div><div class="k">Corrected</div><div class="v" data-bias-avg aria-live="polite">{pct(corrected)}</div></div>
       <span></span>
       <div class="acts">
         <button type="button" class="btn" id="bias-reset" disabled>Reset</button>
@@ -78,7 +84,7 @@ const cites = (ps: Part[], own: { title: string; url: string }[]) => [...new Map
   <div class="wrap prose bias-page" style="padding-top:0">
     {sources.map((v) => {
       const s = biasOf(v.who)!, lo = s.adjustment.low_prob;
-      const cl = chart(s, v.raw);
+      const cl = chart(s, v.raw, v.id);
       const logo = logoOf(v.who);
       return (
         <>

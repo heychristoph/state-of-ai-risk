@@ -10,7 +10,7 @@ const marks = def === ONE ? [{ i: ONE, text: '×1', side: 'r' }] : [{ i: ONE, te
 ---
 <div class="bctl" data-bias-edit={k}>
   <div class="bh"><h3>{title}</h3><span class="num">{times(toF(def))}</span></div>
-  <input type="range" min={MIN_I} max={MAX_I} step="10" value={def} aria-label={label} />
+  <input type="range" min={MIN_I} max={MAX_I} step="1" value={def} aria-label={label} />
   <div class="marks">{marks.map((m) => <button type="button" class={m.side} style={`--at:${at(m.i).toFixed(4)}`} data-to={m.i}>{m.text}</button>)}</div>
   <p><slot /></p>
 </div>

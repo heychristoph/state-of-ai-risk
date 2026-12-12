@@ -19,7 +19,7 @@ export interface Part {
   /** false: tested on held-out questions it did not predict better than no correction, so the default is x1. */
   applied?: boolean;
   /** The held-out test: log-score gain per 1,000 questions and its standard error. */
-  test?: { n: number; gain_per_1000: number; se_per_1000: number; z: number | null };
+  test?: { n: number; gain_per_1000: number; se_per_1000: number; z: number | null; method?: string };
   interval: [number, number] | null;
   measured?: { value: number; ci: [number, number]; n?: number; yes?: number; n_ai?: number; yes_ai?: number };
   reasoning?: string[];
@@ -29,7 +29,6 @@ export interface BiasSource {
   label: string;
   /** Whose resolved forecasts the chart and the line come from. */
   record?: string;
-  ai_domain: { ai?: { bins?: Bin[] } | Bin[] | null };
   adjustment: { low_prob: Part; combined_default: number; explain: { low_prob?: string }; resolved_questions?: { question: string; forecast: number; outcome: number; ai: boolean }[]; resolved_amounts?: { question: string; forecast: number; actual: number; actual_text?: string }[] };
   low_prob: { lt10: (Bin & { ratio_ci: [number, number] }) | null; bins: Bin[]; points?: (Bin & { group: 'all' | 'ai' | 'non_ai' })[] };
   citations: { title: string; url: string }[];
