@@ -32,7 +32,7 @@ export interface Model {
   engineRows: Row[];
   /** The step model at its defaults. A tool for the reader, not part of the headline. */
   result: Result;
-  /** The published headline: every independent source, one vote each. */
+  /** The published headline: every outside source, one vote each. */
   combined: Pooled;
   forecasts: OutsideForecast[];
   history: Reading[];
@@ -47,7 +47,7 @@ export function loadFamilies(): Family[] {
 }
 
 /**
- * Independent votes on the headline. Sources that forecast to fixed years are read over the window
+ * The votes on the headline. Sources that forecast to fixed years are read over the window
  * from `date`. AI forecasters are asked the window question directly (no `by`), so their answer is
  * the vote as it stands.
  */
