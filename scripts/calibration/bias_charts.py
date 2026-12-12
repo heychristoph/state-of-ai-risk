@@ -10,15 +10,17 @@ from html import escape
 
 INK, INK2, GRID, SURFACE = "#191919", "#666666", "#e7e7e7", "#ffffff"
 COLORS = {"manifold": "#257de0", "metaculus": "#f47230", "polymarket": "#00b894",
-          "airo": "#6a4ce2", "futuresearch": "#008a17"}
+          "airo": "#6a4ce2", "futuresearch": "#008a17", "prophet-arena-ask": "#c2185b"}
 NEUTRAL = "#8a8a8a"
 # look-back horizons are ordered, so they take one hue light to dark; the two fixed-in-advance readings get their own
 HORIZON_STYLE = {"1d": ("#84b9f3", "circle"), "1m": ("#519ced", "circle"), "6m": ("#257de0", "circle"),
                  "1y": ("#1b64be", "circle"), "2y": ("#0e3d7e", "circle"),
-                 "earliest": ("#f47230", "diamond"), "c7d": ("#00b894", "square")}
+                 "earliest": ("#f47230", "diamond"), "c7d": ("#00b894", "square"),
+                 "btf": ("#008a17", "square"), "first": ("#c2185b", "diamond")}
 HORIZON_NAME = {"1d": "1 day before resolution", "1m": "1 month before", "6m": "6 months before",
                 "1y": "1 year before", "2y": "2 years before", "earliest": "7 days after open (open 30+ days)",
-                "c7d": "7 days after creation (all markets)"}
+                "c7d": "7 days after creation (all markets)",
+                "btf": "benchmark forecast date", "first": "first forecast per event"}
 FONT = "Inter, 'DejaVu Sans', Arial, sans-serif"
 LOG_TICKS = [0.001, 0.002, 0.005, 0.01, 0.02, 0.05, 0.1, 0.2, 0.5, 1.0]
 PW, PH = 380, 380           # plot area of one panel

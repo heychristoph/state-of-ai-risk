@@ -2,7 +2,8 @@
 
 Each source gets an "adjustment" block with two separate multipliers on the forecast's odds:
 
-  low_prob   how far forecasts below 10% are off on all questions (observed / predicted)
+  low_prob   how far forecasts below 10% are off on NON-AI questions (observed / predicted); AI questions are
+             left out so they do not feed both factors
   ai_domain  how much further off AI questions are than non-AI questions at the same forecast, from a
              calibration fit on ALL probability levels with an AI intercept and AI slope, read off at a 2% forecast
              (fallback where there are no rows: ratio of ratios below 10%)
@@ -44,11 +45,14 @@ def _se_from_ci(value, ci):
 
 
 def _measure_low(s):
-    l = (s.get("low_prob") or {}).get("lt10") or {}
+    lp = s.get("low_prob") or {}
+    non = (lp.get("non_ai") or {}).get("lt10")
+    l, what = (non, "observed / predicted, forecasts below 10%, NON-AI questions only") if non else \
+        (lp.get("lt10") or {}, "observed / predicted, forecasts below 10%, all questions (published figure; "
+                               "no AI/non-AI split available)")
     r, se = l.get("ratio"), _se_from_ci(l.get("ratio"), l.get("ratio_ci"))
     if r and se:
-        return {"value": r, "ci": l["ratio_ci"], "se_log": se, "n": l.get("n"), "yes": l.get("yes"),
-                "what": "observed / predicted, forecasts below 10%, all questions"}
+        return {"value": r, "ci": l["ratio_ci"], "se_log": se, "n": l.get("n"), "yes": l.get("yes"), "what": what}
     return None
 
 
@@ -135,64 +139,376 @@ def _pool(blocks):
     return math.exp(mu), lo, hi
 
 
+KNOTS = [0.02, 0.1, 0.3, 0.6, 0.9, 0.98]   # must match run_bias.KNOTS
+REF_I = KNOTS.index(AI_EVAL)                          # the slider is the curve's value at the 2% knot
+
+
+def _lg(p):
+    p = min(max(p, 0.001), 0.999)
+    return math.log(p / (1 - p))
+
+
+def interp(delta, p):
+    """Log-odds shift of a curve (values at KNOTS) at forecast p: linear in logit(p), flat beyond the end knots."""
+    x, kx = _lg(p), [_lg(k) for k in KNOTS]
+    if x <= kx[0]:
+        return delta[0]
+    if x >= kx[-1]:
+        return delta[-1]
+    i = max(j for j in range(len(kx) - 1) if kx[j] <= x)
+    t = (x - kx[i]) / (kx[i + 1] - kx[i])
+    return delta[i] * (1 - t) + delta[i + 1] * t
+
+
+def _curve_measured(part):
+    if not part:
+        return None
+    return {"delta": part["delta"], "se": part["se"], "n_near": part.get("n_near")}
+
+
+def _const_curve(m):
+    """A single ratio (no curve available) as a flat curve: same shift and se at every knot."""
+    d = math.log(m["value"])
+    return {"delta": [d] * len(KNOTS), "se": [m["se_log"]] * len(KNOTS), "flat": True}
+
+
+def _tau2_knots(curves):
+    """One tau^2 per factor, pooled over all knots and all measured sources (5 sources per knot is too few for a
+    stable per-knot estimate); returned per knot for a uniform interface."""
+    vals = [c["delta"][i] ** 2 - c["se"][i] ** 2 for c in curves for i in range(len(KNOTS))]
+    t = max(TAU2_FLOOR, sum(vals) / len(vals)) if vals else TAU2_FLOOR
+    return [t] * len(KNOTS)
+
+
+def _shrink_curve(c, tau2, measured_extra):
+    w = [t / (t + se ** 2) for t, se in zip(tau2, c["se"])]
+    d = [wi * di for wi, di in zip(w, c["delta"])]
+    sd = [math.sqrt(wi) * se for wi, se in zip(w, c["se"])]
+    mult = [math.exp(x) for x in d]
+    iv = [[math.exp(x - Z * s), math.exp(x + Z * s)] for x, s in zip(d, sd)]
+    lo, hi = iv[REF_I]
+    return {"basis": "measured", "multiplier": round(mult[REF_I], 4), "interval": [round(lo, 4), round(hi, 4)],
+            "curve": {"knots": KNOTS, "delta": [round(x, 5) for x in d], "multiplier": [round(x, 4) for x in mult],
+                      "interval": [[round(a, 4), round(b, 4)] for a, b in iv],
+                      "shrinkage_weight": [round(x, 4) for x in w],
+                      "measured_delta": [round(x, 5) for x in c["delta"]], "measured_se": [round(x, 5) for x in c["se"]],
+                      "flat": bool(c.get("flat"))},
+            "measured": {k: (round(v, 4) if isinstance(v, float) else v) for k, v in (measured_extra or {}).items()},
+            "slider": {"default": round(mult[REF_I], 2), "min": round(_clamp(lo), 2), "max": round(_clamp(hi), 2)}}
+
+
+def _flat(block):
+    """Give an inferred / none block a flat curve so the site can treat every source the same way."""
+    m = block["multiplier"]
+    iv = block.get("interval") or [m, m]
+    block.setdefault("support", None)
+    block["curve"] = {"knots": KNOTS, "delta": [round(math.log(m), 5)] * len(KNOTS),
+                      "multiplier": [round(m, 4)] * len(KNOTS), "interval": [iv] * len(KNOTS), "flat": True}
+    return block
+
+
+def _pool_curves(blocks):
+    """Precision-weighted pool, knot by knot (log scale), widened to cover each member and 1."""
+    out_d, out_iv = [], []
+    for i in range(len(KNOTS)):
+        ws = []
+        for b in blocks:
+            lo, hi = b["curve"]["interval"][i]
+            se = (math.log(hi) - math.log(lo)) / (2 * Z)
+            ws.append((1 / se ** 2, b["curve"]["delta"][i]))
+        W = sum(w for w, _ in ws)
+        mu, se = sum(w * r for w, r in ws) / W, math.sqrt(1 / W)
+        lo = min([math.exp(mu - Z * se)] + [math.exp(r) for _, r in ws])
+        hi = max([math.exp(mu + Z * se)] + [math.exp(r) for _, r in ws] + [1.0])
+        out_d.append(mu)
+        out_iv.append([lo, hi])
+    return out_d, out_iv
+
+
+def shift_at(part, p):
+    """Log-odds shift of one adjustment part at forecast p; 0 (no correction) outside the part's data range."""
+    sup = part.get("support")
+    if not sup or not (sup[0] <= p <= sup[1]):
+        return 0.0
+    return interp(part["curve"]["delta"], p)
+
+
+def corrected(p, adj, ai):
+    """Default-corrected probability for forecast p: general curve, plus the AI curve for AI questions."""
+    x = _lg(p) + shift_at(adj["low_prob"], p)
+    if ai:
+        x += shift_at(adj["ai_domain"], p)
+    return 1 / (1 + math.exp(-x))
+
+
+MIN_BIN_N = 30   # a bin needs this many forecasts to count toward a curve's data range
+
+
+def _support_bins(bins):
+    """The forecast range holding the middle 95% of the group's forecasts, to bin edges: from the bin where the
+    cumulative count passes 2.5% to the bin where it reaches 97.5%."""
+    bs = [x for x in bins or [] if x.get("n")]
+    tot = sum(x["n"] for x in bs)
+    if tot < MIN_BIN_N:
+        return None
+    cum, lo, hi = 0, None, None
+    for x in bs:
+        cum += x["n"]
+        if lo is None and cum > 0.025 * tot:
+            lo = x["lo"]
+        if hi is None and cum >= 0.975 * tot:
+            hi = min(x["hi"], 1.0)
+    return [lo, hi]
+
+
+def _check(s):
+    """Sanity check: after the default correction, do the measured points sit inside their 95% intervals?"""
+    pts = (s.get("low_prob") or {}).get("points") or []
+    if not pts:
+        return None
+    raw_out, cor_out, outside = 0, 0, []
+    for b in pts:
+        c = corrected(b["mean_pred"], s["adjustment"], b["group"] == "ai")
+        b["corrected_default"] = round(c, 6)
+        parts = ("low_prob", "ai_domain") if b["group"] == "ai" else ("low_prob",)
+        sups = [s["adjustment"][k].get("support") for k in parts]
+        b["in_support"] = all(sp and sp[0] <= b["mean_pred"] <= sp[1] for sp in sups)
+        rin = b["ci_lo"] <= b["mean_pred"] <= b["ci_hi"]
+        cin = b["ci_lo"] <= c <= b["ci_hi"]
+        if not b["in_support"]:
+            b["corrected_within_ci"] = None
+            continue
+        b["corrected_within_ci"] = cin
+        raw_out += not rin
+        cor_out += not cin
+        if not cin:
+            outside.append({"group": b["group"], "bin": [b["lo"], b["hi"]], "n": b["n"], "obs": b["obs"],
+                            "ci": [b["ci_lo"], b["ci_hi"]], "raw": b["mean_pred"], "corrected": round(c, 6)})
+    return {"n_points": len(pts), "raw_outside_ci": raw_out, "corrected_outside_ci": cor_out,
+            "outside": outside,
+            "what": "points = low_prob.points (non-AI and AI bins); a point is outside when its bin's Wilson 95% "
+                    "interval on the observed rate does not contain the (corrected) mean forecast"}
+
+
+def _fit1(pts, off, tau2):
+    """MAP log-odds shift d for a few resolved yes/no questions: y ~ Bernoulli(expit(logit(p) + off + d)),
+    prior d ~ Normal(0, tau2), the same prior width the platform knots are shrunk with. Returns (d, sd)."""
+    d = 0.0
+    for _ in range(100):
+        g, h = -d / tau2, 1 / tau2
+        for p, y in pts:
+            m = 1 / (1 + math.exp(-(_lg(p) + off + d)))
+            g += y - m
+            h += m * (1 - m)
+        step = g / h
+        d += step
+        if abs(step) < 1e-12:
+            break
+    return d, math.sqrt(1 / h)
+
+
+def _block_from_shift(d, sd, basis, extra):
+    lo, hi = math.exp(d - Z * sd), math.exp(d + Z * sd)
+    b = {"basis": basis, "multiplier": round(math.exp(d), 4), "interval": [round(lo, 4), round(hi, 4)],
+         "measured": extra, "slider": {"default": round(math.exp(d), 2), "min": round(_clamp(lo), 2),
+                                       "max": round(_clamp(hi), 2)}}
+    return _flat(b)
+
+
+def _pct(x):
+    return ("%.1f%%" % (x * 100)).replace(".0%", "%") if x is not None else "n/a"
+
+
+def _x(m):
+    return "\u00d7%.2g" % m
+
+
+def _rng(sup):
+    return "%s-%s" % (_pct(sup[0]), _pct(sup[1])) if sup else "no range"
+
+
+def _explain(k, s, adj, inf):
+    """One plain sentence per slider on the evidence behind it. The site adds the value at the source's own
+    forecast (the curve differs by level), so these sentences carry no level-specific number."""
+    lp, ad = adj["low_prob"], adj["ai_domain"]
+    out = {}
+    cc = s.get("correction_curves") or {}
+    if lp["basis"] == "measured" and cc.get("fitted"):
+        out["low_prob"] = ("Fitted on its %s non-AI questions (%s came true): at each forecast level, how often they "
+                           "came true against what was forecast, smoothed across neighbouring levels. Levels with "
+                           "little data are pulled toward \u00d71." % (f"{cc['n'] - cc['n_ai']:,}",
+                                                  f"{sum(b['yes'] or 0 for b in s['low_prob']['non_ai']['bins']):,}"))
+    if ad["basis"] == "measured" and cc.get("fitted"):
+        out["ai_domain"] = ("Fitted on its %s AI questions (%s came true) against its non-AI questions at the same "
+                            "forecast, smoothed across neighbouring levels. Levels with little data are pulled toward "
+                            "\u00d71." % (f"{cc['n_ai']:,}", f"{cc['yes_ai']:,}"))
+    rq = inf.get("resolved_questions")
+    if rq:
+        non = [q for q in rq if not q["ai"]]
+        ai = [q for q in rq if q["ai"]]
+        out["low_prob"] = ("Only %d resolved yes/no questions outside AI, and neither happened: %s. Fitted the same way "
+                           "as the platforms, with the same pull toward \u00d71, that gives %s."
+                           % (len(non), "; ".join("%s, forecast %s" % (q["question"].split(". ", 1)[1], _pct(q["forecast"]))
+                                                  for q in non), _x(lp["multiplier"])))
+        yes = [q for q in ai if q["outcome"] == 1]
+        no = [q for q in ai if q["outcome"] == 0]
+        short = lambda q: q["question"].split(". ", 1)[1].split(" (")[0].replace(" benchmark score reached", "") \
+            .replace(" hard-subset score reached", "")
+        out["ai_domain"] = ("It gave %s to %d AI milestones that all happened (%s), and %s to %s, which did not. Fitted "
+                            "the same way as the platforms, with the same pull toward \u00d71, that gives %s."
+                            % (", ".join(_pct(q["forecast"]) for q in yes), len(yes), ", ".join(short(q) for q in yes),
+                               _pct(no[0]["forecast"]) if no else "", short(no[0]) if no else "",
+                               _x(ad["multiplier"])))
+    for part in ("low_prob", "ai_domain"):
+        if part in (inf.get("plain") or {}):
+            out[part] = inf["plain"][part]
+    for part, blk in (("low_prob", lp), ("ai_domain", ad)):
+        if blk.get("basis") == "inferred: pooled LLM forecasters":
+            out[part] = ("No track record of its own, so it uses the pooled curve of %s, the AI forecasters that have "
+                         "one." % " and ".join(sources_label.get(m, m) for m, _ in blk.get("pool_members", [])))
+        if blk.get("basis") == "none" and part not in out:
+            out[part] = "No correction: no resolved questions to measure it on."
+    return out
+
+
+sources_label = {}
+
+
 def compute(sources, inferred_cfg):
     """Adds sources[id]["adjustment"] in place and returns the method block for bias.json."""
-    low_m = {k: _measure_low(s) for k, s in sources.items()}
-    ai_m = {k: _measure_ai(s) for k, s in sources.items()}
-    tau2_low = _tau2([m for m in low_m.values() if m])
-    tau2_ai = _tau2([m for m in ai_m.values() if m])
+    low_c, ai_c, low_x, ai_x = {}, {}, {}, {}
+    for k, s in sources.items():
+        cc = s.get("correction_curves") or {}
+        if cc.get("fitted"):
+            low_c[k] = _curve_measured(cc["general"])
+            low_x[k] = {"n": cc["n"], "what": "general curve: log-odds shift at each knot, non-AI questions, all "
+                                             "forecasts (0-100%)"}
+            ai_c[k] = _curve_measured(cc.get("ai_extra"))
+            ai_x[k] = {"n_ai": cc["n_ai"], "yes_ai": cc["yes_ai"],
+                       "what": "AI curve: extra log-odds shift of AI questions over non-AI at each knot"}
+        else:
+            m = _measure_low(s)
+            low_c[k], low_x[k] = (_const_curve(m), m) if m else (None, None)
+            m = _measure_ai(s)
+            ai_c[k], ai_x[k] = (_const_curve(m), m) if m else (None, None)
+    tau2_low = _tau2_knots([c for c in low_c.values() if c])
+    tau2_ai = _tau2_knots([c for c in ai_c.values() if c])
     for k, s in sources.items():
         inf = (inferred_cfg or {}).get(k, {})
         adj = {}
-        if low_m[k]:
-            adj["low_prob"] = _shrink(low_m[k], tau2_low)
+        if low_c[k]:
+            adj["low_prob"] = _shrink_curve(low_c[k], tau2_low, low_x[k])
+            adj["low_prob"]["support"] = _support_bins(((s.get("low_prob") or {}).get("non_ai") or {}).get("bins"))
         elif "low_prob" in inf:
-            adj["low_prob"] = _inferred(inf["low_prob"])
+            adj["low_prob"] = _flat(_inferred(inf["low_prob"]))
         else:
             adj["low_prob"] = None
-        if ai_m[k]:
-            adj["ai_domain"] = _shrink(ai_m[k], tau2_ai)
+        rq = inf.get("resolved_questions")
+        if rq:
+            non = [(q["forecast"], q["outcome"]) for q in rq if not q["ai"]]
+            ai = [(q["forecast"], q["outcome"]) for q in rq if q["ai"]]
+            g, sg = _fit1(non, 0.0, tau2_low[REF_I])
+            e, se = _fit1(ai, g, tau2_ai[REF_I])
+            basis = "measured: few resolved questions, prior-shrunk"
+            adj["low_prob"] = _block_from_shift(g, sg, basis, {"n": len(non), "yes": sum(y for _, y in non),
+                                                               "prior_sd": round(math.sqrt(tau2_low[REF_I]), 4)})
+            adj["ai_domain"] = _block_from_shift(e, se, basis, {"n_ai": len(ai), "yes_ai": sum(y for _, y in ai),
+                                                                "prior_sd": round(math.sqrt(tau2_ai[REF_I]), 4)})
+            adj["low_prob"]["support"] = [min(p for p, _ in non), max(p for p, _ in non)]
+            adj["ai_domain"]["support"] = [min(p for p, _ in ai), max(p for p, _ in ai)]
+            s["adjustment"] = adj
+            continue
+        if ai_c[k]:
+            adj["ai_domain"] = _shrink_curve(ai_c[k], tau2_ai, ai_x[k])
+            adj["ai_domain"]["support"] = _support_bins(((s.get("ai_domain") or {}).get("ai") or {}).get("bins"))
+        elif inf.get("ai_domain_from") == "llm_pool":
+            adj["ai_domain"] = None
         elif "ai_domain" in inf:
-            adj["ai_domain"] = _inferred(inf["ai_domain"])
+            adj["ai_domain"] = _flat(_inferred(inf["ai_domain"]))
         else:
-            adj["ai_domain"] = _none("no AI vs non-AI data and no inferred value")
+            adj["ai_domain"] = _flat(_none("no AI vs non-AI data and no inferred value"))
         s["adjustment"] = adj
-    pool_members = [k for k in LLM_SOURCES if k in sources and sources[k]["adjustment"]["low_prob"]
-                    and sources[k]["adjustment"]["low_prob"]["basis"] == "measured"]
-    pooled = None
-    if pool_members:
-        m, lo, hi = _pool([sources[k]["adjustment"]["low_prob"] for k in pool_members])
-        pooled = {"multiplier": round(m, 4), "range": [round(lo, 4), round(hi, 4)], "members": pool_members}
+    pooled = {}
+    for part in ("low_prob", "ai_domain"):
+        mem = [k for k in LLM_SOURCES if k in sources and sources[k]["adjustment"].get(part)
+               and sources[k]["adjustment"][part]["basis"] == "measured"]
+        if mem:
+            d, iv = _pool_curves([sources[k]["adjustment"][part] for k in mem])
+            pooled[part] = {"multiplier": round(math.exp(d[REF_I]), 4), "range": [round(x, 4) for x in iv[REF_I]],
+                            "curve_delta": [round(x, 5) for x in d],
+                            "curve_interval": [[round(a, 4), round(c, 4)] for a, c in iv], "members": mem}
+    for k, s in sources.items():
+        sources_label[k] = s.get("label", k)
     for k, s in sources.items():
         inf = (inferred_cfg or {}).get(k, {})
-        if s["adjustment"]["low_prob"] is None and inf.get("low_prob_from") == "llm_pool" and pooled:
-            b = _inferred({"multiplier": pooled["multiplier"], "range": pooled["range"], "direction": "over",
-                           "reasoning": inf.get("low_prob_reasoning", []) + [
-                               "Value = precision-weighted pool (log scale) of the shrunk measured low-probability "
-                               "multipliers of %s; the range is widened to cover each member and 1."
-                               % ", ".join(pool_members)],
-                           "citations": inf.get("citations", [])})
-            b["basis"] = "inferred: pooled LLM forecasters"
-            s["adjustment"]["low_prob"] = b
+        for part in ("low_prob", "ai_domain"):
+            pl = pooled.get(part)
+            if s["adjustment"].get(part) is None and inf.get(part + "_from") == "llm_pool" and pl:
+                b = _inferred({"multiplier": pl["multiplier"], "range": pl["range"],
+                               "reasoning": inf.get(part + "_reasoning", []) + [
+                                   "Value = precision-weighted pool (log scale), knot by knot, of the shrunk measured "
+                                   "%s curves of %s; the range is widened to cover each member and 1."
+                                   % (part, ", ".join(pl["members"]))],
+                               "citations": inf.get("citations", [])})
+                b["basis"] = "inferred: pooled LLM forecasters"
+                b["pool_members"] = [[m, sources[m]["adjustment"][part]["multiplier"]] for m in pl["members"]]
+                sups = [sources[m]["adjustment"][part].get("support") for m in pl["members"]]
+                b["support"] = ([max(x[0] for x in sups), min(x[1] for x in sups)]
+                                if all(sups) and max(x[0] for x in sups) < min(x[1] for x in sups) else None)
+                b["curve"] = {"knots": KNOTS, "delta": pl["curve_delta"],
+                              "multiplier": [round(math.exp(x), 4) for x in pl["curve_delta"]],
+                              "interval": pl["curve_interval"], "flat": False}
+                s["adjustment"][part] = b
         if s["adjustment"]["low_prob"] is None:
-            s["adjustment"]["low_prob"] = _none("no measurement and no inferred value")
+            s["adjustment"]["low_prob"] = _flat(_none("no measurement and no inferred value"))
+        if s["adjustment"]["ai_domain"] is None:
+            s["adjustment"]["ai_domain"] = _flat(_none("no measurement and no inferred value"))
         a = s["adjustment"]
+        a["explain"] = _explain(k, s, a, inf)
+        if inf.get("resolved_questions"):
+            a["resolved_questions"] = inf["resolved_questions"]
+            a["resolved_questions_selection"] = inf.get("selection")
+            a["resolved_questions_citations"] = inf.get("citations")
+        if inf.get("resolved_amounts"):
+            a["resolved_amounts"] = inf["resolved_amounts"]
         a["combined_default"] = round(a["low_prob"]["multiplier"] * a["ai_domain"]["multiplier"], 4)
+        chk = _check(s)
+        if chk:
+            a["check"] = chk
     return {
-        "form": "corrected odds = raw odds x low_prob.multiplier x ai_domain.multiplier (forecasts below 10%: odds "
-                "~ probability). Each multiplier has its own slider; combined_default is the product of the defaults.",
-        "shrinkage": "Measured log-ratios are pulled toward 0 (no correction): posterior mean = w x log(ratio), "
-                     "w = tau^2 / (tau^2 + se^2), se from the ratio's 95%% interval (upper half only where the lower "
-                     "bound is 0). tau^2 is estimated across all measured sources per component: "
-                     "max(%g, mean(log(ratio)^2 - se^2)). No minimum event count." % TAU2_FLOOR,
-        "tau_low_prob": round(math.sqrt(tau2_low), 4), "tau_ai_domain": round(math.sqrt(tau2_ai), 4),
-        "n_measured_low_prob": sum(1 for m in low_m.values() if m),
-        "n_measured_ai_domain": sum(1 for m in ai_m.values() if m),
+        "form": "Each source has two correction curves, each a log-odds shift at fixed knot forecasts %s, joined "
+                "linearly on the logit scale and flat beyond the end knots. corrected logit = logit(raw) + "
+                "low_prob curve(raw) [+ ai_domain curve(raw) for AI questions]. 'multiplier' and the slider are the "
+                "curve's odds multiplier at a 2%% forecast; moving a slider shifts its whole curve by "
+                "log(slider / default). combined_default is the product of the two at 2%%." % KNOTS,
+        "split": "The general curve is fitted on non-AI questions; the AI curve is the extra shift for AI questions "
+                 "on top of it (one joint fit on all forecasts). AI questions do not feed the general curve.",
+        "shrinkage": "Each knot is shrunk separately toward 0 (no correction): posterior = w x measured shift, "
+                     "w = tau^2 / (tau^2 + se^2), se = the knot's cluster-robust standard error. one tau^2 per factor = "
+                     "max(%g, mean over all knots and measured sources of (shift^2 - se^2)). Knots with little data are pulled "
+                     "toward no correction; no minimum event count." % TAU2_FLOOR,
+        "tau_low_prob": [round(math.sqrt(t), 4) for t in tau2_low],
+        "tau_ai_domain": [round(math.sqrt(t), 4) for t in tau2_ai],
+        "knots": KNOTS,
+        "n_measured_low_prob": sum(1 for c in low_c.values() if c),
+        "n_measured_ai_domain": sum(1 for c in ai_c.values() if c),
         "inferred": "basis 'inferred' = no measurement for this source; the value and range are a labelled judgement "
-                    "from the cited literature in data/calibration/literature.json, not a fit.",
+                    "from the cited literature in data/calibration/literature.json, not a fit. Their curves are "
+                    "flat (same shift at every knot).",
         "llm_pool": pooled,
-        "slider": "default = posterior mean (measured) or the inferred value; min/max = 95%% posterior interval or "
-                  "the inferred range, clamped to [%g, %g]." % SLIDER_BOUNDS,
+        "support": "Each part has 'support' = the forecast range its data covers: the bins holding the middle 95%% of "
+                   "that question type's forecasts (at least %d forecasts) (XPT: lowest to highest resolved forecast; "
+                   "pooled: the overlap of the members' ranges). Outside it the part applies no correction (x1). "
+                   "Inferred parts have no range." % MIN_BIN_N,
+        "few_questions": "Sources with only a handful of resolved yes/no questions (XPT): one log-odds shift per "
+                         "factor, fitted by maximum a posteriori with prior Normal(0, tau^2) at the 2%% knot, the same "
+                         "pull toward no correction as the platforms. General shift from non-AI questions; AI shift "
+                         "from AI questions on top of it. Flat curve.",
+        "explain": "adjustment.explain: one plain sentence per slider with the numbers behind its value.",
+        "check": "adjustment.check: after the default correction, how many of the source's measured points "
+                 "(low_prob.points) still sit outside their bin's 95% interval, against the raw forecasts.",
+        "slider": "default = shrunk value at 2%% (measured) or the inferred value; min/max = its 95%% interval or the "
+                  "inferred range, clamped to [%g, %g]." % SLIDER_BOUNDS,
         "extrapolation": "All measured values come from questions resolving within days to about a year; applying "
                          "them to 10-year forecasts is an extrapolation.",
     }

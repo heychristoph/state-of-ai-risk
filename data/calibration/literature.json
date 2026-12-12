@@ -302,7 +302,8 @@
      "title": "ForecastBench-Sim (arXiv 2611.35160)",
      "url": "https://arxiv.org/html/2611.35160"
     }
-   ]
+   ],
+   "ai_domain_from": "llm_pool"
   },
   "metaculus-autocast": {
    "low_prob_from": "llm_pool",
@@ -319,101 +320,128 @@
      "title": "Metaculus Q4 2024 AI benchmarking",
      "url": "https://www.lesswrong.com/posts/P8YwCvHoF2FHQoHjF/metaculus-q4-ai-benchmarking-bots-are-closing-the-gap"
     }
-   ]
+   ],
+   "ai_domain_from": "llm_pool"
   },
   "xpt-supers": {
-   "low_prob": {
-    "multiplier": 1.0,
-    "range": [
-     0.8,
-     1.25
-    ],
-    "direction": "none",
-    "reasoning": [
-     "Good Judgment: superforecaster miscalibration 0.014 vs 0.068 for GJ Open; GJ Open's near-zero bin (0.4% forecast, 6.5% true) pattern is 'notably absent' for superforecasters (self-published, short-horizon geopolitics).",
-     "XPT individual superforecasters' 90% intervals contained the outcome 68% of the time (tails too narrow); group medians were not distinguishable from calibrated.",
-     "Default = no correction; range = a 25% error either way, a judgement."
-    ],
-    "citations": [
-     {
-      "title": "Superforecasters: A Decade of Stochastic Dominance",
-      "url": "https://goodjudgment.com/wp-content/uploads/2021/10/Superforecasters-A-Decade-of-Stochastic-Dominance.pdf"
-     },
-     {
-      "title": "XPT near-term accuracy report",
-      "url": "https://forecastingresearch.org/pdf/near-term-xpt-accuracy.pdf"
-     }
-    ]
-   },
-   "ai_domain": {
-    "multiplier": 1.59,
-    "range": [
-     1.0,
-     2.54
-    ],
-    "direction": "under",
-    "reasoning": [
-     "On the XPT AI-progress questions that resolved, superforecasters gave 9.7% on average to the outcomes that happened, experts 24.6% (2.54x); IMO gold 2.3% vs 8.6%. FRI: experts were 'more calibrated to trends in AI progress than superforecasters'.",
-     "Default 1.59 = geometric midpoint between no correction and the full expert/superforecaster gap; max 2.54 = the full gap. A judgement anchored on one tournament's capability questions, not on catastrophe questions."
-    ],
-    "citations": [
-     {
-      "title": "XPT near-term accuracy report",
-      "url": "https://forecastingresearch.org/pdf/near-term-xpt-accuracy.pdf"
-     },
-     {
-      "title": "FRI summary",
-      "url": "https://forecastingresearch.substack.com/p/what-did-forecasters-get-right-and"
-     }
-    ]
-   }
+   "resolved_questions": [
+    {
+     "question": "39. MATH benchmark score reached (87.9%, June 2024)",
+     "forecast": 0.093,
+     "outcome": 1,
+     "ai": true,
+     "note": "probability the group gave to AI progress reaching at least the observed level by the deadline; it did, so outcome = 1"
+    },
+    {
+     "question": "40. MMLU benchmark score reached (88.7%, June 2024)",
+     "forecast": 0.072,
+     "outcome": 1,
+     "ai": true,
+     "note": "probability the group gave to AI progress reaching at least the observed level by the deadline; it did, so outcome = 1"
+    },
+    {
+     "question": "41. QuALITY hard-subset score reached (69.3, by June 2024)",
+     "forecast": 0.201,
+     "outcome": 1,
+     "ai": true,
+     "note": "probability the group gave to AI progress reaching at least the observed level by the deadline; it did, so outcome = 1"
+    },
+    {
+     "question": "42. AI wins IMO gold by 2025",
+     "forecast": 0.023,
+     "outcome": 1,
+     "ai": true,
+     "note": "probability the group gave to AI progress reaching at least the observed level by the deadline; it did, so outcome = 1"
+    },
+    {
+     "question": "35. GPT revenue reaches $1B (Hanson bet)",
+     "forecast": 0.535,
+     "outcome": 0,
+     "ai": true,
+     "note": "group median; Hanson lost the bet, so it did not happen"
+    },
+    {
+     "question": "14. Novel infectious disease surveillance system established by 2024",
+     "forecast": 0.2,
+     "outcome": 0,
+     "ai": false,
+     "note": "group median; no such system was established"
+    },
+    {
+     "question": "31. Nuclear weapon used by 2024",
+     "forecast": 0.015,
+     "outcome": 0,
+     "ai": false,
+     "note": "group median; did not happen"
+    }
+   ],
+   "citations": [
+    {
+     "title": "XPT near-term accuracy report (FRI, 2025), Section 1 and Table A1.1",
+     "url": "https://forecastingresearch.org/pdf/near-term-xpt-accuracy.pdf"
+    }
+   ],
+   "selection": "Every resolved XPT question in the report that has a yes/no probability: the four AI milestones with published probabilities (Section 1), and the yes/no questions in Table A1.1 that resolved officially or with a projected yes/no outcome. Excluded: quantity questions (counts, prices) and Q20 (bioweapons programmes), whose 'resolution' is itself a probability judgement."
   },
   "xpt-experts": {
-   "low_prob": {
-    "multiplier": 1.0,
-    "range": [
-     0.5,
-     2.0
-    ],
-    "direction": "unknown",
-    "reasoning": [
-     "Pushes high: experts were recruited via x-risk organisations; 42% had attended an EA meetup (superforecasters 9%).",
-     "Pushes either way: individual experts' 90% intervals covered 77.5% (tails too narrow). AI Impacts 2023: extinction medians were 5% or 10% depending on wording, a 2x swing from framing alone.",
-     "Default = no correction because the pushes conflict; range = the 2x framing swing either way."
-    ],
-    "citations": [
-     {
-      "title": "XPT report",
-      "url": "https://forecastingresearch.org/wp-content/uploads/pdf/existential-risk-persuasion-tournament.pdf"
-     },
-     {
-      "title": "XPT near-term accuracy report",
-      "url": "https://forecastingresearch.org/pdf/near-term-xpt-accuracy.pdf"
-     },
-     {
-      "title": "AI Impacts 2023 survey",
-      "url": "https://arxiv.org/pdf/2401.02843"
-     }
-    ]
-   },
-   "ai_domain": {
-    "multiplier": 1.0,
-    "range": [
-     1.0,
-     2.0
-    ],
-    "direction": "under",
-    "reasoning": [
-     "Experts underestimated AI progress too (24.6% on average to outcomes that happened), but less than superforecasters; no calibrated benchmark exists to size it.",
-     "Default = no correction because the size is unknown; the range only allows upward correction, matching the measured direction."
-    ],
-    "citations": [
-     {
-      "title": "XPT near-term accuracy report",
-      "url": "https://forecastingresearch.org/pdf/near-term-xpt-accuracy.pdf"
-     }
-    ]
-   }
+   "resolved_questions": [
+    {
+     "question": "39. MATH benchmark score reached (87.9%, June 2024)",
+     "forecast": 0.214,
+     "outcome": 1,
+     "ai": true,
+     "note": "probability the group gave to AI progress reaching at least the observed level by the deadline; it did, so outcome = 1"
+    },
+    {
+     "question": "40. MMLU benchmark score reached (88.7%, June 2024)",
+     "forecast": 0.25,
+     "outcome": 1,
+     "ai": true,
+     "note": "probability the group gave to AI progress reaching at least the observed level by the deadline; it did, so outcome = 1"
+    },
+    {
+     "question": "41. QuALITY hard-subset score reached (69.3, by June 2024)",
+     "forecast": 0.435,
+     "outcome": 1,
+     "ai": true,
+     "note": "probability the group gave to AI progress reaching at least the observed level by the deadline; it did, so outcome = 1"
+    },
+    {
+     "question": "42. AI wins IMO gold by 2025",
+     "forecast": 0.086,
+     "outcome": 1,
+     "ai": true,
+     "note": "probability the group gave to AI progress reaching at least the observed level by the deadline; it did, so outcome = 1"
+    },
+    {
+     "question": "35. GPT revenue reaches $1B (Hanson bet)",
+     "forecast": 0.45,
+     "outcome": 0,
+     "ai": true,
+     "note": "group median; Hanson lost the bet, so it did not happen"
+    },
+    {
+     "question": "14. Novel infectious disease surveillance system established by 2024",
+     "forecast": 0.275,
+     "outcome": 0,
+     "ai": false,
+     "note": "group median; no such system was established"
+    },
+    {
+     "question": "31. Nuclear weapon used by 2024",
+     "forecast": 0.02,
+     "outcome": 0,
+     "ai": false,
+     "note": "group median; did not happen"
+    }
+   ],
+   "citations": [
+    {
+     "title": "XPT near-term accuracy report (FRI, 2025), Section 1 and Table A1.1",
+     "url": "https://forecastingresearch.org/pdf/near-term-xpt-accuracy.pdf"
+    }
+   ],
+   "selection": "Every resolved XPT question in the report that has a yes/no probability: the four AI milestones with published probabilities (Section 1), and the yes/no questions in Table A1.1 that resolved officially or with a projected yes/no outcome. Excluded: quantity questions (counts, prices) and Q20 (bioweapons programmes), whose 'resolution' is itself a probability judgement."
   },
   "leap": {
    "low_prob": {
@@ -457,7 +485,29 @@
       "url": "https://forecastingresearch.org/research/ai-progress-accuracy-update"
      }
     ]
-   }
+   },
+   "plain": {
+    "low_prob": "No correction: LEAP has no resolved yes/no questions, so there is nothing to measure low forecasts against.",
+    "ai_domain": "No correction: its 3 resolved questions are about amounts, not yes/no (FrontierMath score forecast 31%, actual 40.7%; AI-assisted work hours 4%, actual 5.7%; data-centre ballot measures passing 75%, actual 39 of 39). All 3 came in above the forecast, so the panel was too low on AI progress, but misses on amounts cannot be turned into a factor on probabilities."
+   },
+   "resolved_amounts": [
+    {
+     "question": "FrontierMath score",
+     "forecast": 0.31,
+     "actual": 0.407
+    },
+    {
+     "question": "AI-assisted share of work hours",
+     "forecast": 0.04,
+     "actual": 0.057
+    },
+    {
+     "question": "Data-centre ballot measures passing",
+     "forecast": 0.75,
+     "actual": 1.0,
+     "actual_text": "39 of 39"
+    }
+   ]
   }
  }
 }
