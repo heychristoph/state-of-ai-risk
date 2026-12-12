@@ -332,8 +332,6 @@ def compute(sources, inferred_cfg):
             b = dict(b, test=t, applied=True) if _passes(t) else _not_applied(b, t)
         s["adjustment"]["low_prob"] = b
         a = s["adjustment"]
-        # kept only so pages built before the AI factor's removal keep reading; always x1, never applied
-        a["ai_domain"] = dict(_none("removed: one calibration correction per source"), applied=False)
         a["explain"] = {"low_prob": _explain(s, b, inf, labels)}
         if inf.get("resolved_questions"):
             a["resolved_questions"] = inf["resolved_questions"]
@@ -364,7 +362,6 @@ def compute(sources, inferred_cfg):
         "pooled_test": _combine([(s.get("cv") or {}).get("long_shot") for s in sources.values()
                                  if (s.get("correction_curves") or {}).get("fitted")]),
         "llm_pool": pooled,
-        "ai_domain": "Removed. One calibration correction per source; adjustment.ai_domain is a x1 stub.",
         "explain": "adjustment.explain.low_prob: one plain sentence on the evidence and the held-out test.",
         "extrapolation": "All measured values come from questions resolving within days to about a year; applying "
                          "them to 10-year forecasts is an extrapolation.",

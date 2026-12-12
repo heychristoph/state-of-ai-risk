@@ -33,7 +33,7 @@ function chart(s: BiasSource, raw: number) {
   else if (members.length) { bins = members.flatMap((m) => (m.low_prob.points ?? []).filter((b) => b.group === 'all')); caption = `Dots: ${members.map(short).join(' and ')}.`; }
   else if (s.adjustment.resolved_amounts) {
     bins = s.adjustment.resolved_amounts.map((q) => ({ ...one({ forecast: q.forecast, outcome: q.actual }), n: null, yes: null }));
-    return { ...none, bins, still: true, caption: 'Forecast against actual. Above the diagonal is more AI progress than forecast. No fit. Purple: its forecast here.' };
+    return { ...none, bins, still: true, caption: 'Forecast against actual. Above the diagonal the actual came in higher than forecast. No fit. Purple: its forecast here.' };
   }
   if (!part.support) return { ...none, bins, caption: `${caption} Purple: its forecast here.` };
   const lo = Math.max(part.support[0], 0.001), hi = Math.min(part.support[1], 0.999), l = line(s), on = (p: number) => expit(l!.a + l!.b * logit(p));
@@ -42,7 +42,7 @@ function chart(s: BiasSource, raw: number) {
   const fit = span(lo, hi), beyond = [span(0.001, lo), span(hi, 0.999)].filter((x) => x.length);
   // A forecast outside the range the record covers gets no correction, so by default nothing on its chart moves.
   const outside = !inRange(part, raw);
-  return { ...none, bins, faint: bins.map((b) => !inRange(part, b.mean_pred)), factors: bins.map((b) => (outside ? 1 : factorAt(part, b.mean_pred))), caption: `${caption}${l ? ` Line: the fit${beyond.length ? ', dashed beyond the data' : ''}.` : ''} Purple: its forecast here. Hollow: each dot after correction.`, fit, beyond, mark: { p: raw, y: l ? on(raw) : raw, k: factorAt(part, raw) } };
+  return { ...none, bins, faint: bins.map((b) => !inRange(part, b.mean_pred)), factors: bins.map((b) => (outside ? 1 : factorAt(part, b.mean_pred))), caption: `${caption}${l ? ` Line: the fit${beyond.length ? ', dashed beyond the data' : ''}.` : ''} Purple: its forecast here.${part.applied === false ? ' No correction is applied, so no dot moves.' : ' Hollow: each dot after correction.'}`, fit, beyond, mark: { p: raw, y: l ? on(raw) : raw, k: factorAt(part, raw) } };
 }
 /** One plain sentence per slider: which way the record points at this source's own forecast. The chart carries the numbers. */
 function short(m: BiasSource) { return m.label.split(' (')[0].replace(/ Ask$/, ''); }

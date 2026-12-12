@@ -259,12 +259,12 @@
     "url": "https://leap.forecastingresearch.org/forecasts/ai-catastrophic-risk",
     "value": 0.003,
     "n": "192 experts",
-    "read": "2026-06-15",
+    "read": "2026-06-30",
     "maps": [
       "headline"
     ],
     "trust": "fair",
-    "note": "Longitudinal Expert AI Panel, Forecasting Research Institute. Wave 9, collected 19 May to 10 June 2026. Median of experts.",
+    "note": "Longitudinal Expert AI Panel, Forecasting Research Institute. Wave 9, collected 19 May to 10 June 2026, published 30 June 2026. Median of experts.",
     "by": 2030,
     "event": "A global AI-related catastrophe",
     "pool": [
@@ -279,12 +279,12 @@
     "url": "https://leap.forecastingresearch.org/forecasts/ai-catastrophic-risk",
     "value": 0.02,
     "n": "192 experts",
-    "read": "2026-06-15",
+    "read": "2026-06-30",
     "maps": [
       "headline"
     ],
     "trust": "fair",
-    "note": "Longitudinal Expert AI Panel, Forecasting Research Institute. Wave 9, collected 19 May to 10 June 2026. Median of experts.",
+    "note": "Longitudinal Expert AI Panel, Forecasting Research Institute. Wave 9, collected 19 May to 10 June 2026, published 30 June 2026. Median of experts.",
     "by": 2050,
     "event": "A global AI-related catastrophe",
     "pool": [
@@ -299,12 +299,12 @@
     "url": "https://leap.forecastingresearch.org/forecasts/ai-catastrophic-risk",
     "value": 0.05,
     "n": "192 experts",
-    "read": "2026-06-15",
+    "read": "2026-06-30",
     "maps": [
       "headline"
     ],
     "trust": "fair",
-    "note": "Longitudinal Expert AI Panel, Forecasting Research Institute. Wave 9, collected 19 May to 10 June 2026. Median of experts.",
+    "note": "Longitudinal Expert AI Panel, Forecasting Research Institute. Wave 9, collected 19 May to 10 June 2026, published 30 June 2026. Median of experts.",
     "by": 2100,
     "event": "A global AI-related catastrophe",
     "pool": [

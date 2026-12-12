@@ -67,11 +67,16 @@ const split = (ps: { date: string; v: number }[]) => ({ old: ps.filter((p) => p.
     // Where each source is drawn. Published once: a dot at its own date; older than the chart: at the left edge, named with its year.
     const marks = series.map((s) => {
       const p = split(s.pts), last = s.pts.at(-1)!, o = once.find((k) => k.who === s.who);
-      if (!o) return { s, p, o: undefined, before: false, cx: 0, cy: 0 };
+      if (!o) return { s, p, o: undefined, before: false, cx: 0, cy: 0, dy: 0 };
       const before = o.read < first, at = before ? s.pts[0] : s.pts.find((q) => q.date >= o.read) ?? last;
       // Drawn at the value counted today, so the dot agrees with its row.
-      return { s, p, o, before, cx: before ? L + 5 : x(at.date), cy: y(last.v) };
+      return { s, p, o, before, cx: before ? L + 5 : x(at.date), cy: y(last.v), dy: before ? 4 : -11 };
     });
+    // A name above its dot moves below it where it would run into another source's name.
+    const CH = 7.2, text = (k: (typeof marks)[number]) => short(k.s.who) + (k.before ? `, ${k.o!.read.slice(0, 4)}` : '');
+    const box = (k: (typeof marks)[number], dy = k.dy) => { const w = text(k).length * CH, x0 = k.before ? k.cx + 8 : k.cx - w / 2; return { x0, x1: x0 + w, y: k.cy + dy }; };
+    const hits = (k: (typeof marks)[number], dy: number) => marks.some((m) => { if (m === k || !m.o) return false; const a = box(k, dy), c = box(m); return a.x0 < c.x1 && c.x0 < a.x1 && Math.abs(a.y - c.y) < 12; });
+    for (const k of marks) if (k.o && !k.before && hits(k, k.dy) && !hits(k, 19)) k.dy = 19;
     // What the hover layer reads: every reading's position and every series' value there.
     const K = Math.max(0, pts.findIndex((p) => p.date >= realFrom));
     const hover = {
@@ -94,7 +99,7 @@ const split = (ps: { date: string; v: number }[]) => ({ old: ps.filter((p) => p.
       <g class="src">
         {k.o ? <>
           <circle cx={k.cx} cy={k.cy} r="3.5" data-r={ki + 1} data-i={hover.rows[ki + 1].dot} />
-          <text class="yr" data-r={ki + 1} data-i={hover.rows[ki + 1].dot} data-dy={k.before ? 4 : -11} x={k.before ? k.cx + 8 : k.cx} y={k.before ? k.cy + 4 : k.cy - 11} text-anchor={k.before ? 'start' : 'middle'}>{short(k.s.who)}{k.before && `, ${k.o.read.slice(0, 4)}`}</text>
+          <text class="yr" data-r={ki + 1} data-i={hover.rows[ki + 1].dot} data-dy={k.dy} x={k.before ? k.cx + 8 : k.cx} y={k.cy + k.dy} text-anchor={k.before ? 'start' : 'middle'}>{short(k.s.who)}{k.before && `, ${k.o.read.slice(0, 4)}`}</text>
         </> : <>
           {k.p.old.length > 1 && <path d={line(k.p.old)} fill="none" stroke-width="1.25" stroke-dasharray="2 3" data-r={ki + 1} data-a="0" data-b={K} />}
           {k.p.cur.length > 1 && <path d={line(k.p.cur)} fill="none" stroke-width="1.25" data-r={ki + 1} data-a={K} data-b={pts.length - 1} />}

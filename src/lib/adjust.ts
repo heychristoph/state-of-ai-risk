@@ -4,8 +4,8 @@ import { expit, logit } from '../engine/model';
 
 /** Every source that can be corrected, in a fixed order: a share link names a source by its place here. Only ever add to the end. */
 const IDS = ['manifold', 'metaculus', 'airo', 'futuresearch', 'xpt-supers', 'xpt-experts', 'leap', 'metaculus-autocast', 'prophet-arena-ask'];
-/** One factor per source, keyed by its id. The id + "+ai" entries are retired and stay only so old links still decode. */
-export const SOURCES = [...IDS, ...IDS.map((id) => `${id}+ai`)];
+/** One factor per source, keyed by its id. */
+export const SOURCES = IDS;
 /** A source's factor: the visitor's setting, or the default. */
 export const factorOf = (id: string, f: Record<string, number>, defaults: Record<string, number>) => toF(f[id] ?? defaults[id] ?? ONE);
 
@@ -33,7 +33,7 @@ export function settings(): Settings {
   try {
     const s = JSON.parse(localStorage.getItem(KEY) ?? '{}') as Partial<Settings>;
     const f: Record<string, number> = {};
-    for (const [k, v] of Object.entries(s.f ?? {})) if (SOURCES.includes(k) && !k.endsWith('+ai') && Number.isInteger(v) && v >= MIN_I && v <= MAX_I) f[k] = v;
+    for (const [k, v] of Object.entries(s.f ?? {})) if (SOURCES.includes(k) && Number.isInteger(v) && v >= MIN_I && v <= MAX_I) f[k] = v;
     return { on: s.on === true, f, ...(Number.isInteger(s.h) && s.h! >= MIN_H && s.h! <= MAX_H ? { h: s.h } : {}) };
   } catch { return { on: false, f: {} }; }
 }

@@ -86,7 +86,7 @@ FutureSearch uses its published BTF-3 forecaster, since the public agent we ran 
 source's `record` field says whose forecasts its line comes from. Each source's `adjustment.low_prob`
 carries the line as a log-odds shift at fixed knots, its data range, the held-out test and a slider (default, min,
 max). Method details: `bias.json` under `method.adjustment` and `scripts/calibration/adjust.py`. There is no
-separate AI-question factor (`adjustment.ai_domain` is a x1 stub kept for compatibility).
+separate AI-question factor.
 
 ## Credits
 

@@ -39,7 +39,6 @@ EDGES = A.EDGES                      # 0, .01, .02, .05, .10, .20, .40, .60, .80
 AI_REGEX = A.AI_REGEX                # the ONE keyword rule, defined in analyze.py and reused everywhere
 AI_CATEGORY = "Artificial Intelligence"
 POINTS = [0.002, 0.005, 0.01, 0.02, 0.05, 0.08]
-AI_EVAL_POINTS = [0.005, 0.01, 0.02, 0.05, 0.08, 0.2, 0.5]  # where the AI factor is read off the all-p fit
 FIT_BELOW = 0.20                     # correction curve is fitted on forecasts below this
 MIN_EVENTS = 30                      # YES outcomes needed below 10% before a correction is emitted
 BOOT_B = 2000
