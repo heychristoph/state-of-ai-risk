@@ -14,55 +14,42 @@ const m = load();
 const data = biasData();
 const sources = [...data.sources].sort((a, b) => b.raw - a.raw);
 const UNIT: Record<string, string> = { manifold: 'markets', metaculus: 'questions', futuresearch: 'questions', airo: 'questions', 'prophet-arena-ask': 'forecasts', 'xpt-supers': 'question', 'xpt-experts': 'question' };
-type Kind = 'low' | 'ai';
-const partOf = (s: BiasSource, kind: Kind) => (kind === 'low' ? s.adjustment.low_prob : s.adjustment.ai_domain);
-const group = (kind: Kind) => (kind === 'low' ? 'all' : 'ai');
 const range = (p: Part) => (p.support ? `${pct(p.support[0])} to ${pct(p.support[1])}` : '');
 const one = (q: { forecast: number; outcome: number }): Bin => ({ lo: q.forecast, hi: q.forecast, n: 1, yes: q.outcome, mean_pred: q.forecast, obs: q.outcome, ci_lo: null, ci_hi: null, ratio: 0, ratio_ci: null });
-/** The dots behind a part, and each dot's default factor (null = outside the data's range). AI dots carry both parts. */
-function chart(s: BiasSource, kind: Kind, raw: number) {
-  const lo = s.adjustment.low_prob, ai = s.adjustment.ai_domain, part = partOf(s, kind);
-  const k = (b: Bin) => (inRange(part, b.mean_pred) ? factorAt(lo, b.mean_pred) * (kind === 'ai' ? factorAt(ai, b.mean_pred) : 1) : null);
-  let bins: Bin[] = [], caption = '', plain = false;
-  const rq = s.adjustment.resolved_questions, members = part.pool_members?.map(([m]) => sourceById(m)!) ?? [];
-  if (s.low_prob.points?.length) {
-    bins = s.low_prob.points.filter((b) => b.group === group(kind));
-    caption = `${kind === 'low' ? 'All resolved' : 'AI'} questions.${part.support && (part.support[0] > 0.001 || part.support[1] < 0.999) ? ` Faint: outside the ${range(part)} range of the data.` : ''}`;
-  } else if (rq) {
-    bins = rq.filter((q) => kind === 'low' || q.ai).map(one);
-    caption = `One dot per resolved question, at 100% if it happened. Data covers ${range(part)}.`;
-  } else if (members.length && kind === 'low' && s.low_prob.bins.length) {
-    bins = s.low_prob.bins;
-    caption = `Its own published points, from simulated-world questions, without counts. Faint: outside ${range(part)}.`;
-  } else if (members.length) {
-    bins = members.flatMap((m) => (m.low_prob.points ?? []).filter((b) => b.group === group(kind)));
-    caption = `No data of its own. Dots: ${members.map((m) => m.label).join(' and ')}, ${kind === 'low' ? 'all resolved' : 'AI'} questions.`;
-  } else if (kind === 'ai' && s.adjustment.resolved_amounts) {
+const logit = (p: number) => Math.log(p / (1 - p)), expit = (x: number) => 1 / (1 + Math.exp(-x));
+/** A source's chart: its record, the fitted line, and its own forecast with what the slider applies to it. */
+function chart(s: BiasSource, raw: number) {
+  const part = s.adjustment.low_prob, members = part.pool_members?.map(([m]) => sourceById(m)!) ?? [];
+  let bins: Bin[] = [], caption = '';
+  if (s.low_prob.points?.length) { bins = s.low_prob.points.filter((b) => b.group === 'all'); caption = 'All resolved questions.'; }
+  else if (s.adjustment.resolved_questions) { bins = s.adjustment.resolved_questions.map(one); caption = 'One dot per resolved question, at 100% if it happened.'; }
+  else if (members.length && s.low_prob.bins.length) { bins = s.low_prob.bins; caption = 'Its own published points, from simulated-world questions, without counts.'; }
+  else if (members.length) { bins = members.flatMap((m) => (m.low_prob.points ?? []).filter((b) => b.group === 'all')); caption = `No data of its own. Dots: ${members.map(short).join(' and ')}.`; }
+  else if (s.adjustment.resolved_amounts) {
     bins = s.adjustment.resolved_amounts.map((q) => ({ ...one({ forecast: q.forecast, outcome: q.actual }), n: null, yes: null }));
-    caption = 'Amounts, not yes/no: forecast against actual. Above the diagonal is more AI progress than forecast. Not turned into a factor.';
-    plain = true;
+    return { bins, faint: bins.map(() => false), caption: 'Amounts, not yes/no: forecast against actual. Above the diagonal is more AI progress than forecast. Not turned into a factor.', curve: [] as [number, number][], fit: [] as [number, number][], mark: undefined };
   }
-  // The curve across the range the data covers, and where this source's own forecast sits on it. Where
-  // the forecast lies outside that range nothing is corrected, so the chart shows the record alone.
-  const at = (p: number) => factorAt(lo, p) * (kind === 'ai' ? factorAt(ai, p) : 1);
-  if (part.applied === false) return { bins, factors: undefined, caption: `${caption.split('. Faint')[0].split('. Data covers')[0].replace(/\.$/, '')}. Not applied: on held-out questions it did not predict better than no correction.`, curve: [] as [number, number][], mark: undefined };
-  if (plain || !part.support) return { bins, factors: plain ? undefined : bins.map(k), caption, curve: [] as [number, number][], mark: undefined };
-  const mark = { p: raw, k: at(raw), outside: !inRange(part, raw) };
-  if (mark.outside) return { bins, factors: undefined, caption: `${caption.split('. Faint')[0].split('. Data covers')[0].replace(/\.$/, '')}. Its ${pct(raw)} forecast is ${raw < part.support[0] ? 'below' : 'above'} this data, so no correction.`, curve: [] as [number, number][], mark };
-  const curve: [number, number][] = Array.from({ length: 41 }, (_, i) => { const a = Math.max(part.support![0], 0.001), b = Math.min(part.support![1], 0.999), p = Math.min(b, Math.exp(Math.log(a) + (i / 40) * Math.log(b / a))); return [p, at(p)]; });
-  return { bins, factors: bins.map(k), caption: `${caption} Line: fitted curve${kind === 'ai' ? ', both factors' : ''}. Purple: its forecast here; hollow: corrected.`, curve, mark };
+  if (!part.support) return { bins, faint: bins.map(() => false), caption, curve: [] as [number, number][], fit: [] as [number, number][], mark: undefined };
+  const lo = Math.max(part.support[0], 0.001), hi = Math.min(part.support[1], 0.999);
+  const across = <T,>(f: (p: number) => T) => Array.from({ length: 41 }, (_, i) => { const p = Math.min(hi, Math.exp(Math.log(lo) + (i / 40) * Math.log(hi / lo))); return [p, f(p)] as [number, T]; });
+  const applied = part.applied !== false, outside = !inRange(part, raw);
+  // Applied: the line the slider scales. Not applied: the fit itself, drawn faint, which nothing follows.
+  const curve = applied ? across((p) => factorAt(part, p)) : [];
+  const fit = !applied && part.llo ? across((p) => expit(part.llo!.a + part.llo!.b * logit(p))) : [];
+  const why = !applied ? (fit.length ? ' Faint line: the fit, not applied.' : '') : outside ? ` Line: the fit. Its ${pct(raw)} forecast is ${raw < part.support[0] ? 'below' : 'above'} the data.` : ' Line: the fit.';
+  return { bins, faint: bins.map((b) => !inRange(part, b.mean_pred)), caption: `${caption}${why} Purple: its forecast here, hollow after correction.`, curve, fit, mark: { p: raw, k: factorAt(part, raw), outside } };
 }
 /** One plain sentence per slider: which way the record points at this source's own forecast. The chart carries the numbers. */
-const short = (m: BiasSource) => m.label.split(' (')[0].replace(/ Ask$/, '');
-function say(s: BiasSource, kind: Kind, raw: number, defI: number) {
-  const part = partOf(s, kind), f = toF(defI);
-  if (!part.support) return kind === 'ai' && s.adjustment.resolved_amounts ? `Its ${s.adjustment.resolved_amounts.length} resolved AI questions are about amounts, not yes or no, so they give no factor.` : 'No resolved yes-or-no questions to measure against, so no correction.';
-  if (part.applied === false && (part.test?.n ?? 0) < 5) return `With only ${part.test?.n} resolved questions it cannot be tested on held-out questions, so no correction.`;
-  if (part.applied === false) return `On questions held out of the fit, it did not predict better than ${kind === 'low' ? 'no correction' : 'the long-shot factor alone'}, so no correction.`;
+function short(m: BiasSource) { return m.label.split(' (')[0].replace(/ Ask$/, ''); }
+function say(s: BiasSource, raw: number, defI: number) {
+  const part = s.adjustment.low_prob, f = toF(defI);
+  if (!part.support) return s.adjustment.resolved_amounts ? `Its ${s.adjustment.resolved_amounts.length} resolved questions are about amounts, not yes or no, so they give no correction.` : 'No resolved yes-or-no questions to measure against, so no correction.';
+  if (part.applied === false && (part.test?.n ?? 0) < 5) return `With only ${part.test?.n ?? 0} resolved questions it cannot be tested on held-out questions, so no correction.`;
+  if (part.applied === false) return 'On questions held out of the fit, the correction did not predict better than none, so none is applied.';
   if (!inRange(part, raw)) return `Its ${pct(raw)} forecast is ${raw < part.support[0] ? `below its data, which starts at ${pct(part.support[0])}` : `above its data, which ends at ${pct(part.support[1])}`}. No correction.`;
   if (part.pool_members) return `No counted record of its own, so it gets the average of ${part.pool_members.map(([m]) => short(sourceById(m)!)).join(' and ')}.`;
   const way = times(f) === '×1' ? 'about as often as' : f < 1 ? 'less often than' : 'more often than';
-  return kind === 'low' ? `Around ${pct(raw)}, its past forecasts came true ${way} forecast.` : `Around ${pct(raw)}, its AI questions came true ${way} its other questions.`;
+  return `Around ${pct(raw)}, its past forecasts came true ${way} forecast.`;
 }
 const n = (v: number) => v.toLocaleString('en-US');
 const cites = (ps: Part[], own: { title: string; url: string }[]) => [...new Map([...own, ...ps.flatMap((p) => p.citations ?? [])].map((k) => [k.url, k])).values()];
@@ -86,7 +73,7 @@ const cites = (ps: Part[], own: { title: string; url: string }[]) => [...new Map
   <div class="wrap prose bias-page" style="padding-top:0">
     {sources.map((v) => {
       const s = biasOf(v.who)!, lo = s.adjustment.low_prob;
-      const cl = chart(s, 'low', v.raw);
+      const cl = chart(s, v.raw);
       const logo = logoOf(v.who);
       return (
         <>
@@ -96,9 +83,9 @@ const cites = (ps: Part[], own: { title: string; url: string }[]) => [...new Map
           </div>
           <div class="bpair">
             <div>
-              <BiasRow k={v.id} title="Correction" def={v.def} label={`${v.who}, correction`} mark={lo.basis.startsWith('measured') ? 'fitted' : 'inferred'}>{say(s, 'low', v.raw, v.def)}</BiasRow>
+              <BiasRow k={v.id} title="Correction" def={v.def} label={`${v.who}, correction`} mark={lo.basis.startsWith('measured') ? 'fitted' : 'inferred'}>{say(s, v.raw, v.def)}</BiasRow>
             </div>
-            {cl.bins.length > 0 && <Calib bins={cl.bins} factors={cl.factors} curve={cl.curve} mark={cl.mark} keys={[v.id]} def={toF(v.def)} name={v.who} unit={UNIT[v.id] ?? 'questions'} caption={cl.caption} />}
+            {cl.bins.length > 0 && <Calib bins={cl.bins} faint={cl.faint} curve={cl.curve} fit={cl.fit} mark={cl.mark} keys={[v.id]} def={toF(v.def)} name={v.who} unit={UNIT[v.id] ?? 'questions'} caption={cl.caption} />}
           </div>
           <p class="mono">{cites([lo], s.citations).map((k, i) => <>{i > 0 && ' · '}<a href={k.url.replace('/{slug}/forecasts', '')}>{k.title}</a></>)}</p>
         </>
