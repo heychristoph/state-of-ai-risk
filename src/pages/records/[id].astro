@@ -1,0 +1,59 @@
+---
+// Our saved record of a forecaster run whose own record is not public: the input, the full write-up, every source, and the run's ids.
+import Prose from '../../layouts/Prose.astro';
+import { readdirSync } from 'node:fs';
+import { join } from 'node:path';
+import { read } from '../../lib/model';
+import { longDate } from '../../lib/format';
+import { md } from '../../lib/md';
+
+interface Saved {
+  forecaster: string; question_key: string; run_date: string; submitted_at?: string; task_id: string; session_id: string;
+  effort_level: string; elapsed_seconds: number; cost_usd: number; probability: number; probability_used?: number; probability_note?: string;
+  rationale: string; consistency_note?: string; sources: string[];
+  input: { question: string; background: string; resolution_criteria: string; fine_print: string; resolution_date: string };
+}
+
+export function getStaticPaths() {
+  return readdirSync(join(process.cwd(), 'data/runs'))
+    .filter((f) => /^futuresearch.*\.json$/.test(f))
+    .map((f) => ({ params: { id: f.replace(/\.json$/, '') } }));
+}
+const id = Astro.params.id!;
+const r = read<Saved>(`data/runs/${id}.json`);
+const nuclear = r.question_key === 'nuclear';
+const back = nuclear ? '/nuclear/forecasters/futuresearch' : '/forecasters/futuresearch';
+const host = (u: string) => u.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
+const blocks = (t: string) => t.split('\n').filter((l) => l.trim());
+---
+<Prose title={`${r.forecaster} record, ${longDate(r.run_date)}`} description={`${r.forecaster}'s full answer to "${r.input.question}" on ${longDate(r.run_date)}, with every source.`} current="/">
+  <p class="dek">{r.input.question}</p>
+  <p class="links"><a class="btn" href={back}>{r.forecaster}</a></p>
+
+  <h2>Answer: {r.probability}%</h2>
+  {r.probability_note && <p>{r.probability_note}</p>}
+  <Fragment set:html={md(r.rationale)} />
+  {r.consistency_note && <p>{r.consistency_note}</p>}
+
+  <h2>Sources</h2>
+  <ol style="overflow-wrap:anywhere">{r.sources.map((s) => <li><a href={s}>{host(s)}</a></li>)}</ol>
+
+  <h2>Run</h2>
+  <ul>
+    <li>Date: {longDate(r.run_date)}</li>
+    <li>Effort: {r.effort_level}</li>
+    <li>Time: {Math.round(r.elapsed_seconds / 60)} min</li>
+    <li>Cost: ${r.cost_usd.toFixed(2)}</li>
+    <li>Task id: <span class="mono">{r.task_id}</span></li>
+    <li>Session id: <span class="mono">{r.session_id}</span></li>
+  </ul>
+
+  <h2>The question as asked</h2>
+  <blockquote class="question">
+    <p>{r.input.question}</p>
+    {blocks(r.input.background).map((l) => <p>{l}</p>)}
+    {blocks(r.input.resolution_criteria).map((l) => <p>{l}</p>)}
+    {blocks(r.input.fine_print).map((l) => <p>{l}</p>)}
+    <p>Resolution date: {longDate(r.input.resolution_date)}</p>
+  </blockquote>
+</Prose>
