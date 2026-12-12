@@ -14,24 +14,26 @@ interface Props {
   href?: string;
   /** Marks the strip and the number so a script can show a visitor's own value: "total" or a path id. */
   live?: string;
+  /** The source's id in the bias data: the row follows the "Correct for bias" switch. */
+  bias?: string;
 }
-const { value, low = value, high = value, mine = false, href, live } = Astro.props;
+const { value, low = value, high = value, mine = false, href, live, bias } = Astro.props;
 const open = Astro.slots.has('explain');
 const Tag = href ? 'a' : open ? 'summary' : 'div';
 ---
 {open ? (
   <details class="fold">
-    <summary class:list={['row', { ours: mine }]}>
+    <summary class:list={['row', { ours: mine }]} data-bias-row={bias} data-raw={bias && value}>
       <div><slot /></div>
       <Lane stat={{ mean: value, p5: low, p95: high }} mine={mine} live={live} />
-      <div class="num"><b data-live={live}>{pct(value)}</b></div>
+      <div class="num">{bias && <s hidden>{pct(value)}</s>}<b data-live={live}>{pct(value)}</b></div>
     </summary>
     <slot name="explain" />
   </details>
 ) : (
-  <Tag class:list={['row', { ours: mine }]} href={href}>
+  <Tag class:list={['row', { ours: mine }]} href={href} data-bias-row={bias} data-raw={bias && value}>
     <div><slot /></div>
     <Lane stat={{ mean: value, p5: low, p95: high }} mine={mine} live={live} />
-    <div class="num"><b data-live={live}>{pct(value)}</b></div>
+    <div class="num">{bias && <s hidden>{pct(value)}</s>}<b data-live={live}>{pct(value)}</b></div>
   </Tag>
 )}

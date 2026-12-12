@@ -1,9 +1,10 @@
 ---
 // How each source's low forecasts have turned out, and the correction the main page can apply.
-import Prose from '../layouts/Prose.astro';
+import Base from '../layouts/Base.astro';
+import BiasRow from '../components/BiasRow.astro';
 import Calib from '../components/Calib.astro';
 import { load } from '../lib/model';
-import { biasId, biasOf, corrected } from '../lib/bias';
+import { biasData, biasId, biasOf, byDefault } from '../lib/bias';
 import { pct } from '../lib/format';
 import { repo } from '../lib/site';
 const m = load();
@@ -22,12 +23,28 @@ const NONE: Record<string, string> = {
   leap: 'Three of its questions have resolved. None was a low forecast.',
   'metaculus-autocast': 'We found no published record of how its low forecasts turned out.',
 };
+const data = biasData();
 const n = (v: number) => v.toLocaleString('en-US');
 const r2 = (v: number) => v.toFixed(2);
 ---
-<Prose title="Bias" description="How each source's low forecasts have turned out, and the correction that follows." current="/">
+<Base title="Bias" description="How each source's low forecasts have turned out, and the correction that follows." current="/">
+  <div class="wrap prose">
+  <h1>Bias</h1>
   <p>Forecasts of rare events tend to run high. For each source we compare what it forecast below 10% with how often those things happened. On the charts, a dot on the dashed line means the forecasts were right, and a dot below it means they were too high. The bars are 95% intervals.</p>
-  <p>A source is corrected only if the 95% interval on its record below 10% excludes a perfect score, at least 30 of those forecasts came true, and a curve can be fitted to its own questions. These records come from questions that resolved within about a year. Using them on a {m.meta.windowYears}-year forecast is an extrapolation.</p>
+  <p>A source is corrected only if the 95% interval on its record below 10% excludes a perfect score, at least 30 of those forecasts came true, and a curve can be fitted to its own questions. These records come from questions that resolved within about a year. Using them on a {m.meta.windowYears}-year forecast is an extrapolation. Every correction can be changed with its slider.</p>
+  </div>
+  <div class="bench" style="margin-top:var(--s5)">
+    <div class="wrap">
+      <div><div class="k">Published</div><div class="v pub">{pct(m.combined.value)}</div></div>
+      <div><div class="k">Corrected</div><div class="v" data-bias-avg aria-live="polite">{pct(m.combined.value)}</div></div>
+      <span></span>
+      <div class="acts">
+        <button type="button" class="btn" id="bias-reset" disabled>Reset</button>
+        <button type="button" class="btn" id="bias-copy">Copy link</button>
+      </div>
+    </div>
+  </div>
+  <div class="wrap prose" style="padding-top:0">
   {votes.map((v) => {
     const id = biasId(v.who), s = biasOf(v.who);
     if (!s) return null;
@@ -38,12 +55,19 @@ const r2 = (v: number) => v.toFixed(2);
         {lt && <p>Below 10%, its average forecast was {pct(lt.mean_pred)} and {pct(lt.obs)} came true: {r2(lt.ratio)} of what was forecast (95% interval {r2(lt.ratio_ci[0])} to {r2(lt.ratio_ci[1])}, {n(yes)} of {n(lt.n!)} {UNIT[id]}). Measured on {WHEN[id]}.</p>}
         {s.low_prob.bins.length > 0 && <Calib bins={s.low_prob.bins} curve={c} name={v.who} unit={UNIT[id]} />}
         {c
-          ? <p><strong>Corrected.</strong> The line is the curve fitted to {n(c.fit_on.n)} forecasts below 20%. It moves this source's {m.meta.windowYears}-year figure from {pct(v.value)} to {pct(corrected(v.who, v.value))}.</p>
+          ? <p><strong>Corrected.</strong> The line is the curve fitted to {n(c.fit_on.n)} forecasts below 20%. </p>
           : <p><strong>Not corrected.</strong> {lt ? (yes < 30 ? `${n(yes)} came true, and the rule needs 30.` : 'We have its totals but not its single forecasts, so no curve can be fitted.') : NONE[id]}</p>}
+        <ul class="rows votes one"><BiasRow s={data.sources.find((x) => x.id === id)!} title="Correction" /></ul>
         <p class="mono">{s.citations.map((k, i) => <>{i > 0 && ' · '}<a href={k.url.replace('/{slug}/forecasts', '')}>{k.title}</a></>)}</p>
       </>
     );
   })}
   <h2>Check it yourself</h2>
   <p>The data, the code and every number on this page are in <a href={`${repo}/tree/main/data/calibration`}>data/calibration</a>.</p>
-</Prose>
+  </div>
+  <script type="application/json" id="bias-data" set:html={JSON.stringify(data)} />
+</Base>
+
+<script>
+  import '../scripts/bias-edit';
+</script>

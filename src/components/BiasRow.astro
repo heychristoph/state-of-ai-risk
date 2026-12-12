@@ -1,0 +1,14 @@
+---
+// One source's bias correction as a slider: a factor on its odds, from a tenth to ten times.
+import { pct } from '../lib/format';
+import { MAX_I, MIN_I, adj, times, toF } from '../lib/adjust';
+interface Props { s: { who: string; id: string; raw: number; def: number }; /** The row's title, where the source's name is already above it. */ title?: string }
+const { s, title } = Astro.props;
+---
+<li>
+  <div class="row step" data-bias-edit={s.id} data-raw={s.raw}>
+    <div><h3>{title ?? s.who}</h3><p>Odds <span data-bias-f>{times(toF(s.def))}</span>. Default {times(toF(s.def))}. Published {pct(s.raw)}.</p></div>
+    <input type="range" min={MIN_I} max={MAX_I} step="10" value={s.def} aria-label={`${s.who}, correction`} />
+    <span class="num">{pct(adj(s.raw, toF(s.def)))}</span>
+  </div>
+</li>

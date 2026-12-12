@@ -4,8 +4,9 @@
 import { run, logit, expit, pct, type Result, type Row } from '../engine/model';
 import { track } from '../lib/analytics';
 import { likeText, nearest, type Comparison } from '../lib/compare';
+import { keep, pack, settings } from '../lib/adjust';
 
-type Data = { rows: Row[]; defaults: Result; family?: string; comparisons: Comparison[] };
+type Data = { rows: Row[]; defaults: Result; family?: string; comparisons: Comparison[]; /** Source id -> default bias factor, where the page also carries the bias settings. */ bias?: Record<string, number> };
 const data = JSON.parse(document.getElementById('model-data')!.textContent!) as Data;
 const base = new Map(data.rows.map((r) => [r.key, r]));
 const LO = logit(0.001), HI = logit(0.999);
@@ -40,8 +41,10 @@ function load() {
   } catch { /* nothing stored */ }
   // A shared link carries every step's number and wins over what is stored: see `link`. Older
   // links spelled out the changed steps, "family.step=4.17&...".
-  const h = location.hash.slice(1);
+  // The bias settings follow a "~" and are read by their own script.
+  const h = location.hash.slice(1).split('~')[0];
   const packed = h[0] === '1' && h.length === 1 + 2 * own.length && [...h].every((c) => B64.includes(c));
+  if (location.hash.includes('~b') && !packed) history.replaceState(null, '', location.pathname);
   if (packed || h.includes('=')) {
     mine.clear();
     if (packed) own.forEach((r, i) => {
@@ -65,7 +68,7 @@ const link = () => `${location.origin}${location.pathname}#1${own.map((r) => {
   const v = Number(field(mine.get(r.key) ?? r.value)), e = v < 1 ? 0 : v < 10 ? 1 : 2;
   const code = e * 900 + Math.round(v * 10 ** (3 - e)) - 100;
   return B64[Math.floor(code / 64)] + B64[code % 64];
-}).join('')}`;
+}).join('')}${data.bias ? pack(settings(), data.bias) : ''}`;
 
 function render() {
   const res = run(data.rows.map((r) => (mine.has(r.key) ? { ...r, value: mine.get(r.key)! } : r)));
@@ -138,6 +141,7 @@ for (const el of document.querySelectorAll<HTMLElement>('[data-row]')) {
 }
 reset.addEventListener('click', () => {
   mine.clear();
+  if (data.bias) { keep({ ...settings(), f: {} }); dispatchEvent(new Event('storage')); }
   save();
   render();
   track('model_reset');

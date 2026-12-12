@@ -1,0 +1,49 @@
+// The "Correct for bias" switch. On, every source row, the headline and the chart are recomputed
+// with each source's factor: the default from the Bias page, or the visitor's own. The choice is
+// kept in this browser, so it holds across pages.
+import { pct } from '../engine/model';
+import { adj, keep, poolOf, settings, toF, unpack } from '../lib/adjust';
+import { likeText, nearest, type Comparison } from '../lib/compare';
+import { familyX } from '../lib/format';
+
+type Data = { sources: { who: string; id: string; raw: number; def: number }[]; comparisons: Comparison[] };
+const data = JSON.parse(document.getElementById('bias-data')!.textContent!) as Data;
+const defaults = Object.fromEntries(data.sources.map((s) => [s.id, s.def]));
+// A shared link's settings win over what is stored.
+const linked = unpack(location.hash, defaults);
+if (linked) { keep(linked); if (!document.getElementById('model-data')) history.replaceState(null, '', location.pathname); }
+const s = settings();
+const box = document.getElementById('bias') as HTMLInputElement;
+box.checked = s.on;
+const factor = (id: string) => (s.on ? toF(s.f[id] ?? defaults[id] ?? 2000) : 1);
+
+function apply() {
+  for (const row of document.querySelectorAll<HTMLElement>('[data-bias-row]')) {
+    const raw = Number(row.dataset.raw), v = adj(raw, factor(row.dataset.biasRow!));
+    row.dataset.now = String(v);
+    const num = row.querySelector(':scope > .num')!;
+    num.querySelector('b')!.textContent = pct(v);
+    num.querySelector('s')!.hidden = pct(v) === pct(raw);
+    const lane = row.querySelector<HTMLElement>(':scope > .lane');
+    if (lane) for (const el of lane.querySelectorAll<HTMLElement>('.at, .r90')) el.style.left = `${(familyX(v) * 100).toFixed(2)}%`;
+  }
+  // The list stays in order of the figures it shows.
+  for (const list of document.querySelectorAll<HTMLElement>('[data-bias-sort]')) {
+    const val = (li: Element) => Number(li.querySelector<HTMLElement>('[data-bias-row]')?.dataset.now ?? 0);
+    const sorted = [...list.children].sort((a, b) => val(b) - val(a));
+    if (sorted.some((li, i) => li !== list.children[i])) list.append(...sorted);
+  }
+  const head = poolOf(data.sources.map((x) => adj(x.raw, factor(x.id))));
+  for (const el of document.querySelectorAll<HTMLElement>('[data-headline]')) {
+    const [whole, frac] = (head * 100).toPrecision(2).split('.');
+    el.firstChild!.textContent = frac ? `${whole}.${frac}` : whole;
+  }
+  for (const el of document.querySelectorAll<HTMLElement>('[data-headline-like]')) { const like = likeText(nearest(data.comparisons, head)); el.textContent = like ? `${like}.` : ''; }
+  const f = Object.fromEntries(data.sources.map((x) => [x.who, factor(x.id)]));
+  for (const fig of document.querySelectorAll('figure.plot')) fig.dispatchEvent(new CustomEvent('retrace', { detail: { f } }));
+}
+box.addEventListener('change', () => { s.on = box.checked; keep({ ...settings(), on: s.on }); apply(); });
+// Changed on another page or tab: follow it.
+addEventListener('storage', () => { Object.assign(s, settings()); box.checked = s.on; apply(); });
+addEventListener('pageshow', (e) => { if (e.persisted) { Object.assign(s, settings()); box.checked = s.on; apply(); } });
+if (s.on) apply();

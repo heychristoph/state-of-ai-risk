@@ -1,7 +1,14 @@
 ---
+// The shared log scale above every list of source rows, with the switch that applies each
+// source's bias correction to the rows, the headline and the chart.
 import { FAMILY_TICKS, familyX, tick } from '../lib/format';
+import { biasData } from '../lib/bias';
 ---
 <div class="scale">
-  <slot />
+  <label class="bias"><input type="checkbox" id="bias" /><span>Correct for <a href="/bias">bias</a></span></label>
   <div class="ticks" aria-hidden="true">{FAMILY_TICKS.map((t) => <span style={`left:${(familyX(t) * 100).toFixed(2)}%`}>{tick(t)}</span>)}</div>
 </div>
+<script type="application/json" id="bias-data" set:html={JSON.stringify(biasData())} />
+<script>
+  import '../scripts/bias-view';
+</script>

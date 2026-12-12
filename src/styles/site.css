@@ -514,10 +514,7 @@ h1.with-logo img { flex: none; }
 .writeup .asked > summary { font: 500 12px/1.4 var(--mono); color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
 .writeup .asked[open] > summary { margin-bottom: var(--s2); }
 
-/* bias correction: both versions of the page are in the markup, the switch shows one */
-.bias-on { display: none; }
-body:has(#bias:checked) .bias-on { display: revert; }
-body:has(#bias:checked) .bias-off { display: none; }
+/* the bias switch beside the scale */
 .scale .bias { grid-column: 1; grid-row: 1; display: inline-flex; align-items: center; gap: 8px; color: var(--ink-2); cursor: pointer; width: fit-content; margin: -4px 0; }
 .scale .ticks { grid-row: 1; }
 .bias input { appearance: none; -webkit-appearance: none; flex: none; width: 30px; height: 18px; margin: 0; border: 1px solid var(--ink); border-radius: 999px; background: var(--paper); position: relative; cursor: pointer; }
@@ -534,3 +531,13 @@ body:has(#bias:checked) .bias-off { display: none; }
 .calib text { font: 400 12px/1 var(--mono); fill: var(--ink-2); }
 .prose .calib + p, .prose p + .calib { margin-top: var(--s3); }
 .prose p + p.mono { margin-top: var(--s2); }
+.row .num s { font: 500 13px/1 var(--mono); color: var(--ink-3); margin-right: 8px; vertical-align: 0.5em; }
+.row .num s + b { display: inline; }
+.row .num s[hidden] { display: none; }
+.row.step > div > p [data-bias-f] { font-weight: 600; color: var(--ink); }
+.row.step.changed [data-bias-f] { color: var(--pen-2); }
+.bench .v.mine, .steps-head .fv:not(.mine)[data-bias-avg] { color: var(--ink); }
+.bench .v.mine { color: var(--pen-2); }
+.steps-head .fv.mine { color: var(--pen-2); }
+.prose .rows.one { margin-top: var(--s3); padding-left: 0; max-width: none; }
+.prose .rows.one li + li { margin-top: 0; }

@@ -6,6 +6,8 @@ import Row from '../../components/Row.astro';
 import { BOTS, runs } from '../../lib/bots';
 import { longDate, pct } from '../../lib/format';
 import { md } from '../../lib/md';
+import { biasId } from '../../lib/bias';
+import { load } from '../../lib/model';
 
 export function getStaticPaths() {
   return BOTS.filter((b) => runs().some((r) => r.bot === b.id)).map((b) => ({ params: { id: b.id } }));
@@ -24,7 +26,7 @@ const mine = runs().filter((r) => r.bot === bot.id).sort((a, b) => b.date.locale
     <ul class="rows votes">
       {mine.map((r) => (
         <li>
-          <Row value={r.value}>
+          <Row value={r.value} bias={biasId(load().forecasts.find((f) => f.id === r.id)?.who ?? '')}>
             <h3>{longDate(r.date)}</h3>
             <p>{r.model && `${r.model}. `}{r.setup}.</p>
             <div class="explain writeup" slot="explain">
