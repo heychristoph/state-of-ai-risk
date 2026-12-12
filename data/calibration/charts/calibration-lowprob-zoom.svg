@@ -1,0 +1,205 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1446" height="600" viewBox="0 0 1446 600" font-family="Inter, 'DejaVu Sans', Arial, sans-serif">
+<rect width="1446" height="600" fill="#ffffff"/>
+<text x="20.0" y="28.0" font-size="16" fill="#191919" text-anchor="start" font-weight="600">Forecasts below 10% at each platform&#x27;s primary horizon</text>
+<text x="20.0" y="48.0" font-size="12" fill="#666666" text-anchor="start" font-weight="400">Bins: under 1%, 1-2%, 2-5%, 5-10%. Left of the diagonal = the forecast was too high.</text>
+<g>
+<line x1="64.0" x2="64.0" y1="104" y2="484" stroke="#e7e7e7"/>
+<text x="64.0" y="500.0" font-size="10" fill="#666666" text-anchor="middle" font-weight="400">0%</text>
+<line x1="64" x2="444" y1="484.0" y2="484.0" stroke="#e7e7e7"/>
+<text x="57.0" y="487.5" font-size="10" fill="#666666" text-anchor="end" font-weight="400">0%</text>
+<line x1="127.3" x2="127.3" y1="104" y2="484" stroke="#e7e7e7"/>
+<text x="127.3" y="500.0" font-size="10" fill="#666666" text-anchor="middle" font-weight="400">2%</text>
+<line x1="64" x2="444" y1="408.0" y2="408.0" stroke="#e7e7e7"/>
+<text x="57.0" y="411.5" font-size="10" fill="#666666" text-anchor="end" font-weight="400">2%</text>
+<line x1="190.7" x2="190.7" y1="104" y2="484" stroke="#e7e7e7"/>
+<text x="190.7" y="500.0" font-size="10" fill="#666666" text-anchor="middle" font-weight="400">4%</text>
+<line x1="64" x2="444" y1="332.0" y2="332.0" stroke="#e7e7e7"/>
+<text x="57.0" y="335.5" font-size="10" fill="#666666" text-anchor="end" font-weight="400">4%</text>
+<line x1="254.0" x2="254.0" y1="104" y2="484" stroke="#e7e7e7"/>
+<text x="254.0" y="500.0" font-size="10" fill="#666666" text-anchor="middle" font-weight="400">6%</text>
+<line x1="64" x2="444" y1="256.0" y2="256.0" stroke="#e7e7e7"/>
+<text x="57.0" y="259.5" font-size="10" fill="#666666" text-anchor="end" font-weight="400">6%</text>
+<line x1="317.3" x2="317.3" y1="104" y2="484" stroke="#e7e7e7"/>
+<text x="317.3" y="500.0" font-size="10" fill="#666666" text-anchor="middle" font-weight="400">8%</text>
+<line x1="64" x2="444" y1="180.0" y2="180.0" stroke="#e7e7e7"/>
+<text x="57.0" y="183.5" font-size="10" fill="#666666" text-anchor="end" font-weight="400">8%</text>
+<line x1="380.7" x2="380.7" y1="104" y2="484" stroke="#e7e7e7"/>
+<text x="380.7" y="500.0" font-size="10" fill="#666666" text-anchor="middle" font-weight="400">10%</text>
+<line x1="64" x2="444" y1="104.0" y2="104.0" stroke="#e7e7e7"/>
+<text x="57.0" y="107.5" font-size="10" fill="#666666" text-anchor="end" font-weight="400">10%</text>
+<line x1="444.0" x2="444.0" y1="104" y2="484" stroke="#e7e7e7"/>
+<text x="444.0" y="500.0" font-size="10" fill="#666666" text-anchor="middle" font-weight="400">12%</text>
+<line x1="64.0" y1="484.0" x2="380.7" y2="104.0" stroke="#666666" stroke-width="1" stroke-dasharray="2 3"/>
+<text x="72.0" y="120.0" font-size="10" fill="#666666" text-anchor="start" font-weight="400">forecast too high</text>
+<text x="436.0" y="474.0" font-size="10" fill="#666666" text-anchor="end" font-weight="400">forecast too low</text>
+<text x="64.0" y="94.0" font-size="12.5" fill="#191919" text-anchor="start" font-weight="600">Manifold: 7 days after creation (all markets)</text>
+<text x="254.0" y="520.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">Observed: share that resolved YES</text>
+<text x="0.0" y="0.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400" transform="translate(20.0 294.0) rotate(-90)">Predicted probability (mean forecast in bin)</text>
+</g>
+<g>
+<line x1="67.9" x2="186.1" y1="457.9" y2="457.9" stroke="#257de0" stroke-width="1.5" stroke-opacity="0.9"/>
+<line x1="67.9" x2="67.9" y1="454.9" y2="460.9" stroke="#257de0" stroke-width="1.5" stroke-opacity="0.9"/>
+<line x1="186.1" x2="186.1" y1="454.9" y2="460.9" stroke="#257de0" stroke-width="1.5" stroke-opacity="0.9"/>
+<title>Manifold, forecast 0-1% (mean 0.69%): 1 of 143 resolved YES, observed 0.7% (95% interval 0.12% to 3.9%)</title>
+<circle cx="86.1" cy="457.9" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<text x="191.1" y="461.4" font-size="9.5" fill="#666666" text-anchor="start" font-weight="400">n=143</text>
+</g>
+<g>
+<line x1="64.0" x2="99.6" y1="430.8" y2="430.8" stroke="#257de0" stroke-width="1.5" stroke-opacity="0.9"/>
+<line x1="64.0" x2="64.0" y1="427.8" y2="433.8" stroke="#257de0" stroke-width="1.5" stroke-opacity="0.9"/>
+<line x1="99.6" x2="99.6" y1="427.8" y2="433.8" stroke="#257de0" stroke-width="1.5" stroke-opacity="0.9"/>
+<title>Manifold, forecast 1-2% (mean 1.4%): 0 of 338 resolved YES, observed 0% (95% interval 0% to 1.1%)</title>
+<circle cx="64.0" cy="430.8" r="4.5" fill="#ffffff" stroke="#257de0" stroke-width="2"/>
+<text x="104.6" y="434.3" font-size="9.5" fill="#666666" text-anchor="start" font-weight="400">0/338</text>
+</g>
+<g>
+<line x1="123.6" x2="185.7" y1="349.5" y2="349.5" stroke="#257de0" stroke-width="1.5" stroke-opacity="0.9"/>
+<line x1="123.6" x2="123.6" y1="346.5" y2="352.5" stroke="#257de0" stroke-width="1.5" stroke-opacity="0.9"/>
+<line x1="185.7" x2="185.7" y1="346.5" y2="352.5" stroke="#257de0" stroke-width="1.5" stroke-opacity="0.9"/>
+<title>Manifold, forecast 2-5% (mean 3.5%): 29 of 1076 resolved YES, observed 2.7% (95% interval 1.9% to 3.8%)</title>
+<circle cx="149.3" cy="349.5" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<text x="190.7" y="353.0" font-size="9.5" fill="#666666" text-anchor="start" font-weight="400">n=1,076</text>
+</g>
+<g>
+<line x1="215.3" x2="279.0" y1="197.8" y2="197.8" stroke="#257de0" stroke-width="1.5" stroke-opacity="0.9"/>
+<line x1="215.3" x2="215.3" y1="194.8" y2="200.8" stroke="#257de0" stroke-width="1.5" stroke-opacity="0.9"/>
+<line x1="279.0" x2="279.0" y1="194.8" y2="200.8" stroke="#257de0" stroke-width="1.5" stroke-opacity="0.9"/>
+<title>Manifold, forecast 5-10% (mean 7.5%): 117 of 2052 resolved YES, observed 5.7% (95% interval 4.8% to 6.8%)</title>
+<circle cx="244.6" cy="197.8" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<text x="284.0" y="201.3" font-size="9.5" fill="#666666" text-anchor="start" font-weight="400">n=2,052</text>
+</g>
+<g>
+<line x1="530.0" x2="530.0" y1="104" y2="484" stroke="#e7e7e7"/>
+<text x="530.0" y="500.0" font-size="10" fill="#666666" text-anchor="middle" font-weight="400">0%</text>
+<line x1="530" x2="910" y1="484.0" y2="484.0" stroke="#e7e7e7"/>
+<text x="523.0" y="487.5" font-size="10" fill="#666666" text-anchor="end" font-weight="400">0%</text>
+<line x1="593.3" x2="593.3" y1="104" y2="484" stroke="#e7e7e7"/>
+<text x="593.3" y="500.0" font-size="10" fill="#666666" text-anchor="middle" font-weight="400">2%</text>
+<line x1="530" x2="910" y1="408.0" y2="408.0" stroke="#e7e7e7"/>
+<text x="523.0" y="411.5" font-size="10" fill="#666666" text-anchor="end" font-weight="400">2%</text>
+<line x1="656.7" x2="656.7" y1="104" y2="484" stroke="#e7e7e7"/>
+<text x="656.7" y="500.0" font-size="10" fill="#666666" text-anchor="middle" font-weight="400">4%</text>
+<line x1="530" x2="910" y1="332.0" y2="332.0" stroke="#e7e7e7"/>
+<text x="523.0" y="335.5" font-size="10" fill="#666666" text-anchor="end" font-weight="400">4%</text>
+<line x1="720.0" x2="720.0" y1="104" y2="484" stroke="#e7e7e7"/>
+<text x="720.0" y="500.0" font-size="10" fill="#666666" text-anchor="middle" font-weight="400">6%</text>
+<line x1="530" x2="910" y1="256.0" y2="256.0" stroke="#e7e7e7"/>
+<text x="523.0" y="259.5" font-size="10" fill="#666666" text-anchor="end" font-weight="400">6%</text>
+<line x1="783.3" x2="783.3" y1="104" y2="484" stroke="#e7e7e7"/>
+<text x="783.3" y="500.0" font-size="10" fill="#666666" text-anchor="middle" font-weight="400">8%</text>
+<line x1="530" x2="910" y1="180.0" y2="180.0" stroke="#e7e7e7"/>
+<text x="523.0" y="183.5" font-size="10" fill="#666666" text-anchor="end" font-weight="400">8%</text>
+<line x1="846.7" x2="846.7" y1="104" y2="484" stroke="#e7e7e7"/>
+<text x="846.7" y="500.0" font-size="10" fill="#666666" text-anchor="middle" font-weight="400">10%</text>
+<line x1="530" x2="910" y1="104.0" y2="104.0" stroke="#e7e7e7"/>
+<text x="523.0" y="107.5" font-size="10" fill="#666666" text-anchor="end" font-weight="400">10%</text>
+<line x1="910.0" x2="910.0" y1="104" y2="484" stroke="#e7e7e7"/>
+<text x="910.0" y="500.0" font-size="10" fill="#666666" text-anchor="middle" font-weight="400">12%</text>
+<line x1="530.0" y1="484.0" x2="846.7" y2="104.0" stroke="#666666" stroke-width="1" stroke-dasharray="2 3"/>
+<text x="538.0" y="120.0" font-size="10" fill="#666666" text-anchor="start" font-weight="400">forecast too high</text>
+<text x="902.0" y="474.0" font-size="10" fill="#666666" text-anchor="end" font-weight="400">forecast too low</text>
+<text x="530.0" y="94.0" font-size="12.5" fill="#191919" text-anchor="start" font-weight="600">Metaculus: 7 days after open (open 30+ days)</text>
+<text x="720.0" y="520.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">Observed: share that resolved YES</text>
+<text x="0.0" y="0.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400" transform="translate(486.0 294.0) rotate(-90)">Predicted probability (mean forecast in bin)</text>
+</g>
+<g>
+<line x1="530.0" x2="910.0" y1="454.7" y2="454.7" stroke="#f47230" stroke-width="1.5" stroke-opacity="0.9"/>
+<line x1="530.0" x2="530.0" y1="451.7" y2="457.7" stroke="#f47230" stroke-width="1.5" stroke-opacity="0.9"/>
+<line x1="910.0" x2="910.0" y1="451.7" y2="457.7" stroke="#f47230" stroke-width="1.5" stroke-opacity="0.9"/>
+<title>Metaculus, forecast 0-1% (mean 0.77%): 0 of 7 resolved YES, observed 0% (95% interval 0% to 35%)</title>
+<circle cx="530.0" cy="454.7" r="4.5" fill="#ffffff" stroke="#f47230" stroke-width="2"/>
+<text x="915.0" y="458.2" font-size="9.5" fill="#666666" text-anchor="start" font-weight="400">0/7</text>
+</g>
+<g>
+<line x1="560.1" x2="901.4" y1="432.1" y2="432.1" stroke="#f47230" stroke-width="1.5" stroke-opacity="0.9"/>
+<line x1="560.1" x2="560.1" y1="429.1" y2="435.1" stroke="#f47230" stroke-width="1.5" stroke-opacity="0.9"/>
+<line x1="901.4" x2="901.4" y1="429.1" y2="435.1" stroke="#f47230" stroke-width="1.5" stroke-opacity="0.9"/>
+<title>Metaculus, forecast 1-2% (mean 1.4%): 2 of 58 resolved YES, observed 3.4% (95% interval 0.95% to 12%)</title>
+<circle cx="639.2" cy="432.1" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="1.5"/>
+<text x="906.4" y="435.6" font-size="9.5" fill="#666666" text-anchor="start" font-weight="400">n=58</text>
+</g>
+<g>
+<line x1="542.4" x2="690.2" y1="349.0" y2="349.0" stroke="#f47230" stroke-width="1.5" stroke-opacity="0.9"/>
+<line x1="542.4" x2="542.4" y1="346.0" y2="352.0" stroke="#f47230" stroke-width="1.5" stroke-opacity="0.9"/>
+<line x1="690.2" x2="690.2" y1="346.0" y2="352.0" stroke="#f47230" stroke-width="1.5" stroke-opacity="0.9"/>
+<title>Metaculus, forecast 2-5% (mean 3.6%): 2 of 140 resolved YES, observed 1.4% (95% interval 0.39% to 5.1%)</title>
+<circle cx="575.2" cy="349.0" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="1.5"/>
+<text x="695.2" y="352.5" font-size="9.5" fill="#666666" text-anchor="start" font-weight="400">n=140</text>
+</g>
+<g>
+<line x1="597.4" x2="766.2" y1="199.7" y2="199.7" stroke="#f47230" stroke-width="1.5" stroke-opacity="0.9"/>
+<line x1="597.4" x2="597.4" y1="196.7" y2="202.7" stroke="#f47230" stroke-width="1.5" stroke-opacity="0.9"/>
+<line x1="766.2" x2="766.2" y1="196.7" y2="202.7" stroke="#f47230" stroke-width="1.5" stroke-opacity="0.9"/>
+<title>Metaculus, forecast 5-10% (mean 7.5%): 9 of 224 resolved YES, observed 4.0% (95% interval 2.1% to 7.5%)</title>
+<circle cx="657.2" cy="199.7" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="1.5"/>
+<text x="771.2" y="203.2" font-size="9.5" fill="#666666" text-anchor="start" font-weight="400">n=224</text>
+</g>
+<g>
+<line x1="996.0" x2="996.0" y1="104" y2="484" stroke="#e7e7e7"/>
+<text x="996.0" y="500.0" font-size="10" fill="#666666" text-anchor="middle" font-weight="400">0%</text>
+<line x1="996" x2="1376" y1="484.0" y2="484.0" stroke="#e7e7e7"/>
+<text x="989.0" y="487.5" font-size="10" fill="#666666" text-anchor="end" font-weight="400">0%</text>
+<line x1="1059.3" x2="1059.3" y1="104" y2="484" stroke="#e7e7e7"/>
+<text x="1059.3" y="500.0" font-size="10" fill="#666666" text-anchor="middle" font-weight="400">2%</text>
+<line x1="996" x2="1376" y1="408.0" y2="408.0" stroke="#e7e7e7"/>
+<text x="989.0" y="411.5" font-size="10" fill="#666666" text-anchor="end" font-weight="400">2%</text>
+<line x1="1122.7" x2="1122.7" y1="104" y2="484" stroke="#e7e7e7"/>
+<text x="1122.7" y="500.0" font-size="10" fill="#666666" text-anchor="middle" font-weight="400">4%</text>
+<line x1="996" x2="1376" y1="332.0" y2="332.0" stroke="#e7e7e7"/>
+<text x="989.0" y="335.5" font-size="10" fill="#666666" text-anchor="end" font-weight="400">4%</text>
+<line x1="1186.0" x2="1186.0" y1="104" y2="484" stroke="#e7e7e7"/>
+<text x="1186.0" y="500.0" font-size="10" fill="#666666" text-anchor="middle" font-weight="400">6%</text>
+<line x1="996" x2="1376" y1="256.0" y2="256.0" stroke="#e7e7e7"/>
+<text x="989.0" y="259.5" font-size="10" fill="#666666" text-anchor="end" font-weight="400">6%</text>
+<line x1="1249.3" x2="1249.3" y1="104" y2="484" stroke="#e7e7e7"/>
+<text x="1249.3" y="500.0" font-size="10" fill="#666666" text-anchor="middle" font-weight="400">8%</text>
+<line x1="996" x2="1376" y1="180.0" y2="180.0" stroke="#e7e7e7"/>
+<text x="989.0" y="183.5" font-size="10" fill="#666666" text-anchor="end" font-weight="400">8%</text>
+<line x1="1312.7" x2="1312.7" y1="104" y2="484" stroke="#e7e7e7"/>
+<text x="1312.7" y="500.0" font-size="10" fill="#666666" text-anchor="middle" font-weight="400">10%</text>
+<line x1="996" x2="1376" y1="104.0" y2="104.0" stroke="#e7e7e7"/>
+<text x="989.0" y="107.5" font-size="10" fill="#666666" text-anchor="end" font-weight="400">10%</text>
+<line x1="1376.0" x2="1376.0" y1="104" y2="484" stroke="#e7e7e7"/>
+<text x="1376.0" y="500.0" font-size="10" fill="#666666" text-anchor="middle" font-weight="400">12%</text>
+<line x1="996.0" y1="484.0" x2="1312.7" y2="104.0" stroke="#666666" stroke-width="1" stroke-dasharray="2 3"/>
+<text x="1004.0" y="120.0" font-size="10" fill="#666666" text-anchor="start" font-weight="400">forecast too high</text>
+<text x="1368.0" y="474.0" font-size="10" fill="#666666" text-anchor="end" font-weight="400">forecast too low</text>
+<text x="996.0" y="94.0" font-size="12.5" fill="#191919" text-anchor="start" font-weight="600">Polymarket: 7 days after open (open 30+ days)</text>
+<text x="1186.0" y="520.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">Observed: share that resolved YES</text>
+<text x="0.0" y="0.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400" transform="translate(952.0 294.0) rotate(-90)">Predicted probability (mean forecast in bin)</text>
+</g>
+<g>
+<line x1="1007.1" x2="1025.3" y1="466.8" y2="466.8" stroke="#00b894" stroke-width="1.5" stroke-opacity="0.9"/>
+<line x1="1007.1" x2="1007.1" y1="463.8" y2="469.8" stroke="#00b894" stroke-width="1.5" stroke-opacity="0.9"/>
+<line x1="1025.3" x2="1025.3" y1="463.8" y2="469.8" stroke="#00b894" stroke-width="1.5" stroke-opacity="0.9"/>
+<title>Polymarket, forecast 0-1% (mean 0.45%): 16 of 2802 resolved YES, observed 0.57% (95% interval 0.35% to 0.93%)</title>
+<circle cx="1014.1" cy="466.8" r="4.5" fill="#00b894" stroke="#ffffff" stroke-width="1.5"/>
+<text x="1030.3" y="470.3" font-size="9.5" fill="#666666" text-anchor="start" font-weight="400">n=2,802</text>
+</g>
+<g>
+<line x1="1015.9" x2="1046.8" y1="429.9" y2="429.9" stroke="#00b894" stroke-width="1.5" stroke-opacity="0.9"/>
+<line x1="1015.9" x2="1015.9" y1="426.9" y2="432.9" stroke="#00b894" stroke-width="1.5" stroke-opacity="0.9"/>
+<line x1="1046.8" x2="1046.8" y1="426.9" y2="432.9" stroke="#00b894" stroke-width="1.5" stroke-opacity="0.9"/>
+<title>Polymarket, forecast 1-2% (mean 1.4%): 17 of 1690 resolved YES, observed 1.0% (95% interval 0.63% to 1.6%)</title>
+<circle cx="1027.9" cy="429.9" r="4.5" fill="#00b894" stroke="#ffffff" stroke-width="1.5"/>
+<text x="1051.8" y="433.4" font-size="9.5" fill="#666666" text-anchor="start" font-weight="400">n=1,690</text>
+</g>
+<g>
+<line x1="1080.2" x2="1119.2" y1="357.6" y2="357.6" stroke="#00b894" stroke-width="1.5" stroke-opacity="0.9"/>
+<line x1="1080.2" x2="1080.2" y1="354.6" y2="360.6" stroke="#00b894" stroke-width="1.5" stroke-opacity="0.9"/>
+<line x1="1119.2" x2="1119.2" y1="354.6" y2="360.6" stroke="#00b894" stroke-width="1.5" stroke-opacity="0.9"/>
+<title>Polymarket, forecast 2-5% (mean 3.3%): 102 of 3169 resolved YES, observed 3.2% (95% interval 2.7% to 3.9%)</title>
+<circle cx="1097.9" cy="357.6" r="4.5" fill="#00b894" stroke="#ffffff" stroke-width="1.5"/>
+<text x="1124.2" y="361.1" font-size="9.5" fill="#666666" text-anchor="start" font-weight="400">n=3,169</text>
+</g>
+<g>
+<line x1="1164.6" x2="1210.3" y1="215.5" y2="215.5" stroke="#00b894" stroke-width="1.5" stroke-opacity="0.9"/>
+<line x1="1164.6" x2="1164.6" y1="212.5" y2="218.5" stroke="#00b894" stroke-width="1.5" stroke-opacity="0.9"/>
+<line x1="1210.3" x2="1210.3" y1="212.5" y2="218.5" stroke="#00b894" stroke-width="1.5" stroke-opacity="0.9"/>
+<title>Polymarket, forecast 5-10% (mean 7.1%): 251 of 4179 resolved YES, observed 6.0% (95% interval 5.3% to 6.8%)</title>
+<circle cx="1186.2" cy="215.5" r="4.5" fill="#00b894" stroke="#ffffff" stroke-width="1.5"/>
+<text x="1215.3" y="219.0" font-size="9.5" fill="#666666" text-anchor="start" font-weight="400">n=4,179</text>
+</g>
+<text x="20.0" y="546.0" font-size="10.5" fill="#666666" text-anchor="start" font-weight="400">Dotted diagonal: forecast = outcome. Horizontal bars: Wilson 95% interval on the observed share. One forecast per question. Labels: questions in the bin (0/n = none resolved YES).</text>
+<text x="20.0" y="561.0" font-size="10.5" fill="#666666" text-anchor="start" font-weight="400">Intervals that run past 12% are cut at the right edge; full values are in bias.json.</text>
+</svg>

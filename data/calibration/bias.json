@@ -1,0 +1,8193 @@
+{
+ "version": 1,
+ "run_date": "2026-12-12",
+ "generated_by": "python3 -I scripts/calibration/run_bias.py",
+ "method": {
+  "bins": "Fixed bins [lo, hi) on the forecast, edges 0, 0.01, 0.02, 0.05, 0.1, 0.2, 0.4, 0.6, 0.8, 0.9, 0.95, 0.98, 0.99, 1.0001. One forecast per question per horizon. mean_pred = mean forecast, obs = share resolved YES, ci_lo/ci_hi = Wilson 95% interval on obs, ratio = obs / mean_pred (below 1 = forecasts too high).",
+  "ratio_ci": "ratio_ci = Wilson interval / mean_pred. At primary horizons, where the platform groups questions (Polymarket event_id, Metaculus post_id), ratio_ci is instead a bootstrap that resamples whole groups (2000 resamples, fixed seed); the Wilson version is kept as ratio_ci_wilson.",
+  "direction": "over = ratio interval below 1 (forecasts too high); under = above 1; none = includes 1 with 30+ YES outcomes; unknown = includes 1 with fewer, or no data.",
+  "evidence_strength": "By YES outcomes below 10% at the primary horizon: none = no data, weak = fewer than 30, moderate = 30-99, strong = 100+. Literature entries are graded by hand with the reason given in the entry.",
+  "recalibration": "logit(P(YES)) = a + b * logit(forecast), forecast clipped to [0.001, 0.999], fitted by maximum likelihood at the primary horizon on forecasts below 20% (lt20) and on all forecasts (all_p). Covariance is a robust sandwich, clustered on the platform's question groups where they exist. Point intervals use the delta method on the logit scale. within_fit_support is false where fewer than 30 fitted forecasts are at or below the raw value.",
+  "ai_domain": "AI and non-AI questions are compared inside the same bins and below 10%. ratio_of_ratios_lt10 = (AI obs/pred) / (non-AI obs/pred) with a bootstrap interval. The interaction model adds an AI indicator and AI x logit(p) to the recalibration model.",
+  "correction_rule": "A correction is emitted for a source only if, at its primary horizon, (1) the 95% interval on observed/predicted for all forecasts below 10% excludes 1, (2) at least 30 of those forecasts resolved YES, and (3) the logistic curve fitted on forecasts below 20% converged with a positive slope. Where a platform has a second primary horizon, it must meet (1) and (2) too and agree in direction. Otherwise correction is null with reason 'insufficient data'. (4) The primary horizon must not carry a known sample-selection effect that pushes the same way as the measured bias (Polymarket's 'earliest' reading does: it drops markets that resolved within 30 days, which are mostly YES). The interval in (1) is an event-cluster bootstrap where the platform groups questions into events (Polymarket events, Metaculus question groups), else the Wilson interval on the observed rate divided by the mean forecast. Literature sources have no question-level rows, so no curve can be fitted and their correction is always null.",
+  "extrapolation": "The curve is fitted on forecasts that resolved within days to about a year (the questions' own horizons). Applying it to 10-year forecasts is an extrapolation: nothing in this data tests calibration at 10 years."
+ },
+ "bin_edges": [
+  0,
+  0.01,
+  0.02,
+  0.05,
+  0.1,
+  0.2,
+  0.4,
+  0.6,
+  0.8,
+  0.9,
+  0.95,
+  0.98,
+  0.99,
+  1.0001
+ ],
+ "correction_points_raw": [
+  0.002,
+  0.005,
+  0.01,
+  0.02,
+  0.05,
+  0.08
+ ],
+ "ai_rule": {
+  "category": "Artificial Intelligence",
+  "regex": "\\bAI\\b|\\bA\\.I\\.|artificial intelligence|GPT|OpenAI|Anthropic|\\bClaude\\b|\\bGemini\\b|\\bLLMs?\\b|\\bAGI\\b|DeepMind|superintelligen|machine learning|chatbot|language model|neural net|\\bASI\\b|\\bxAI\\b|\\bGrok\\b|\\bLlama\\b|Mistral|Midjourney|DALL-?E|Stable Diffusion|\\bSora\\b|Copilot|\\bBard\\b|deep learning",
+  "regex_defined_in": "scripts/calibration/analyze.py (AI_REGEX)"
+ },
+ "sources": {
+  "manifold": {
+   "label": "Manifold",
+   "kind": "platform",
+   "status": "analysed",
+   "n_questions": 40764,
+   "n_ai_questions": 3604,
+   "n_yes": 15841,
+   "rows_file": "data/calibration/manifold-c7d.jsonl",
+   "ai_classification_method": "shared keyword regex",
+   "low_prob": {
+    "direction": "over",
+    "primary_horizon": "c7d",
+    "primary_horizon_reason": "c7d = the market price 7 days after creation, for every market still open then. It is the only horizon fixed in advance for all markets. 1d/1m/6m/1y/2y are measured back from the resolution time, which depends on the outcome ('by date D' markets resolve YES early and NO at D), and 'earliest' drops markets that resolved between day 7 and day 30. c7d is also the reading furthest from resolution, so the closest available analogue of a standing long-range forecast.",
+    "lt10": {
+     "n": 3609,
+     "yes": 147,
+     "mean_pred": 0.054968,
+     "obs": 0.040732,
+     "ci_lo": 0.034756,
+     "ci_hi": 0.047684,
+     "ratio": 0.741,
+     "ratio_ci": [
+      0.6323,
+      0.8675
+     ],
+     "ratio_ci_wilson": [
+      0.6323,
+      0.8675
+     ],
+     "ratio_ci_method": "wilson"
+    },
+    "lt02": {
+     "n": 481,
+     "yes": 1,
+     "mean_pred": 0.011879,
+     "obs": 0.002079,
+     "ci_lo": 0.000367,
+     "ci_hi": 0.011681,
+     "ratio": 0.175,
+     "ratio_ci": [
+      0.0309,
+      0.9833
+     ],
+     "ratio_ci_wilson": [
+      0.0309,
+      0.9833
+     ],
+     "ratio_ci_method": "wilson"
+    },
+    "bins": [
+     {
+      "lo": 0,
+      "hi": 0.01,
+      "n": 143,
+      "yes": 1,
+      "mean_pred": 0.006871,
+      "obs": 0.006993,
+      "ci_lo": 0.001236,
+      "ci_hi": 0.038545,
+      "ratio": 1.0177,
+      "ratio_ci": [
+       0.1798,
+       5.6095
+      ]
+     },
+     {
+      "lo": 0.01,
+      "hi": 0.02,
+      "n": 338,
+      "yes": 0,
+      "mean_pred": 0.013998,
+      "obs": 0.0,
+      "ci_lo": 0.0,
+      "ci_hi": 0.011238,
+      "ratio": 0.0,
+      "ratio_ci": [
+       0.0,
+       0.8028
+      ]
+     },
+     {
+      "lo": 0.02,
+      "hi": 0.05,
+      "n": 1076,
+      "yes": 29,
+      "mean_pred": 0.035406,
+      "obs": 0.026952,
+      "ci_lo": 0.01883,
+      "ci_hi": 0.038439,
+      "ratio": 0.7612,
+      "ratio_ci": [
+       0.5318,
+       1.0857
+      ]
+     },
+     {
+      "lo": 0.05,
+      "hi": 0.1,
+      "n": 2052,
+      "yes": 117,
+      "mean_pred": 0.075325,
+      "obs": 0.057018,
+      "ci_lo": 0.047788,
+      "ci_hi": 0.067903,
+      "ratio": 0.757,
+      "ratio_ci": [
+       0.6344,
+       0.9015
+      ]
+     },
+     {
+      "lo": 0.1,
+      "hi": 0.2,
+      "n": 4417,
+      "yes": 499,
+      "mean_pred": 0.150332,
+      "obs": 0.112973,
+      "ci_lo": 0.103971,
+      "ci_hi": 0.122646,
+      "ratio": 0.7515,
+      "ratio_ci": [
+       0.6916,
+       0.8158
+      ]
+     },
+     {
+      "lo": 0.2,
+      "hi": 0.4,
+      "n": 8303,
+      "yes": 1984,
+      "mean_pred": 0.298399,
+      "obs": 0.23895,
+      "ci_lo": 0.229899,
+      "ci_hi": 0.248242,
+      "ratio": 0.8008,
+      "ratio_ci": [
+       0.7704,
+       0.8319
+      ]
+     },
+     {
+      "lo": 0.4,
+      "hi": 0.6,
+      "n": 7508,
+      "yes": 3041,
+      "mean_pred": 0.497495,
+      "obs": 0.405035,
+      "ci_lo": 0.393982,
+      "ci_hi": 0.416184,
+      "ratio": 0.8141,
+      "ratio_ci": [
+       0.7919,
+       0.8366
+      ]
+     },
+     {
+      "lo": 0.6,
+      "hi": 0.8,
+      "n": 6160,
+      "yes": 3407,
+      "mean_pred": 0.69512,
+      "obs": 0.553084,
+      "ci_lo": 0.54064,
+      "ci_hi": 0.565463,
+      "ratio": 0.7957,
+      "ratio_ci": [
+       0.7778,
+       0.8135
+      ]
+     },
+     {
+      "lo": 0.8,
+      "hi": 0.9,
+      "n": 2333,
+      "yes": 1712,
+      "mean_pred": 0.846233,
+      "obs": 0.733819,
+      "ci_lo": 0.715512,
+      "ci_hi": 0.751358,
+      "ratio": 0.8672,
+      "ratio_ci": [
+       0.8455,
+       0.8879
+      ]
+     },
+     {
+      "lo": 0.9,
+      "hi": 0.95,
+      "n": 788,
+      "yes": 684,
+      "mean_pred": 0.923344,
+      "obs": 0.86802,
+      "ci_lo": 0.842593,
+      "ci_hi": 0.889877,
+      "ratio": 0.9401,
+      "ratio_ci": [
+       0.9125,
+       0.9638
+      ]
+     },
+     {
+      "lo": 0.95,
+      "hi": 0.98,
+      "n": 351,
+      "yes": 333,
+      "mean_pred": 0.964201,
+      "obs": 0.948718,
+      "ci_lo": 0.920402,
+      "ci_hi": 0.967319,
+      "ratio": 0.9839,
+      "ratio_ci": [
+       0.9546,
+       1.0032
+      ]
+     },
+     {
+      "lo": 0.98,
+      "hi": 0.99,
+      "n": 141,
+      "yes": 138,
+      "mean_pred": 0.985292,
+      "obs": 0.978723,
+      "ci_lo": 0.939316,
+      "ci_hi": 0.992738,
+      "ratio": 0.9933,
+      "ratio_ci": [
+       0.9533,
+       1.0076
+      ]
+     },
+     {
+      "lo": 0.99,
+      "hi": 1.0001,
+      "n": 113,
+      "yes": 110,
+      "mean_pred": 0.993043,
+      "obs": 0.973451,
+      "ci_lo": 0.92484,
+      "ci_hi": 0.990931,
+      "ratio": 0.9803,
+      "ratio_ci": [
+       0.9313,
+       0.9979
+      ]
+     }
+    ],
+    "recalibration": {
+     "lt20": {
+      "n": 8026,
+      "yes": 646,
+      "a": -0.23719,
+      "b": 1.04676,
+      "se_a": 0.15557,
+      "se_b": 0.07741,
+      "cov": [
+       [
+        0.02420082,
+        0.01160437
+       ],
+       [
+        0.01160437,
+        0.005993
+       ]
+      ],
+      "cov_type": "robust sandwich, questions independent",
+      "points": [
+       {
+        "raw": 0.002,
+        "corrected": 0.001181,
+        "ci_lo": 0.000614,
+        "ci_hi": 0.002269,
+        "n_fit_forecasts_at_or_below_raw": 9,
+        "within_fit_support": false
+       },
+       {
+        "raw": 0.005,
+        "corrected": 0.003085,
+        "ci_lo": 0.001844,
+        "ci_hi": 0.005157,
+        "n_fit_forecasts_at_or_below_raw": 40,
+        "within_fit_support": true
+       },
+       {
+        "raw": 0.01,
+        "corrected": 0.006386,
+        "ci_lo": 0.004241,
+        "ci_hi": 0.009607,
+        "n_fit_forecasts_at_or_below_raw": 147,
+        "within_fit_support": true
+       },
+       {
+        "raw": 0.02,
+        "corrected": 0.013243,
+        "ci_lo": 0.009769,
+        "ci_hi": 0.017928,
+        "n_fit_forecasts_at_or_below_raw": 482,
+        "within_fit_support": true
+       },
+       {
+        "raw": 0.05,
+        "corrected": 0.034915,
+        "ci_lo": 0.029522,
+        "ci_hi": 0.04125,
+        "n_fit_forecasts_at_or_below_raw": 1564,
+        "within_fit_support": true
+       },
+       {
+        "raw": 0.08,
+        "corrected": 0.057663,
+        "ci_lo": 0.05187,
+        "ci_hi": 0.06406,
+        "n_fit_forecasts_at_or_below_raw": 2756,
+        "within_fit_support": true
+       }
+      ]
+     },
+     "all_p": {
+      "n": 33723,
+      "yes": 12055,
+      "a": -0.44718,
+      "b": 0.88603,
+      "se_a": 0.01304,
+      "se_b": 0.01133,
+      "cov": [
+       [
+        0.00017007,
+        4.66e-06
+       ],
+       [
+        4.66e-06,
+        0.00012834
+       ]
+      ],
+      "cov_type": "robust sandwich, questions independent",
+      "points": [
+       {
+        "raw": 0.002,
+        "corrected": 0.002595,
+        "ci_lo": 0.002258,
+        "ci_hi": 0.002982,
+        "n_fit_forecasts_at_or_below_raw": 9,
+        "within_fit_support": false
+       },
+       {
+        "raw": 0.005,
+        "corrected": 0.00584,
+        "ci_lo": 0.005185,
+        "ci_hi": 0.006576,
+        "n_fit_forecasts_at_or_below_raw": 40,
+        "within_fit_support": true
+       },
+       {
+        "raw": 0.01,
+        "corrected": 0.010787,
+        "ci_lo": 0.009728,
+        "ci_hi": 0.01196,
+        "n_fit_forecasts_at_or_below_raw": 147,
+        "within_fit_support": true
+       },
+       {
+        "raw": 0.02,
+        "corrected": 0.019929,
+        "ci_lo": 0.018257,
+        "ci_hi": 0.021751,
+        "n_fit_forecasts_at_or_below_raw": 482,
+        "within_fit_support": true
+       },
+       {
+        "raw": 0.05,
+        "corrected": 0.044957,
+        "ci_lo": 0.042068,
+        "ci_hi": 0.048035,
+        "n_fit_forecasts_at_or_below_raw": 1564,
+        "within_fit_support": true
+       },
+       {
+        "raw": 0.08,
+        "corrected": 0.068423,
+        "ci_lo": 0.064743,
+        "ci_hi": 0.072295,
+        "n_fit_forecasts_at_or_below_raw": 2756,
+        "within_fit_support": true
+       }
+      ]
+     },
+     "extrapolation_warning": "The curve is fitted on forecasts that resolved within days to about a year (the questions' own horizons). Applying it to 10-year forecasts is an extrapolation: nothing in this data tests calibration at 10 years."
+    },
+    "by_horizon": {
+     "1d": {
+      "n_forecasts": 32890,
+      "lt10": {
+       "n": 16454,
+       "yes": 198,
+       "mean_pred": 0.031119,
+       "obs": 0.012034,
+       "ci_lo": 0.010478,
+       "ci_hi": 0.013817,
+       "ratio": 0.3867,
+       "ratio_ci": [
+        0.3367,
+        0.444
+       ],
+       "ratio_ci_wilson": [
+        0.3367,
+        0.444
+       ],
+       "ratio_ci_method": "wilson"
+      },
+      "lt02": {
+       "n": 7015,
+       "yes": 17,
+       "mean_pred": 0.011386,
+       "obs": 0.002423,
+       "ci_lo": 0.001514,
+       "ci_hi": 0.003878,
+       "ratio": 0.2128,
+       "ratio_ci": [
+        0.1329,
+        0.3406
+       ],
+       "ratio_ci_wilson": [
+        0.1329,
+        0.3406
+       ],
+       "ratio_ci_method": "wilson"
+      },
+      "bins": [
+       {
+        "lo": 0,
+        "hi": 0.01,
+        "n": 1929,
+        "yes": 2,
+        "mean_pred": 0.006989,
+        "obs": 0.001037,
+        "ci_lo": 0.000284,
+        "ci_hi": 0.003773,
+        "ratio": 0.1484,
+        "ratio_ci": [
+         0.0407,
+         0.5398
+        ]
+       },
+       {
+        "lo": 0.01,
+        "hi": 0.02,
+        "n": 5086,
+        "yes": 15,
+        "mean_pred": 0.013053,
+        "obs": 0.002949,
+        "ci_lo": 0.001788,
+        "ci_hi": 0.004861,
+        "ratio": 0.2259,
+        "ratio_ci": [
+         0.137,
+         0.3724
+        ]
+       },
+       {
+        "lo": 0.02,
+        "hi": 0.05,
+        "n": 6095,
+        "yes": 49,
+        "mean_pred": 0.03237,
+        "obs": 0.008039,
+        "ci_lo": 0.006087,
+        "ci_hi": 0.010612,
+        "ratio": 0.2484,
+        "ratio_ci": [
+         0.188,
+         0.3278
+        ]
+       },
+       {
+        "lo": 0.05,
+        "hi": 0.1,
+        "n": 3344,
+        "yes": 132,
+        "mean_pred": 0.070237,
+        "obs": 0.039474,
+        "ci_lo": 0.033385,
+        "ci_hi": 0.046619,
+        "ratio": 0.562,
+        "ratio_ci": [
+         0.4753,
+         0.6637
+        ]
+       },
+       {
+        "lo": 0.1,
+        "hi": 0.2,
+        "n": 2329,
+        "yes": 352,
+        "mean_pred": 0.142589,
+        "obs": 0.151138,
+        "ci_lo": 0.137166,
+        "ci_hi": 0.166258,
+        "ratio": 1.06,
+        "ratio_ci": [
+         0.962,
+         1.166
+        ]
+       },
+       {
+        "lo": 0.2,
+        "hi": 0.4,
+        "n": 2075,
+        "yes": 670,
+        "mean_pred": 0.292254,
+        "obs": 0.322892,
+        "ci_lo": 0.303116,
+        "ci_hi": 0.343321,
+        "ratio": 1.1048,
+        "ratio_ci": [
+         1.0372,
+         1.1747
+        ]
+       },
+       {
+        "lo": 0.4,
+        "hi": 0.6,
+        "n": 1942,
+        "yes": 1100,
+        "mean_pred": 0.499621,
+        "obs": 0.566426,
+        "ci_lo": 0.544276,
+        "ci_hi": 0.588315,
+        "ratio": 1.1337,
+        "ratio_ci": [
+         1.0894,
+         1.1775
+        ]
+       },
+       {
+        "lo": 0.6,
+        "hi": 0.8,
+        "n": 2086,
+        "yes": 1594,
+        "mean_pred": 0.705388,
+        "obs": 0.764142,
+        "ci_lo": 0.745449,
+        "ci_hi": 0.781864,
+        "ratio": 1.0833,
+        "ratio_ci": [
+         1.0568,
+         1.1084
+        ]
+       },
+       {
+        "lo": 0.8,
+        "hi": 0.9,
+        "n": 1646,
+        "yes": 1477,
+        "mean_pred": 0.854089,
+        "obs": 0.897327,
+        "ci_lo": 0.881726,
+        "ci_hi": 0.911077,
+        "ratio": 1.0506,
+        "ratio_ci": [
+         1.0324,
+         1.0667
+        ]
+       },
+       {
+        "lo": 0.9,
+        "hi": 0.95,
+        "n": 1450,
+        "yes": 1405,
+        "mean_pred": 0.928183,
+        "obs": 0.968966,
+        "ci_lo": 0.958727,
+        "ci_hi": 0.976726,
+        "ratio": 1.0439,
+        "ratio_ci": [
+         1.0329,
+         1.0523
+        ]
+       },
+       {
+        "lo": 0.95,
+        "hi": 0.98,
+        "n": 1986,
+        "yes": 1961,
+        "mean_pred": 0.966715,
+        "obs": 0.987412,
+        "ci_lo": 0.981483,
+        "ci_hi": 0.991459,
+        "ratio": 1.0214,
+        "ratio_ci": [
+         1.0153,
+         1.0256
+        ]
+       },
+       {
+        "lo": 0.98,
+        "hi": 0.99,
+        "n": 1450,
+        "yes": 1446,
+        "mean_pred": 0.986416,
+        "obs": 0.997241,
+        "ci_lo": 0.992928,
+        "ci_hi": 0.998927,
+        "ratio": 1.011,
+        "ratio_ci": [
+         1.0066,
+         1.0127
+        ]
+       },
+       {
+        "lo": 0.99,
+        "hi": 1.0001,
+        "n": 1472,
+        "yes": 1470,
+        "mean_pred": 0.992536,
+        "obs": 0.998641,
+        "ci_lo": 0.995059,
+        "ci_hi": 0.999627,
+        "ratio": 1.0062,
+        "ratio_ci": [
+         1.0025,
+         1.0071
+        ]
+       }
+      ]
+     },
+     "1m": {
+      "n_forecasts": 24796,
+      "lt10": {
+       "n": 8682,
+       "yes": 145,
+       "mean_pred": 0.045411,
+       "obs": 0.016701,
+       "ci_lo": 0.014212,
+       "ci_hi": 0.019618,
+       "ratio": 0.3678,
+       "ratio_ci": [
+        0.3129,
+        0.432
+       ],
+       "ratio_ci_wilson": [
+        0.3129,
+        0.432
+       ],
+       "ratio_ci_method": "wilson"
+      },
+      "lt02": {
+       "n": 1749,
+       "yes": 5,
+       "mean_pred": 0.012495,
+       "obs": 0.002859,
+       "ci_lo": 0.001222,
+       "ci_hi": 0.006675,
+       "ratio": 0.2288,
+       "ratio_ci": [
+        0.0978,
+        0.5342
+       ],
+       "ratio_ci_wilson": [
+        0.0978,
+        0.5342
+       ],
+       "ratio_ci_method": "wilson"
+      },
+      "bins": [
+       {
+        "lo": 0,
+        "hi": 0.01,
+        "n": 328,
+        "yes": 0,
+        "mean_pred": 0.007313,
+        "obs": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.011576,
+        "ratio": 0.0,
+        "ratio_ci": [
+         0.0,
+         1.5829
+        ]
+       },
+       {
+        "lo": 0.01,
+        "hi": 0.02,
+        "n": 1421,
+        "yes": 5,
+        "mean_pred": 0.013691,
+        "obs": 0.003519,
+        "ci_lo": 0.001504,
+        "ci_hi": 0.008211,
+        "ratio": 0.257,
+        "ratio_ci": [
+         0.1098,
+         0.5997
+        ]
+       },
+       {
+        "lo": 0.02,
+        "hi": 0.05,
+        "n": 3453,
+        "yes": 30,
+        "mean_pred": 0.03437,
+        "obs": 0.008688,
+        "ci_lo": 0.006093,
+        "ci_hi": 0.012376,
+        "ratio": 0.2528,
+        "ratio_ci": [
+         0.1773,
+         0.3601
+        ]
+       },
+       {
+        "lo": 0.05,
+        "hi": 0.1,
+        "n": 3480,
+        "yes": 110,
+        "mean_pred": 0.072911,
+        "obs": 0.031609,
+        "ci_lo": 0.026293,
+        "ci_hi": 0.037958,
+        "ratio": 0.4335,
+        "ratio_ci": [
+         0.3606,
+         0.5206
+        ]
+       },
+       {
+        "lo": 0.1,
+        "hi": 0.2,
+        "n": 3664,
+        "yes": 390,
+        "mean_pred": 0.144147,
+        "obs": 0.106441,
+        "ci_lo": 0.096864,
+        "ci_hi": 0.116842,
+        "ratio": 0.7384,
+        "ratio_ci": [
+         0.672,
+         0.8106
+        ]
+       },
+       {
+        "lo": 0.2,
+        "hi": 0.4,
+        "n": 3403,
+        "yes": 911,
+        "mean_pred": 0.289208,
+        "obs": 0.267705,
+        "ci_lo": 0.253097,
+        "ci_hi": 0.282837,
+        "ratio": 0.9256,
+        "ratio_ci": [
+         0.8751,
+         0.978
+        ]
+       },
+       {
+        "lo": 0.4,
+        "hi": 0.6,
+        "n": 2482,
+        "yes": 1212,
+        "mean_pred": 0.497105,
+        "obs": 0.488316,
+        "ci_lo": 0.468684,
+        "ci_hi": 0.507984,
+        "ratio": 0.9823,
+        "ratio_ci": [
+         0.9428,
+         1.0219
+        ]
+       },
+       {
+        "lo": 0.6,
+        "hi": 0.8,
+        "n": 2447,
+        "yes": 1624,
+        "mean_pred": 0.702994,
+        "obs": 0.66367,
+        "ci_lo": 0.644707,
+        "ci_hi": 0.68212,
+        "ratio": 0.9441,
+        "ratio_ci": [
+         0.9171,
+         0.9703
+        ]
+       },
+       {
+        "lo": 0.8,
+        "hi": 0.9,
+        "n": 1579,
+        "yes": 1349,
+        "mean_pred": 0.852776,
+        "obs": 0.854338,
+        "ci_lo": 0.836078,
+        "ci_hi": 0.870878,
+        "ratio": 1.0018,
+        "ratio_ci": [
+         0.9804,
+         1.0212
+        ]
+       },
+       {
+        "lo": 0.9,
+        "hi": 0.95,
+        "n": 1108,
+        "yes": 1050,
+        "mean_pred": 0.926016,
+        "obs": 0.947653,
+        "ci_lo": 0.932924,
+        "ci_hi": 0.959289,
+        "ratio": 1.0234,
+        "ratio_ci": [
+         1.0075,
+         1.0359
+        ]
+       },
+       {
+        "lo": 0.95,
+        "hi": 0.98,
+        "n": 920,
+        "yes": 898,
+        "mean_pred": 0.964903,
+        "obs": 0.976087,
+        "ci_lo": 0.964059,
+        "ci_hi": 0.984156,
+        "ratio": 1.0116,
+        "ratio_ci": [
+         0.9991,
+         1.02
+        ]
+       },
+       {
+        "lo": 0.98,
+        "hi": 0.99,
+        "n": 327,
+        "yes": 326,
+        "mean_pred": 0.985378,
+        "obs": 0.996942,
+        "ci_lo": 0.982884,
+        "ci_hi": 0.99946,
+        "ratio": 1.0117,
+        "ratio_ci": [
+         0.9975,
+         1.0143
+        ]
+       },
+       {
+        "lo": 0.99,
+        "hi": 1.0001,
+        "n": 184,
+        "yes": 183,
+        "mean_pred": 0.991815,
+        "obs": 0.994565,
+        "ci_lo": 0.969862,
+        "ci_hi": 0.99904,
+        "ratio": 1.0028,
+        "ratio_ci": [
+         0.9779,
+         1.0073
+        ]
+       }
+      ]
+     },
+     "6m": {
+      "n_forecasts": 14698,
+      "lt10": {
+       "n": 3269,
+       "yes": 65,
+       "mean_pred": 0.053515,
+       "obs": 0.019884,
+       "ci_lo": 0.015631,
+       "ci_hi": 0.025263,
+       "ratio": 0.3716,
+       "ratio_ci": [
+        0.2921,
+        0.4721
+       ],
+       "ratio_ci_wilson": [
+        0.2921,
+        0.4721
+       ],
+       "ratio_ci_method": "wilson"
+      },
+      "lt02": {
+       "n": 396,
+       "yes": 5,
+       "mean_pred": 0.013161,
+       "obs": 0.012626,
+       "ci_lo": 0.005405,
+       "ci_hi": 0.029212,
+       "ratio": 0.9594,
+       "ratio_ci": [
+        0.4107,
+        2.2196
+       ],
+       "ratio_ci_wilson": [
+        0.4107,
+        2.2196
+       ],
+       "ratio_ci_method": "wilson"
+      },
+      "bins": [
+       {
+        "lo": 0,
+        "hi": 0.01,
+        "n": 68,
+        "yes": 0,
+        "mean_pred": 0.007525,
+        "obs": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.053471,
+        "ratio": 0.0,
+        "ratio_ci": [
+         0.0,
+         7.1056
+        ]
+       },
+       {
+        "lo": 0.01,
+        "hi": 0.02,
+        "n": 328,
+        "yes": 5,
+        "mean_pred": 0.014329,
+        "obs": 0.015244,
+        "ci_lo": 0.006528,
+        "ci_hi": 0.035183,
+        "ratio": 1.0638,
+        "ratio_ci": [
+         0.4556,
+         2.4553
+        ]
+       },
+       {
+        "lo": 0.02,
+        "hi": 0.05,
+        "n": 1125,
+        "yes": 10,
+        "mean_pred": 0.034977,
+        "obs": 0.008889,
+        "ci_lo": 0.004835,
+        "ci_hi": 0.016285,
+        "ratio": 0.2541,
+        "ratio_ci": [
+         0.1382,
+         0.4656
+        ]
+       },
+       {
+        "lo": 0.05,
+        "hi": 0.1,
+        "n": 1748,
+        "yes": 50,
+        "mean_pred": 0.074588,
+        "obs": 0.028604,
+        "ci_lo": 0.021764,
+        "ci_hi": 0.037512,
+        "ratio": 0.3835,
+        "ratio_ci": [
+         0.2918,
+         0.5029
+        ]
+       },
+       {
+        "lo": 0.1,
+        "hi": 0.2,
+        "n": 2489,
+        "yes": 190,
+        "mean_pred": 0.147591,
+        "obs": 0.076336,
+        "ci_lo": 0.066545,
+        "ci_hi": 0.087433,
+        "ratio": 0.5172,
+        "ratio_ci": [
+         0.4509,
+         0.5924
+        ]
+       },
+       {
+        "lo": 0.2,
+        "hi": 0.4,
+        "n": 3042,
+        "yes": 523,
+        "mean_pred": 0.291371,
+        "obs": 0.171926,
+        "ci_lo": 0.158934,
+        "ci_hi": 0.185746,
+        "ratio": 0.5901,
+        "ratio_ci": [
+         0.5455,
+         0.6375
+        ]
+       },
+       {
+        "lo": 0.4,
+        "hi": 0.6,
+        "n": 2083,
+        "yes": 825,
+        "mean_pred": 0.494656,
+        "obs": 0.396063,
+        "ci_lo": 0.37527,
+        "ci_hi": 0.417239,
+        "ratio": 0.8007,
+        "ratio_ci": [
+         0.7586,
+         0.8435
+        ]
+       },
+       {
+        "lo": 0.6,
+        "hi": 0.8,
+        "n": 1975,
+        "yes": 1142,
+        "mean_pred": 0.699378,
+        "obs": 0.578228,
+        "ci_lo": 0.556317,
+        "ci_hi": 0.599835,
+        "ratio": 0.8268,
+        "ratio_ci": [
+         0.7954,
+         0.8577
+        ]
+       },
+       {
+        "lo": 0.8,
+        "hi": 0.9,
+        "n": 1008,
+        "yes": 782,
+        "mean_pred": 0.849746,
+        "obs": 0.775794,
+        "ci_lo": 0.749028,
+        "ci_hi": 0.800465,
+        "ratio": 0.913,
+        "ratio_ci": [
+         0.8815,
+         0.942
+        ]
+       },
+       {
+        "lo": 0.9,
+        "hi": 0.95,
+        "n": 521,
+        "yes": 456,
+        "mean_pred": 0.924837,
+        "obs": 0.87524,
+        "ci_lo": 0.84409,
+        "ci_hi": 0.900897,
+        "ratio": 0.9464,
+        "ratio_ci": [
+         0.9127,
+         0.9741
+        ]
+       },
+       {
+        "lo": 0.95,
+        "hi": 0.98,
+        "n": 221,
+        "yes": 217,
+        "mean_pred": 0.96348,
+        "obs": 0.9819,
+        "ci_lo": 0.954395,
+        "ci_hi": 0.992939,
+        "ratio": 1.0191,
+        "ratio_ci": [
+         0.9906,
+         1.0306
+        ]
+       },
+       {
+        "lo": 0.98,
+        "hi": 0.99,
+        "n": 64,
+        "yes": 64,
+        "mean_pred": 0.984696,
+        "obs": 1.0,
+        "ci_lo": 0.943376,
+        "ci_hi": 1.0,
+        "ratio": 1.0155,
+        "ratio_ci": [
+         0.958,
+         1.0155
+        ]
+       },
+       {
+        "lo": 0.99,
+        "hi": 1.0001,
+        "n": 26,
+        "yes": 25,
+        "mean_pred": 0.99147,
+        "obs": 0.961538,
+        "ci_lo": 0.811072,
+        "ci_hi": 0.993178,
+        "ratio": 0.9698,
+        "ratio_ci": [
+         0.8181,
+         1.0017
+        ]
+       }
+      ]
+     },
+     "1y": {
+      "n_forecasts": 7304,
+      "lt10": {
+       "n": 1270,
+       "yes": 28,
+       "mean_pred": 0.054992,
+       "obs": 0.022047,
+       "ci_lo": 0.015297,
+       "ci_hi": 0.03168,
+       "ratio": 0.4009,
+       "ratio_ci": [
+        0.2782,
+        0.5761
+       ],
+       "ratio_ci_wilson": [
+        0.2782,
+        0.5761
+       ],
+       "ratio_ci_method": "wilson"
+      },
+      "lt02": {
+       "n": 116,
+       "yes": 0,
+       "mean_pred": 0.013235,
+       "obs": 0.0,
+       "ci_lo": 0.0,
+       "ci_hi": 0.032055,
+       "ratio": 0.0,
+       "ratio_ci": [
+        0.0,
+        2.4219
+       ],
+       "ratio_ci_wilson": [
+        0.0,
+        2.4219
+       ],
+       "ratio_ci_method": "wilson"
+      },
+      "bins": [
+       {
+        "lo": 0,
+        "hi": 0.01,
+        "n": 24,
+        "yes": 0,
+        "mean_pred": 0.007169,
+        "obs": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.137976,
+        "ratio": 0.0,
+        "ratio_ci": [
+         0.0,
+         19.2458
+        ]
+       },
+       {
+        "lo": 0.01,
+        "hi": 0.02,
+        "n": 92,
+        "yes": 0,
+        "mean_pred": 0.014818,
+        "obs": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.040081,
+        "ratio": 0.0,
+        "ratio_ci": [
+         0.0,
+         2.705
+        ]
+       },
+       {
+        "lo": 0.02,
+        "hi": 0.05,
+        "n": 455,
+        "yes": 4,
+        "mean_pred": 0.035365,
+        "obs": 0.008791,
+        "ci_lo": 0.003424,
+        "ci_hi": 0.022383,
+        "ratio": 0.2486,
+        "ratio_ci": [
+         0.0968,
+         0.6329
+        ]
+       },
+       {
+        "lo": 0.05,
+        "hi": 0.1,
+        "n": 699,
+        "yes": 24,
+        "mean_pred": 0.074698,
+        "obs": 0.034335,
+        "ci_lo": 0.02318,
+        "ci_hi": 0.05058,
+        "ratio": 0.4597,
+        "ratio_ci": [
+         0.3103,
+         0.6771
+        ]
+       },
+       {
+        "lo": 0.1,
+        "hi": 0.2,
+        "n": 1294,
+        "yes": 93,
+        "mean_pred": 0.148908,
+        "obs": 0.07187,
+        "ci_lo": 0.059029,
+        "ci_hi": 0.087246,
+        "ratio": 0.4826,
+        "ratio_ci": [
+         0.3964,
+         0.5859
+        ]
+       },
+       {
+        "lo": 0.2,
+        "hi": 0.4,
+        "n": 1722,
+        "yes": 308,
+        "mean_pred": 0.293164,
+        "obs": 0.178862,
+        "ci_lo": 0.161482,
+        "ci_hi": 0.197671,
+        "ratio": 0.6101,
+        "ratio_ci": [
+         0.5508,
+         0.6743
+        ]
+       },
+       {
+        "lo": 0.4,
+        "hi": 0.6,
+        "n": 1139,
+        "yes": 363,
+        "mean_pred": 0.495552,
+        "obs": 0.318701,
+        "ci_lo": 0.292287,
+        "ci_hi": 0.346333,
+        "ratio": 0.6431,
+        "ratio_ci": [
+         0.5898,
+         0.6989
+        ]
+       },
+       {
+        "lo": 0.6,
+        "hi": 0.8,
+        "n": 1089,
+        "yes": 563,
+        "mean_pred": 0.70212,
+        "obs": 0.516988,
+        "ci_lo": 0.487301,
+        "ci_hi": 0.546555,
+        "ratio": 0.7363,
+        "ratio_ci": [
+         0.694,
+         0.7784
+        ]
+       },
+       {
+        "lo": 0.8,
+        "hi": 0.9,
+        "n": 494,
+        "yes": 357,
+        "mean_pred": 0.849819,
+        "obs": 0.722672,
+        "ci_lo": 0.681591,
+        "ci_hi": 0.760317,
+        "ratio": 0.8504,
+        "ratio_ci": [
+         0.802,
+         0.8947
+        ]
+       },
+       {
+        "lo": 0.9,
+        "hi": 0.95,
+        "n": 196,
+        "yes": 167,
+        "mean_pred": 0.923386,
+        "obs": 0.852041,
+        "ci_lo": 0.795583,
+        "ci_hi": 0.894964,
+        "ratio": 0.9227,
+        "ratio_ci": [
+         0.8616,
+         0.9692
+        ]
+       },
+       {
+        "lo": 0.95,
+        "hi": 0.98,
+        "n": 81,
+        "yes": 76,
+        "mean_pred": 0.964123,
+        "obs": 0.938272,
+        "ci_lo": 0.863508,
+        "ci_hi": 0.973347,
+        "ratio": 0.9732,
+        "ratio_ci": [
+         0.8956,
+         1.0096
+        ]
+       },
+       {
+        "lo": 0.98,
+        "hi": 0.99,
+        "n": 16,
+        "yes": 15,
+        "mean_pred": 0.984875,
+        "obs": 0.9375,
+        "ci_lo": 0.716713,
+        "ci_hi": 0.988881,
+        "ratio": 0.9519,
+        "ratio_ci": [
+         0.7277,
+         1.0041
+        ]
+       },
+       {
+        "lo": 0.99,
+        "hi": 1.0001,
+        "n": 3,
+        "yes": 3,
+        "mean_pred": 0.991627,
+        "obs": 1.0,
+        "ci_lo": 0.438503,
+        "ci_hi": 1.0,
+        "ratio": 1.0084,
+        "ratio_ci": [
+         0.4422,
+         1.0084
+        ]
+       }
+      ]
+     },
+     "2y": {
+      "n_forecasts": 1781,
+      "lt10": {
+       "n": 270,
+       "yes": 3,
+       "mean_pred": 0.061006,
+       "obs": 0.011111,
+       "ci_lo": 0.003786,
+       "ci_hi": 0.032153,
+       "ratio": 0.1821,
+       "ratio_ci": [
+        0.0621,
+        0.527
+       ],
+       "ratio_ci_wilson": [
+        0.0621,
+        0.527
+       ],
+       "ratio_ci_method": "wilson"
+      },
+      "lt02": {
+       "n": 13,
+       "yes": 0,
+       "mean_pred": 0.013974,
+       "obs": 0.0,
+       "ci_lo": 0.0,
+       "ci_hi": 0.228095,
+       "ratio": 0.0,
+       "ratio_ci": [
+        0.0,
+        16.3225
+       ],
+       "ratio_ci_wilson": [
+        0.0,
+        16.3225
+       ],
+       "ratio_ci_method": "wilson"
+      },
+      "bins": [
+       {
+        "lo": 0,
+        "hi": 0.01,
+        "n": 3,
+        "yes": 0,
+        "mean_pred": 0.009158,
+        "obs": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.561497,
+        "ratio": 0.0,
+        "ratio_ci": [
+         0.0,
+         61.3118
+        ]
+       },
+       {
+        "lo": 0.01,
+        "hi": 0.02,
+        "n": 10,
+        "yes": 0,
+        "mean_pred": 0.015419,
+        "obs": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.277533,
+        "ratio": 0.0,
+        "ratio_ci": [
+         0.0,
+         17.9992
+        ]
+       },
+       {
+        "lo": 0.02,
+        "hi": 0.05,
+        "n": 80,
+        "yes": 1,
+        "mean_pred": 0.035291,
+        "obs": 0.0125,
+        "ci_lo": 0.00221,
+        "ci_hi": 0.067463,
+        "ratio": 0.3542,
+        "ratio_ci": [
+         0.0626,
+         1.9116
+        ]
+       },
+       {
+        "lo": 0.05,
+        "hi": 0.1,
+        "n": 177,
+        "yes": 2,
+        "mean_pred": 0.076083,
+        "obs": 0.011299,
+        "ci_lo": 0.003104,
+        "ci_hi": 0.040257,
+        "ratio": 0.1485,
+        "ratio_ci": [
+         0.0408,
+         0.5291
+        ]
+       },
+       {
+        "lo": 0.1,
+        "hi": 0.2,
+        "n": 288,
+        "yes": 21,
+        "mean_pred": 0.151665,
+        "obs": 0.072917,
+        "ci_lo": 0.048184,
+        "ci_hi": 0.108893,
+        "ratio": 0.4808,
+        "ratio_ci": [
+         0.3177,
+         0.718
+        ]
+       },
+       {
+        "lo": 0.2,
+        "hi": 0.4,
+        "n": 452,
+        "yes": 101,
+        "mean_pred": 0.292906,
+        "obs": 0.223451,
+        "ci_lo": 0.187471,
+        "ci_hi": 0.264093,
+        "ratio": 0.7629,
+        "ratio_ci": [
+         0.64,
+         0.9016
+        ]
+       },
+       {
+        "lo": 0.4,
+        "hi": 0.6,
+        "n": 281,
+        "yes": 100,
+        "mean_pred": 0.496554,
+        "obs": 0.355872,
+        "ci_lo": 0.302181,
+        "ci_hi": 0.41345,
+        "ratio": 0.7167,
+        "ratio_ci": [
+         0.6086,
+         0.8326
+        ]
+       },
+       {
+        "lo": 0.6,
+        "hi": 0.8,
+        "n": 294,
+        "yes": 178,
+        "mean_pred": 0.701007,
+        "obs": 0.605442,
+        "ci_lo": 0.548559,
+        "ci_hi": 0.659606,
+        "ratio": 0.8637,
+        "ratio_ci": [
+         0.7825,
+         0.9409
+        ]
+       },
+       {
+        "lo": 0.8,
+        "hi": 0.9,
+        "n": 138,
+        "yes": 106,
+        "mean_pred": 0.846576,
+        "obs": 0.768116,
+        "ci_lo": 0.691022,
+        "ci_hi": 0.830687,
+        "ratio": 0.9073,
+        "ratio_ci": [
+         0.8163,
+         0.9812
+        ]
+       },
+       {
+        "lo": 0.9,
+        "hi": 0.95,
+        "n": 38,
+        "yes": 34,
+        "mean_pred": 0.923263,
+        "obs": 0.894737,
+        "ci_lo": 0.758695,
+        "ci_hi": 0.958297,
+        "ratio": 0.9691,
+        "ratio_ci": [
+         0.8218,
+         1.0379
+        ]
+       },
+       {
+        "lo": 0.95,
+        "hi": 0.98,
+        "n": 13,
+        "yes": 13,
+        "mean_pred": 0.961654,
+        "obs": 1.0,
+        "ci_lo": 0.771905,
+        "ci_hi": 1.0,
+        "ratio": 1.0399,
+        "ratio_ci": [
+         0.8027,
+         1.0399
+        ]
+       },
+       {
+        "lo": 0.98,
+        "hi": 0.99,
+        "n": 5,
+        "yes": 5,
+        "mean_pred": 0.986217,
+        "obs": 1.0,
+        "ci_lo": 0.565518,
+        "ci_hi": 1.0,
+        "ratio": 1.014,
+        "ratio_ci": [
+         0.5734,
+         1.014
+        ]
+       },
+       {
+        "lo": 0.99,
+        "hi": 1.0001,
+        "n": 2,
+        "yes": 2,
+        "mean_pred": 0.992282,
+        "obs": 1.0,
+        "ci_lo": 0.34238,
+        "ci_hi": 1.0,
+        "ratio": 1.0078,
+        "ratio_ci": [
+         0.345,
+         1.0078
+        ]
+       }
+      ]
+     },
+     "earliest": {
+      "n_forecasts": 26590,
+      "lt10": {
+       "n": 2516,
+       "yes": 91,
+       "mean_pred": 0.059986,
+       "obs": 0.036169,
+       "ci_lo": 0.029551,
+       "ci_hi": 0.0442,
+       "ratio": 0.603,
+       "ratio_ci": [
+        0.4926,
+        0.7368
+       ],
+       "ratio_ci_wilson": [
+        0.4926,
+        0.7368
+       ],
+       "ratio_ci_method": "wilson"
+      },
+      "lt02": {
+       "n": 170,
+       "yes": 0,
+       "mean_pred": 0.013659,
+       "obs": 0.0,
+       "ci_lo": 0.0,
+       "ci_hi": 0.022097,
+       "ratio": 0.0,
+       "ratio_ci": [
+        0.0,
+        1.6178
+       ],
+       "ratio_ci_wilson": [
+        0.0,
+        1.6178
+       ],
+       "ratio_ci_method": "wilson"
+      },
+      "bins": [
+       {
+        "lo": 0,
+        "hi": 0.01,
+        "n": 33,
+        "yes": 0,
+        "mean_pred": 0.007527,
+        "obs": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.10427,
+        "ratio": 0.0,
+        "ratio_ci": [
+         0.0,
+         13.8523
+        ]
+       },
+       {
+        "lo": 0.01,
+        "hi": 0.02,
+        "n": 137,
+        "yes": 0,
+        "mean_pred": 0.015136,
+        "obs": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.027275,
+        "ratio": 0.0,
+        "ratio_ci": [
+         0.0,
+         1.802
+        ]
+       },
+       {
+        "lo": 0.02,
+        "hi": 0.05,
+        "n": 728,
+        "yes": 13,
+        "mean_pred": 0.03596,
+        "obs": 0.017857,
+        "ci_lo": 0.010465,
+        "ci_hi": 0.030311,
+        "ratio": 0.4966,
+        "ratio_ci": [
+         0.291,
+         0.8429
+        ]
+       },
+       {
+        "lo": 0.05,
+        "hi": 0.1,
+        "n": 1618,
+        "yes": 78,
+        "mean_pred": 0.075663,
+        "obs": 0.048208,
+        "ci_lo": 0.038798,
+        "ci_hi": 0.059757,
+        "ratio": 0.6371,
+        "ratio_ci": [
+         0.5128,
+         0.7898
+        ]
+       },
+       {
+        "lo": 0.1,
+        "hi": 0.2,
+        "n": 3646,
+        "yes": 372,
+        "mean_pred": 0.150614,
+        "obs": 0.10203,
+        "ci_lo": 0.09262,
+        "ci_hi": 0.112277,
+        "ratio": 0.6774,
+        "ratio_ci": [
+         0.6149,
+         0.7455
+        ]
+       },
+       {
+        "lo": 0.2,
+        "hi": 0.4,
+        "n": 6922,
+        "yes": 1531,
+        "mean_pred": 0.298347,
+        "obs": 0.221179,
+        "ci_lo": 0.211558,
+        "ci_hi": 0.231109,
+        "ratio": 0.7413,
+        "ratio_ci": [
+         0.7091,
+         0.7746
+        ]
+       },
+       {
+        "lo": 0.4,
+        "hi": 0.6,
+        "n": 6124,
+        "yes": 2347,
+        "mean_pred": 0.49665,
+        "obs": 0.383246,
+        "ci_lo": 0.371146,
+        "ci_hi": 0.395492,
+        "ratio": 0.7717,
+        "ratio_ci": [
+         0.7473,
+         0.7963
+        ]
+       },
+       {
+        "lo": 0.6,
+        "hi": 0.8,
+        "n": 4959,
+        "yes": 2595,
+        "mean_pred": 0.694075,
+        "obs": 0.523291,
+        "ci_lo": 0.509377,
+        "ci_hi": 0.537169,
+        "ratio": 0.7539,
+        "ratio_ci": [
+         0.7339,
+         0.7739
+        ]
+       },
+       {
+        "lo": 0.8,
+        "hi": 0.9,
+        "n": 1725,
+        "yes": 1205,
+        "mean_pred": 0.845727,
+        "obs": 0.698551,
+        "ci_lo": 0.676474,
+        "ci_hi": 0.719745,
+        "ratio": 0.826,
+        "ratio_ci": [
+         0.7999,
+         0.851
+        ]
+       },
+       {
+        "lo": 0.9,
+        "hi": 0.95,
+        "n": 482,
+        "yes": 397,
+        "mean_pred": 0.92225,
+        "obs": 0.823651,
+        "ci_lo": 0.787107,
+        "ci_hi": 0.855078,
+        "ratio": 0.8931,
+        "ratio_ci": [
+         0.8535,
+         0.9272
+        ]
+       },
+       {
+        "lo": 0.95,
+        "hi": 0.98,
+        "n": 152,
+        "yes": 142,
+        "mean_pred": 0.962502,
+        "obs": 0.934211,
+        "ci_lo": 0.883139,
+        "ci_hi": 0.963875,
+        "ratio": 0.9706,
+        "ratio_ci": [
+         0.9175,
+         1.0014
+        ]
+       },
+       {
+        "lo": 0.98,
+        "hi": 0.99,
+        "n": 44,
+        "yes": 41,
+        "mean_pred": 0.984464,
+        "obs": 0.931818,
+        "ci_lo": 0.81775,
+        "ci_hi": 0.976541,
+        "ratio": 0.9465,
+        "ratio_ci": [
+         0.8307,
+         0.992
+        ]
+       },
+       {
+        "lo": 0.99,
+        "hi": 1.0001,
+        "n": 20,
+        "yes": 18,
+        "mean_pred": 0.993547,
+        "obs": 0.9,
+        "ci_lo": 0.698966,
+        "ci_hi": 0.972134,
+        "ratio": 0.9058,
+        "ratio_ci": [
+         0.7035,
+         0.9784
+        ]
+       }
+      ]
+     },
+     "c7d": {
+      "n_forecasts": 33723,
+      "lt10": {
+       "n": 3609,
+       "yes": 147,
+       "mean_pred": 0.054968,
+       "obs": 0.040732,
+       "ci_lo": 0.034756,
+       "ci_hi": 0.047684,
+       "ratio": 0.741,
+       "ratio_ci": [
+        0.6323,
+        0.8675
+       ],
+       "ratio_ci_wilson": [
+        0.6323,
+        0.8675
+       ],
+       "ratio_ci_method": "wilson"
+      },
+      "lt02": {
+       "n": 481,
+       "yes": 1,
+       "mean_pred": 0.011879,
+       "obs": 0.002079,
+       "ci_lo": 0.000367,
+       "ci_hi": 0.011681,
+       "ratio": 0.175,
+       "ratio_ci": [
+        0.0309,
+        0.9833
+       ],
+       "ratio_ci_wilson": [
+        0.0309,
+        0.9833
+       ],
+       "ratio_ci_method": "wilson"
+      },
+      "bins": [
+       {
+        "lo": 0,
+        "hi": 0.01,
+        "n": 143,
+        "yes": 1,
+        "mean_pred": 0.006871,
+        "obs": 0.006993,
+        "ci_lo": 0.001236,
+        "ci_hi": 0.038545,
+        "ratio": 1.0177,
+        "ratio_ci": [
+         0.1798,
+         5.6095
+        ]
+       },
+       {
+        "lo": 0.01,
+        "hi": 0.02,
+        "n": 338,
+        "yes": 0,
+        "mean_pred": 0.013998,
+        "obs": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.011238,
+        "ratio": 0.0,
+        "ratio_ci": [
+         0.0,
+         0.8028
+        ]
+       },
+       {
+        "lo": 0.02,
+        "hi": 0.05,
+        "n": 1076,
+        "yes": 29,
+        "mean_pred": 0.035406,
+        "obs": 0.026952,
+        "ci_lo": 0.01883,
+        "ci_hi": 0.038439,
+        "ratio": 0.7612,
+        "ratio_ci": [
+         0.5318,
+         1.0857
+        ]
+       },
+       {
+        "lo": 0.05,
+        "hi": 0.1,
+        "n": 2052,
+        "yes": 117,
+        "mean_pred": 0.075325,
+        "obs": 0.057018,
+        "ci_lo": 0.047788,
+        "ci_hi": 0.067903,
+        "ratio": 0.757,
+        "ratio_ci": [
+         0.6344,
+         0.9015
+        ]
+       },
+       {
+        "lo": 0.1,
+        "hi": 0.2,
+        "n": 4417,
+        "yes": 499,
+        "mean_pred": 0.150332,
+        "obs": 0.112973,
+        "ci_lo": 0.103971,
+        "ci_hi": 0.122646,
+        "ratio": 0.7515,
+        "ratio_ci": [
+         0.6916,
+         0.8158
+        ]
+       },
+       {
+        "lo": 0.2,
+        "hi": 0.4,
+        "n": 8303,
+        "yes": 1984,
+        "mean_pred": 0.298399,
+        "obs": 0.23895,
+        "ci_lo": 0.229899,
+        "ci_hi": 0.248242,
+        "ratio": 0.8008,
+        "ratio_ci": [
+         0.7704,
+         0.8319
+        ]
+       },
+       {
+        "lo": 0.4,
+        "hi": 0.6,
+        "n": 7508,
+        "yes": 3041,
+        "mean_pred": 0.497495,
+        "obs": 0.405035,
+        "ci_lo": 0.393982,
+        "ci_hi": 0.416184,
+        "ratio": 0.8141,
+        "ratio_ci": [
+         0.7919,
+         0.8366
+        ]
+       },
+       {
+        "lo": 0.6,
+        "hi": 0.8,
+        "n": 6160,
+        "yes": 3407,
+        "mean_pred": 0.69512,
+        "obs": 0.553084,
+        "ci_lo": 0.54064,
+        "ci_hi": 0.565463,
+        "ratio": 0.7957,
+        "ratio_ci": [
+         0.7778,
+         0.8135
+        ]
+       },
+       {
+        "lo": 0.8,
+        "hi": 0.9,
+        "n": 2333,
+        "yes": 1712,
+        "mean_pred": 0.846233,
+        "obs": 0.733819,
+        "ci_lo": 0.715512,
+        "ci_hi": 0.751358,
+        "ratio": 0.8672,
+        "ratio_ci": [
+         0.8455,
+         0.8879
+        ]
+       },
+       {
+        "lo": 0.9,
+        "hi": 0.95,
+        "n": 788,
+        "yes": 684,
+        "mean_pred": 0.923344,
+        "obs": 0.86802,
+        "ci_lo": 0.842593,
+        "ci_hi": 0.889877,
+        "ratio": 0.9401,
+        "ratio_ci": [
+         0.9125,
+         0.9638
+        ]
+       },
+       {
+        "lo": 0.95,
+        "hi": 0.98,
+        "n": 351,
+        "yes": 333,
+        "mean_pred": 0.964201,
+        "obs": 0.948718,
+        "ci_lo": 0.920402,
+        "ci_hi": 0.967319,
+        "ratio": 0.9839,
+        "ratio_ci": [
+         0.9546,
+         1.0032
+        ]
+       },
+       {
+        "lo": 0.98,
+        "hi": 0.99,
+        "n": 141,
+        "yes": 138,
+        "mean_pred": 0.985292,
+        "obs": 0.978723,
+        "ci_lo": 0.939316,
+        "ci_hi": 0.992738,
+        "ratio": 0.9933,
+        "ratio_ci": [
+         0.9533,
+         1.0076
+        ]
+       },
+       {
+        "lo": 0.99,
+        "hi": 1.0001,
+        "n": 113,
+        "yes": 110,
+        "mean_pred": 0.993043,
+        "obs": 0.973451,
+        "ci_lo": 0.92484,
+        "ci_hi": 0.990931,
+        "ratio": 0.9803,
+        "ratio_ci": [
+         0.9313,
+         0.9979
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "ai_domain": {
+    "direction": "over",
+    "direction_meaning": "bias of forecasts below 10% on AI questions themselves (over = forecasts too high)",
+    "vs_non_ai": "unknown",
+    "vs_non_ai_meaning": "from the ratio of ratios below 10%: ai_more_over = AI questions resolve YES less often relative to their forecasts than non-AI questions do; unknown = interval includes 1 and fewer than 30 AI YES outcomes",
+    "horizon": "c7d",
+    "ai": {
+     "lt10": {
+      "n": 341,
+      "yes": 9,
+      "mean_pred": 0.057693,
+      "obs": 0.026393,
+      "ci_lo": 0.013946,
+      "ci_hi": 0.049391,
+      "ratio": 0.4575,
+      "ratio_ci": [
+       0.2417,
+       0.8561
+      ],
+      "ratio_ci_wilson": [
+       0.2417,
+       0.8561
+      ],
+      "ratio_ci_method": "wilson"
+     },
+     "lt02": {
+      "n": 41,
+      "yes": 0,
+      "mean_pred": 0.010944,
+      "obs": 0.0,
+      "ci_lo": 0.0,
+      "ci_hi": 0.085668,
+      "ratio": 0.0,
+      "ratio_ci": [
+       0.0,
+       7.8281
+      ],
+      "ratio_ci_wilson": [
+       0.0,
+       7.8281
+      ],
+      "ratio_ci_method": "wilson"
+     },
+     "bins": [
+      {
+       "lo": 0,
+       "hi": 0.01,
+       "n": 21,
+       "yes": 0,
+       "mean_pred": 0.007915,
+       "obs": 0.0,
+       "ci_lo": 0.0,
+       "ci_hi": 0.154639,
+       "ratio": 0.0,
+       "ratio_ci": [
+        0.0,
+        19.5367
+       ]
+      },
+      {
+       "lo": 0.01,
+       "hi": 0.02,
+       "n": 20,
+       "yes": 0,
+       "mean_pred": 0.014123,
+       "obs": 0.0,
+       "ci_lo": 0.0,
+       "ci_hi": 0.161125,
+       "ratio": 0.0,
+       "ratio_ci": [
+        0.0,
+        11.4084
+       ]
+      },
+      {
+       "lo": 0.02,
+       "hi": 0.05,
+       "n": 87,
+       "yes": 1,
+       "mean_pred": 0.034802,
+       "obs": 0.011494,
+       "ci_lo": 0.002032,
+       "ci_hi": 0.062272,
+       "ratio": 0.3303,
+       "ratio_ci": [
+        0.0584,
+        1.7893
+       ]
+      },
+      {
+       "lo": 0.05,
+       "hi": 0.1,
+       "n": 213,
+       "yes": 8,
+       "mean_pred": 0.076041,
+       "obs": 0.037559,
+       "ci_lo": 0.019152,
+       "ci_hi": 0.07235,
+       "ratio": 0.4939,
+       "ratio_ci": [
+        0.2519,
+        0.9515
+       ]
+      },
+      {
+       "lo": 0.1,
+       "hi": 0.2,
+       "n": 467,
+       "yes": 45,
+       "mean_pred": 0.151248,
+       "obs": 0.09636,
+       "ci_lo": 0.072797,
+       "ci_hi": 0.126509,
+       "ratio": 0.6371,
+       "ratio_ci": [
+        0.4813,
+        0.8364
+       ]
+      },
+      {
+       "lo": 0.2,
+       "hi": 0.4,
+       "n": 832,
+       "yes": 162,
+       "mean_pred": 0.297734,
+       "obs": 0.194712,
+       "ci_lo": 0.169233,
+       "ci_hi": 0.222996,
+       "ratio": 0.654,
+       "ratio_ci": [
+        0.5684,
+        0.749
+       ]
+      },
+      {
+       "lo": 0.4,
+       "hi": 0.6,
+       "n": 643,
+       "yes": 224,
+       "mean_pred": 0.495285,
+       "obs": 0.348367,
+       "ci_lo": 0.312539,
+       "ci_hi": 0.385996,
+       "ratio": 0.7034,
+       "ratio_ci": [
+        0.631,
+        0.7793
+       ]
+      },
+      {
+       "lo": 0.6,
+       "hi": 0.8,
+       "n": 654,
+       "yes": 334,
+       "mean_pred": 0.696595,
+       "obs": 0.510703,
+       "ci_lo": 0.472441,
+       "ci_hi": 0.54884,
+       "ratio": 0.7331,
+       "ratio_ci": [
+        0.6782,
+        0.7879
+       ]
+      },
+      {
+       "lo": 0.8,
+       "hi": 0.9,
+       "n": 243,
+       "yes": 186,
+       "mean_pred": 0.847465,
+       "obs": 0.765432,
+       "ci_lo": 0.70828,
+       "ci_hi": 0.814322,
+       "ratio": 0.9032,
+       "ratio_ci": [
+        0.8358,
+        0.9609
+       ]
+      },
+      {
+       "lo": 0.9,
+       "hi": 0.95,
+       "n": 81,
+       "yes": 73,
+       "mean_pred": 0.921966,
+       "obs": 0.901235,
+       "ci_lo": 0.817035,
+       "ci_hi": 0.9491,
+       "ratio": 0.9775,
+       "ratio_ci": [
+        0.8862,
+        1.0294
+       ]
+      },
+      {
+       "lo": 0.95,
+       "hi": 0.98,
+       "n": 26,
+       "yes": 25,
+       "mean_pred": 0.962541,
+       "obs": 0.961538,
+       "ci_lo": 0.811072,
+       "ci_hi": 0.993178,
+       "ratio": 0.999,
+       "ratio_ci": [
+        0.8426,
+        1.0318
+       ]
+      },
+      {
+       "lo": 0.98,
+       "hi": 0.99,
+       "n": 8,
+       "yes": 8,
+       "mean_pred": 0.985389,
+       "obs": 1.0,
+       "ci_lo": 0.675592,
+       "ci_hi": 1.0,
+       "ratio": 1.0148,
+       "ratio_ci": [
+        0.6856,
+        1.0148
+       ]
+      },
+      {
+       "lo": 0.99,
+       "hi": 1.0001,
+       "n": 3,
+       "yes": 3,
+       "mean_pred": 0.99025,
+       "obs": 1.0,
+       "ci_lo": 0.438503,
+       "ci_hi": 1.0,
+       "ratio": 1.0098,
+       "ratio_ci": [
+        0.4428,
+        1.0098
+       ]
+      }
+     ],
+     "n_questions": 3604
+    },
+    "non_ai": {
+     "lt10": {
+      "n": 3268,
+      "yes": 138,
+      "mean_pred": 0.054683,
+      "obs": 0.042228,
+      "ci_lo": 0.035853,
+      "ci_hi": 0.049677,
+      "ratio": 0.7722,
+      "ratio_ci": [
+       0.6557,
+       0.9085
+      ],
+      "ratio_ci_wilson": [
+       0.6557,
+       0.9085
+      ],
+      "ratio_ci_method": "wilson"
+     },
+     "lt02": {
+      "n": 440,
+      "yes": 1,
+      "mean_pred": 0.011966,
+      "obs": 0.002273,
+      "ci_lo": 0.000401,
+      "ci_hi": 0.01276,
+      "ratio": 0.1899,
+      "ratio_ci": [
+       0.0335,
+       1.0663
+      ],
+      "ratio_ci_wilson": [
+       0.0335,
+       1.0663
+      ],
+      "ratio_ci_method": "wilson"
+     },
+     "bins": [
+      {
+       "lo": 0,
+       "hi": 0.01,
+       "n": 122,
+       "yes": 1,
+       "mean_pred": 0.006692,
+       "obs": 0.008197,
+       "ci_lo": 0.001448,
+       "ci_hi": 0.044971,
+       "ratio": 1.2249,
+       "ratio_ci": [
+        0.2164,
+        6.7204
+       ]
+      },
+      {
+       "lo": 0.01,
+       "hi": 0.02,
+       "n": 318,
+       "yes": 0,
+       "mean_pred": 0.01399,
+       "obs": 0.0,
+       "ci_lo": 0.0,
+       "ci_hi": 0.011936,
+       "ratio": 0.0,
+       "ratio_ci": [
+        0.0,
+        0.8532
+       ]
+      },
+      {
+       "lo": 0.02,
+       "hi": 0.05,
+       "n": 989,
+       "yes": 28,
+       "mean_pred": 0.035459,
+       "obs": 0.028311,
+       "ci_lo": 0.019659,
+       "ci_hi": 0.040614,
+       "ratio": 0.7984,
+       "ratio_ci": [
+        0.5544,
+        1.1454
+       ]
+      },
+      {
+       "lo": 0.05,
+       "hi": 0.1,
+       "n": 1839,
+       "yes": 109,
+       "mean_pred": 0.075242,
+       "obs": 0.059271,
+       "ci_lo": 0.04937,
+       "ci_hi": 0.07101,
+       "ratio": 0.7877,
+       "ratio_ci": [
+        0.6561,
+        0.9438
+       ]
+      },
+      {
+       "lo": 0.1,
+       "hi": 0.2,
+       "n": 3950,
+       "yes": 454,
+       "mean_pred": 0.150224,
+       "obs": 0.114937,
+       "ci_lo": 0.105362,
+       "ci_hi": 0.125259,
+       "ratio": 0.7651,
+       "ratio_ci": [
+        0.7014,
+        0.8338
+       ]
+      },
+      {
+       "lo": 0.2,
+       "hi": 0.4,
+       "n": 7471,
+       "yes": 1822,
+       "mean_pred": 0.298473,
+       "obs": 0.243876,
+       "ci_lo": 0.234272,
+       "ci_hi": 0.253744,
+       "ratio": 0.8171,
+       "ratio_ci": [
+        0.7849,
+        0.8501
+       ]
+      },
+      {
+       "lo": 0.4,
+       "hi": 0.6,
+       "n": 6865,
+       "yes": 2817,
+       "mean_pred": 0.497702,
+       "obs": 0.410342,
+       "ci_lo": 0.39876,
+       "ci_hi": 0.422025,
+       "ratio": 0.8245,
+       "ratio_ci": [
+        0.8012,
+        0.8479
+       ]
+      },
+      {
+       "lo": 0.6,
+       "hi": 0.8,
+       "n": 5506,
+       "yes": 3073,
+       "mean_pred": 0.694944,
+       "obs": 0.558118,
+       "ci_lo": 0.544965,
+       "ci_hi": 0.571191,
+       "ratio": 0.8031,
+       "ratio_ci": [
+        0.7842,
+        0.8219
+       ]
+      },
+      {
+       "lo": 0.8,
+       "hi": 0.9,
+       "n": 2090,
+       "yes": 1526,
+       "mean_pred": 0.846089,
+       "obs": 0.730144,
+       "ci_lo": 0.710704,
+       "ci_hi": 0.748739,
+       "ratio": 0.863,
+       "ratio_ci": [
+        0.84,
+        0.8849
+       ]
+      },
+      {
+       "lo": 0.9,
+       "hi": 0.95,
+       "n": 707,
+       "yes": 611,
+       "mean_pred": 0.923502,
+       "obs": 0.864215,
+       "ci_lo": 0.836987,
+       "ci_hi": 0.887506,
+       "ratio": 0.9358,
+       "ratio_ci": [
+        0.9063,
+        0.961
+       ]
+      },
+      {
+       "lo": 0.95,
+       "hi": 0.98,
+       "n": 325,
+       "yes": 308,
+       "mean_pred": 0.964334,
+       "obs": 0.947692,
+       "ci_lo": 0.917837,
+       "ci_hi": 0.967088,
+       "ratio": 0.9827,
+       "ratio_ci": [
+        0.9518,
+        1.0029
+       ]
+      },
+      {
+       "lo": 0.98,
+       "hi": 0.99,
+       "n": 133,
+       "yes": 130,
+       "mean_pred": 0.985286,
+       "obs": 0.977444,
+       "ci_lo": 0.935782,
+       "ci_hi": 0.9923,
+       "ratio": 0.992,
+       "ratio_ci": [
+        0.9498,
+        1.0071
+       ]
+      },
+      {
+       "lo": 0.99,
+       "hi": 1.0001,
+       "n": 110,
+       "yes": 107,
+       "mean_pred": 0.993119,
+       "obs": 0.972727,
+       "ci_lo": 0.922869,
+       "ci_hi": 0.990682,
+       "ratio": 0.9795,
+       "ratio_ci": [
+        0.9293,
+        0.9975
+       ]
+      }
+     ],
+     "n_questions": 37160
+    },
+    "ratio_of_ratios_lt10": {
+     "value": 0.5924,
+     "ci": [
+      0.2485,
+      1.0115
+     ],
+     "method": "bootstrap, 2000 resamples of questions",
+     "resamples_skipped": 0
+    },
+    "interaction": {
+     "model": "outcome ~ intercept + logit_p + ai + ai_x_logit_p, logit_p = logit(forecast) - logit(0.05); 'ai' is the log-odds shift for AI questions at a 5% forecast",
+     "lt20": {
+      "n": 8026,
+      "n_ai": 808,
+      "yes_ai": 54,
+      "yes_non_ai": 592,
+      "fitted": true,
+      "coefficients": {
+       "intercept": {
+        "coef": -3.2859,
+        "se": 0.0919,
+        "z": -35.755,
+        "p": 5.47e-280
+       },
+       "logit_p": {
+        "coef": 1.0397,
+        "se": 0.0807,
+        "z": 12.88,
+        "p": 5.83e-38
+       },
+       "ai": {
+        "coef": -0.426,
+        "se": 0.3285,
+        "z": -1.297,
+        "p": 0.195
+       },
+       "ai_x_logit_p": {
+        "coef": 0.1409,
+        "se": 0.2766,
+        "z": 0.509,
+        "p": 0.611
+       }
+      },
+      "joint_test_ai_terms": {
+       "wald_chi2_2df": 3.7,
+       "p": 0.157
+      },
+      "p_interaction": 0.611,
+      "se_type": "robust sandwich, questions independent"
+     },
+     "all_p": {
+      "n": 33723,
+      "n_ai": 3298,
+      "yes_ai": 1069,
+      "yes_non_ai": 10986,
+      "fitted": true,
+      "coefficients": {
+       "intercept": {
+        "coef": -3.0123,
+        "se": 0.037,
+        "z": -81.434,
+        "p": 0.0
+       },
+       "logit_p": {
+        "coef": 0.8778,
+        "se": 0.0119,
+        "z": 73.889,
+        "p": 0.0
+       },
+       "ai": {
+        "coef": -0.4995,
+        "se": 0.1292,
+        "z": -3.865,
+        "p": 0.000111
+       },
+       "ai_x_logit_p": {
+        "coef": 0.0972,
+        "se": 0.0397,
+        "z": 2.45,
+        "p": 0.0143
+       }
+      },
+      "joint_test_ai_terms": {
+       "wald_chi2_2df": 25.958,
+       "p": 2.31e-06
+      },
+      "p_interaction": 0.0143,
+      "se_type": "robust sandwich, questions independent"
+     }
+    },
+    "evidence_strength": "weak",
+    "classification": {
+     "rule": "AI if the platform's own category list contains 'Artificial Intelligence' (Metaculus only; Manifold and Polymarket rows carry no categories) OR the shared keyword regex matches the question text (question), case-insensitive",
+     "regex": "\\bAI\\b|\\bA\\.I\\.|artificial intelligence|GPT|OpenAI|Anthropic|\\bClaude\\b|\\bGemini\\b|\\bLLMs?\\b|\\bAGI\\b|DeepMind|superintelligen|machine learning|chatbot|language model|neural net|\\bASI\\b|\\bxAI\\b|\\bGrok\\b|\\bLlama\\b|Mistral|Midjourney|DALL-?E|Stable Diffusion|\\bSora\\b|Copilot|\\bBard\\b|deep learning",
+     "regex_defined_in": "scripts/calibration/analyze.py (AI_REGEX)",
+     "platform_categories_available": false,
+     "matched_by": {
+      "category": 0,
+      "regex": 3604,
+      "category+regex": 0,
+      "not_ai": 37160
+     }
+    }
+   },
+   "correction": {
+    "a": -0.23719,
+    "b": 1.04676,
+    "cov": [
+     [
+      0.02420082,
+      0.01160437
+     ],
+     [
+      0.01160437,
+      0.005993
+     ]
+    ],
+    "se_a": 0.15557,
+    "se_b": 0.07741,
+    "form": "logit(corrected) = a + b * logit(raw)",
+    "fit_on": {
+     "source": "manifold",
+     "horizon": "c7d",
+     "range": "raw < 0.2",
+     "n": 8026,
+     "yes": 646,
+     "clip": [
+      0.001,
+      0.999
+     ],
+     "cov_type": "robust sandwich, questions independent"
+    },
+    "points": [
+     {
+      "raw": 0.002,
+      "corrected": 0.001181,
+      "ci_lo": 0.000614,
+      "ci_hi": 0.002269,
+      "n_fit_forecasts_at_or_below_raw": 9,
+      "within_fit_support": false
+     },
+     {
+      "raw": 0.005,
+      "corrected": 0.003085,
+      "ci_lo": 0.001844,
+      "ci_hi": 0.005157,
+      "n_fit_forecasts_at_or_below_raw": 40,
+      "within_fit_support": true
+     },
+     {
+      "raw": 0.01,
+      "corrected": 0.006386,
+      "ci_lo": 0.004241,
+      "ci_hi": 0.009607,
+      "n_fit_forecasts_at_or_below_raw": 147,
+      "within_fit_support": true
+     },
+     {
+      "raw": 0.02,
+      "corrected": 0.013243,
+      "ci_lo": 0.009769,
+      "ci_hi": 0.017928,
+      "n_fit_forecasts_at_or_below_raw": 482,
+      "within_fit_support": true
+     },
+     {
+      "raw": 0.05,
+      "corrected": 0.034915,
+      "ci_lo": 0.029522,
+      "ci_hi": 0.04125,
+      "n_fit_forecasts_at_or_below_raw": 1564,
+      "within_fit_support": true
+     },
+     {
+      "raw": 0.08,
+      "corrected": 0.057663,
+      "ci_lo": 0.05187,
+      "ci_hi": 0.06406,
+      "n_fit_forecasts_at_or_below_raw": 2756,
+      "within_fit_support": true
+     }
+    ],
+    "extrapolation_warning": "The curve is fitted on forecasts that resolved within days to about a year (the questions' own horizons). Applying it to 10-year forecasts is an extrapolation: nothing in this data tests calibration at 10 years."
+   },
+   "correction_reason": "rule met: below 10% at c7d, observed/predicted 0.74 (95% interval 0.63-0.87, wilson), 147 YES",
+   "evidence_strength": "strong",
+   "citations": [
+    {
+     "title": "Manifold public API, resolved binary markets with 15+ traders",
+     "url": "https://docs.manifold.markets/api"
+    }
+   ],
+   "caveats": [
+    "Play money. Holding a 1-2% market at its true value ties up mana for a small return, so a floor of roughly 1-3% on long-dated prices is expected for structural reasons.",
+    "Creators resolve their own markets; joke, personal and self-referential markets are included. The only quality filter is 15+ traders.",
+    "Markets are treated as independent (no event grouping is available), so intervals are too narrow by an unknown factor.",
+    "Only markets already resolved are in the sample; long-dated markets that are present tend to be ones that resolved early, which for 'by date' questions means YES. This inflates observed YES rates somewhat.",
+    "The curve is fitted on forecasts that resolved within days to about a year (the questions' own horizons). Applying it to 10-year forecasts is an extrapolation: nothing in this data tests calibration at 10 years."
+   ],
+   "analysed_on": "2026-12-12"
+  },
+  "metaculus": {
+   "label": "Metaculus",
+   "kind": "platform",
+   "status": "analysed",
+   "n_questions": 3037,
+   "n_ai_questions": 224,
+   "n_yes": 798,
+   "rows_file": "data/calibration/metaculus.jsonl",
+   "ai_classification_method": "platform category OR shared keyword regex",
+   "low_prob": {
+    "direction": "over",
+    "primary_horizon": "earliest",
+    "primary_horizon_reason": "earliest = the community prediction 7 days after the question opened (questions open 30+ days). The other horizons are measured back from the actual resolution time, which depends on the outcome, and at 1d/1m mostly show that the community median does not move all the way to 0 or 1 once the outcome is nearly settled. 'earliest' is the reading furthest from resolution.",
+    "lt10": {
+     "n": 429,
+     "yes": 13,
+     "mean_pred": 0.052629,
+     "obs": 0.030303,
+     "ci_lo": 0.017793,
+     "ci_hi": 0.05115,
+     "ratio": 0.5758,
+     "ratio_ci": [
+      0.2823,
+      0.9014
+     ],
+     "ratio_ci_wilson": [
+      0.3381,
+      0.9719
+     ],
+     "ratio_ci_method": "cluster bootstrap (2000 resamples of post_id)",
+     "n_clusters": 170,
+     "ratio_ci_cluster_bootstrap": [
+      0.2823,
+      0.9014
+     ]
+    },
+    "lt02": {
+     "n": 65,
+     "yes": 2,
+     "mean_pred": 0.013015,
+     "obs": 0.030769,
+     "ci_lo": 0.008479,
+     "ci_hi": 0.105427,
+     "ratio": 2.3641,
+     "ratio_ci": [
+      0.0,
+      7.1301
+     ],
+     "ratio_ci_wilson": [
+      0.6515,
+      8.1002
+     ],
+     "ratio_ci_method": "cluster bootstrap (2000 resamples of post_id)",
+     "n_clusters": 28,
+     "ratio_ci_cluster_bootstrap": [
+      0.0,
+      7.1301
+     ]
+    },
+    "bins": [
+     {
+      "lo": 0,
+      "hi": 0.01,
+      "n": 7,
+      "yes": 0,
+      "mean_pred": 0.007714,
+      "obs": 0.0,
+      "ci_lo": 0.0,
+      "ci_hi": 0.35433,
+      "ratio": 0.0,
+      "ratio_ci": [
+       0.0,
+       45.9317
+      ]
+     },
+     {
+      "lo": 0.01,
+      "hi": 0.02,
+      "n": 58,
+      "yes": 2,
+      "mean_pred": 0.013655,
+      "obs": 0.034483,
+      "ci_lo": 0.009508,
+      "ci_hi": 0.117291,
+      "ratio": 2.5253,
+      "ratio_ci": [
+       0.6963,
+       8.5895
+      ]
+     },
+     {
+      "lo": 0.02,
+      "hi": 0.05,
+      "n": 140,
+      "yes": 2,
+      "mean_pred": 0.035514,
+      "obs": 0.014286,
+      "ci_lo": 0.003926,
+      "ci_hi": 0.050588,
+      "ratio": 0.4023,
+      "ratio_ci": [
+       0.1106,
+       1.4244
+      ]
+     },
+     {
+      "lo": 0.05,
+      "hi": 0.1,
+      "n": 224,
+      "yes": 9,
+      "mean_pred": 0.074821,
+      "obs": 0.040179,
+      "ci_lo": 0.02128,
+      "ci_hi": 0.074583,
+      "ratio": 0.537,
+      "ratio_ci": [
+       0.2844,
+       0.9968
+      ]
+     },
+     {
+      "lo": 0.1,
+      "hi": 0.2,
+      "n": 325,
+      "yes": 25,
+      "mean_pred": 0.149698,
+      "obs": 0.076923,
+      "ci_lo": 0.052644,
+      "ci_hi": 0.111087,
+      "ratio": 0.5139,
+      "ratio_ci": [
+       0.3517,
+       0.7421
+      ]
+     },
+     {
+      "lo": 0.2,
+      "hi": 0.4,
+      "n": 632,
+      "yes": 103,
+      "mean_pred": 0.294315,
+      "obs": 0.162975,
+      "ci_lo": 0.136231,
+      "ci_hi": 0.193791,
+      "ratio": 0.5537,
+      "ratio_ci": [
+       0.4629,
+       0.6584
+      ]
+     },
+     {
+      "lo": 0.4,
+      "hi": 0.6,
+      "n": 533,
+      "yes": 176,
+      "mean_pred": 0.493098,
+      "obs": 0.330206,
+      "ci_lo": 0.291621,
+      "ci_hi": 0.371222,
+      "ratio": 0.6697,
+      "ratio_ci": [
+       0.5914,
+       0.7528
+      ]
+     },
+     {
+      "lo": 0.6,
+      "hi": 0.8,
+      "n": 333,
+      "yes": 198,
+      "mean_pred": 0.684868,
+      "obs": 0.594595,
+      "ci_lo": 0.541073,
+      "ci_hi": 0.645958,
+      "ratio": 0.8682,
+      "ratio_ci": [
+       0.79,
+       0.9432
+      ]
+     },
+     {
+      "lo": 0.8,
+      "hi": 0.9,
+      "n": 63,
+      "yes": 48,
+      "mean_pred": 0.833905,
+      "obs": 0.761905,
+      "ci_lo": 0.643643,
+      "ci_hi": 0.850062,
+      "ratio": 0.9137,
+      "ratio_ci": [
+       0.7718,
+       1.0194
+      ]
+     },
+     {
+      "lo": 0.9,
+      "hi": 0.95,
+      "n": 9,
+      "yes": 8,
+      "mean_pred": 0.927778,
+      "obs": 0.888889,
+      "ci_lo": 0.565,
+      "ci_hi": 0.980109,
+      "ratio": 0.9581,
+      "ratio_ci": [
+       0.609,
+       1.0564
+      ]
+     },
+     {
+      "lo": 0.95,
+      "hi": 0.98,
+      "n": 2,
+      "yes": 2,
+      "mean_pred": 0.9615,
+      "obs": 1.0,
+      "ci_lo": 0.34238,
+      "ci_hi": 1.0,
+      "ratio": 1.04,
+      "ratio_ci": [
+       0.3561,
+       1.04
+      ]
+     },
+     {
+      "lo": 0.98,
+      "hi": 0.99,
+      "n": 0,
+      "yes": 0,
+      "mean_pred": null,
+      "obs": null,
+      "ci_lo": null,
+      "ci_hi": null,
+      "ratio": null,
+      "ratio_ci": null
+     },
+     {
+      "lo": 0.99,
+      "hi": 1.0001,
+      "n": 0,
+      "yes": 0,
+      "mean_pred": null,
+      "obs": null,
+      "ci_lo": null,
+      "ci_hi": null,
+      "ratio": null,
+      "ratio_ci": null
+     }
+    ],
+    "recalibration": {
+     "lt20": {
+      "n": 754,
+      "yes": 38,
+      "a": -0.91324,
+      "b": 0.8936,
+      "se_a": 0.70087,
+      "se_b": 0.33431,
+      "cov": [
+       [
+        0.49121254,
+        0.22726464
+       ],
+       [
+        0.22726464,
+        0.11176228
+       ]
+      ],
+      "cov_type": "cluster-robust sandwich on post_id",
+      "points": [
+       {
+        "raw": 0.002,
+        "corrected": 0.001555,
+        "ci_lo": 9.9e-05,
+        "ci_hi": 0.023982,
+        "n_fit_forecasts_at_or_below_raw": 0,
+        "within_fit_support": false
+       },
+       {
+        "raw": 0.005,
+        "corrected": 0.003529,
+        "ci_lo": 0.000407,
+        "ci_hi": 0.029846,
+        "n_fit_forecasts_at_or_below_raw": 0,
+        "within_fit_support": false
+       },
+       {
+        "raw": 0.01,
+        "corrected": 0.006565,
+        "ci_lo": 0.001192,
+        "ci_hi": 0.035298,
+        "n_fit_forecasts_at_or_below_raw": 25,
+        "within_fit_support": false
+       },
+       {
+        "raw": 0.02,
+        "corrected": 0.012237,
+        "ci_lo": 0.003492,
+        "ci_hi": 0.041956,
+        "n_fit_forecasts_at_or_below_raw": 74,
+        "within_fit_support": true
+       },
+       {
+        "raw": 0.05,
+        "corrected": 0.028075,
+        "ci_lo": 0.014365,
+        "ci_hi": 0.054152,
+        "n_fit_forecasts_at_or_below_raw": 217,
+        "within_fit_support": true
+       },
+       {
+        "raw": 0.08,
+        "corrected": 0.043284,
+        "ci_lo": 0.028635,
+        "ci_hi": 0.064926,
+        "n_fit_forecasts_at_or_below_raw": 338,
+        "within_fit_support": true
+       }
+      ]
+     },
+     "all_p": {
+      "n": 2326,
+      "yes": 573,
+      "a": -0.61514,
+      "b": 1.0966,
+      "se_a": 0.05848,
+      "se_b": 0.06451,
+      "cov": [
+       [
+        0.00341974,
+        0.00059464
+       ],
+       [
+        0.00059464,
+        0.00416196
+       ]
+      ],
+      "cov_type": "cluster-robust sandwich on post_id",
+      "points": [
+       {
+        "raw": 0.002,
+        "corrected": 0.000594,
+        "ci_lo": 0.000274,
+        "ci_hi": 0.00129,
+        "n_fit_forecasts_at_or_below_raw": 0,
+        "within_fit_support": false
+       },
+       {
+        "raw": 0.005,
+        "corrected": 0.001626,
+        "ci_lo": 0.00084,
+        "ci_hi": 0.003145,
+        "n_fit_forecasts_at_or_below_raw": 0,
+        "within_fit_support": false
+       },
+       {
+        "raw": 0.01,
+        "corrected": 0.003491,
+        "ci_lo": 0.001969,
+        "ci_hi": 0.006182,
+        "n_fit_forecasts_at_or_below_raw": 25,
+        "within_fit_support": false
+       },
+       {
+        "raw": 0.02,
+        "corrected": 0.007518,
+        "ci_lo": 0.004631,
+        "ci_hi": 0.012182,
+        "n_fit_forecasts_at_or_below_raw": 74,
+        "within_fit_support": true
+       },
+       {
+        "raw": 0.05,
+        "corrected": 0.020959,
+        "ci_lo": 0.014544,
+        "ci_hi": 0.030116,
+        "n_fit_forecasts_at_or_below_raw": 217,
+        "within_fit_support": true
+       },
+       {
+        "raw": 0.08,
+        "corrected": 0.035798,
+        "ci_lo": 0.026457,
+        "ci_hi": 0.048273,
+        "n_fit_forecasts_at_or_below_raw": 338,
+        "within_fit_support": true
+       }
+      ]
+     },
+     "extrapolation_warning": "The curve is fitted on forecasts that resolved within days to about a year (the questions' own horizons). Applying it to 10-year forecasts is an extrapolation: nothing in this data tests calibration at 10 years."
+    },
+    "by_horizon": {
+     "1d": {
+      "n_forecasts": 2392,
+      "lt10": {
+       "n": 599,
+       "yes": 4,
+       "mean_pred": 0.049437,
+       "obs": 0.006678,
+       "ci_lo": 0.0026,
+       "ci_hi": 0.017043,
+       "ratio": 0.1351,
+       "ratio_ci": [
+        0.0526,
+        0.3447
+       ],
+       "ratio_ci_wilson": [
+        0.0526,
+        0.3447
+       ],
+       "ratio_ci_method": "wilson"
+      },
+      "lt02": {
+       "n": 73,
+       "yes": 0,
+       "mean_pred": 0.012123,
+       "obs": 0.0,
+       "ci_lo": 0.0,
+       "ci_hi": 0.049992,
+       "ratio": 0.0,
+       "ratio_ci": [
+        0.0,
+        4.1236
+       ],
+       "ratio_ci_wilson": [
+        0.0,
+        4.1236
+       ],
+       "ratio_ci_method": "wilson"
+      },
+      "bins": [
+       {
+        "lo": 0,
+        "hi": 0.01,
+        "n": 25,
+        "yes": 0,
+        "mean_pred": 0.00684,
+        "obs": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.133192,
+        "ratio": 0.0,
+        "ratio_ci": [
+         0.0,
+         19.4726
+        ]
+       },
+       {
+        "lo": 0.01,
+        "hi": 0.02,
+        "n": 48,
+        "yes": 0,
+        "mean_pred": 0.014875,
+        "obs": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0741,
+        "ratio": 0.0,
+        "ratio_ci": [
+         0.0,
+         4.9815
+        ]
+       },
+       {
+        "lo": 0.02,
+        "hi": 0.05,
+        "n": 248,
+        "yes": 1,
+        "mean_pred": 0.034347,
+        "obs": 0.004032,
+        "ci_lo": 0.000712,
+        "ci_hi": 0.022483,
+        "ratio": 0.1174,
+        "ratio_ci": [
+         0.0207,
+         0.6546
+        ]
+       },
+       {
+        "lo": 0.05,
+        "hi": 0.1,
+        "n": 278,
+        "yes": 3,
+        "mean_pred": 0.072698,
+        "obs": 0.010791,
+        "ci_lo": 0.003677,
+        "ci_hi": 0.031242,
+        "ratio": 0.1484,
+        "ratio_ci": [
+         0.0506,
+         0.4297
+        ]
+       },
+       {
+        "lo": 0.1,
+        "hi": 0.2,
+        "n": 404,
+        "yes": 15,
+        "mean_pred": 0.147183,
+        "obs": 0.037129,
+        "ci_lo": 0.022627,
+        "ci_hi": 0.06035,
+        "ratio": 0.2523,
+        "ratio_ci": [
+         0.1537,
+         0.41
+        ]
+       },
+       {
+        "lo": 0.2,
+        "hi": 0.4,
+        "n": 513,
+        "yes": 51,
+        "mean_pred": 0.29301,
+        "obs": 0.099415,
+        "ci_lo": 0.076425,
+        "ci_hi": 0.12836,
+        "ratio": 0.3393,
+        "ratio_ci": [
+         0.2608,
+         0.4381
+        ]
+       },
+       {
+        "lo": 0.4,
+        "hi": 0.6,
+        "n": 363,
+        "yes": 148,
+        "mean_pred": 0.496975,
+        "obs": 0.407713,
+        "ci_lo": 0.358384,
+        "ci_hi": 0.458976,
+        "ratio": 0.8204,
+        "ratio_ci": [
+         0.7211,
+         0.9235
+        ]
+       },
+       {
+        "lo": 0.6,
+        "hi": 0.8,
+        "n": 322,
+        "yes": 255,
+        "mean_pred": 0.699351,
+        "obs": 0.791925,
+        "ci_lo": 0.744274,
+        "ci_hi": 0.832693,
+        "ratio": 1.1324,
+        "ratio_ci": [
+         1.0642,
+         1.1907
+        ]
+       },
+       {
+        "lo": 0.8,
+        "hi": 0.9,
+        "n": 129,
+        "yes": 126,
+        "mean_pred": 0.847372,
+        "obs": 0.976744,
+        "ci_lo": 0.933856,
+        "ci_hi": 0.99206,
+        "ratio": 1.1527,
+        "ratio_ci": [
+         1.1021,
+         1.1707
+        ]
+       },
+       {
+        "lo": 0.9,
+        "hi": 0.95,
+        "n": 53,
+        "yes": 52,
+        "mean_pred": 0.92383,
+        "obs": 0.981132,
+        "ci_lo": 0.900571,
+        "ci_hi": 0.996662,
+        "ratio": 1.062,
+        "ratio_ci": [
+         0.9748,
+         1.0788
+        ]
+       },
+       {
+        "lo": 0.95,
+        "hi": 0.98,
+        "n": 9,
+        "yes": 9,
+        "mean_pred": 0.959778,
+        "obs": 1.0,
+        "ci_lo": 0.700855,
+        "ci_hi": 1.0,
+        "ratio": 1.0419,
+        "ratio_ci": [
+         0.7302,
+         1.0419
+        ]
+       },
+       {
+        "lo": 0.98,
+        "hi": 0.99,
+        "n": 0,
+        "yes": 0,
+        "mean_pred": null,
+        "obs": null,
+        "ci_lo": null,
+        "ci_hi": null,
+        "ratio": null,
+        "ratio_ci": null
+       },
+       {
+        "lo": 0.99,
+        "hi": 1.0001,
+        "n": 0,
+        "yes": 0,
+        "mean_pred": null,
+        "obs": null,
+        "ci_lo": null,
+        "ci_hi": null,
+        "ratio": null,
+        "ratio_ci": null
+       }
+      ]
+     },
+     "1m": {
+      "n_forecasts": 1960,
+      "lt10": {
+       "n": 418,
+       "yes": 8,
+       "mean_pred": 0.054246,
+       "obs": 0.019139,
+       "ci_lo": 0.009729,
+       "ci_hi": 0.037306,
+       "ratio": 0.3528,
+       "ratio_ci": [
+        0.1794,
+        0.6877
+       ],
+       "ratio_ci_wilson": [
+        0.1794,
+        0.6877
+       ],
+       "ratio_ci_method": "wilson"
+      },
+      "lt02": {
+       "n": 41,
+       "yes": 0,
+       "mean_pred": 0.012707,
+       "obs": 0.0,
+       "ci_lo": 0.0,
+       "ci_hi": 0.085668,
+       "ratio": 0.0,
+       "ratio_ci": [
+        0.0,
+        6.7416
+       ],
+       "ratio_ci_wilson": [
+        0.0,
+        6.7416
+       ],
+       "ratio_ci_method": "wilson"
+      },
+      "bins": [
+       {
+        "lo": 0,
+        "hi": 0.01,
+        "n": 16,
+        "yes": 0,
+        "mean_pred": 0.007812,
+        "obs": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.193608,
+        "ratio": 0.0,
+        "ratio_ci": [
+         0.0,
+         24.7818
+        ]
+       },
+       {
+        "lo": 0.01,
+        "hi": 0.02,
+        "n": 25,
+        "yes": 0,
+        "mean_pred": 0.01584,
+        "obs": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.133192,
+        "ratio": 0.0,
+        "ratio_ci": [
+         0.0,
+         8.4086
+        ]
+       },
+       {
+        "lo": 0.02,
+        "hi": 0.05,
+        "n": 148,
+        "yes": 0,
+        "mean_pred": 0.035405,
+        "obs": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.025299,
+        "ratio": 0.0,
+        "ratio_ci": [
+         0.0,
+         0.7146
+        ]
+       },
+       {
+        "lo": 0.05,
+        "hi": 0.1,
+        "n": 229,
+        "yes": 8,
+        "mean_pred": 0.07386,
+        "obs": 0.034934,
+        "ci_lo": 0.017806,
+        "ci_hi": 0.067408,
+        "ratio": 0.473,
+        "ratio_ci": [
+         0.2411,
+         0.9126
+        ]
+       },
+       {
+        "lo": 0.1,
+        "hi": 0.2,
+        "n": 339,
+        "yes": 18,
+        "mean_pred": 0.14723,
+        "obs": 0.053097,
+        "ci_lo": 0.033847,
+        "ci_hi": 0.082362,
+        "ratio": 0.3606,
+        "ratio_ci": [
+         0.2299,
+         0.5594
+        ]
+       },
+       {
+        "lo": 0.2,
+        "hi": 0.4,
+        "n": 477,
+        "yes": 53,
+        "mean_pred": 0.29426,
+        "obs": 0.111111,
+        "ci_lo": 0.085957,
+        "ci_hi": 0.142479,
+        "ratio": 0.3776,
+        "ratio_ci": [
+         0.2921,
+         0.4842
+        ]
+       },
+       {
+        "lo": 0.4,
+        "hi": 0.6,
+        "n": 349,
+        "yes": 128,
+        "mean_pred": 0.495496,
+        "obs": 0.366762,
+        "ci_lo": 0.317907,
+        "ci_hi": 0.418518,
+        "ratio": 0.7402,
+        "ratio_ci": [
+         0.6416,
+         0.8446
+        ]
+       },
+       {
+        "lo": 0.6,
+        "hi": 0.8,
+        "n": 266,
+        "yes": 196,
+        "mean_pred": 0.696162,
+        "obs": 0.736842,
+        "ci_lo": 0.680822,
+        "ci_hi": 0.786118,
+        "ratio": 1.0584,
+        "ratio_ci": [
+         0.978,
+         1.1292
+        ]
+       },
+       {
+        "lo": 0.8,
+        "hi": 0.9,
+        "n": 80,
+        "yes": 75,
+        "mean_pred": 0.841037,
+        "obs": 0.9375,
+        "ci_lo": 0.861899,
+        "ci_hi": 0.973011,
+        "ratio": 1.1147,
+        "ratio_ci": [
+         1.0248,
+         1.1569
+        ]
+       },
+       {
+        "lo": 0.9,
+        "hi": 0.95,
+        "n": 27,
+        "yes": 26,
+        "mean_pred": 0.924704,
+        "obs": 0.962963,
+        "ci_lo": 0.817165,
+        "ci_hi": 0.993432,
+        "ratio": 1.0414,
+        "ratio_ci": [
+         0.8837,
+         1.0743
+        ]
+       },
+       {
+        "lo": 0.95,
+        "hi": 0.98,
+        "n": 4,
+        "yes": 4,
+        "mean_pred": 0.96525,
+        "obs": 1.0,
+        "ci_lo": 0.510109,
+        "ci_hi": 1.0,
+        "ratio": 1.036,
+        "ratio_ci": [
+         0.5285,
+         1.036
+        ]
+       },
+       {
+        "lo": 0.98,
+        "hi": 0.99,
+        "n": 0,
+        "yes": 0,
+        "mean_pred": null,
+        "obs": null,
+        "ci_lo": null,
+        "ci_hi": null,
+        "ratio": null,
+        "ratio_ci": null
+       },
+       {
+        "lo": 0.99,
+        "hi": 1.0001,
+        "n": 0,
+        "yes": 0,
+        "mean_pred": null,
+        "obs": null,
+        "ci_lo": null,
+        "ci_hi": null,
+        "ratio": null,
+        "ratio_ci": null
+       }
+      ]
+     },
+     "6m": {
+      "n_forecasts": 1111,
+      "lt10": {
+       "n": 160,
+       "yes": 1,
+       "mean_pred": 0.05495,
+       "obs": 0.00625,
+       "ci_lo": 0.001104,
+       "ci_hi": 0.034549,
+       "ratio": 0.1137,
+       "ratio_ci": [
+        0.0201,
+        0.6287
+       ],
+       "ratio_ci_wilson": [
+        0.0201,
+        0.6287
+       ],
+       "ratio_ci_method": "wilson"
+      },
+      "lt02": {
+       "n": 15,
+       "yes": 0,
+       "mean_pred": 0.013667,
+       "obs": 0.0,
+       "ci_lo": 0.0,
+       "ci_hi": 0.203883,
+       "ratio": 0.0,
+       "ratio_ci": [
+        0.0,
+        14.9183
+       ],
+       "ratio_ci_wilson": [
+        0.0,
+        14.9183
+       ],
+       "ratio_ci_method": "wilson"
+      },
+      "bins": [
+       {
+        "lo": 0,
+        "hi": 0.01,
+        "n": 0,
+        "yes": 0,
+        "mean_pred": null,
+        "obs": null,
+        "ci_lo": null,
+        "ci_hi": null,
+        "ratio": null,
+        "ratio_ci": null
+       },
+       {
+        "lo": 0.01,
+        "hi": 0.02,
+        "n": 15,
+        "yes": 0,
+        "mean_pred": 0.013667,
+        "obs": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.203883,
+        "ratio": 0.0,
+        "ratio_ci": [
+         0.0,
+         14.9183
+        ]
+       },
+       {
+        "lo": 0.02,
+        "hi": 0.05,
+        "n": 46,
+        "yes": 0,
+        "mean_pred": 0.033109,
+        "obs": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.077074,
+        "ratio": 0.0,
+        "ratio_ci": [
+         0.0,
+         2.3279
+        ]
+       },
+       {
+        "lo": 0.05,
+        "hi": 0.1,
+        "n": 99,
+        "yes": 1,
+        "mean_pred": 0.071354,
+        "obs": 0.010101,
+        "ci_lo": 0.001785,
+        "ci_hi": 0.055015,
+        "ratio": 0.1416,
+        "ratio_ci": [
+         0.025,
+         0.771
+        ]
+       },
+       {
+        "lo": 0.1,
+        "hi": 0.2,
+        "n": 182,
+        "yes": 6,
+        "mean_pred": 0.151011,
+        "obs": 0.032967,
+        "ci_lo": 0.015195,
+        "ci_hi": 0.070047,
+        "ratio": 0.2183,
+        "ratio_ci": [
+         0.1006,
+         0.4639
+        ]
+       },
+       {
+        "lo": 0.2,
+        "hi": 0.4,
+        "n": 312,
+        "yes": 29,
+        "mean_pred": 0.298468,
+        "obs": 0.092949,
+        "ci_lo": 0.065497,
+        "ci_hi": 0.130302,
+        "ratio": 0.3114,
+        "ratio_ci": [
+         0.2194,
+         0.4366
+        ]
+       },
+       {
+        "lo": 0.4,
+        "hi": 0.6,
+        "n": 243,
+        "yes": 74,
+        "mean_pred": 0.499473,
+        "obs": 0.304527,
+        "ci_lo": 0.250078,
+        "ci_hi": 0.36506,
+        "ratio": 0.6097,
+        "ratio_ci": [
+         0.5007,
+         0.7309
+        ]
+       },
+       {
+        "lo": 0.6,
+        "hi": 0.8,
+        "n": 164,
+        "yes": 115,
+        "mean_pred": 0.695098,
+        "obs": 0.70122,
+        "ci_lo": 0.627214,
+        "ci_hi": 0.766014,
+        "ratio": 1.0088,
+        "ratio_ci": [
+         0.9023,
+         1.102
+        ]
+       },
+       {
+        "lo": 0.8,
+        "hi": 0.9,
+        "n": 42,
+        "yes": 38,
+        "mean_pred": 0.847262,
+        "obs": 0.904762,
+        "ci_lo": 0.779349,
+        "ci_hi": 0.962338,
+        "ratio": 1.0679,
+        "ratio_ci": [
+         0.9198,
+         1.1358
+        ]
+       },
+       {
+        "lo": 0.9,
+        "hi": 0.95,
+        "n": 8,
+        "yes": 7,
+        "mean_pred": 0.928125,
+        "obs": 0.875,
+        "ci_lo": 0.529112,
+        "ci_hi": 0.977583,
+        "ratio": 0.9428,
+        "ratio_ci": [
+         0.5701,
+         1.0533
+        ]
+       },
+       {
+        "lo": 0.95,
+        "hi": 0.98,
+        "n": 0,
+        "yes": 0,
+        "mean_pred": null,
+        "obs": null,
+        "ci_lo": null,
+        "ci_hi": null,
+        "ratio": null,
+        "ratio_ci": null
+       },
+       {
+        "lo": 0.98,
+        "hi": 0.99,
+        "n": 0,
+        "yes": 0,
+        "mean_pred": null,
+        "obs": null,
+        "ci_lo": null,
+        "ci_hi": null,
+        "ratio": null,
+        "ratio_ci": null
+       },
+       {
+        "lo": 0.99,
+        "hi": 1.0001,
+        "n": 0,
+        "yes": 0,
+        "mean_pred": null,
+        "obs": null,
+        "ci_lo": null,
+        "ci_hi": null,
+        "ratio": null,
+        "ratio_ci": null
+       }
+      ]
+     },
+     "1y": {
+      "n_forecasts": 735,
+      "lt10": {
+       "n": 121,
+       "yes": 0,
+       "mean_pred": 0.053413,
+       "obs": 0.0,
+       "ci_lo": 0.0,
+       "ci_hi": 0.030771,
+       "ratio": 0.0,
+       "ratio_ci": [
+        0.0,
+        0.5761
+       ],
+       "ratio_ci_wilson": [
+        0.0,
+        0.5761
+       ],
+       "ratio_ci_method": "wilson"
+      },
+      "lt02": {
+       "n": 13,
+       "yes": 0,
+       "mean_pred": 0.012385,
+       "obs": 0.0,
+       "ci_lo": 0.0,
+       "ci_hi": 0.228095,
+       "ratio": 0.0,
+       "ratio_ci": [
+        0.0,
+        18.4176
+       ],
+       "ratio_ci_wilson": [
+        0.0,
+        18.4176
+       ],
+       "ratio_ci_method": "wilson"
+      },
+      "bins": [
+       {
+        "lo": 0,
+        "hi": 0.01,
+        "n": 5,
+        "yes": 0,
+        "mean_pred": 0.0072,
+        "obs": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.434482,
+        "ratio": 0.0,
+        "ratio_ci": [
+         0.0,
+         60.3448
+        ]
+       },
+       {
+        "lo": 0.01,
+        "hi": 0.02,
+        "n": 8,
+        "yes": 0,
+        "mean_pred": 0.015625,
+        "obs": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.324408,
+        "ratio": 0.0,
+        "ratio_ci": [
+         0.0,
+         20.7621
+        ]
+       },
+       {
+        "lo": 0.02,
+        "hi": 0.05,
+        "n": 47,
+        "yes": 0,
+        "mean_pred": 0.034723,
+        "obs": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.075558,
+        "ratio": 0.0,
+        "ratio_ci": [
+         0.0,
+         2.176
+        ]
+       },
+       {
+        "lo": 0.05,
+        "hi": 0.1,
+        "n": 61,
+        "yes": 0,
+        "mean_pred": 0.076557,
+        "obs": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.059244,
+        "ratio": 0.0,
+        "ratio_ci": [
+         0.0,
+         0.7738
+        ]
+       },
+       {
+        "lo": 0.1,
+        "hi": 0.2,
+        "n": 104,
+        "yes": 6,
+        "mean_pred": 0.149913,
+        "obs": 0.057692,
+        "ci_lo": 0.026707,
+        "ci_hi": 0.120189,
+        "ratio": 0.3848,
+        "ratio_ci": [
+         0.1781,
+         0.8017
+        ]
+       },
+       {
+        "lo": 0.2,
+        "hi": 0.4,
+        "n": 213,
+        "yes": 19,
+        "mean_pred": 0.294685,
+        "obs": 0.089202,
+        "ci_lo": 0.05785,
+        "ci_hi": 0.135109,
+        "ratio": 0.3027,
+        "ratio_ci": [
+         0.1963,
+         0.4585
+        ]
+       },
+       {
+        "lo": 0.4,
+        "hi": 0.6,
+        "n": 180,
+        "yes": 62,
+        "mean_pred": 0.4988,
+        "obs": 0.344444,
+        "ci_lo": 0.278928,
+        "ci_hi": 0.416461,
+        "ratio": 0.6905,
+        "ratio_ci": [
+         0.5592,
+         0.8349
+        ]
+       },
+       {
+        "lo": 0.6,
+        "hi": 0.8,
+        "n": 95,
+        "yes": 61,
+        "mean_pred": 0.684811,
+        "obs": 0.642105,
+        "ci_lo": 0.541915,
+        "ci_hi": 0.73125,
+        "ratio": 0.9376,
+        "ratio_ci": [
+         0.7913,
+         1.0678
+        ]
+       },
+       {
+        "lo": 0.8,
+        "hi": 0.9,
+        "n": 21,
+        "yes": 18,
+        "mean_pred": 0.850238,
+        "obs": 0.857143,
+        "ci_lo": 0.653639,
+        "ci_hi": 0.95019,
+        "ratio": 1.0081,
+        "ratio_ci": [
+         0.7688,
+         1.1176
+        ]
+       },
+       {
+        "lo": 0.9,
+        "hi": 0.95,
+        "n": 1,
+        "yes": 1,
+        "mean_pred": 0.902,
+        "obs": 1.0,
+        "ci_lo": 0.206549,
+        "ci_hi": 1.0,
+        "ratio": 1.1086,
+        "ratio_ci": [
+         0.229,
+         1.1086
+        ]
+       },
+       {
+        "lo": 0.95,
+        "hi": 0.98,
+        "n": 0,
+        "yes": 0,
+        "mean_pred": null,
+        "obs": null,
+        "ci_lo": null,
+        "ci_hi": null,
+        "ratio": null,
+        "ratio_ci": null
+       },
+       {
+        "lo": 0.98,
+        "hi": 0.99,
+        "n": 0,
+        "yes": 0,
+        "mean_pred": null,
+        "obs": null,
+        "ci_lo": null,
+        "ci_hi": null,
+        "ratio": null,
+        "ratio_ci": null
+       },
+       {
+        "lo": 0.99,
+        "hi": 1.0001,
+        "n": 0,
+        "yes": 0,
+        "mean_pred": null,
+        "obs": null,
+        "ci_lo": null,
+        "ci_hi": null,
+        "ratio": null,
+        "ratio_ci": null
+       }
+      ]
+     },
+     "2y": {
+      "n_forecasts": 344,
+      "lt10": {
+       "n": 52,
+       "yes": 0,
+       "mean_pred": 0.055558,
+       "obs": 0.0,
+       "ci_lo": 0.0,
+       "ci_hi": 0.068792,
+       "ratio": 0.0,
+       "ratio_ci": [
+        0.0,
+        1.2382
+       ],
+       "ratio_ci_wilson": [
+        0.0,
+        1.2382
+       ],
+       "ratio_ci_method": "wilson"
+      },
+      "lt02": {
+       "n": 3,
+       "yes": 0,
+       "mean_pred": 0.012333,
+       "obs": 0.0,
+       "ci_lo": 0.0,
+       "ci_hi": 0.561497,
+       "ratio": 0.0,
+       "ratio_ci": [
+        0.0,
+        45.5268
+       ],
+       "ratio_ci_wilson": [
+        0.0,
+        45.5268
+       ],
+       "ratio_ci_method": "wilson"
+      },
+      "bins": [
+       {
+        "lo": 0,
+        "hi": 0.01,
+        "n": 0,
+        "yes": 0,
+        "mean_pred": null,
+        "obs": null,
+        "ci_lo": null,
+        "ci_hi": null,
+        "ratio": null,
+        "ratio_ci": null
+       },
+       {
+        "lo": 0.01,
+        "hi": 0.02,
+        "n": 3,
+        "yes": 0,
+        "mean_pred": 0.012333,
+        "obs": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.561497,
+        "ratio": 0.0,
+        "ratio_ci": [
+         0.0,
+         45.5268
+        ]
+       },
+       {
+        "lo": 0.02,
+        "hi": 0.05,
+        "n": 21,
+        "yes": 0,
+        "mean_pred": 0.03419,
+        "obs": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.154639,
+        "ratio": 0.0,
+        "ratio_ci": [
+         0.0,
+         4.5229
+        ]
+       },
+       {
+        "lo": 0.05,
+        "hi": 0.1,
+        "n": 28,
+        "yes": 0,
+        "mean_pred": 0.076214,
+        "obs": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.120643,
+        "ratio": 0.0,
+        "ratio_ci": [
+         0.0,
+         1.5829
+        ]
+       },
+       {
+        "lo": 0.1,
+        "hi": 0.2,
+        "n": 58,
+        "yes": 1,
+        "mean_pred": 0.149931,
+        "obs": 0.017241,
+        "ci_lo": 0.00305,
+        "ci_hi": 0.091409,
+        "ratio": 0.115,
+        "ratio_ci": [
+         0.0203,
+         0.6097
+        ]
+       },
+       {
+        "lo": 0.2,
+        "hi": 0.4,
+        "n": 102,
+        "yes": 6,
+        "mean_pred": 0.295343,
+        "obs": 0.058824,
+        "ci_lo": 0.027236,
+        "ci_hi": 0.122436,
+        "ratio": 0.1992,
+        "ratio_ci": [
+         0.0922,
+         0.4146
+        ]
+       },
+       {
+        "lo": 0.4,
+        "hi": 0.6,
+        "n": 84,
+        "yes": 23,
+        "mean_pred": 0.492345,
+        "obs": 0.27381,
+        "ci_lo": 0.189928,
+        "ci_hi": 0.377474,
+        "ratio": 0.5561,
+        "ratio_ci": [
+         0.3858,
+         0.7667
+        ]
+       },
+       {
+        "lo": 0.6,
+        "hi": 0.8,
+        "n": 43,
+        "yes": 23,
+        "mean_pred": 0.677419,
+        "obs": 0.534884,
+        "ci_lo": 0.389156,
+        "ci_hi": 0.674889,
+        "ratio": 0.7896,
+        "ratio_ci": [
+         0.5745,
+         0.9963
+        ]
+       },
+       {
+        "lo": 0.8,
+        "hi": 0.9,
+        "n": 5,
+        "yes": 4,
+        "mean_pred": 0.8386,
+        "obs": 0.8,
+        "ci_lo": 0.375535,
+        "ci_hi": 0.963776,
+        "ratio": 0.954,
+        "ratio_ci": [
+         0.4478,
+         1.1493
+        ]
+       },
+       {
+        "lo": 0.9,
+        "hi": 0.95,
+        "n": 0,
+        "yes": 0,
+        "mean_pred": null,
+        "obs": null,
+        "ci_lo": null,
+        "ci_hi": null,
+        "ratio": null,
+        "ratio_ci": null
+       },
+       {
+        "lo": 0.95,
+        "hi": 0.98,
+        "n": 0,
+        "yes": 0,
+        "mean_pred": null,
+        "obs": null,
+        "ci_lo": null,
+        "ci_hi": null,
+        "ratio": null,
+        "ratio_ci": null
+       },
+       {
+        "lo": 0.98,
+        "hi": 0.99,
+        "n": 0,
+        "yes": 0,
+        "mean_pred": null,
+        "obs": null,
+        "ci_lo": null,
+        "ci_hi": null,
+        "ratio": null,
+        "ratio_ci": null
+       },
+       {
+        "lo": 0.99,
+        "hi": 1.0001,
+        "n": 0,
+        "yes": 0,
+        "mean_pred": null,
+        "obs": null,
+        "ci_lo": null,
+        "ci_hi": null,
+        "ratio": null,
+        "ratio_ci": null
+       }
+      ]
+     },
+     "earliest": {
+      "n_forecasts": 2326,
+      "lt10": {
+       "n": 429,
+       "yes": 13,
+       "mean_pred": 0.052629,
+       "obs": 0.030303,
+       "ci_lo": 0.017793,
+       "ci_hi": 0.05115,
+       "ratio": 0.5758,
+       "ratio_ci": [
+        0.2823,
+        0.9014
+       ],
+       "ratio_ci_wilson": [
+        0.3381,
+        0.9719
+       ],
+       "ratio_ci_method": "cluster bootstrap (2000 resamples of post_id)",
+       "n_clusters": 170,
+       "ratio_ci_cluster_bootstrap": [
+        0.2823,
+        0.9014
+       ]
+      },
+      "lt02": {
+       "n": 65,
+       "yes": 2,
+       "mean_pred": 0.013015,
+       "obs": 0.030769,
+       "ci_lo": 0.008479,
+       "ci_hi": 0.105427,
+       "ratio": 2.3641,
+       "ratio_ci": [
+        0.0,
+        7.1301
+       ],
+       "ratio_ci_wilson": [
+        0.6515,
+        8.1002
+       ],
+       "ratio_ci_method": "cluster bootstrap (2000 resamples of post_id)",
+       "n_clusters": 28,
+       "ratio_ci_cluster_bootstrap": [
+        0.0,
+        7.1301
+       ]
+      },
+      "bins": [
+       {
+        "lo": 0,
+        "hi": 0.01,
+        "n": 7,
+        "yes": 0,
+        "mean_pred": 0.007714,
+        "obs": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.35433,
+        "ratio": 0.0,
+        "ratio_ci": [
+         0.0,
+         45.9317
+        ]
+       },
+       {
+        "lo": 0.01,
+        "hi": 0.02,
+        "n": 58,
+        "yes": 2,
+        "mean_pred": 0.013655,
+        "obs": 0.034483,
+        "ci_lo": 0.009508,
+        "ci_hi": 0.117291,
+        "ratio": 2.5253,
+        "ratio_ci": [
+         0.6963,
+         8.5895
+        ]
+       },
+       {
+        "lo": 0.02,
+        "hi": 0.05,
+        "n": 140,
+        "yes": 2,
+        "mean_pred": 0.035514,
+        "obs": 0.014286,
+        "ci_lo": 0.003926,
+        "ci_hi": 0.050588,
+        "ratio": 0.4023,
+        "ratio_ci": [
+         0.1106,
+         1.4244
+        ]
+       },
+       {
+        "lo": 0.05,
+        "hi": 0.1,
+        "n": 224,
+        "yes": 9,
+        "mean_pred": 0.074821,
+        "obs": 0.040179,
+        "ci_lo": 0.02128,
+        "ci_hi": 0.074583,
+        "ratio": 0.537,
+        "ratio_ci": [
+         0.2844,
+         0.9968
+        ]
+       },
+       {
+        "lo": 0.1,
+        "hi": 0.2,
+        "n": 325,
+        "yes": 25,
+        "mean_pred": 0.149698,
+        "obs": 0.076923,
+        "ci_lo": 0.052644,
+        "ci_hi": 0.111087,
+        "ratio": 0.5139,
+        "ratio_ci": [
+         0.3517,
+         0.7421
+        ]
+       },
+       {
+        "lo": 0.2,
+        "hi": 0.4,
+        "n": 632,
+        "yes": 103,
+        "mean_pred": 0.294315,
+        "obs": 0.162975,
+        "ci_lo": 0.136231,
+        "ci_hi": 0.193791,
+        "ratio": 0.5537,
+        "ratio_ci": [
+         0.4629,
+         0.6584
+        ]
+       },
+       {
+        "lo": 0.4,
+        "hi": 0.6,
+        "n": 533,
+        "yes": 176,
+        "mean_pred": 0.493098,
+        "obs": 0.330206,
+        "ci_lo": 0.291621,
+        "ci_hi": 0.371222,
+        "ratio": 0.6697,
+        "ratio_ci": [
+         0.5914,
+         0.7528
+        ]
+       },
+       {
+        "lo": 0.6,
+        "hi": 0.8,
+        "n": 333,
+        "yes": 198,
+        "mean_pred": 0.684868,
+        "obs": 0.594595,
+        "ci_lo": 0.541073,
+        "ci_hi": 0.645958,
+        "ratio": 0.8682,
+        "ratio_ci": [
+         0.79,
+         0.9432
+        ]
+       },
+       {
+        "lo": 0.8,
+        "hi": 0.9,
+        "n": 63,
+        "yes": 48,
+        "mean_pred": 0.833905,
+        "obs": 0.761905,
+        "ci_lo": 0.643643,
+        "ci_hi": 0.850062,
+        "ratio": 0.9137,
+        "ratio_ci": [
+         0.7718,
+         1.0194
+        ]
+       },
+       {
+        "lo": 0.9,
+        "hi": 0.95,
+        "n": 9,
+        "yes": 8,
+        "mean_pred": 0.927778,
+        "obs": 0.888889,
+        "ci_lo": 0.565,
+        "ci_hi": 0.980109,
+        "ratio": 0.9581,
+        "ratio_ci": [
+         0.609,
+         1.0564
+        ]
+       },
+       {
+        "lo": 0.95,
+        "hi": 0.98,
+        "n": 2,
+        "yes": 2,
+        "mean_pred": 0.9615,
+        "obs": 1.0,
+        "ci_lo": 0.34238,
+        "ci_hi": 1.0,
+        "ratio": 1.04,
+        "ratio_ci": [
+         0.3561,
+         1.04
+        ]
+       },
+       {
+        "lo": 0.98,
+        "hi": 0.99,
+        "n": 0,
+        "yes": 0,
+        "mean_pred": null,
+        "obs": null,
+        "ci_lo": null,
+        "ci_hi": null,
+        "ratio": null,
+        "ratio_ci": null
+       },
+       {
+        "lo": 0.99,
+        "hi": 1.0001,
+        "n": 0,
+        "yes": 0,
+        "mean_pred": null,
+        "obs": null,
+        "ci_lo": null,
+        "ci_hi": null,
+        "ratio": null,
+        "ratio_ci": null
+       }
+      ]
+     }
+    }
+   },
+   "ai_domain": {
+    "direction": "unknown",
+    "direction_meaning": "bias of forecasts below 10% on AI questions themselves (over = forecasts too high)",
+    "vs_non_ai": "unknown",
+    "vs_non_ai_meaning": "from the ratio of ratios below 10%: ai_more_over = AI questions resolve YES less often relative to their forecasts than non-AI questions do; unknown = interval includes 1 and fewer than 30 AI YES outcomes",
+    "horizon": "earliest",
+    "ai": {
+     "lt10": {
+      "n": 32,
+      "yes": 2,
+      "mean_pred": 0.047969,
+      "obs": 0.0625,
+      "ci_lo": 0.017311,
+      "ci_hi": 0.201471,
+      "ratio": 1.3029,
+      "ratio_ci": [
+       0.3609,
+       4.2001
+      ],
+      "ratio_ci_wilson": [
+       0.3609,
+       4.2001
+      ],
+      "ratio_ci_method": "wilson",
+      "n_clusters": 17,
+      "ratio_ci_cluster_bootstrap": null
+     },
+     "lt02": {
+      "n": 6,
+      "yes": 1,
+      "mean_pred": 0.011167,
+      "obs": 0.166667,
+      "ci_lo": 0.030053,
+      "ci_hi": 0.563503,
+      "ratio": 14.9254,
+      "ratio_ci": [
+       2.6913,
+       50.4629
+      ],
+      "ratio_ci_wilson": [
+       2.6913,
+       50.4629
+      ],
+      "ratio_ci_method": "wilson",
+      "n_clusters": 3,
+      "ratio_ci_cluster_bootstrap": null
+     },
+     "bins": [
+      {
+       "lo": 0,
+       "hi": 0.01,
+       "n": 1,
+       "yes": 0,
+       "mean_pred": 0.007,
+       "obs": 0.0,
+       "ci_lo": 0.0,
+       "ci_hi": 0.793451,
+       "ratio": 0.0,
+       "ratio_ci": [
+        0.0,
+        113.3501
+       ]
+      },
+      {
+       "lo": 0.01,
+       "hi": 0.02,
+       "n": 5,
+       "yes": 1,
+       "mean_pred": 0.012,
+       "obs": 0.2,
+       "ci_lo": 0.036224,
+       "ci_hi": 0.624465,
+       "ratio": 16.6667,
+       "ratio_ci": [
+        3.0187,
+        52.0388
+       ]
+      },
+      {
+       "lo": 0.02,
+       "hi": 0.05,
+       "n": 11,
+       "yes": 0,
+       "mean_pred": 0.034818,
+       "obs": 0.0,
+       "ci_lo": 0.0,
+       "ci_hi": 0.258833,
+       "ratio": 0.0,
+       "ratio_ci": [
+        0.0,
+        7.4338
+       ]
+      },
+      {
+       "lo": 0.05,
+       "hi": 0.1,
+       "n": 15,
+       "yes": 1,
+       "mean_pred": 0.072333,
+       "obs": 0.066667,
+       "ci_lo": 0.011867,
+       "ci_hi": 0.298165,
+       "ratio": 0.9217,
+       "ratio_ci": [
+        0.1641,
+        4.1221
+       ]
+      },
+      {
+       "lo": 0.1,
+       "hi": 0.2,
+       "n": 27,
+       "yes": 1,
+       "mean_pred": 0.146815,
+       "obs": 0.037037,
+       "ci_lo": 0.006568,
+       "ci_hi": 0.182835,
+       "ratio": 0.2523,
+       "ratio_ci": [
+        0.0447,
+        1.2453
+       ]
+      },
+      {
+       "lo": 0.2,
+       "hi": 0.4,
+       "n": 51,
+       "yes": 10,
+       "mean_pred": 0.289431,
+       "obs": 0.196078,
+       "ci_lo": 0.110153,
+       "ci_hi": 0.324581,
+       "ratio": 0.6775,
+       "ratio_ci": [
+        0.3806,
+        1.1214
+       ]
+      },
+      {
+       "lo": 0.4,
+       "hi": 0.6,
+       "n": 49,
+       "yes": 9,
+       "mean_pred": 0.485122,
+       "obs": 0.183673,
+       "ci_lo": 0.099763,
+       "ci_hi": 0.313576,
+       "ratio": 0.3786,
+       "ratio_ci": [
+        0.2056,
+        0.6464
+       ]
+      },
+      {
+       "lo": 0.6,
+       "hi": 0.8,
+       "n": 33,
+       "yes": 16,
+       "mean_pred": 0.691303,
+       "obs": 0.484848,
+       "ci_lo": 0.32504,
+       "ci_hi": 0.647816,
+       "ratio": 0.7014,
+       "ratio_ci": [
+        0.4702,
+        0.9371
+       ]
+      },
+      {
+       "lo": 0.8,
+       "hi": 0.9,
+       "n": 4,
+       "yes": 3,
+       "mean_pred": 0.84125,
+       "obs": 0.75,
+       "ci_lo": 0.300642,
+       "ci_hi": 0.954413,
+       "ratio": 0.8915,
+       "ratio_ci": [
+        0.3574,
+        1.1345
+       ]
+      },
+      {
+       "lo": 0.9,
+       "hi": 0.95,
+       "n": 0,
+       "yes": 0,
+       "mean_pred": null,
+       "obs": null,
+       "ci_lo": null,
+       "ci_hi": null,
+       "ratio": null,
+       "ratio_ci": null
+      },
+      {
+       "lo": 0.95,
+       "hi": 0.98,
+       "n": 0,
+       "yes": 0,
+       "mean_pred": null,
+       "obs": null,
+       "ci_lo": null,
+       "ci_hi": null,
+       "ratio": null,
+       "ratio_ci": null
+      },
+      {
+       "lo": 0.98,
+       "hi": 0.99,
+       "n": 0,
+       "yes": 0,
+       "mean_pred": null,
+       "obs": null,
+       "ci_lo": null,
+       "ci_hi": null,
+       "ratio": null,
+       "ratio_ci": null
+      },
+      {
+       "lo": 0.99,
+       "hi": 1.0001,
+       "n": 0,
+       "yes": 0,
+       "mean_pred": null,
+       "obs": null,
+       "ci_lo": null,
+       "ci_hi": null,
+       "ratio": null,
+       "ratio_ci": null
+      }
+     ],
+     "n_questions": 224
+    },
+    "non_ai": {
+     "lt10": {
+      "n": 397,
+      "yes": 11,
+      "mean_pred": 0.053005,
+      "obs": 0.027708,
+      "ci_lo": 0.015541,
+      "ci_hi": 0.048927,
+      "ratio": 0.5227,
+      "ratio_ci": [
+       0.2439,
+       0.8531
+      ],
+      "ratio_ci_wilson": [
+       0.2932,
+       0.9231
+      ],
+      "ratio_ci_method": "cluster bootstrap (2000 resamples of post_id)",
+      "n_clusters": 153,
+      "ratio_ci_cluster_bootstrap": [
+       0.2439,
+       0.8531
+      ]
+     },
+     "lt02": {
+      "n": 59,
+      "yes": 1,
+      "mean_pred": 0.013203,
+      "obs": 0.016949,
+      "ci_lo": 0.002998,
+      "ci_hi": 0.089957,
+      "ratio": 1.2837,
+      "ratio_ci": [
+       0.0,
+       5.0505
+      ],
+      "ratio_ci_wilson": [
+       0.2271,
+       6.8132
+      ],
+      "ratio_ci_method": "cluster bootstrap (2000 resamples of post_id)",
+      "n_clusters": 25,
+      "ratio_ci_cluster_bootstrap": [
+       0.0,
+       5.0505
+      ]
+     },
+     "bins": [
+      {
+       "lo": 0,
+       "hi": 0.01,
+       "n": 6,
+       "yes": 0,
+       "mean_pred": 0.007833,
+       "obs": 0.0,
+       "ci_lo": 0.0,
+       "ci_hi": 0.390334,
+       "ratio": 0.0,
+       "ratio_ci": [
+        0.0,
+        49.8299
+       ]
+      },
+      {
+       "lo": 0.01,
+       "hi": 0.02,
+       "n": 53,
+       "yes": 1,
+       "mean_pred": 0.013811,
+       "obs": 0.018868,
+       "ci_lo": 0.003338,
+       "ci_hi": 0.099429,
+       "ratio": 1.3661,
+       "ratio_ci": [
+        0.2417,
+        7.1991
+       ]
+      },
+      {
+       "lo": 0.02,
+       "hi": 0.05,
+       "n": 129,
+       "yes": 2,
+       "mean_pred": 0.035574,
+       "obs": 0.015504,
+       "ci_lo": 0.004262,
+       "ci_hi": 0.054767,
+       "ratio": 0.4358,
+       "ratio_ci": [
+        0.1198,
+        1.5395
+       ]
+      },
+      {
+       "lo": 0.05,
+       "hi": 0.1,
+       "n": 209,
+       "yes": 8,
+       "mean_pred": 0.075,
+       "obs": 0.038278,
+       "ci_lo": 0.019521,
+       "ci_hi": 0.073701,
+       "ratio": 0.5104,
+       "ratio_ci": [
+        0.2603,
+        0.9827
+       ]
+      },
+      {
+       "lo": 0.1,
+       "hi": 0.2,
+       "n": 298,
+       "yes": 24,
+       "mean_pred": 0.14996,
+       "obs": 0.080537,
+       "ci_lo": 0.054716,
+       "ci_hi": 0.117035,
+       "ratio": 0.5371,
+       "ratio_ci": [
+        0.3649,
+        0.7804
+       ]
+      },
+      {
+       "lo": 0.2,
+       "hi": 0.4,
+       "n": 581,
+       "yes": 93,
+       "mean_pred": 0.294744,
+       "obs": 0.160069,
+       "ci_lo": 0.132501,
+       "ci_hi": 0.192102,
+       "ratio": 0.5431,
+       "ratio_ci": [
+        0.4495,
+        0.6518
+       ]
+      },
+      {
+       "lo": 0.4,
+       "hi": 0.6,
+       "n": 484,
+       "yes": 167,
+       "mean_pred": 0.493905,
+       "obs": 0.345041,
+       "ci_lo": 0.30406,
+       "ci_hi": 0.388464,
+       "ratio": 0.6986,
+       "ratio_ci": [
+        0.6156,
+        0.7865
+       ]
+      },
+      {
+       "lo": 0.6,
+       "hi": 0.8,
+       "n": 300,
+       "yes": 182,
+       "mean_pred": 0.68416,
+       "obs": 0.606667,
+       "ci_lo": 0.550375,
+       "ci_hi": 0.660261,
+       "ratio": 0.8867,
+       "ratio_ci": [
+        0.8045,
+        0.9651
+       ]
+      },
+      {
+       "lo": 0.8,
+       "hi": 0.9,
+       "n": 59,
+       "yes": 45,
+       "mean_pred": 0.833407,
+       "obs": 0.762712,
+       "ci_lo": 0.640251,
+       "ci_hi": 0.853054,
+       "ratio": 0.9152,
+       "ratio_ci": [
+        0.7682,
+        1.0236
+       ]
+      },
+      {
+       "lo": 0.9,
+       "hi": 0.95,
+       "n": 9,
+       "yes": 8,
+       "mean_pred": 0.927778,
+       "obs": 0.888889,
+       "ci_lo": 0.565,
+       "ci_hi": 0.980109,
+       "ratio": 0.9581,
+       "ratio_ci": [
+        0.609,
+        1.0564
+       ]
+      },
+      {
+       "lo": 0.95,
+       "hi": 0.98,
+       "n": 2,
+       "yes": 2,
+       "mean_pred": 0.9615,
+       "obs": 1.0,
+       "ci_lo": 0.34238,
+       "ci_hi": 1.0,
+       "ratio": 1.04,
+       "ratio_ci": [
+        0.3561,
+        1.04
+       ]
+      },
+      {
+       "lo": 0.98,
+       "hi": 0.99,
+       "n": 0,
+       "yes": 0,
+       "mean_pred": null,
+       "obs": null,
+       "ci_lo": null,
+       "ci_hi": null,
+       "ratio": null,
+       "ratio_ci": null
+      },
+      {
+       "lo": 0.99,
+       "hi": 1.0001,
+       "n": 0,
+       "yes": 0,
+       "mean_pred": null,
+       "obs": null,
+       "ci_lo": null,
+       "ci_hi": null,
+       "ratio": null,
+       "ratio_ci": null
+      }
+     ],
+     "n_questions": 2813
+    },
+    "ratio_of_ratios_lt10": {
+     "value": 2.4925,
+     "ci": [
+      0.0,
+      8.6707
+     ],
+     "method": "bootstrap, 2000 resamples of post_id",
+     "resamples_skipped": 0
+    },
+    "interaction": {
+     "model": "outcome ~ intercept + logit_p + ai + ai_x_logit_p, logit_p = logit(forecast) - logit(0.05); 'ai' is the log-odds shift for AI questions at a 5% forecast",
+     "lt20": {
+      "n": 754,
+      "n_ai": 59,
+      "yes_ai": 3,
+      "yes_non_ai": 35,
+      "fitted": false,
+      "note": "not fitted: fewer than 30 AI forecasts or fewer than 5 of either outcome"
+     },
+     "all_p": {
+      "n": 2326,
+      "n_ai": 196,
+      "yes_ai": 41,
+      "yes_non_ai": 532,
+      "fitted": true,
+      "coefficients": {
+       "intercept": {
+        "coef": -3.8972,
+        "se": 0.1994,
+        "z": -19.541,
+        "p": 4.9e-85
+       },
+       "logit_p": {
+        "coef": 1.1261,
+        "se": 0.0679,
+        "z": 16.595,
+        "p": 7.62e-62
+       },
+       "ai": {
+        "coef": 0.5572,
+        "se": 0.6673,
+        "z": 0.835,
+        "p": 0.404
+       },
+       "ai_x_logit_p": {
+        "coef": -0.317,
+        "se": 0.2251,
+        "z": -1.408,
+        "p": 0.159
+       }
+      },
+      "joint_test_ai_terms": {
+       "wald_chi2_2df": 4.456,
+       "p": 0.108
+      },
+      "p_interaction": 0.159,
+      "se_type": "cluster-robust sandwich on post_id"
+     }
+    },
+    "evidence_strength": "weak",
+    "classification": {
+     "rule": "AI if the platform's own category list contains 'Artificial Intelligence' (Metaculus only; Manifold and Polymarket rows carry no categories) OR the shared keyword regex matches the question text (title), case-insensitive",
+     "regex": "\\bAI\\b|\\bA\\.I\\.|artificial intelligence|GPT|OpenAI|Anthropic|\\bClaude\\b|\\bGemini\\b|\\bLLMs?\\b|\\bAGI\\b|DeepMind|superintelligen|machine learning|chatbot|language model|neural net|\\bASI\\b|\\bxAI\\b|\\bGrok\\b|\\bLlama\\b|Mistral|Midjourney|DALL-?E|Stable Diffusion|\\bSora\\b|Copilot|\\bBard\\b|deep learning",
+     "regex_defined_in": "scripts/calibration/analyze.py (AI_REGEX)",
+     "platform_categories_available": true,
+     "matched_by": {
+      "category": 35,
+      "regex": 11,
+      "category+regex": 178,
+      "not_ai": 2813
+     }
+    }
+   },
+   "correction": null,
+   "correction_reason": "insufficient data: 13 YES outcomes below 10% at earliest (rule needs 30)",
+   "evidence_strength": "weak",
+   "citations": [
+    {
+     "title": "Halawi et al. 2024 raw Metaculus dump (community prediction history to 2024-01)",
+     "url": "https://huggingface.co/datasets/YuehHanChen/forecasting_raw"
+    },
+    {
+     "title": "Metaculus track record (resolutions, official calibration curve)",
+     "url": "https://www.metaculus.com/questions/track-record/"
+    }
+   ],
+   "caveats": [
+    "Community-prediction history is a third-party scrape that ends 2024-01; questions created later are absent and the post-2024 aggregation is not tested.",
+    "In the early years forecasts were limited to 1%-99%, so calibration below 1% cannot be tested.",
+    "'earliest' requires the question to have been open 30+ days, and only resolved questions are included; long-dated questions enter only if they resolved early (usually YES), which pushes observed rates up.",
+    "About a third of rows are sub-questions of question groups; the interval used for the rule resamples whole groups.",
+    "The curve is fitted on forecasts that resolved within days to about a year (the questions' own horizons). Applying it to 10-year forecasts is an extrapolation: nothing in this data tests calibration at 10 years."
+   ],
+   "analysed_on": "2026-12-12"
+  },
+  "polymarket": {
+   "label": "Polymarket",
+   "kind": "platform",
+   "status": "analysed",
+   "n_questions": 75850,
+   "n_ai_questions": 1936,
+   "n_yes": 21518,
+   "rows_file": "data/calibration/polymarket.jsonl",
+   "ai_classification_method": "shared keyword regex",
+   "low_prob": {
+    "direction": "over",
+    "primary_horizon": "earliest",
+    "primary_horizon_reason": "Two horizons are used. earliest = the price 7 days after the market started (markets that lived 30+ days): fixed in advance, but a mix of horizons from about 3 weeks to over a year. 6m = the price 182 days before min(close, scheduled end): the longest fixed look-back with enough data (1y has under 100 forecasts below 10%, 2y none), but measured back from a time that can depend on the outcome. The curve is fitted on 'earliest'; a correction is emitted only if both horizons meet the rule and agree. The 1d and 1m horizons are excluded because outcomes are often publicly known by then.",
+    "lt10": {
+     "n": 11840,
+     "yes": 386,
+     "mean_pred": 0.036947,
+     "obs": 0.032601,
+     "ci_lo": 0.029551,
+     "ci_hi": 0.035955,
+     "ratio": 0.8824,
+     "ratio_ci": [
+      0.7921,
+      0.9727
+     ],
+     "ratio_ci_wilson": [
+      0.7998,
+      0.9731
+     ],
+     "ratio_ci_method": "cluster bootstrap (2000 resamples of event_id)",
+     "n_clusters": 3477,
+     "ratio_ci_cluster_bootstrap": [
+      0.7921,
+      0.9727
+     ]
+    },
+    "lt02": {
+     "n": 4492,
+     "yes": 33,
+     "mean_pred": 0.00819,
+     "obs": 0.007346,
+     "ci_lo": 0.005236,
+     "ci_hi": 0.010299,
+     "ratio": 0.897,
+     "ratio_ci": [
+      0.6102,
+      1.2069
+     ],
+     "ratio_ci_wilson": [
+      0.6393,
+      1.2575
+     ],
+     "ratio_ci_method": "cluster bootstrap (2000 resamples of event_id)",
+     "n_clusters": 1227,
+     "ratio_ci_cluster_bootstrap": [
+      0.6102,
+      1.2069
+     ]
+    },
+    "bins": [
+     {
+      "lo": 0,
+      "hi": 0.01,
+      "n": 2802,
+      "yes": 16,
+      "mean_pred": 0.004534,
+      "obs": 0.00571,
+      "ci_lo": 0.003518,
+      "ci_hi": 0.009256,
+      "ratio": 1.2593,
+      "ratio_ci": [
+       0.7759,
+       2.0413
+      ]
+     },
+     {
+      "lo": 0.01,
+      "hi": 0.02,
+      "n": 1690,
+      "yes": 17,
+      "mean_pred": 0.01425,
+      "obs": 0.010059,
+      "ci_lo": 0.00629,
+      "ci_hi": 0.016051,
+      "ratio": 0.7059,
+      "ratio_ci": [
+       0.4414,
+       1.1264
+      ]
+     },
+     {
+      "lo": 0.02,
+      "hi": 0.05,
+      "n": 3169,
+      "yes": 102,
+      "mean_pred": 0.033254,
+      "obs": 0.032187,
+      "ci_lo": 0.026586,
+      "ci_hi": 0.038921,
+      "ratio": 0.9679,
+      "ratio_ci": [
+       0.7995,
+       1.1704
+      ]
+     },
+     {
+      "lo": 0.05,
+      "hi": 0.1,
+      "n": 4179,
+      "yes": 251,
+      "mean_pred": 0.07066,
+      "obs": 0.060062,
+      "ci_lo": 0.053254,
+      "ci_hi": 0.067678,
+      "ratio": 0.85,
+      "ratio_ci": [
+       0.7537,
+       0.9578
+      ]
+     },
+     {
+      "lo": 0.1,
+      "hi": 0.2,
+      "n": 4495,
+      "yes": 521,
+      "mean_pred": 0.142456,
+      "obs": 0.115907,
+      "ci_lo": 0.106875,
+      "ci_hi": 0.125594,
+      "ratio": 0.8136,
+      "ratio_ci": [
+       0.7502,
+       0.8816
+      ]
+     },
+     {
+      "lo": 0.2,
+      "hi": 0.4,
+      "n": 4723,
+      "yes": 1086,
+      "mean_pred": 0.286313,
+      "obs": 0.229939,
+      "ci_lo": 0.21816,
+      "ci_hi": 0.242156,
+      "ratio": 0.8031,
+      "ratio_ci": [
+       0.762,
+       0.8458
+      ]
+     },
+     {
+      "lo": 0.4,
+      "hi": 0.6,
+      "n": 3656,
+      "yes": 1334,
+      "mean_pred": 0.486862,
+      "obs": 0.36488,
+      "ci_lo": 0.349425,
+      "ci_hi": 0.380618,
+      "ratio": 0.7495,
+      "ratio_ci": [
+       0.7177,
+       0.7818
+      ]
+     },
+     {
+      "lo": 0.6,
+      "hi": 0.8,
+      "n": 1760,
+      "yes": 1081,
+      "mean_pred": 0.696116,
+      "obs": 0.614205,
+      "ci_lo": 0.591237,
+      "ci_hi": 0.636674,
+      "ratio": 0.8823,
+      "ratio_ci": [
+       0.8493,
+       0.9146
+      ]
+     },
+     {
+      "lo": 0.8,
+      "hi": 0.9,
+      "n": 843,
+      "yes": 680,
+      "mean_pred": 0.844568,
+      "obs": 0.806643,
+      "ci_lo": 0.778616,
+      "ci_hi": 0.831887,
+      "ratio": 0.9551,
+      "ratio_ci": [
+       0.9219,
+       0.985
+      ]
+     },
+     {
+      "lo": 0.9,
+      "hi": 0.95,
+      "n": 480,
+      "yes": 437,
+      "mean_pred": 0.922259,
+      "obs": 0.910417,
+      "ci_lo": 0.881504,
+      "ci_hi": 0.932813,
+      "ratio": 0.9872,
+      "ratio_ci": [
+       0.9558,
+       1.0114
+      ]
+     },
+     {
+      "lo": 0.95,
+      "hi": 0.98,
+      "n": 158,
+      "yes": 146,
+      "mean_pred": 0.964228,
+      "obs": 0.924051,
+      "ci_lo": 0.871948,
+      "ci_hi": 0.956023,
+      "ratio": 0.9583,
+      "ratio_ci": [
+       0.9043,
+       0.9915
+      ]
+     },
+     {
+      "lo": 0.98,
+      "hi": 0.99,
+      "n": 38,
+      "yes": 36,
+      "mean_pred": 0.984737,
+      "obs": 0.947368,
+      "ci_lo": 0.827145,
+      "ci_hi": 0.985446,
+      "ratio": 0.9621,
+      "ratio_ci": [
+       0.84,
+       1.0007
+      ]
+     },
+     {
+      "lo": 0.99,
+      "hi": 1.0001,
+      "n": 15,
+      "yes": 15,
+      "mean_pred": 0.9933,
+      "obs": 1.0,
+      "ci_lo": 0.796117,
+      "ci_hi": 1.0,
+      "ratio": 1.0067,
+      "ratio_ci": [
+       0.8015,
+       1.0067
+      ]
+     }
+    ],
+    "recalibration": {
+     "lt20": {
+      "n": 16335,
+      "yes": 907,
+      "a": -0.42655,
+      "b": 0.89753,
+      "se_a": 0.10991,
+      "se_b": 0.04503,
+      "cov": [
+       [
+        0.0120794,
+        0.00468644
+       ],
+       [
+        0.00468644,
+        0.00202779
+       ]
+      ],
+      "cov_type": "cluster-robust sandwich on event_id",
+      "points": [
+       {
+        "raw": 0.002,
+        "corrected": 0.002466,
+        "ci_lo": 0.001737,
+        "ci_hi": 0.003501,
+        "n_fit_forecasts_at_or_below_raw": 563,
+        "within_fit_support": true
+       },
+       {
+        "raw": 0.005,
+        "corrected": 0.005611,
+        "ci_lo": 0.00428,
+        "ci_hi": 0.007353,
+        "n_fit_forecasts_at_or_below_raw": 1730,
+        "within_fit_support": true
+       },
+       {
+        "raw": 0.01,
+        "corrected": 0.010448,
+        "ci_lo": 0.00846,
+        "ci_hi": 0.012899,
+        "n_fit_forecasts_at_or_below_raw": 2887,
+        "within_fit_support": true
+       },
+       {
+        "raw": 0.02,
+        "corrected": 0.019463,
+        "ci_lo": 0.016703,
+        "ci_hi": 0.022669,
+        "n_fit_forecasts_at_or_below_raw": 4563,
+        "within_fit_support": true
+       },
+       {
+        "raw": 0.05,
+        "corrected": 0.044393,
+        "ci_lo": 0.040767,
+        "ci_hi": 0.048325,
+        "n_fit_forecasts_at_or_below_raw": 8077,
+        "within_fit_support": true
+       },
+       {
+        "raw": 0.08,
+        "corrected": 0.067949,
+        "ci_lo": 0.063635,
+        "ci_hi": 0.072533,
+        "n_fit_forecasts_at_or_below_raw": 10758,
+        "within_fit_support": true
+       }
+      ]
+     },
+     "all_p": {
+      "n": 28008,
+      "yes": 5722,
+      "a": -0.37079,
+      "b": 0.94417,
+      "se_a": 0.02554,
+      "se_b": 0.01605,
+      "cov": [
+       [
+        0.00065219,
+        0.00021358
+       ],
+       [
+        0.00021358,
+        0.00025744
+       ]
+      ],
+      "cov_type": "cluster-robust sandwich on event_id",
+      "points": [
+       {
+        "raw": 0.002,
+        "corrected": 0.001953,
+        "ci_lo": 0.00164,
+        "ci_hi": 0.002324,
+        "n_fit_forecasts_at_or_below_raw": 563,
+        "within_fit_support": true
+       },
+       {
+        "raw": 0.005,
+        "corrected": 0.004639,
+        "ci_lo": 0.004009,
+        "ci_hi": 0.005368,
+        "n_fit_forecasts_at_or_below_raw": 1730,
+        "within_fit_support": true
+       },
+       {
+        "raw": 0.01,
+        "corrected": 0.00893,
+        "ci_lo": 0.007882,
+        "ci_hi": 0.010116,
+        "n_fit_forecasts_at_or_below_raw": 2887,
+        "within_fit_support": true
+       },
+       {
+        "raw": 0.02,
+        "corrected": 0.017203,
+        "ci_lo": 0.015509,
+        "ci_hi": 0.019078,
+        "n_fit_forecasts_at_or_below_raw": 4563,
+        "within_fit_support": true
+       },
+       {
+        "raw": 0.05,
+        "corrected": 0.041058,
+        "ci_lo": 0.038057,
+        "ci_hi": 0.044286,
+        "n_fit_forecasts_at_or_below_raw": 8077,
+        "within_fit_support": true
+       },
+       {
+        "raw": 0.08,
+        "corrected": 0.064357,
+        "ci_lo": 0.060478,
+        "ci_hi": 0.068467,
+        "n_fit_forecasts_at_or_below_raw": 10758,
+        "within_fit_support": true
+       }
+      ]
+     },
+     "extrapolation_warning": "The curve is fitted on forecasts that resolved within days to about a year (the questions' own horizons). Applying it to 10-year forecasts is an extrapolation: nothing in this data tests calibration at 10 years."
+    },
+    "by_horizon": {
+     "1d": {
+      "n_forecasts": 57870,
+      "lt10": {
+       "n": 28401,
+       "yes": 471,
+       "mean_pred": 0.015032,
+       "obs": 0.016584,
+       "ci_lo": 0.015163,
+       "ci_hi": 0.018136,
+       "ratio": 1.1032,
+       "ratio_ci": [
+        1.0087,
+        1.2065
+       ],
+       "ratio_ci_wilson": [
+        1.0087,
+        1.2065
+       ],
+       "ratio_ci_method": "wilson"
+      },
+      "lt02": {
+       "n": 21668,
+       "yes": 58,
+       "mean_pred": 0.003962,
+       "obs": 0.002677,
+       "ci_lo": 0.002071,
+       "ci_hi": 0.003458,
+       "ratio": 0.6756,
+       "ratio_ci": [
+        0.5228,
+        0.8729
+       ],
+       "ratio_ci_wilson": [
+        0.5228,
+        0.8729
+       ],
+       "ratio_ci_method": "wilson"
+      },
+      "bins": [
+       {
+        "lo": 0,
+        "hi": 0.01,
+        "n": 18610,
+        "yes": 24,
+        "mean_pred": 0.002267,
+        "obs": 0.00129,
+        "ci_lo": 0.000867,
+        "ci_hi": 0.001918,
+        "ratio": 0.5689,
+        "ratio_ci": [
+         0.3824,
+         0.8462
+        ]
+       },
+       {
+        "lo": 0.01,
+        "hi": 0.02,
+        "n": 3058,
+        "yes": 34,
+        "mean_pred": 0.014278,
+        "obs": 0.011118,
+        "ci_lo": 0.007967,
+        "ci_hi": 0.015496,
+        "ratio": 0.7787,
+        "ratio_ci": [
+         0.558,
+         1.0853
+        ]
+       },
+       {
+        "lo": 0.02,
+        "hi": 0.05,
+        "n": 3644,
+        "yes": 136,
+        "mean_pred": 0.032327,
+        "obs": 0.037322,
+        "ci_lo": 0.031639,
+        "ci_hi": 0.043979,
+        "ratio": 1.1545,
+        "ratio_ci": [
+         0.9787,
+         1.3604
+        ]
+       },
+       {
+        "lo": 0.05,
+        "hi": 0.1,
+        "n": 3089,
+        "yes": 277,
+        "mean_pred": 0.072284,
+        "obs": 0.089673,
+        "ci_lo": 0.0801,
+        "ci_hi": 0.100265,
+        "ratio": 1.2406,
+        "ratio_ci": [
+         1.1081,
+         1.3871
+        ]
+       },
+       {
+        "lo": 0.1,
+        "hi": 0.2,
+        "n": 4528,
+        "yes": 737,
+        "mean_pred": 0.147132,
+        "obs": 0.162765,
+        "ci_lo": 0.152299,
+        "ci_hi": 0.173802,
+        "ratio": 1.1063,
+        "ratio_ci": [
+         1.0351,
+         1.1813
+        ]
+       },
+       {
+        "lo": 0.2,
+        "hi": 0.4,
+        "n": 9722,
+        "yes": 3239,
+        "mean_pred": 0.286962,
+        "obs": 0.333162,
+        "ci_lo": 0.32386,
+        "ci_hi": 0.342596,
+        "ratio": 1.161,
+        "ratio_ci": [
+         1.1286,
+         1.1939
+        ]
+       },
+       {
+        "lo": 0.4,
+        "hi": 0.6,
+        "n": 6274,
+        "yes": 3280,
+        "mean_pred": 0.493518,
+        "obs": 0.522792,
+        "ci_lo": 0.510423,
+        "ci_hi": 0.535134,
+        "ratio": 1.0593,
+        "ratio_ci": [
+         1.0343,
+         1.0843
+        ]
+       },
+       {
+        "lo": 0.6,
+        "hi": 0.8,
+        "n": 3290,
+        "yes": 2370,
+        "mean_pred": 0.687493,
+        "obs": 0.720365,
+        "ci_lo": 0.704778,
+        "ci_hi": 0.735437,
+        "ratio": 1.0478,
+        "ratio_ci": [
+         1.0251,
+         1.0697
+        ]
+       },
+       {
+        "lo": 0.8,
+        "hi": 0.9,
+        "n": 1229,
+        "yes": 1082,
+        "mean_pred": 0.84914,
+        "obs": 0.880391,
+        "ci_lo": 0.861053,
+        "ci_hi": 0.897358,
+        "ratio": 1.0368,
+        "ratio_ci": [
+         1.014,
+         1.0568
+        ]
+       },
+       {
+        "lo": 0.9,
+        "hi": 0.95,
+        "n": 835,
+        "yes": 791,
+        "mean_pred": 0.926264,
+        "obs": 0.947305,
+        "ci_lo": 0.929999,
+        "ci_hi": 0.960515,
+        "ratio": 1.0227,
+        "ratio_ci": [
+         1.004,
+         1.037
+        ]
+       },
+       {
+        "lo": 0.95,
+        "hi": 0.98,
+        "n": 1030,
+        "yes": 1011,
+        "mean_pred": 0.967287,
+        "obs": 0.981553,
+        "ci_lo": 0.971369,
+        "ci_hi": 0.988159,
+        "ratio": 1.0147,
+        "ratio_ci": [
+         1.0042,
+         1.0216
+        ]
+       },
+       {
+        "lo": 0.98,
+        "hi": 0.99,
+        "n": 720,
+        "yes": 716,
+        "mean_pred": 0.985186,
+        "obs": 0.994444,
+        "ci_lo": 0.985803,
+        "ci_hi": 0.997837,
+        "ratio": 1.0094,
+        "ratio_ci": [
+         1.0006,
+         1.0128
+        ]
+       },
+       {
+        "lo": 0.99,
+        "hi": 1.0001,
+        "n": 1841,
+        "yes": 1835,
+        "mean_pred": 0.997076,
+        "obs": 0.996741,
+        "ci_lo": 0.992908,
+        "ci_hi": 0.998505,
+        "ratio": 0.9997,
+        "ratio_ci": [
+         0.9958,
+         1.0014
+        ]
+       }
+      ]
+     },
+     "1m": {
+      "n_forecasts": 21918,
+      "lt10": {
+       "n": 12753,
+       "yes": 244,
+       "mean_pred": 0.022681,
+       "obs": 0.019133,
+       "ci_lo": 0.016896,
+       "ci_hi": 0.021659,
+       "ratio": 0.8436,
+       "ratio_ci": [
+        0.7449,
+        0.955
+       ],
+       "ratio_ci_wilson": [
+        0.7449,
+        0.955
+       ],
+       "ratio_ci_method": "wilson"
+      },
+      "lt02": {
+       "n": 7718,
+       "yes": 35,
+       "mean_pred": 0.005814,
+       "obs": 0.004535,
+       "ci_lo": 0.003263,
+       "ci_hi": 0.0063,
+       "ratio": 0.7799,
+       "ratio_ci": [
+        0.5611,
+        1.0835
+       ],
+       "ratio_ci_wilson": [
+        0.5611,
+        1.0835
+       ],
+       "ratio_ci_method": "wilson"
+      },
+      "bins": [
+       {
+        "lo": 0,
+        "hi": 0.01,
+        "n": 5834,
+        "yes": 17,
+        "mean_pred": 0.00304,
+        "obs": 0.002914,
+        "ci_lo": 0.00182,
+        "ci_hi": 0.004662,
+        "ratio": 0.9587,
+        "ratio_ci": [
+         0.5988,
+         1.5338
+        ]
+       },
+       {
+        "lo": 0.01,
+        "hi": 0.02,
+        "n": 1884,
+        "yes": 18,
+        "mean_pred": 0.014407,
+        "obs": 0.009554,
+        "ci_lo": 0.006052,
+        "ci_hi": 0.015052,
+        "ratio": 0.6632,
+        "ratio_ci": [
+         0.4201,
+         1.0448
+        ]
+       },
+       {
+        "lo": 0.02,
+        "hi": 0.05,
+        "n": 2891,
+        "yes": 54,
+        "mean_pred": 0.032346,
+        "obs": 0.018679,
+        "ci_lo": 0.014344,
+        "ci_hi": 0.02429,
+        "ratio": 0.5775,
+        "ratio_ci": [
+         0.4435,
+         0.751
+        ]
+       },
+       {
+        "lo": 0.05,
+        "hi": 0.1,
+        "n": 2144,
+        "yes": 155,
+        "mean_pred": 0.070364,
+        "obs": 0.072295,
+        "ci_lo": 0.062081,
+        "ci_hi": 0.084039,
+        "ratio": 1.0274,
+        "ratio_ci": [
+         0.8823,
+         1.1943
+        ]
+       },
+       {
+        "lo": 0.1,
+        "hi": 0.2,
+        "n": 2156,
+        "yes": 302,
+        "mean_pred": 0.142846,
+        "obs": 0.140074,
+        "ci_lo": 0.126064,
+        "ci_hi": 0.155365,
+        "ratio": 0.9806,
+        "ratio_ci": [
+         0.8825,
+         1.0876
+        ]
+       },
+       {
+        "lo": 0.2,
+        "hi": 0.4,
+        "n": 2409,
+        "yes": 690,
+        "mean_pred": 0.285885,
+        "obs": 0.286426,
+        "ci_lo": 0.268724,
+        "ci_hi": 0.304808,
+        "ratio": 1.0019,
+        "ratio_ci": [
+         0.94,
+         1.0662
+        ]
+       },
+       {
+        "lo": 0.4,
+        "hi": 0.6,
+        "n": 1448,
+        "yes": 672,
+        "mean_pred": 0.48868,
+        "obs": 0.464088,
+        "ci_lo": 0.43853,
+        "ci_hi": 0.489836,
+        "ratio": 0.9497,
+        "ratio_ci": [
+         0.8974,
+         1.0024
+        ]
+       },
+       {
+        "lo": 0.6,
+        "hi": 0.8,
+        "n": 1191,
+        "yes": 848,
+        "mean_pred": 0.697461,
+        "obs": 0.712007,
+        "ci_lo": 0.68564,
+        "ci_hi": 0.73701,
+        "ratio": 1.0209,
+        "ratio_ci": [
+         0.9831,
+         1.0567
+        ]
+       },
+       {
+        "lo": 0.8,
+        "hi": 0.9,
+        "n": 681,
+        "yes": 586,
+        "mean_pred": 0.850035,
+        "obs": 0.860499,
+        "ci_lo": 0.83245,
+        "ci_hi": 0.884505,
+        "ratio": 1.0123,
+        "ratio_ci": [
+         0.9793,
+         1.0406
+        ]
+       },
+       {
+        "lo": 0.9,
+        "hi": 0.95,
+        "n": 442,
+        "yes": 419,
+        "mean_pred": 0.926174,
+        "obs": 0.947964,
+        "ci_lo": 0.92313,
+        "ci_hi": 0.965078,
+        "ratio": 1.0235,
+        "ratio_ci": [
+         0.9967,
+         1.042
+        ]
+       },
+       {
+        "lo": 0.95,
+        "hi": 0.98,
+        "n": 630,
+        "yes": 621,
+        "mean_pred": 0.965056,
+        "obs": 0.985714,
+        "ci_lo": 0.973075,
+        "ci_hi": 0.992466,
+        "ratio": 1.0214,
+        "ratio_ci": [
+         1.0083,
+         1.0284
+        ]
+       },
+       {
+        "lo": 0.98,
+        "hi": 0.99,
+        "n": 159,
+        "yes": 157,
+        "mean_pred": 0.984406,
+        "obs": 0.987421,
+        "ci_lo": 0.955302,
+        "ci_hi": 0.996544,
+        "ratio": 1.0031,
+        "ratio_ci": [
+         0.9704,
+         1.0123
+        ]
+       },
+       {
+        "lo": 0.99,
+        "hi": 1.0001,
+        "n": 49,
+        "yes": 48,
+        "mean_pred": 0.993194,
+        "obs": 0.979592,
+        "ci_lo": 0.893065,
+        "ci_hi": 0.996388,
+        "ratio": 0.9863,
+        "ratio_ci": [
+         0.8992,
+         1.0032
+        ]
+       }
+      ]
+     },
+     "6m": {
+      "n_forecasts": 5082,
+      "lt10": {
+       "n": 2604,
+       "yes": 57,
+       "mean_pred": 0.036285,
+       "obs": 0.021889,
+       "ci_lo": 0.016934,
+       "ci_hi": 0.028254,
+       "ratio": 0.6033,
+       "ratio_ci": [
+        0.4698,
+        0.7422
+       ],
+       "ratio_ci_wilson": [
+        0.4667,
+        0.7787
+       ],
+       "ratio_ci_method": "cluster bootstrap (2000 resamples of event_id)",
+       "n_clusters": 864,
+       "ratio_ci_cluster_bootstrap": [
+        0.4698,
+        0.7422
+       ]
+      },
+      "lt02": {
+       "n": 1050,
+       "yes": 10,
+       "mean_pred": 0.007341,
+       "obs": 0.009524,
+       "ci_lo": 0.005181,
+       "ci_hi": 0.017442,
+       "ratio": 1.2973,
+       "ratio_ci": [
+        0.5637,
+        2.1572
+       ],
+       "ratio_ci_wilson": [
+        0.7058,
+        2.3758
+       ],
+       "ratio_ci_method": "cluster bootstrap (2000 resamples of event_id)",
+       "n_clusters": 275,
+       "ratio_ci_cluster_bootstrap": [
+        0.5637,
+        2.1572
+       ]
+      },
+      "bins": [
+       {
+        "lo": 0,
+        "hi": 0.01,
+        "n": 719,
+        "yes": 4,
+        "mean_pred": 0.004309,
+        "obs": 0.005563,
+        "ci_lo": 0.002166,
+        "ci_hi": 0.014216,
+        "ratio": 1.2912,
+        "ratio_ci": [
+         0.5026,
+         3.2994
+        ]
+       },
+       {
+        "lo": 0.01,
+        "hi": 0.02,
+        "n": 331,
+        "yes": 6,
+        "mean_pred": 0.013929,
+        "obs": 0.018127,
+        "ci_lo": 0.008334,
+        "ci_hi": 0.038977,
+        "ratio": 1.3014,
+        "ratio_ci": [
+         0.5983,
+         2.7982
+        ]
+       },
+       {
+        "lo": 0.02,
+        "hi": 0.05,
+        "n": 614,
+        "yes": 16,
+        "mean_pred": 0.034686,
+        "obs": 0.026059,
+        "ci_lo": 0.016103,
+        "ci_hi": 0.041908,
+        "ratio": 0.7513,
+        "ratio_ci": [
+         0.4642,
+         1.2082
+        ]
+       },
+       {
+        "lo": 0.05,
+        "hi": 0.1,
+        "n": 940,
+        "yes": 31,
+        "mean_pred": 0.069661,
+        "obs": 0.032979,
+        "ci_lo": 0.023329,
+        "ci_hi": 0.04643,
+        "ratio": 0.4734,
+        "ratio_ci": [
+         0.3349,
+         0.6665
+        ]
+       },
+       {
+        "lo": 0.1,
+        "hi": 0.2,
+        "n": 675,
+        "yes": 75,
+        "mean_pred": 0.13821,
+        "obs": 0.111111,
+        "ci_lo": 0.089569,
+        "ci_hi": 0.137055,
+        "ratio": 0.8039,
+        "ratio_ci": [
+         0.6481,
+         0.9916
+        ]
+       },
+       {
+        "lo": 0.2,
+        "hi": 0.4,
+        "n": 602,
+        "yes": 130,
+        "mean_pred": 0.283696,
+        "obs": 0.215947,
+        "ci_lo": 0.184933,
+        "ci_hi": 0.250563,
+        "ratio": 0.7612,
+        "ratio_ci": [
+         0.6519,
+         0.8832
+        ]
+       },
+       {
+        "lo": 0.4,
+        "hi": 0.6,
+        "n": 420,
+        "yes": 157,
+        "mean_pred": 0.488635,
+        "obs": 0.37381,
+        "ci_lo": 0.328879,
+        "ci_hi": 0.421028,
+        "ratio": 0.765,
+        "ratio_ci": [
+         0.6731,
+         0.8616
+        ]
+       },
+       {
+        "lo": 0.6,
+        "hi": 0.8,
+        "n": 239,
+        "yes": 174,
+        "mean_pred": 0.703803,
+        "obs": 0.728033,
+        "ci_lo": 0.668345,
+        "ci_hi": 0.780508,
+        "ratio": 1.0344,
+        "ratio_ci": [
+         0.9496,
+         1.109
+        ]
+       },
+       {
+        "lo": 0.8,
+        "hi": 0.9,
+        "n": 222,
+        "yes": 199,
+        "mean_pred": 0.852306,
+        "obs": 0.896396,
+        "ci_lo": 0.849341,
+        "ci_hi": 0.929967,
+        "ratio": 1.0517,
+        "ratio_ci": [
+         0.9965,
+         1.0911
+        ]
+       },
+       {
+        "lo": 0.9,
+        "hi": 0.95,
+        "n": 302,
+        "yes": 300,
+        "mean_pred": 0.922108,
+        "obs": 0.993377,
+        "ci_lo": 0.976179,
+        "ci_hi": 0.998182,
+        "ratio": 1.0773,
+        "ratio_ci": [
+         1.0586,
+         1.0825
+        ]
+       },
+       {
+        "lo": 0.95,
+        "hi": 0.98,
+        "n": 17,
+        "yes": 17,
+        "mean_pred": 0.958294,
+        "obs": 1.0,
+        "ci_lo": 0.815682,
+        "ci_hi": 1.0,
+        "ratio": 1.0435,
+        "ratio_ci": [
+         0.8512,
+         1.0435
+        ]
+       },
+       {
+        "lo": 0.98,
+        "hi": 0.99,
+        "n": 0,
+        "yes": 0,
+        "mean_pred": null,
+        "obs": null,
+        "ci_lo": null,
+        "ci_hi": null,
+        "ratio": null,
+        "ratio_ci": null
+       },
+       {
+        "lo": 0.99,
+        "hi": 1.0001,
+        "n": 1,
+        "yes": 1,
+        "mean_pred": 0.9935,
+        "obs": 1.0,
+        "ci_lo": 0.206549,
+        "ci_hi": 1.0,
+        "ratio": 1.0065,
+        "ratio_ci": [
+         0.2079,
+         1.0065
+        ]
+       }
+      ]
+     },
+     "1y": {
+      "n_forecasts": 247,
+      "lt10": {
+       "n": 89,
+       "yes": 6,
+       "mean_pred": 0.047764,
+       "obs": 0.067416,
+       "ci_lo": 0.031261,
+       "ci_hi": 0.139368,
+       "ratio": 1.4114,
+       "ratio_ci": [
+        0.6545,
+        2.9178
+       ],
+       "ratio_ci_wilson": [
+        0.6545,
+        2.9178
+       ],
+       "ratio_ci_method": "wilson"
+      },
+      "lt02": {
+       "n": 18,
+       "yes": 0,
+       "mean_pred": 0.008528,
+       "obs": 0.0,
+       "ci_lo": 0.0,
+       "ci_hi": 0.175879,
+       "ratio": 0.0,
+       "ratio_ci": [
+        0.0,
+        20.6243
+       ],
+       "ratio_ci_wilson": [
+        0.0,
+        20.6243
+       ],
+       "ratio_ci_method": "wilson"
+      },
+      "bins": [
+       {
+        "lo": 0,
+        "hi": 0.01,
+        "n": 12,
+        "yes": 0,
+        "mean_pred": 0.0045,
+        "obs": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.242494,
+        "ratio": 0.0,
+        "ratio_ci": [
+         0.0,
+         53.8876
+        ]
+       },
+       {
+        "lo": 0.01,
+        "hi": 0.02,
+        "n": 6,
+        "yes": 0,
+        "mean_pred": 0.016583,
+        "obs": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.390334,
+        "ratio": 0.0,
+        "ratio_ci": [
+         0.0,
+         23.5377
+        ]
+       },
+       {
+        "lo": 0.02,
+        "hi": 0.05,
+        "n": 25,
+        "yes": 1,
+        "mean_pred": 0.03232,
+        "obs": 0.04,
+        "ci_lo": 0.007096,
+        "ci_hi": 0.195441,
+        "ratio": 1.2376,
+        "ratio_ci": [
+         0.2196,
+         6.047
+        ]
+       },
+       {
+        "lo": 0.05,
+        "hi": 0.1,
+        "n": 46,
+        "yes": 5,
+        "mean_pred": 0.071511,
+        "obs": 0.108696,
+        "ci_lo": 0.047331,
+        "ci_hi": 0.230378,
+        "ratio": 1.52,
+        "ratio_ci": [
+         0.6619,
+         3.2216
+        ]
+       },
+       {
+        "lo": 0.1,
+        "hi": 0.2,
+        "n": 28,
+        "yes": 5,
+        "mean_pred": 0.137411,
+        "obs": 0.178571,
+        "ci_lo": 0.078785,
+        "ci_hi": 0.355914,
+        "ratio": 1.2995,
+        "ratio_ci": [
+         0.5734,
+         2.5901
+        ]
+       },
+       {
+        "lo": 0.2,
+        "hi": 0.4,
+        "n": 36,
+        "yes": 13,
+        "mean_pred": 0.292222,
+        "obs": 0.361111,
+        "ci_lo": 0.224756,
+        "ci_hi": 0.524249,
+        "ratio": 1.2357,
+        "ratio_ci": [
+         0.7691,
+         1.794
+        ]
+       },
+       {
+        "lo": 0.4,
+        "hi": 0.6,
+        "n": 21,
+        "yes": 9,
+        "mean_pred": 0.497619,
+        "obs": 0.428571,
+        "ci_lo": 0.2447,
+        "ci_hi": 0.634534,
+        "ratio": 0.8612,
+        "ratio_ci": [
+         0.4917,
+         1.2751
+        ]
+       },
+       {
+        "lo": 0.6,
+        "hi": 0.8,
+        "n": 24,
+        "yes": 14,
+        "mean_pred": 0.698125,
+        "obs": 0.583333,
+        "ci_lo": 0.388347,
+        "ci_hi": 0.755324,
+        "ratio": 0.8356,
+        "ratio_ci": [
+         0.5563,
+         1.0819
+        ]
+       },
+       {
+        "lo": 0.8,
+        "hi": 0.9,
+        "n": 9,
+        "yes": 8,
+        "mean_pred": 0.864444,
+        "obs": 0.888889,
+        "ci_lo": 0.565,
+        "ci_hi": 0.980109,
+        "ratio": 1.0283,
+        "ratio_ci": [
+         0.6536,
+         1.1338
+        ]
+       },
+       {
+        "lo": 0.9,
+        "hi": 0.95,
+        "n": 37,
+        "yes": 33,
+        "mean_pred": 0.924662,
+        "obs": 0.891892,
+        "ci_lo": 0.752915,
+        "ci_hi": 0.957148,
+        "ratio": 0.9646,
+        "ratio_ci": [
+         0.8143,
+         1.0351
+        ]
+       },
+       {
+        "lo": 0.95,
+        "hi": 0.98,
+        "n": 3,
+        "yes": 3,
+        "mean_pred": 0.951667,
+        "obs": 1.0,
+        "ci_lo": 0.438503,
+        "ci_hi": 1.0,
+        "ratio": 1.0508,
+        "ratio_ci": [
+         0.4608,
+         1.0508
+        ]
+       },
+       {
+        "lo": 0.98,
+        "hi": 0.99,
+        "n": 0,
+        "yes": 0,
+        "mean_pred": null,
+        "obs": null,
+        "ci_lo": null,
+        "ci_hi": null,
+        "ratio": null,
+        "ratio_ci": null
+       },
+       {
+        "lo": 0.99,
+        "hi": 1.0001,
+        "n": 0,
+        "yes": 0,
+        "mean_pred": null,
+        "obs": null,
+        "ci_lo": null,
+        "ci_hi": null,
+        "ratio": null,
+        "ratio_ci": null
+       }
+      ]
+     },
+     "2y": {
+      "n_forecasts": 0,
+      "lt10": {
+       "n": 0,
+       "yes": 0,
+       "mean_pred": null,
+       "obs": null,
+       "ci_lo": null,
+       "ci_hi": null,
+       "ratio": null,
+       "ratio_ci": null,
+       "ratio_ci_wilson": null,
+       "ratio_ci_method": "wilson"
+      },
+      "lt02": {
+       "n": 0,
+       "yes": 0,
+       "mean_pred": null,
+       "obs": null,
+       "ci_lo": null,
+       "ci_hi": null,
+       "ratio": null,
+       "ratio_ci": null,
+       "ratio_ci_wilson": null,
+       "ratio_ci_method": "wilson"
+      },
+      "bins": [
+       {
+        "lo": 0,
+        "hi": 0.01,
+        "n": 0,
+        "yes": 0,
+        "mean_pred": null,
+        "obs": null,
+        "ci_lo": null,
+        "ci_hi": null,
+        "ratio": null,
+        "ratio_ci": null
+       },
+       {
+        "lo": 0.01,
+        "hi": 0.02,
+        "n": 0,
+        "yes": 0,
+        "mean_pred": null,
+        "obs": null,
+        "ci_lo": null,
+        "ci_hi": null,
+        "ratio": null,
+        "ratio_ci": null
+       },
+       {
+        "lo": 0.02,
+        "hi": 0.05,
+        "n": 0,
+        "yes": 0,
+        "mean_pred": null,
+        "obs": null,
+        "ci_lo": null,
+        "ci_hi": null,
+        "ratio": null,
+        "ratio_ci": null
+       },
+       {
+        "lo": 0.05,
+        "hi": 0.1,
+        "n": 0,
+        "yes": 0,
+        "mean_pred": null,
+        "obs": null,
+        "ci_lo": null,
+        "ci_hi": null,
+        "ratio": null,
+        "ratio_ci": null
+       },
+       {
+        "lo": 0.1,
+        "hi": 0.2,
+        "n": 0,
+        "yes": 0,
+        "mean_pred": null,
+        "obs": null,
+        "ci_lo": null,
+        "ci_hi": null,
+        "ratio": null,
+        "ratio_ci": null
+       },
+       {
+        "lo": 0.2,
+        "hi": 0.4,
+        "n": 0,
+        "yes": 0,
+        "mean_pred": null,
+        "obs": null,
+        "ci_lo": null,
+        "ci_hi": null,
+        "ratio": null,
+        "ratio_ci": null
+       },
+       {
+        "lo": 0.4,
+        "hi": 0.6,
+        "n": 0,
+        "yes": 0,
+        "mean_pred": null,
+        "obs": null,
+        "ci_lo": null,
+        "ci_hi": null,
+        "ratio": null,
+        "ratio_ci": null
+       },
+       {
+        "lo": 0.6,
+        "hi": 0.8,
+        "n": 0,
+        "yes": 0,
+        "mean_pred": null,
+        "obs": null,
+        "ci_lo": null,
+        "ci_hi": null,
+        "ratio": null,
+        "ratio_ci": null
+       },
+       {
+        "lo": 0.8,
+        "hi": 0.9,
+        "n": 0,
+        "yes": 0,
+        "mean_pred": null,
+        "obs": null,
+        "ci_lo": null,
+        "ci_hi": null,
+        "ratio": null,
+        "ratio_ci": null
+       },
+       {
+        "lo": 0.9,
+        "hi": 0.95,
+        "n": 0,
+        "yes": 0,
+        "mean_pred": null,
+        "obs": null,
+        "ci_lo": null,
+        "ci_hi": null,
+        "ratio": null,
+        "ratio_ci": null
+       },
+       {
+        "lo": 0.95,
+        "hi": 0.98,
+        "n": 0,
+        "yes": 0,
+        "mean_pred": null,
+        "obs": null,
+        "ci_lo": null,
+        "ci_hi": null,
+        "ratio": null,
+        "ratio_ci": null
+       },
+       {
+        "lo": 0.98,
+        "hi": 0.99,
+        "n": 0,
+        "yes": 0,
+        "mean_pred": null,
+        "obs": null,
+        "ci_lo": null,
+        "ci_hi": null,
+        "ratio": null,
+        "ratio_ci": null
+       },
+       {
+        "lo": 0.99,
+        "hi": 1.0001,
+        "n": 0,
+        "yes": 0,
+        "mean_pred": null,
+        "obs": null,
+        "ci_lo": null,
+        "ci_hi": null,
+        "ratio": null,
+        "ratio_ci": null
+       }
+      ]
+     },
+     "earliest": {
+      "n_forecasts": 28008,
+      "lt10": {
+       "n": 11840,
+       "yes": 386,
+       "mean_pred": 0.036947,
+       "obs": 0.032601,
+       "ci_lo": 0.029551,
+       "ci_hi": 0.035955,
+       "ratio": 0.8824,
+       "ratio_ci": [
+        0.7921,
+        0.9727
+       ],
+       "ratio_ci_wilson": [
+        0.7998,
+        0.9731
+       ],
+       "ratio_ci_method": "cluster bootstrap (2000 resamples of event_id)",
+       "n_clusters": 3477,
+       "ratio_ci_cluster_bootstrap": [
+        0.7921,
+        0.9727
+       ]
+      },
+      "lt02": {
+       "n": 4492,
+       "yes": 33,
+       "mean_pred": 0.00819,
+       "obs": 0.007346,
+       "ci_lo": 0.005236,
+       "ci_hi": 0.010299,
+       "ratio": 0.897,
+       "ratio_ci": [
+        0.6102,
+        1.2069
+       ],
+       "ratio_ci_wilson": [
+        0.6393,
+        1.2575
+       ],
+       "ratio_ci_method": "cluster bootstrap (2000 resamples of event_id)",
+       "n_clusters": 1227,
+       "ratio_ci_cluster_bootstrap": [
+        0.6102,
+        1.2069
+       ]
+      },
+      "bins": [
+       {
+        "lo": 0,
+        "hi": 0.01,
+        "n": 2802,
+        "yes": 16,
+        "mean_pred": 0.004534,
+        "obs": 0.00571,
+        "ci_lo": 0.003518,
+        "ci_hi": 0.009256,
+        "ratio": 1.2593,
+        "ratio_ci": [
+         0.7759,
+         2.0413
+        ]
+       },
+       {
+        "lo": 0.01,
+        "hi": 0.02,
+        "n": 1690,
+        "yes": 17,
+        "mean_pred": 0.01425,
+        "obs": 0.010059,
+        "ci_lo": 0.00629,
+        "ci_hi": 0.016051,
+        "ratio": 0.7059,
+        "ratio_ci": [
+         0.4414,
+         1.1264
+        ]
+       },
+       {
+        "lo": 0.02,
+        "hi": 0.05,
+        "n": 3169,
+        "yes": 102,
+        "mean_pred": 0.033254,
+        "obs": 0.032187,
+        "ci_lo": 0.026586,
+        "ci_hi": 0.038921,
+        "ratio": 0.9679,
+        "ratio_ci": [
+         0.7995,
+         1.1704
+        ]
+       },
+       {
+        "lo": 0.05,
+        "hi": 0.1,
+        "n": 4179,
+        "yes": 251,
+        "mean_pred": 0.07066,
+        "obs": 0.060062,
+        "ci_lo": 0.053254,
+        "ci_hi": 0.067678,
+        "ratio": 0.85,
+        "ratio_ci": [
+         0.7537,
+         0.9578
+        ]
+       },
+       {
+        "lo": 0.1,
+        "hi": 0.2,
+        "n": 4495,
+        "yes": 521,
+        "mean_pred": 0.142456,
+        "obs": 0.115907,
+        "ci_lo": 0.106875,
+        "ci_hi": 0.125594,
+        "ratio": 0.8136,
+        "ratio_ci": [
+         0.7502,
+         0.8816
+        ]
+       },
+       {
+        "lo": 0.2,
+        "hi": 0.4,
+        "n": 4723,
+        "yes": 1086,
+        "mean_pred": 0.286313,
+        "obs": 0.229939,
+        "ci_lo": 0.21816,
+        "ci_hi": 0.242156,
+        "ratio": 0.8031,
+        "ratio_ci": [
+         0.762,
+         0.8458
+        ]
+       },
+       {
+        "lo": 0.4,
+        "hi": 0.6,
+        "n": 3656,
+        "yes": 1334,
+        "mean_pred": 0.486862,
+        "obs": 0.36488,
+        "ci_lo": 0.349425,
+        "ci_hi": 0.380618,
+        "ratio": 0.7495,
+        "ratio_ci": [
+         0.7177,
+         0.7818
+        ]
+       },
+       {
+        "lo": 0.6,
+        "hi": 0.8,
+        "n": 1760,
+        "yes": 1081,
+        "mean_pred": 0.696116,
+        "obs": 0.614205,
+        "ci_lo": 0.591237,
+        "ci_hi": 0.636674,
+        "ratio": 0.8823,
+        "ratio_ci": [
+         0.8493,
+         0.9146
+        ]
+       },
+       {
+        "lo": 0.8,
+        "hi": 0.9,
+        "n": 843,
+        "yes": 680,
+        "mean_pred": 0.844568,
+        "obs": 0.806643,
+        "ci_lo": 0.778616,
+        "ci_hi": 0.831887,
+        "ratio": 0.9551,
+        "ratio_ci": [
+         0.9219,
+         0.985
+        ]
+       },
+       {
+        "lo": 0.9,
+        "hi": 0.95,
+        "n": 480,
+        "yes": 437,
+        "mean_pred": 0.922259,
+        "obs": 0.910417,
+        "ci_lo": 0.881504,
+        "ci_hi": 0.932813,
+        "ratio": 0.9872,
+        "ratio_ci": [
+         0.9558,
+         1.0114
+        ]
+       },
+       {
+        "lo": 0.95,
+        "hi": 0.98,
+        "n": 158,
+        "yes": 146,
+        "mean_pred": 0.964228,
+        "obs": 0.924051,
+        "ci_lo": 0.871948,
+        "ci_hi": 0.956023,
+        "ratio": 0.9583,
+        "ratio_ci": [
+         0.9043,
+         0.9915
+        ]
+       },
+       {
+        "lo": 0.98,
+        "hi": 0.99,
+        "n": 38,
+        "yes": 36,
+        "mean_pred": 0.984737,
+        "obs": 0.947368,
+        "ci_lo": 0.827145,
+        "ci_hi": 0.985446,
+        "ratio": 0.9621,
+        "ratio_ci": [
+         0.84,
+         1.0007
+        ]
+       },
+       {
+        "lo": 0.99,
+        "hi": 1.0001,
+        "n": 15,
+        "yes": 15,
+        "mean_pred": 0.9933,
+        "obs": 1.0,
+        "ci_lo": 0.796117,
+        "ci_hi": 1.0,
+        "ratio": 1.0067,
+        "ratio_ci": [
+         0.8015,
+         1.0067
+        ]
+       }
+      ]
+     }
+    },
+    "secondary_horizon": {
+     "horizon": "6m",
+     "direction": "over",
+     "lt10": {
+      "n": 2604,
+      "yes": 57,
+      "mean_pred": 0.036285,
+      "obs": 0.021889,
+      "ci_lo": 0.016934,
+      "ci_hi": 0.028254,
+      "ratio": 0.6033,
+      "ratio_ci": [
+       0.4698,
+       0.7422
+      ],
+      "ratio_ci_wilson": [
+       0.4667,
+       0.7787
+      ],
+      "ratio_ci_method": "cluster bootstrap (2000 resamples of event_id)",
+      "n_clusters": 864,
+      "ratio_ci_cluster_bootstrap": [
+       0.4698,
+       0.7422
+      ]
+     },
+     "lt02": {
+      "n": 1050,
+      "yes": 10,
+      "mean_pred": 0.007341,
+      "obs": 0.009524,
+      "ci_lo": 0.005181,
+      "ci_hi": 0.017442,
+      "ratio": 1.2973,
+      "ratio_ci": [
+       0.5637,
+       2.1572
+      ],
+      "ratio_ci_wilson": [
+       0.7058,
+       2.3758
+      ],
+      "ratio_ci_method": "cluster bootstrap (2000 resamples of event_id)",
+      "n_clusters": 275,
+      "ratio_ci_cluster_bootstrap": [
+       0.5637,
+       2.1572
+      ]
+     }
+    }
+   },
+   "ai_domain": {
+    "direction": "under",
+    "direction_meaning": "bias of forecasts below 10% on AI questions themselves (over = forecasts too high)",
+    "vs_non_ai": "ai_more_under",
+    "vs_non_ai_meaning": "from the ratio of ratios below 10%: ai_more_over = AI questions resolve YES less often relative to their forecasts than non-AI questions do; unknown = interval includes 1 and fewer than 30 AI YES outcomes",
+    "horizon": "earliest",
+    "ai": {
+     "lt10": {
+      "n": 663,
+      "yes": 34,
+      "mean_pred": 0.029712,
+      "obs": 0.051282,
+      "ci_lo": 0.036927,
+      "ci_hi": 0.070807,
+      "ratio": 1.726,
+      "ratio_ci": [
+       1.2193,
+       2.2786
+      ],
+      "ratio_ci_wilson": [
+       1.2428,
+       2.3831
+      ],
+      "ratio_ci_method": "cluster bootstrap (2000 resamples of event_id)",
+      "n_clusters": 176,
+      "ratio_ci_cluster_bootstrap": [
+       1.2193,
+       2.2786
+      ]
+     },
+     "lt02": {
+      "n": 322,
+      "yes": 3,
+      "mean_pred": 0.006694,
+      "obs": 0.009317,
+      "ci_lo": 0.003174,
+      "ci_hi": 0.02703,
+      "ratio": 1.3918,
+      "ratio_ci": [
+       0.0,
+       3.2009
+      ],
+      "ratio_ci_wilson": [
+       0.4741,
+       4.0378
+      ],
+      "ratio_ci_method": "cluster bootstrap (2000 resamples of event_id)",
+      "n_clusters": 83,
+      "ratio_ci_cluster_bootstrap": [
+       0.0,
+       3.2009
+      ]
+     },
+     "bins": [
+      {
+       "lo": 0,
+       "hi": 0.01,
+       "n": 230,
+       "yes": 2,
+       "mean_pred": 0.0037,
+       "obs": 0.008696,
+       "ci_lo": 0.002388,
+       "ci_hi": 0.031145,
+       "ratio": 2.3502,
+       "ratio_ci": [
+        0.6454,
+        8.4177
+       ]
+      },
+      {
+       "lo": 0.01,
+       "hi": 0.02,
+       "n": 92,
+       "yes": 1,
+       "mean_pred": 0.014179,
+       "obs": 0.01087,
+       "ci_lo": 0.001921,
+       "ci_hi": 0.059028,
+       "ratio": 0.7666,
+       "ratio_ci": [
+        0.1355,
+        4.1629
+       ]
+      },
+      {
+       "lo": 0.02,
+       "hi": 0.05,
+       "n": 165,
+       "yes": 12,
+       "mean_pred": 0.033027,
+       "obs": 0.072727,
+       "ci_lo": 0.04209,
+       "ci_hi": 0.122807,
+       "ratio": 2.202,
+       "ratio_ci": [
+        1.2744,
+        3.7184
+       ]
+      },
+      {
+       "lo": 0.05,
+       "hi": 0.1,
+       "n": 176,
+       "yes": 19,
+       "mean_pred": 0.068716,
+       "obs": 0.107955,
+       "ci_lo": 0.070208,
+       "ci_hi": 0.16245,
+       "ratio": 1.571,
+       "ratio_ci": [
+        1.0217,
+        2.3641
+       ]
+      },
+      {
+       "lo": 0.1,
+       "hi": 0.2,
+       "n": 190,
+       "yes": 28,
+       "mean_pred": 0.146879,
+       "obs": 0.147368,
+       "ci_lo": 0.103969,
+       "ci_hi": 0.204744,
+       "ratio": 1.0033,
+       "ratio_ci": [
+        0.7079,
+        1.394
+       ]
+      },
+      {
+       "lo": 0.2,
+       "hi": 0.4,
+       "n": 251,
+       "yes": 69,
+       "mean_pred": 0.294558,
+       "obs": 0.2749,
+       "ci_lo": 0.223374,
+       "ci_hi": 0.333213,
+       "ratio": 0.9333,
+       "ratio_ci": [
+        0.7583,
+        1.1312
+       ]
+      },
+      {
+       "lo": 0.4,
+       "hi": 0.6,
+       "n": 110,
+       "yes": 46,
+       "mean_pred": 0.499436,
+       "obs": 0.418182,
+       "ci_lo": 0.330291,
+       "ci_hi": 0.511594,
+       "ratio": 0.8373,
+       "ratio_ci": [
+        0.6613,
+        1.0243
+       ]
+      },
+      {
+       "lo": 0.6,
+       "hi": 0.8,
+       "n": 105,
+       "yes": 67,
+       "mean_pred": 0.704033,
+       "obs": 0.638095,
+       "ci_lo": 0.54281,
+       "ci_hi": 0.723633,
+       "ratio": 0.9063,
+       "ratio_ci": [
+        0.771,
+        1.0278
+       ]
+      },
+      {
+       "lo": 0.8,
+       "hi": 0.9,
+       "n": 54,
+       "yes": 40,
+       "mean_pred": 0.84538,
+       "obs": 0.740741,
+       "ci_lo": 0.610691,
+       "ci_hi": 0.838813,
+       "ratio": 0.8762,
+       "ratio_ci": [
+        0.7224,
+        0.9922
+       ]
+      },
+      {
+       "lo": 0.9,
+       "hi": 0.95,
+       "n": 21,
+       "yes": 16,
+       "mean_pred": 0.924762,
+       "obs": 0.761905,
+       "ci_lo": 0.549088,
+       "ci_hi": 0.89372,
+       "ratio": 0.8239,
+       "ratio_ci": [
+        0.5938,
+        0.9664
+       ]
+      },
+      {
+       "lo": 0.95,
+       "hi": 0.98,
+       "n": 4,
+       "yes": 3,
+       "mean_pred": 0.9645,
+       "obs": 0.75,
+       "ci_lo": 0.300642,
+       "ci_hi": 0.954413,
+       "ratio": 0.7776,
+       "ratio_ci": [
+        0.3117,
+        0.9895
+       ]
+      },
+      {
+       "lo": 0.98,
+       "hi": 0.99,
+       "n": 0,
+       "yes": 0,
+       "mean_pred": null,
+       "obs": null,
+       "ci_lo": null,
+       "ci_hi": null,
+       "ratio": null,
+       "ratio_ci": null
+      },
+      {
+       "lo": 0.99,
+       "hi": 1.0001,
+       "n": 0,
+       "yes": 0,
+       "mean_pred": null,
+       "obs": null,
+       "ci_lo": null,
+       "ci_hi": null,
+       "ratio": null,
+       "ratio_ci": null
+      }
+     ],
+     "n_questions": 1936
+    },
+    "non_ai": {
+     "lt10": {
+      "n": 11177,
+      "yes": 352,
+      "mean_pred": 0.037376,
+      "obs": 0.031493,
+      "ci_lo": 0.028413,
+      "ci_hi": 0.034895,
+      "ratio": 0.8426,
+      "ratio_ci": [
+       0.7553,
+       0.9348
+      ],
+      "ratio_ci_wilson": [
+       0.7602,
+       0.9336
+      ],
+      "ratio_ci_method": "cluster bootstrap (2000 resamples of event_id)",
+      "n_clusters": 3304,
+      "ratio_ci_cluster_bootstrap": [
+       0.7553,
+       0.9348
+      ]
+     },
+     "lt02": {
+      "n": 4170,
+      "yes": 30,
+      "mean_pred": 0.008305,
+      "obs": 0.007194,
+      "ci_lo": 0.005044,
+      "ci_hi": 0.010252,
+      "ratio": 0.8663,
+      "ratio_ci": [
+       0.5853,
+       1.1842
+      ],
+      "ratio_ci_wilson": [
+       0.6074,
+       1.2344
+      ],
+      "ratio_ci_method": "cluster bootstrap (2000 resamples of event_id)",
+      "n_clusters": 1145,
+      "ratio_ci_cluster_bootstrap": [
+       0.5853,
+       1.1842
+      ]
+     },
+     "bins": [
+      {
+       "lo": 0,
+       "hi": 0.01,
+       "n": 2572,
+       "yes": 14,
+       "mean_pred": 0.004609,
+       "obs": 0.005443,
+       "ci_lo": 0.003245,
+       "ci_hi": 0.009116,
+       "ratio": 1.181,
+       "ratio_ci": [
+        0.7041,
+        1.978
+       ]
+      },
+      {
+       "lo": 0.01,
+       "hi": 0.02,
+       "n": 1598,
+       "yes": 16,
+       "mean_pred": 0.014254,
+       "obs": 0.010013,
+       "ci_lo": 0.006172,
+       "ci_hi": 0.016203,
+       "ratio": 0.7024,
+       "ratio_ci": [
+        0.433,
+        1.1367
+       ]
+      },
+      {
+       "lo": 0.02,
+       "hi": 0.05,
+       "n": 3004,
+       "yes": 90,
+       "mean_pred": 0.033266,
+       "obs": 0.02996,
+       "ci_lo": 0.024438,
+       "ci_hi": 0.036682,
+       "ratio": 0.9006,
+       "ratio_ci": [
+        0.7346,
+        1.1027
+       ]
+      },
+      {
+       "lo": 0.05,
+       "hi": 0.1,
+       "n": 4003,
+       "yes": 232,
+       "mean_pred": 0.070745,
+       "obs": 0.057957,
+       "ci_lo": 0.051133,
+       "ci_hi": 0.065628,
+       "ratio": 0.8192,
+       "ratio_ci": [
+        0.7228,
+        0.9277
+       ]
+      },
+      {
+       "lo": 0.1,
+       "hi": 0.2,
+       "n": 4305,
+       "yes": 493,
+       "mean_pred": 0.142261,
+       "obs": 0.114518,
+       "ci_lo": 0.105347,
+       "ci_hi": 0.124376,
+       "ratio": 0.805,
+       "ratio_ci": [
+        0.7405,
+        0.8743
+       ]
+      },
+      {
+       "lo": 0.2,
+       "hi": 0.4,
+       "n": 4472,
+       "yes": 1017,
+       "mean_pred": 0.285851,
+       "obs": 0.227415,
+       "ci_lo": 0.215367,
+       "ci_hi": 0.239931,
+       "ratio": 0.7956,
+       "ratio_ci": [
+        0.7534,
+        0.8394
+       ]
+      },
+      {
+       "lo": 0.4,
+       "hi": 0.6,
+       "n": 3546,
+       "yes": 1288,
+       "mean_pred": 0.486472,
+       "obs": 0.363226,
+       "ci_lo": 0.347553,
+       "ci_hi": 0.379196,
+       "ratio": 0.7467,
+       "ratio_ci": [
+        0.7144,
+        0.7795
+       ]
+      },
+      {
+       "lo": 0.6,
+       "hi": 0.8,
+       "n": 1655,
+       "yes": 1014,
+       "mean_pred": 0.695614,
+       "obs": 0.612689,
+       "ci_lo": 0.588984,
+       "ci_hi": 0.635871,
+       "ratio": 0.8808,
+       "ratio_ci": [
+        0.8467,
+        0.9141
+       ]
+      },
+      {
+       "lo": 0.8,
+       "hi": 0.9,
+       "n": 789,
+       "yes": 640,
+       "mean_pred": 0.844513,
+       "obs": 0.811153,
+       "ci_lo": 0.782361,
+       "ci_hi": 0.836931,
+       "ratio": 0.9605,
+       "ratio_ci": [
+        0.9264,
+        0.991
+       ]
+      },
+      {
+       "lo": 0.9,
+       "hi": 0.95,
+       "n": 459,
+       "yes": 421,
+       "mean_pred": 0.922145,
+       "obs": 0.917211,
+       "ci_lo": 0.888406,
+       "ci_hi": 0.939091,
+       "ratio": 0.9946,
+       "ratio_ci": [
+        0.9634,
+        1.0184
+       ]
+      },
+      {
+       "lo": 0.95,
+       "hi": 0.98,
+       "n": 154,
+       "yes": 143,
+       "mean_pred": 0.964221,
+       "obs": 0.928571,
+       "ci_lo": 0.876632,
+       "ci_hi": 0.95965,
+       "ratio": 0.963,
+       "ratio_ci": [
+        0.9092,
+        0.9953
+       ]
+      },
+      {
+       "lo": 0.98,
+       "hi": 0.99,
+       "n": 38,
+       "yes": 36,
+       "mean_pred": 0.984737,
+       "obs": 0.947368,
+       "ci_lo": 0.827145,
+       "ci_hi": 0.985446,
+       "ratio": 0.9621,
+       "ratio_ci": [
+        0.84,
+        1.0007
+       ]
+      },
+      {
+       "lo": 0.99,
+       "hi": 1.0001,
+       "n": 15,
+       "yes": 15,
+       "mean_pred": 0.9933,
+       "obs": 1.0,
+       "ci_lo": 0.796117,
+       "ci_hi": 1.0,
+       "ratio": 1.0067,
+       "ratio_ci": [
+        0.8015,
+        1.0067
+       ]
+      }
+     ],
+     "n_questions": 73914
+    },
+    "ratio_of_ratios_lt10": {
+     "value": 2.0484,
+     "ci": [
+      1.4524,
+      2.7662
+     ],
+     "method": "bootstrap, 2000 resamples of event_id",
+     "resamples_skipped": 0
+    },
+    "interaction": {
+     "model": "outcome ~ intercept + logit_p + ai + ai_x_logit_p, logit_p = logit(forecast) - logit(0.05); 'ai' is the log-odds shift for AI questions at a 5% forecast",
+     "lt20": {
+      "n": 16335,
+      "n_ai": 853,
+      "yes_ai": 62,
+      "yes_non_ai": 845,
+      "fitted": true,
+      "coefficients": {
+       "intercept": {
+        "coef": -3.1123,
+        "se": 0.0482,
+        "z": -64.56,
+        "p": 0.0
+       },
+       "logit_p": {
+        "coef": 0.921,
+        "se": 0.0477,
+        "z": 19.308,
+        "p": 4.57e-83
+       },
+       "ai": {
+        "coef": 0.6117,
+        "se": 0.14,
+        "z": 4.37,
+        "p": 1.24e-05
+       },
+       "ai_x_logit_p": {
+        "coef": -0.2022,
+        "se": 0.1347,
+        "z": -1.501,
+        "p": 0.133
+       }
+      },
+      "joint_test_ai_terms": {
+       "wald_chi2_2df": 19.102,
+       "p": 7.11e-05
+      },
+      "p_interaction": 0.133,
+      "se_type": "cluster-robust sandwich on event_id"
+     },
+     "all_p": {
+      "n": 28008,
+      "n_ai": 1398,
+      "yes_ai": 303,
+      "yes_non_ai": 5419,
+      "fitted": true,
+      "coefficients": {
+       "intercept": {
+        "coef": -3.1929,
+        "se": 0.0422,
+        "z": -75.741,
+        "p": 0.0
+       },
+       "logit_p": {
+        "coef": 0.9572,
+        "se": 0.0166,
+        "z": 57.578,
+        "p": 0.0
+       },
+       "ai": {
+        "coef": 0.6849,
+        "se": 0.1296,
+        "z": 5.284,
+        "p": 1.27e-07
+       },
+       "ai_x_logit_p": {
+        "coef": -0.2015,
+        "se": 0.0614,
+        "z": -3.281,
+        "p": 0.00103
+       }
+      },
+      "joint_test_ai_terms": {
+       "wald_chi2_2df": 33.915,
+       "p": 4.32e-08
+      },
+      "p_interaction": 0.00103,
+      "se_type": "cluster-robust sandwich on event_id"
+     }
+    },
+    "evidence_strength": "moderate",
+    "classification": {
+     "rule": "AI if the platform's own category list contains 'Artificial Intelligence' (Metaculus only; Manifold and Polymarket rows carry no categories) OR the shared keyword regex matches the question text (question + event_title), case-insensitive",
+     "regex": "\\bAI\\b|\\bA\\.I\\.|artificial intelligence|GPT|OpenAI|Anthropic|\\bClaude\\b|\\bGemini\\b|\\bLLMs?\\b|\\bAGI\\b|DeepMind|superintelligen|machine learning|chatbot|language model|neural net|\\bASI\\b|\\bxAI\\b|\\bGrok\\b|\\bLlama\\b|Mistral|Midjourney|DALL-?E|Stable Diffusion|\\bSora\\b|Copilot|\\bBard\\b|deep learning",
+     "regex_defined_in": "scripts/calibration/analyze.py (AI_REGEX)",
+     "platform_categories_available": false,
+     "matched_by": {
+      "category": 0,
+      "regex": 1936,
+      "category+regex": 0,
+      "not_ai": 73914
+     }
+    },
+    "secondary_horizon": {
+     "horizon": "6m",
+     "ai": {
+      "lt10": {
+       "n": 47,
+       "yes": 1,
+       "mean_pred": 0.038617,
+       "obs": 0.021277,
+       "ci_lo": 0.003766,
+       "ci_hi": 0.11113,
+       "ratio": 0.551,
+       "ratio_ci": [
+        0.0975,
+        2.8777
+       ],
+       "ratio_ci_wilson": [
+        0.0975,
+        2.8777
+       ],
+       "ratio_ci_method": "wilson",
+       "n_clusters": 13,
+       "ratio_ci_cluster_bootstrap": null
+      }
+     },
+     "non_ai": {
+      "lt10": {
+       "n": 2557,
+       "yes": 56,
+       "mean_pred": 0.036242,
+       "obs": 0.021901,
+       "ci_lo": 0.016904,
+       "ci_hi": 0.028332,
+       "ratio": 0.6043,
+       "ratio_ci": [
+        0.4691,
+        0.7572
+       ],
+       "ratio_ci_wilson": [
+        0.4664,
+        0.7817
+       ],
+       "ratio_ci_method": "cluster bootstrap (2000 resamples of event_id)",
+       "n_clusters": 852,
+       "ratio_ci_cluster_bootstrap": [
+        0.4691,
+        0.7572
+       ]
+      }
+     }
+    }
+   },
+   "correction": null,
+   "correction_reason": "insufficient data: the earliest reading has a known selection effect in the same direction as the measured bias ('earliest' exists only for markets that lived 30+ days, so markets that resolved between day 7 and day 30 (mostly YES: the event happened early) are missing. That lowers the observed YES rate and makes forecasts look too high. The cached rows hold no day-7 price for those markets, so the size of the effect on Polymarket is not measured.)",
+   "evidence_strength": "strong",
+   "citations": [
+    {
+     "title": "Polymarket gamma-api markets and price history",
+     "url": "https://docs.polymarket.com/"
+    }
+   ],
+   "caveats": [
+    "Only markets with $10,000+ volume that were scheduled to run 30+ days; short sports and crypto markets are not in the sample. 94% of markets closed in 2025-2026.",
+    "Markets in one event (candidate lists, date and strike ladders) resolve together; the interval used for the rule and the fit's standard errors resample or cluster on events.",
+    "A YES price on a long-dated longshot includes the cost of capital for NO buyers, which pushes longshot prices above the true probability; the data cannot separate this from belief.",
+    "Minimum tick is 1 cent (0.1 cent near the extremes), so forecasts below 1% are tick-limited.",
+    "Polymarket is not one of the site's pooled sources; it is here as a real-money comparison.",
+    "The curve is fitted on forecasts that resolved within days to about a year (the questions' own horizons). Applying it to 10-year forecasts is an extrapolation: nothing in this data tests calibration at 10 years.",
+    "Size of the 30-day selection effect where it can be measured: on Manifold, observed/predicted below 10% is 0.60 at 'earliest' (markets that lived 30+ days) and 0.74 at 7 days after creation for all markets. Polymarket's 'earliest' value (0.88) has the first kind of selection."
+   ],
+   "analysed_on": "2026-12-12"
+  },
+  "airo": {
+   "label": "AIRO (FRI AI forecasters)",
+   "status": "published data, no per-bin counts",
+   "n_questions": 20111,
+   "ai_classification_method": "none (no AI / non-AI split published)",
+   "low_prob": {
+    "direction": "over",
+    "direction_basis": "Point estimates only, no intervals: roughly calibrated below 2% (0.7% forecast, 0.8% observed); forecasts too high from 2% up, by more the higher the forecast.",
+    "primary_horizon": "simulated-world questions (ForecastBench-Sim tail benchmark), not real-world horizons",
+    "lt10": null,
+    "lt02": {
+     "lo": 0,
+     "hi": 0.02,
+     "n": null,
+     "yes": null,
+     "mean_pred": 0.007,
+     "obs": 0.008,
+     "ci_lo": null,
+     "ci_hi": null,
+     "ratio": 1.1429,
+     "ratio_ci": null
+    },
+    "bins": [
+     {
+      "lo": 0,
+      "hi": 0.02,
+      "n": null,
+      "yes": null,
+      "mean_pred": 0.007,
+      "obs": 0.008,
+      "ci_lo": null,
+      "ci_hi": null,
+      "ratio": 1.1429,
+      "ratio_ci": null
+     },
+     {
+      "lo": 0.02,
+      "hi": 0.05,
+      "n": null,
+      "yes": null,
+      "mean_pred": 0.032,
+      "obs": 0.025,
+      "ci_lo": null,
+      "ci_hi": null,
+      "ratio": 0.7812,
+      "ratio_ci": null
+     },
+     {
+      "lo": 0.05,
+      "hi": 0.1,
+      "n": null,
+      "yes": null,
+      "mean_pred": 0.071,
+      "obs": 0.036,
+      "ci_lo": null,
+      "ci_hi": null,
+      "ratio": 0.507,
+      "ratio_ci": null
+     },
+     {
+      "lo": 0.1,
+      "hi": 0.3,
+      "n": null,
+      "yes": null,
+      "mean_pred": 0.19,
+      "obs": 0.048,
+      "ci_lo": null,
+      "ci_hi": null,
+      "note": "published bin is 10-30%, not this file's 10-20% edge",
+      "ratio": 0.2526,
+      "ratio_ci": null
+     }
+    ],
+    "note": "Tail benchmark embedded in the AIRO page: 16 models, 20,111 simulated questions, base rate 5.27%, pooled by stated forecast. ForecastBench-Sim reports that every model overestimates rare events."
+   },
+   "ai_domain": {
+    "direction": "unknown",
+    "vs_non_ai": "unknown",
+    "ai": null,
+    "non_ai": null,
+    "interaction": null,
+    "evidence_strength": "none",
+    "note": "No data on AI questions versus other questions."
+   },
+   "evidence_strength": "weak",
+   "evidence_strength_reason": "Large question count, but outcomes come from simulated worlds, and the source gives no per-bin counts or intervals, so the rule cannot be checked.",
+   "citations": [
+    {
+     "title": "AIRO: AI Risk Observatory (tail benchmark on the page)",
+     "url": "https://airo.forecastingresearch.org/"
+    },
+    {
+     "title": "ForecastBench-Sim",
+     "url": "https://arxiv.org/html/2611.35160"
+    }
+   ],
+   "caveats": [
+    "Outcomes are from simulated worlds, not resolved real-world questions.",
+    "Pooled over 16 models; the AIRO headline uses its own model mix, which may differ.",
+    "No count per bin is published, so no interval and no correction.",
+    "No question-level rows: nothing can be fitted, and nothing here tests calibration at a 10-year horizon."
+   ],
+   "kind": "literature",
+   "correction": null,
+   "correction_reason": "insufficient data: no published per-bin counts and no question-level rows"
+  },
+  "futuresearch": {
+   "label": "FutureSearch",
+   "status": "published data, self-reported",
+   "n_questions": null,
+   "ai_classification_method": "none (no AI / non-AI split published)",
+   "low_prob": {
+    "direction": "over",
+    "direction_basis": "Computed by run_bias.py from the published below-10% rate and interval.",
+    "primary_horizon": "30-60 day questions (BTF-3)",
+    "lt10": {
+     "lo": 0,
+     "hi": 0.1,
+     "n": 419,
+     "yes": 9,
+     "mean_pred": 0.05,
+     "obs": 0.021,
+     "ci_lo": 0.011,
+     "ci_hi": 0.04,
+     "ratio": 0.42,
+     "ratio_ci": [
+      0.22,
+      0.8
+     ],
+     "ratio_ci_method": "published interval on the observed rate / mean forecast"
+    },
+    "lt02": {
+     "lo": 0,
+     "hi": 0.02,
+     "n": 28,
+     "yes": 0,
+     "mean_pred": 0.009,
+     "obs": 0.0,
+     "ci_lo": 0.0,
+     "ci_hi": 0.12,
+     "ratio": 0.0,
+     "ratio_ci": [
+      0.0,
+      13.3333
+     ],
+     "ratio_ci_method": "published interval on the observed rate / mean forecast"
+    },
+    "bins": [
+     {
+      "lo": 0,
+      "hi": 0.02,
+      "n": 28,
+      "yes": 0,
+      "mean_pred": 0.009,
+      "obs": 0.0,
+      "ci_lo": 0.0,
+      "ci_hi": 0.12,
+      "ratio": 0.0,
+      "ratio_ci": [
+       0.0,
+       13.3333
+      ],
+      "ratio_ci_method": "published interval on the observed rate / mean forecast"
+     },
+     {
+      "lo": 0.02,
+      "hi": 0.05,
+      "n": 136,
+      "yes": 2,
+      "mean_pred": 0.03,
+      "obs": 0.015,
+      "ci_lo": 0.004,
+      "ci_hi": 0.052,
+      "ratio": 0.5,
+      "ratio_ci": [
+       0.1333,
+       1.7333
+      ],
+      "ratio_ci_method": "published interval on the observed rate / mean forecast"
+     },
+     {
+      "lo": 0.05,
+      "hi": 0.1,
+      "n": 255,
+      "yes": 7,
+      "mean_pred": 0.066,
+      "obs": 0.027,
+      "ci_lo": 0.013,
+      "ci_hi": 0.056,
+      "ratio": 0.4091,
+      "ratio_ci": [
+       0.197,
+       0.8485
+      ],
+      "ratio_ci_method": "published interval on the observed rate / mean forecast"
+     }
+    ],
+    "note": "BTF-3 benchmark, FutureSearch's own forecasts on its own question set. 'yes' counts are n x the published observed rate, rounded (0, 2, 7; 9 in total); they reproduce the published rates and intervals. n_questions is left null: only the forecasts below 10% were tabulated."
+   },
+   "ai_domain": {
+    "direction": "unknown",
+    "vs_non_ai": "unknown",
+    "ai": null,
+    "non_ai": null,
+    "interaction": null,
+    "evidence_strength": "none",
+    "note": "Unknown: no AI / non-AI split."
+   },
+   "evidence_strength": "weak",
+   "evidence_strength_reason": "9 YES outcomes below 10%; self-reported; 30-60 day questions.",
+   "citations": [
+    {
+     "title": "BTF-3 dataset",
+     "url": "https://huggingface.co/datasets/futuresearch-ai/BTF-3"
+    },
+    {
+     "title": "FutureSearch evals",
+     "url": "https://evals.futuresearch.ai/"
+    }
+   ],
+   "caveats": [
+    "Self-reported by the forecaster on its own benchmark.",
+    "Questions resolve in 30-60 days.",
+    "9 YES outcomes below 10% (the rule needs 30), so no correction.",
+    "No question-level rows: nothing can be fitted, and nothing here tests calibration at a 10-year horizon."
+   ],
+   "kind": "literature",
+   "correction": null,
+   "correction_reason": "insufficient data: 9 YES outcomes below 10% (rule needs 30), and no question-level rows to fit a curve"
+  },
+  "xpt-supers": {
+   "label": "XPT superforecasters",
+   "status": "published data, no bin calibration",
+   "n_questions": null,
+   "ai_classification_method": "source's own AI-progress question set",
+   "low_prob": {
+    "direction": "unknown",
+    "primary_horizon": "near-term XPT questions (resolved by the accuracy report)",
+    "lt10": null,
+    "lt02": null,
+    "bins": [],
+    "note": "No calibration by probability bin is published. 90% intervals contained the outcome 68.0% of the time (too narrow), which says nothing direct about low probabilities."
+   },
+   "ai_domain": {
+    "direction": "under",
+    "vs_non_ai": "unknown",
+    "ai": null,
+    "non_ai": null,
+    "interaction": null,
+    "evidence_strength": "weak",
+    "note": "AI-progress outcomes that did occur had been given 9.7% on average by superforecasters: AI progress was underestimated (forecasts too low). The size of the bias on low-probability catastrophe questions is not quantified.",
+    "published": {
+     "mean_forecast_on_ai_progress_outcomes_that_occurred": 0.09699999999999999,
+     "coverage_of_90pct_intervals": 0.68
+    }
+   },
+   "evidence_strength": "none",
+   "evidence_strength_reason": "No low-probability calibration data. AI-domain evidence is directional only.",
+   "citations": [
+    {
+     "title": "FRI: near-term accuracy of XPT forecasts",
+     "url": "https://forecastingresearch.org/pdf/near-term-xpt-accuracy.pdf"
+    }
+   ],
+   "caveats": [
+    "Direction only: the source does not give a number that could be turned into a correction.",
+    "Underestimating AI progress is not the same as underestimating AI catastrophe.",
+    "No question-level rows: nothing can be fitted, and nothing here tests calibration at a 10-year horizon."
+   ],
+   "kind": "literature",
+   "correction": null,
+   "correction_reason": "insufficient data: no published per-bin counts and no question-level rows"
+  },
+  "xpt-experts": {
+   "label": "XPT experts",
+   "status": "published data, no bin calibration",
+   "n_questions": null,
+   "ai_classification_method": "source's own AI-progress question set",
+   "low_prob": {
+    "direction": "unknown",
+    "primary_horizon": "near-term XPT questions (resolved by the accuracy report)",
+    "lt10": null,
+    "lt02": null,
+    "bins": [],
+    "note": "No calibration by probability bin is published. 90% intervals contained the outcome 77.5% of the time (too narrow), which says nothing direct about low probabilities."
+   },
+   "ai_domain": {
+    "direction": "under",
+    "vs_non_ai": "unknown",
+    "ai": null,
+    "non_ai": null,
+    "interaction": null,
+    "evidence_strength": "weak",
+    "note": "AI-progress outcomes that did occur had been given 24.6% on average by domain experts: AI progress was underestimated (forecasts too low). The size of the bias on low-probability catastrophe questions is not quantified.",
+    "published": {
+     "mean_forecast_on_ai_progress_outcomes_that_occurred": 0.24600000000000002,
+     "coverage_of_90pct_intervals": 0.775
+    }
+   },
+   "evidence_strength": "none",
+   "evidence_strength_reason": "No low-probability calibration data. AI-domain evidence is directional only.",
+   "citations": [
+    {
+     "title": "FRI: near-term accuracy of XPT forecasts",
+     "url": "https://forecastingresearch.org/pdf/near-term-xpt-accuracy.pdf"
+    }
+   ],
+   "caveats": [
+    "Direction only: the source does not give a number that could be turned into a correction.",
+    "Underestimating AI progress is not the same as underestimating AI catastrophe.",
+    "No question-level rows: nothing can be fitted, and nothing here tests calibration at a 10-year horizon."
+   ],
+   "kind": "literature",
+   "correction": null,
+   "correction_reason": "insufficient data: no published per-bin counts and no question-level rows"
+  },
+  "leap": {
+   "label": "LEAP panel",
+   "status": "published data, 3 resolved questions",
+   "n_questions": 3,
+   "ai_classification_method": "all questions are about AI",
+   "low_prob": {
+    "direction": "unknown",
+    "primary_horizon": "first resolved LEAP questions",
+    "lt10": null,
+    "lt02": null,
+    "bins": [],
+    "note": "No low-probability data."
+   },
+   "ai_domain": {
+    "direction": "under",
+    "vs_non_ai": "unknown",
+    "ai": null,
+    "non_ai": null,
+    "interaction": null,
+    "evidence_strength": "weak",
+    "note": "All 3 resolved questions came in above the panel's forecasts (AI progress underestimated).",
+    "published": [
+     {
+      "question": "FrontierMath",
+      "forecasts": "31% / 30%",
+      "outcome": "40.7%"
+     },
+     {
+      "question": "AI-assisted work hours",
+      "forecasts": "4% / 3.6%",
+      "outcome": "5.7%"
+     },
+     {
+      "question": "Data-centre ballot",
+      "forecasts": "75% / 80%",
+      "outcome": "39 of 39"
+     }
+    ],
+    "published_note": "Each question has two forecast values as reported by the source; see the source for which group or statistic each one is."
+   },
+   "evidence_strength": "none",
+   "evidence_strength_reason": "No low-probability data; 3 resolved questions in total.",
+   "citations": [
+    {
+     "title": "FRI: LEAP AI progress accuracy update",
+     "url": "https://forecastingresearch.org/research/ai-progress-accuracy-update"
+    }
+   ],
+   "caveats": [
+    "3 resolved questions.",
+    "Underestimating AI progress is not the same as underestimating AI catastrophe.",
+    "No question-level rows: nothing can be fitted, and nothing here tests calibration at a 10-year horizon."
+   ],
+   "kind": "literature",
+   "correction": null,
+   "correction_reason": "insufficient data: no published per-bin counts and no question-level rows"
+  },
+  "metaculus-autocast": {
+   "label": "Metaculus Autocast",
+   "status": "researched 2026-12-12: no calibration data published",
+   "n_questions": null,
+   "ai_classification_method": null,
+   "low_prob": {
+    "direction": "unknown",
+    "primary_horizon": null,
+    "lt10": null,
+    "lt02": null,
+    "bins": [],
+    "note": "No calibration data published. autocast.metaculus.com blocked automated reading (HTTP 403); per-question bot forecasts need a Metaculus API token or the FutureEval data-request form."
+   },
+   "ai_domain": {
+    "direction": "unknown",
+    "vs_non_ai": "unknown",
+    "ai": null,
+    "non_ai": null,
+    "interaction": null,
+    "evidence_strength": "none",
+    "note": "No topic breakdown published."
+   },
+   "evidence_strength": "none",
+   "evidence_strength_reason": "Only a launch claim ('comparable to Pro-level forecasters') and short-horizon peer-score standings; no calibration or bin data.",
+   "citations": [
+    {
+     "title": "Autocast",
+     "url": "https://autocast.metaculus.com/"
+    },
+    {
+     "title": "Introducing Autocast (Metaculus)",
+     "url": "https://www.metaculus.com/notebooks/46909/introducing-autocast/"
+    },
+    {
+     "title": "Autocast announcement (Substack)",
+     "url": "https://metaculus.substack.com/p/autocast-ai-forecaster"
+    },
+    {
+     "title": "FutureEval Summer 2026 results",
+     "url": "https://www.lesswrong.com/posts/aE2tGcQ3gxgWRjkvf/futureeval-summer-2026-results-pros-beat-bots-gap-remains"
+    }
+   ],
+   "caveats": [
+    "The tournament bot metac-autocast was named metac-agent until 15 Oct 2026; earlier results are a different harness.",
+    "Do not confuse with the metac-bot-template bots (GPT/Claude/Gemini).",
+    "To get data: Metaculus API token, or FutureEval data-request form."
+   ],
+   "kind": "literature",
+   "correction": null,
+   "correction_reason": "insufficient data: no published per-bin counts and no question-level rows"
+  },
+  "prophet-arena-ask": {
+   "label": "Prophet Arena Ask",
+   "status": "computed 2026-12-12 from Prophet Arena public API; Ask itself is not scored",
+   "n_questions": 826,
+   "ai_classification_method": "keyword match on event title/criteria (28 events); also Prophet Arena 'Science/Tech' category",
+   "low_prob": {
+    "direction": "over",
+    "direction_basis": "Computed by run_bias.py from the <10% rate and interval.",
+    "primary_horizon": "first forecast per model per event; events resolve in days to ~3 months",
+    "lt10": {
+     "lo": 0,
+     "hi": 0.1,
+     "n": 12545,
+     "yes": 120,
+     "mean_pred": 0.0121,
+     "obs": 0.0096,
+     "ci_lo": 0.008,
+     "ci_hi": 0.0114,
+     "ratio": 0.7934,
+     "ratio_ci": [
+      0.6612,
+      0.9421
+     ],
+     "ratio_ci_method": "published interval on the observed rate / mean forecast"
+    },
+    "lt02": {
+     "lo": 0,
+     "hi": 0.02,
+     "n": 9888,
+     "yes": 28,
+     "mean_pred": 0.0029,
+     "obs": 0.0028,
+     "ci_lo": 0.002,
+     "ci_hi": 0.0041,
+     "ratio": 0.9655,
+     "ratio_ci": [
+      0.6897,
+      1.4138
+     ],
+     "ratio_ci_method": "published interval on the observed rate / mean forecast"
+    },
+    "bins": [
+     {
+      "lo": 0,
+      "hi": 0.01,
+      "n": 8590,
+      "yes": 9,
+      "mean_pred": 0.0015,
+      "obs": 0.001,
+      "ci_lo": 0.0006,
+      "ci_hi": 0.002,
+      "ratio": 0.6667,
+      "ratio_ci": [
+       0.4,
+       1.3333
+      ],
+      "ratio_ci_method": "published interval on the observed rate / mean forecast"
+     },
+     {
+      "lo": 0.01,
+      "hi": 0.02,
+      "n": 1298,
+      "yes": 19,
+      "mean_pred": 0.0123,
+      "obs": 0.0146,
+      "ci_lo": 0.0094,
+      "ci_hi": 0.0227,
+      "ratio": 1.187,
+      "ratio_ci": [
+       0.7642,
+       1.8455
+      ],
+      "ratio_ci_method": "published interval on the observed rate / mean forecast"
+     },
+     {
+      "lo": 0.02,
+      "hi": 0.05,
+      "n": 1553,
+      "yes": 34,
+      "mean_pred": 0.0298,
+      "obs": 0.0219,
+      "ci_lo": 0.0157,
+      "ci_hi": 0.0304,
+      "ratio": 0.7349,
+      "ratio_ci": [
+       0.5268,
+       1.0201
+      ],
+      "ratio_ci_method": "published interval on the observed rate / mean forecast"
+     },
+     {
+      "lo": 0.05,
+      "hi": 0.1,
+      "n": 1104,
+      "yes": 58,
+      "mean_pred": 0.0694,
+      "obs": 0.0525,
+      "ci_lo": 0.0409,
+      "ci_hi": 0.0673,
+      "ratio": 0.7565,
+      "ratio_ci": [
+       0.5893,
+       0.9697
+      ],
+      "ratio_ci_method": "published interval on the observed rate / mean forecast"
+     }
+    ],
+    "note": "Forecasts by the models Ask recommends (Gemini 4 Argon, GPT-6.1 Sol as stand-in for Sol Pro, Claude Fable 5.1) on 826 resolved Prophet Arena events, Aug-Dec 2026. Rows are model-event pairs clustered in 548 events below 10%; Wilson intervals are too narrow."
+   },
+   "ai_domain": {
+    "direction": "over (keyword subset) / none (Science-Tech category)",
+    "vs_non_ai": "inconsistent",
+    "ai": {
+     "lo": 0,
+     "hi": 0.1,
+     "n": 421,
+     "yes": 2,
+     "mean_pred": 0.0149,
+     "obs": 0.0048,
+     "ci_lo": 0.0013,
+     "ci_hi": 0.0172
+    },
+    "non_ai": {
+     "lo": 0,
+     "hi": 0.1,
+     "n": 11763,
+     "yes": 110,
+     "mean_pred": 0.0119,
+     "obs": 0.0094,
+     "ci_lo": 0.0078,
+     "ci_hi": 0.0113
+    },
+    "scitech": {
+     "lo": 0,
+     "hi": 0.1,
+     "n": 634,
+     "yes": 10,
+     "mean_pred": 0.013,
+     "obs": 0.0158,
+     "ci_lo": 0.0086,
+     "ci_hi": 0.0288
+    },
+    "interaction": null,
+    "evidence_strength": "weak",
+    "note": "AI keyword subset: 2 YES in 421 forecasts from 25 events ('best AI model', valuations, releases). Science/Tech category points the other way (1.58% observed vs 1.30% predicted). Too few events to conclude."
+   },
+   "evidence_strength": "moderate",
+   "evidence_strength_reason": "120 YES below 10% across 548 events, but short-horizon market questions, clustered, and computed from the company's API; Ask runs themselves are not scored.",
+   "citations": [
+    {
+     "title": "Prophet Arena Ask",
+     "url": "https://www.prophetarena.co/ask"
+    },
+    {
+     "title": "Prophet Arena leaderboard",
+     "url": "https://www.prophetarena.co/leaderboard/forecast"
+    },
+    {
+     "title": "Event forecasts API",
+     "url": "https://api.prophetarena.co/api/v1/events/{slug}/forecasts"
+    },
+    {
+     "title": "Prophet Arena paper (arXiv 2510.17638)",
+     "url": "https://arxiv.org/abs/2510.17638"
+    }
+   ],
+   "caveats": [
+    "Ask is a model picker; no Ask-run track record exists.",
+    "Questions resolve in days to ~3 months; 76% sports in the original benchmark paper.",
+    "Computed by us from the public API (scripts/calibration/fetch_prophetarena.py, analyze_prophetarena.py)."
+   ],
+   "kind": "literature",
+   "correction": null,
+   "correction_reason": "not fitted: 120 YES outcomes below 10% meets the count rule, but the curve fit runs only on platform rows in this pipeline"
+  }
+ }
+}

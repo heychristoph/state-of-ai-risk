@@ -1,0 +1,8 @@
+# Large raw rows are committed gzipped (*.jsonl.gz). Plain copies are local working files.
+manifold-markets.jsonl
+manifold.jsonl
+manifold-c7d.jsonl
+manifold-c7d-cache.jsonl
+polymarket.jsonl
+prophetarena/forecasts.jsonl
+.cache-metaculus/

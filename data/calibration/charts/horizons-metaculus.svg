@@ -1,0 +1,286 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="814" height="615" viewBox="0 0 814 615" font-family="Inter, 'DejaVu Sans', Arial, sans-serif">
+<rect width="814" height="615" fill="#ffffff"/>
+<text x="20.0" y="28.0" font-size="16" fill="#191919" text-anchor="start" font-weight="600">Metaculus: calibration by forecast horizon</text>
+<text x="20.0" y="48.0" font-size="12" fill="#666666" text-anchor="start" font-weight="400">Look-back horizons depend on when the question resolved; the fixed readings do not.</text>
+<g>
+<line x1="64.0" x2="64.0" y1="104" y2="484" stroke="#e7e7e7"/>
+<text x="64.0" y="500.0" font-size="10" fill="#666666" text-anchor="middle" font-weight="400">0.1%</text>
+<line x1="64" x2="444" y1="484.0" y2="484.0" stroke="#e7e7e7"/>
+<text x="57.0" y="487.5" font-size="10" fill="#666666" text-anchor="end" font-weight="400">0.1%</text>
+<line x1="102.1" x2="102.1" y1="104" y2="484" stroke="#e7e7e7"/>
+<text x="102.1" y="500.0" font-size="10" fill="#666666" text-anchor="middle" font-weight="400">0.2%</text>
+<line x1="64" x2="444" y1="445.9" y2="445.9" stroke="#e7e7e7"/>
+<text x="57.0" y="449.4" font-size="10" fill="#666666" text-anchor="end" font-weight="400">0.2%</text>
+<line x1="152.5" x2="152.5" y1="104" y2="484" stroke="#e7e7e7"/>
+<text x="152.5" y="500.0" font-size="10" fill="#666666" text-anchor="middle" font-weight="400">0.5%</text>
+<line x1="64" x2="444" y1="395.5" y2="395.5" stroke="#e7e7e7"/>
+<text x="57.0" y="399.0" font-size="10" fill="#666666" text-anchor="end" font-weight="400">0.5%</text>
+<line x1="190.7" x2="190.7" y1="104" y2="484" stroke="#e7e7e7"/>
+<text x="190.7" y="500.0" font-size="10" fill="#666666" text-anchor="middle" font-weight="400">1%</text>
+<line x1="64" x2="444" y1="357.3" y2="357.3" stroke="#e7e7e7"/>
+<text x="57.0" y="360.8" font-size="10" fill="#666666" text-anchor="end" font-weight="400">1%</text>
+<line x1="228.8" x2="228.8" y1="104" y2="484" stroke="#e7e7e7"/>
+<text x="228.8" y="500.0" font-size="10" fill="#666666" text-anchor="middle" font-weight="400">2%</text>
+<line x1="64" x2="444" y1="319.2" y2="319.2" stroke="#e7e7e7"/>
+<text x="57.0" y="322.7" font-size="10" fill="#666666" text-anchor="end" font-weight="400">2%</text>
+<line x1="279.2" x2="279.2" y1="104" y2="484" stroke="#e7e7e7"/>
+<text x="279.2" y="500.0" font-size="10" fill="#666666" text-anchor="middle" font-weight="400">5%</text>
+<line x1="64" x2="444" y1="268.8" y2="268.8" stroke="#e7e7e7"/>
+<text x="57.0" y="272.3" font-size="10" fill="#666666" text-anchor="end" font-weight="400">5%</text>
+<line x1="317.3" x2="317.3" y1="104" y2="484" stroke="#e7e7e7"/>
+<text x="317.3" y="500.0" font-size="10" fill="#666666" text-anchor="middle" font-weight="400">10%</text>
+<line x1="64" x2="444" y1="230.7" y2="230.7" stroke="#e7e7e7"/>
+<text x="57.0" y="234.2" font-size="10" fill="#666666" text-anchor="end" font-weight="400">10%</text>
+<line x1="355.5" x2="355.5" y1="104" y2="484" stroke="#e7e7e7"/>
+<text x="355.5" y="500.0" font-size="10" fill="#666666" text-anchor="middle" font-weight="400">20%</text>
+<line x1="64" x2="444" y1="192.5" y2="192.5" stroke="#e7e7e7"/>
+<text x="57.0" y="196.0" font-size="10" fill="#666666" text-anchor="end" font-weight="400">20%</text>
+<line x1="405.9" x2="405.9" y1="104" y2="484" stroke="#e7e7e7"/>
+<text x="405.9" y="500.0" font-size="10" fill="#666666" text-anchor="middle" font-weight="400">50%</text>
+<line x1="64" x2="444" y1="142.1" y2="142.1" stroke="#e7e7e7"/>
+<text x="57.0" y="145.6" font-size="10" fill="#666666" text-anchor="end" font-weight="400">50%</text>
+<line x1="444.0" x2="444.0" y1="104" y2="484" stroke="#e7e7e7"/>
+<text x="444.0" y="500.0" font-size="10" fill="#666666" text-anchor="middle" font-weight="400">100%</text>
+<line x1="64" x2="444" y1="104.0" y2="104.0" stroke="#e7e7e7"/>
+<text x="57.0" y="107.5" font-size="10" fill="#666666" text-anchor="end" font-weight="400">100%</text>
+<line x1="64.0" y1="484.0" x2="444.0" y2="104.0" stroke="#666666" stroke-width="1" stroke-dasharray="2 3"/>
+<text x="72.0" y="120.0" font-size="10" fill="#666666" text-anchor="start" font-weight="400">forecast too high</text>
+<text x="436.0" y="474.0" font-size="10" fill="#666666" text-anchor="end" font-weight="400">forecast too low</text>
+<text x="64.0" y="94.0" font-size="12.5" fill="#191919" text-anchor="start" font-weight="600"></text>
+<text x="254.0" y="520.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">Observed: share that resolved YES</text>
+<text x="0.0" y="0.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400" transform="translate(20.0 294.0) rotate(-90)">Predicted probability (mean forecast in bin)</text>
+</g>
+<path d="M64.0 378.2 L64.0 335.5 L140.7 289.5 L194.9 248.2 L262.8 209.4 L317.0 171.5 L394.6 142.5 L431.2 123.7 L442.7 113.1 L443.0 108.4" fill="none" stroke="#84b9f3" stroke-width="1.5" stroke-opacity="0.55"/>
+<g>
+<title>1 day before resolution, forecast 0-1% (mean 0.68%): 0 of 25 resolved YES</title>
+<circle cx="64.0" cy="378.2" r="4.5" fill="#ffffff" stroke="#84b9f3" stroke-width="2"/>
+</g>
+<g>
+<title>1 day before resolution, forecast 1-2% (mean 1.5%): 0 of 48 resolved YES</title>
+<circle cx="64.0" cy="335.5" r="4.5" fill="#ffffff" stroke="#84b9f3" stroke-width="2"/>
+</g>
+<g>
+<title>1 day before resolution, forecast 2-5% (mean 3.4%): 1 of 248 resolved YES</title>
+<circle cx="140.7" cy="289.5" r="4.5" fill="#84b9f3" stroke="#ffffff" stroke-width="1.5"/>
+</g>
+<g>
+<title>1 day before resolution, forecast 5-10% (mean 7.3%): 3 of 278 resolved YES</title>
+<circle cx="194.9" cy="248.2" r="4.5" fill="#84b9f3" stroke="#ffffff" stroke-width="1.5"/>
+</g>
+<g>
+<title>1 day before resolution, forecast 10-20% (mean 15%): 15 of 404 resolved YES</title>
+<circle cx="262.8" cy="209.4" r="4.5" fill="#84b9f3" stroke="#ffffff" stroke-width="1.5"/>
+</g>
+<g>
+<title>1 day before resolution, forecast 20-40% (mean 29%): 51 of 513 resolved YES</title>
+<circle cx="317.0" cy="171.5" r="4.5" fill="#84b9f3" stroke="#ffffff" stroke-width="1.5"/>
+</g>
+<g>
+<title>1 day before resolution, forecast 40-60% (mean 50%): 148 of 363 resolved YES</title>
+<circle cx="394.6" cy="142.5" r="4.5" fill="#84b9f3" stroke="#ffffff" stroke-width="1.5"/>
+</g>
+<g>
+<title>1 day before resolution, forecast 60-80% (mean 70%): 255 of 322 resolved YES</title>
+<circle cx="431.2" cy="123.7" r="4.5" fill="#84b9f3" stroke="#ffffff" stroke-width="1.5"/>
+</g>
+<g>
+<title>1 day before resolution, forecast 80-90% (mean 85%): 126 of 129 resolved YES</title>
+<circle cx="442.7" cy="113.1" r="4.5" fill="#84b9f3" stroke="#ffffff" stroke-width="1.5"/>
+</g>
+<g>
+<title>1 day before resolution, forecast 90-95% (mean 92%): 52 of 53 resolved YES</title>
+<circle cx="443.0" cy="108.4" r="4.5" fill="#84b9f3" stroke="#ffffff" stroke-width="1.5"/>
+</g>
+<path d="M64.0 332.0 L64.0 287.8 L259.5 247.3 L282.5 209.4 L323.1 171.3 L388.8 142.6 L427.2 123.9 L440.4 113.5 L441.9 108.3" fill="none" stroke="#519ced" stroke-width="1.5" stroke-opacity="0.55"/>
+<g>
+<title>1 month before, forecast 1-2% (mean 1.6%): 0 of 25 resolved YES</title>
+<circle cx="64.0" cy="332.0" r="4.5" fill="#ffffff" stroke="#519ced" stroke-width="2"/>
+</g>
+<g>
+<title>1 month before, forecast 2-5% (mean 3.5%): 0 of 148 resolved YES</title>
+<circle cx="64.0" cy="287.8" r="4.5" fill="#ffffff" stroke="#519ced" stroke-width="2"/>
+</g>
+<g>
+<title>1 month before, forecast 5-10% (mean 7.4%): 8 of 229 resolved YES</title>
+<circle cx="259.5" cy="247.3" r="4.5" fill="#519ced" stroke="#ffffff" stroke-width="1.5"/>
+</g>
+<g>
+<title>1 month before, forecast 10-20% (mean 15%): 18 of 339 resolved YES</title>
+<circle cx="282.5" cy="209.4" r="4.5" fill="#519ced" stroke="#ffffff" stroke-width="1.5"/>
+</g>
+<g>
+<title>1 month before, forecast 20-40% (mean 29%): 53 of 477 resolved YES</title>
+<circle cx="323.1" cy="171.3" r="4.5" fill="#519ced" stroke="#ffffff" stroke-width="1.5"/>
+</g>
+<g>
+<title>1 month before, forecast 40-60% (mean 50%): 128 of 349 resolved YES</title>
+<circle cx="388.8" cy="142.6" r="4.5" fill="#519ced" stroke="#ffffff" stroke-width="1.5"/>
+</g>
+<g>
+<title>1 month before, forecast 60-80% (mean 70%): 196 of 266 resolved YES</title>
+<circle cx="427.2" cy="123.9" r="4.5" fill="#519ced" stroke="#ffffff" stroke-width="1.5"/>
+</g>
+<g>
+<title>1 month before, forecast 80-90% (mean 84%): 75 of 80 resolved YES</title>
+<circle cx="440.4" cy="113.5" r="4.5" fill="#519ced" stroke="#ffffff" stroke-width="1.5"/>
+</g>
+<g>
+<title>1 month before, forecast 90-95% (mean 92%): 26 of 27 resolved YES</title>
+<circle cx="441.9" cy="108.3" r="4.5" fill="#519ced" stroke="#ffffff" stroke-width="1.5"/>
+</g>
+<path d="M64.0 291.5 L191.2 249.2 L256.3 208.0 L313.3 170.5 L378.6 142.2 L424.5 124.0 L438.5 113.1" fill="none" stroke="#257de0" stroke-width="1.5" stroke-opacity="0.55"/>
+<g>
+<title>6 months before, forecast 2-5% (mean 3.3%): 0 of 46 resolved YES</title>
+<circle cx="64.0" cy="291.5" r="4.5" fill="#ffffff" stroke="#257de0" stroke-width="2"/>
+</g>
+<g>
+<title>6 months before, forecast 5-10% (mean 7.1%): 1 of 99 resolved YES</title>
+<circle cx="191.2" cy="249.2" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+</g>
+<g>
+<title>6 months before, forecast 10-20% (mean 15%): 6 of 182 resolved YES</title>
+<circle cx="256.3" cy="208.0" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+</g>
+<g>
+<title>6 months before, forecast 20-40% (mean 30%): 29 of 312 resolved YES</title>
+<circle cx="313.3" cy="170.5" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+</g>
+<g>
+<title>6 months before, forecast 40-60% (mean 50%): 74 of 243 resolved YES</title>
+<circle cx="378.6" cy="142.2" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+</g>
+<g>
+<title>6 months before, forecast 60-80% (mean 70%): 115 of 164 resolved YES</title>
+<circle cx="424.5" cy="124.0" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+</g>
+<g>
+<title>6 months before, forecast 80-90% (mean 85%): 38 of 42 resolved YES</title>
+<circle cx="438.5" cy="113.1" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+</g>
+<path d="M64.0 288.9 L64.0 245.4 L287.1 208.4 L311.0 171.2 L385.4 142.3 L419.6 124.8 L435.5 112.9" fill="none" stroke="#1b64be" stroke-width="1.5" stroke-opacity="0.55"/>
+<g>
+<title>1 year before, forecast 2-5% (mean 3.5%): 0 of 47 resolved YES</title>
+<circle cx="64.0" cy="288.9" r="4.5" fill="#ffffff" stroke="#1b64be" stroke-width="2"/>
+</g>
+<g>
+<title>1 year before, forecast 5-10% (mean 7.7%): 0 of 61 resolved YES</title>
+<circle cx="64.0" cy="245.4" r="4.5" fill="#ffffff" stroke="#1b64be" stroke-width="2"/>
+</g>
+<g>
+<title>1 year before, forecast 10-20% (mean 15%): 6 of 104 resolved YES</title>
+<circle cx="287.1" cy="208.4" r="4.5" fill="#1b64be" stroke="#ffffff" stroke-width="1.5"/>
+</g>
+<g>
+<title>1 year before, forecast 20-40% (mean 29%): 19 of 213 resolved YES</title>
+<circle cx="311.0" cy="171.2" r="4.5" fill="#1b64be" stroke="#ffffff" stroke-width="1.5"/>
+</g>
+<g>
+<title>1 year before, forecast 40-60% (mean 50%): 62 of 180 resolved YES</title>
+<circle cx="385.4" cy="142.3" r="4.5" fill="#1b64be" stroke="#ffffff" stroke-width="1.5"/>
+</g>
+<g>
+<title>1 year before, forecast 60-80% (mean 68%): 61 of 95 resolved YES</title>
+<circle cx="419.6" cy="124.8" r="4.5" fill="#1b64be" stroke="#ffffff" stroke-width="1.5"/>
+</g>
+<g>
+<title>1 year before, forecast 80-90% (mean 85%): 18 of 21 resolved YES</title>
+<circle cx="435.5" cy="112.9" r="4.5" fill="#1b64be" stroke="#ffffff" stroke-width="1.5"/>
+</g>
+<path d="M64.0 289.7 L64.0 245.6 L220.6 208.4 L288.1 171.1 L372.7 143.0 L409.6 125.4" fill="none" stroke="#0e3d7e" stroke-width="1.5" stroke-opacity="0.55"/>
+<g>
+<title>2 years before, forecast 2-5% (mean 3.4%): 0 of 21 resolved YES</title>
+<circle cx="64.0" cy="289.7" r="4.5" fill="#ffffff" stroke="#0e3d7e" stroke-width="2"/>
+</g>
+<g>
+<title>2 years before, forecast 5-10% (mean 7.6%): 0 of 28 resolved YES</title>
+<circle cx="64.0" cy="245.6" r="4.5" fill="#ffffff" stroke="#0e3d7e" stroke-width="2"/>
+</g>
+<g>
+<title>2 years before, forecast 10-20% (mean 15%): 1 of 58 resolved YES</title>
+<circle cx="220.6" cy="208.4" r="4.5" fill="#0e3d7e" stroke="#ffffff" stroke-width="1.5"/>
+</g>
+<g>
+<title>2 years before, forecast 20-40% (mean 30%): 6 of 102 resolved YES</title>
+<circle cx="288.1" cy="171.1" r="4.5" fill="#0e3d7e" stroke="#ffffff" stroke-width="1.5"/>
+</g>
+<g>
+<title>2 years before, forecast 40-60% (mean 49%): 23 of 84 resolved YES</title>
+<circle cx="372.7" cy="143.0" r="4.5" fill="#0e3d7e" stroke="#ffffff" stroke-width="1.5"/>
+</g>
+<g>
+<title>2 years before, forecast 60-80% (mean 68%): 23 of 43 resolved YES</title>
+<circle cx="409.6" cy="125.4" r="4.5" fill="#0e3d7e" stroke="#ffffff" stroke-width="1.5"/>
+</g>
+<path d="M258.8 340.2 L210.3 287.6 L267.2 246.6 L302.9 208.5 L344.2 171.3 L383.0 142.9 L415.4 124.8 L429.0 114.0" fill="none" stroke="#f47230" stroke-width="1.5" stroke-opacity="0.55"/>
+<g>
+<line x1="187.9" x2="326.1" y1="340.2" y2="340.2" stroke="#f47230" stroke-width="1.5" stroke-opacity="0.9"/>
+<line x1="187.9" x2="187.9" y1="337.2" y2="343.2" stroke="#f47230" stroke-width="1.5" stroke-opacity="0.9"/>
+<line x1="326.1" x2="326.1" y1="337.2" y2="343.2" stroke="#f47230" stroke-width="1.5" stroke-opacity="0.9"/>
+<title>7 days after open (open 30+ days) (primary), forecast 1-2% (mean 1.4%): 2 of 58 resolved YES, observed 3.4% (95% interval 0.95% to 12%)</title>
+<path d="M258.8 334.7L264.3 340.2L258.8 345.7L253.3 340.2Z" fill="#f47230" stroke="#ffffff" stroke-width="1.5"/>
+</g>
+<g>
+<line x1="139.2" x2="279.8" y1="287.6" y2="287.6" stroke="#f47230" stroke-width="1.5" stroke-opacity="0.9"/>
+<line x1="139.2" x2="139.2" y1="284.6" y2="290.6" stroke="#f47230" stroke-width="1.5" stroke-opacity="0.9"/>
+<line x1="279.8" x2="279.8" y1="284.6" y2="290.6" stroke="#f47230" stroke-width="1.5" stroke-opacity="0.9"/>
+<title>7 days after open (open 30+ days) (primary), forecast 2-5% (mean 3.6%): 2 of 140 resolved YES, observed 1.4% (95% interval 0.39% to 5.1%)</title>
+<path d="M210.3 282.1L215.8 287.6L210.3 293.1L204.8 287.6Z" fill="#f47230" stroke="#ffffff" stroke-width="1.5"/>
+</g>
+<g>
+<line x1="232.2" x2="301.2" y1="246.6" y2="246.6" stroke="#f47230" stroke-width="1.5" stroke-opacity="0.9"/>
+<line x1="232.2" x2="232.2" y1="243.6" y2="249.6" stroke="#f47230" stroke-width="1.5" stroke-opacity="0.9"/>
+<line x1="301.2" x2="301.2" y1="243.6" y2="249.6" stroke="#f47230" stroke-width="1.5" stroke-opacity="0.9"/>
+<title>7 days after open (open 30+ days) (primary), forecast 5-10% (mean 7.5%): 9 of 224 resolved YES, observed 4.0% (95% interval 2.1% to 7.5%)</title>
+<path d="M267.2 241.1L272.7 246.6L267.2 252.1L261.7 246.6Z" fill="#f47230" stroke="#ffffff" stroke-width="1.5"/>
+</g>
+<g>
+<line x1="282.0" x2="323.1" y1="208.5" y2="208.5" stroke="#f47230" stroke-width="1.5" stroke-opacity="0.9"/>
+<line x1="282.0" x2="282.0" y1="205.5" y2="211.5" stroke="#f47230" stroke-width="1.5" stroke-opacity="0.9"/>
+<line x1="323.1" x2="323.1" y1="205.5" y2="211.5" stroke="#f47230" stroke-width="1.5" stroke-opacity="0.9"/>
+<title>7 days after open (open 30+ days) (primary), forecast 10-20% (mean 15%): 25 of 325 resolved YES, observed 7.7% (95% interval 5.3% to 11%)</title>
+<path d="M302.9 203.0L308.4 208.5L302.9 214.0L297.4 208.5Z" fill="#f47230" stroke="#ffffff" stroke-width="1.5"/>
+</g>
+<g>
+<line x1="334.3" x2="353.7" y1="171.3" y2="171.3" stroke="#f47230" stroke-width="1.5" stroke-opacity="0.9"/>
+<line x1="334.3" x2="334.3" y1="168.3" y2="174.3" stroke="#f47230" stroke-width="1.5" stroke-opacity="0.9"/>
+<line x1="353.7" x2="353.7" y1="168.3" y2="174.3" stroke="#f47230" stroke-width="1.5" stroke-opacity="0.9"/>
+<title>7 days after open (open 30+ days) (primary), forecast 20-40% (mean 29%): 103 of 632 resolved YES, observed 16% (95% interval 14% to 19%)</title>
+<path d="M344.2 165.8L349.7 171.3L344.2 176.8L338.7 171.3Z" fill="#f47230" stroke="#ffffff" stroke-width="1.5"/>
+</g>
+<g>
+<line x1="376.2" x2="389.5" y1="142.9" y2="142.9" stroke="#f47230" stroke-width="1.5" stroke-opacity="0.9"/>
+<line x1="376.2" x2="376.2" y1="139.9" y2="145.9" stroke="#f47230" stroke-width="1.5" stroke-opacity="0.9"/>
+<line x1="389.5" x2="389.5" y1="139.9" y2="145.9" stroke="#f47230" stroke-width="1.5" stroke-opacity="0.9"/>
+<title>7 days after open (open 30+ days) (primary), forecast 40-60% (mean 49%): 176 of 533 resolved YES, observed 33% (95% interval 29% to 37%)</title>
+<path d="M383.0 137.4L388.5 142.9L383.0 148.4L377.5 142.9Z" fill="#f47230" stroke="#ffffff" stroke-width="1.5"/>
+</g>
+<g>
+<line x1="410.2" x2="420.0" y1="124.8" y2="124.8" stroke="#f47230" stroke-width="1.5" stroke-opacity="0.9"/>
+<line x1="410.2" x2="410.2" y1="121.8" y2="127.8" stroke="#f47230" stroke-width="1.5" stroke-opacity="0.9"/>
+<line x1="420.0" x2="420.0" y1="121.8" y2="127.8" stroke="#f47230" stroke-width="1.5" stroke-opacity="0.9"/>
+<title>7 days after open (open 30+ days) (primary), forecast 60-80% (mean 68%): 198 of 333 resolved YES, observed 59% (95% interval 54% to 65%)</title>
+<path d="M415.4 119.3L420.9 124.8L415.4 130.3L409.9 124.8Z" fill="#f47230" stroke="#ffffff" stroke-width="1.5"/>
+</g>
+<g>
+<line x1="419.8" x2="435.1" y1="114.0" y2="114.0" stroke="#f47230" stroke-width="1.5" stroke-opacity="0.9"/>
+<line x1="419.8" x2="419.8" y1="111.0" y2="117.0" stroke="#f47230" stroke-width="1.5" stroke-opacity="0.9"/>
+<line x1="435.1" x2="435.1" y1="111.0" y2="117.0" stroke="#f47230" stroke-width="1.5" stroke-opacity="0.9"/>
+<title>7 days after open (open 30+ days) (primary), forecast 80-90% (mean 83%): 48 of 63 resolved YES, observed 76% (95% interval 64% to 85%)</title>
+<path d="M429.0 108.5L434.5 114.0L429.0 119.5L423.5 114.0Z" fill="#f47230" stroke="#ffffff" stroke-width="1.5"/>
+</g>
+<circle cx="472.0" cy="112.0" r="4.5" fill="#84b9f3" stroke="#ffffff" stroke-width="1.5"/>
+<text x="483.0" y="116.0" font-size="11" fill="#191919" text-anchor="start" font-weight="400">1 day before resolution</text>
+<circle cx="472.0" cy="132.0" r="4.5" fill="#519ced" stroke="#ffffff" stroke-width="1.5"/>
+<text x="483.0" y="136.0" font-size="11" fill="#191919" text-anchor="start" font-weight="400">1 month before</text>
+<circle cx="472.0" cy="152.0" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<text x="483.0" y="156.0" font-size="11" fill="#191919" text-anchor="start" font-weight="400">6 months before</text>
+<circle cx="472.0" cy="172.0" r="4.5" fill="#1b64be" stroke="#ffffff" stroke-width="1.5"/>
+<text x="483.0" y="176.0" font-size="11" fill="#191919" text-anchor="start" font-weight="400">1 year before</text>
+<circle cx="472.0" cy="192.0" r="4.5" fill="#0e3d7e" stroke="#ffffff" stroke-width="1.5"/>
+<text x="483.0" y="196.0" font-size="11" fill="#191919" text-anchor="start" font-weight="400">2 years before</text>
+<path d="M472.0 206.5L477.5 212.0L472.0 217.5L466.5 212.0Z" fill="#f47230" stroke="#ffffff" stroke-width="1.5"/>
+<text x="483.0" y="216.0" font-size="11" fill="#191919" text-anchor="start" font-weight="400">7 days after open (open 30+ days) (primary)</text>
+<text x="20.0" y="546.0" font-size="10.5" fill="#666666" text-anchor="start" font-weight="400">Dotted diagonal: forecast = outcome. Horizontal bars: Wilson 95% interval on the observed share, drawn for the primary horizon only; every</text>
+<text x="20.0" y="561.0" font-size="10.5" fill="#666666" text-anchor="start" font-weight="400">interval and count is in bias.json. Bins with fewer than 20 questions are not drawn. One forecast per question per horizon.</text>
+<text x="20.0" y="576.0" font-size="10.5" fill="#666666" text-anchor="start" font-weight="400">Open marker at the left edge: no question in the bin resolved YES (0 cannot be drawn on a log axis).</text>
+</svg>

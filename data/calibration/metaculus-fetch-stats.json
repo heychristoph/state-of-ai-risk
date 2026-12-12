@@ -1,0 +1,17 @@
+{
+ "dump_binary": 4862,
+ "no_history": 106,
+ "res_dump": 2414,
+ "res_track": 649,
+ "unresolved_or_annulled": 1693,
+ "track_ambiguous_group": 4,
+ "rows_written": 3037,
+ "dropped": {
+  "no_meta": 26,
+  "not_single_binary": 0,
+  "not_resolved_status": 0,
+  "title_mismatch": 0,
+  "no_resolve_time": 0,
+  "sources_disagree": 0
+ }
+}
