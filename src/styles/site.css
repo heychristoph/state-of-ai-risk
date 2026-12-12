@@ -555,6 +555,12 @@ h1.with-logo img { flex: none; }
 .bctl h3 { margin: 0; font-size: 19px; }
 .bctl .num { font: 800 34px/1 var(--sans); font-stretch: 70%; }
 .bctl input[type='range'] { display: block; width: 100%; margin: var(--s3) 0; accent-color: var(--ink); }
+.bctl input[type='range']:has(+ .marks) { margin-bottom: 0; }
+.bctl .marks { position: relative; height: 20px; margin-bottom: var(--s3); }
+.bctl .marks button { position: absolute; top: 0; left: calc(8px + (100% - 16px) * var(--at)); height: 20px; padding: 6px 5px 0; border: 0; background: none; font: 500 11px/1 var(--mono); color: var(--ink-2); white-space: nowrap; cursor: pointer; }
+.bctl .marks button.r { border-left: 1px solid var(--ink-2); }
+.bctl .marks button.l { border-right: 1px solid var(--ink-2); transform: translateX(-100%); }
+.bctl .marks button:hover { color: var(--ink); }
 .bctl.changed .num { color: var(--pen-2); }
 .bctl.changed input[type='range'] { accent-color: var(--pen-2); }
 .prose .bctl p, .prose .bpair p { margin: 0; font-size: 15px; color: var(--ink-2); max-width: 60ch; }
@@ -571,3 +577,5 @@ h1.with-logo img { flex: none; }
 .lane .was { position: absolute; top: 50%; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; box-sizing: border-box; border: 2px solid var(--pen); background: var(--chart); }
 .lane .was[hidden] { display: none; }
 .bctls { max-width: var(--measure); padding: var(--s4) 0; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--grid-strong); }
+/* The comparison under the headline changes with the bias switch; on a phone it keeps room for its longest wrap. */
+@media (max-width: 520px) { [data-headline-like] { min-height: 3lh; } }

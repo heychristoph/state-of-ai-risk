@@ -1,11 +1,16 @@
 ---
 // One bias factor as a slider: a multiplier on a source's odds, from a tenth to ten times.
-import { MAX_I, MIN_I, times, toF } from '../lib/adjust';
+import { MAX_I, MIN_I, ONE, times, toF } from '../lib/adjust';
 interface Props { /** The factor's key: a source id, or id + "+ai". */ k: string; title: string; def: number; label: string }
 const { k, title, def, label } = Astro.props;
+// Two marks under the track to come back to: no correction, and the fitted default. The left one
+// hangs to the left of its tick and the right one to the right, so they never collide.
+const at = (i: number) => (i - MIN_I) / (MAX_I - MIN_I);
+const marks = def === ONE ? [{ i: ONE, text: '×1', side: 'r' }] : [{ i: ONE, text: '×1', side: def < ONE ? 'r' : 'l' }, { i: def, text: `fitted ${times(toF(def))}`, side: def < ONE ? 'l' : 'r' }];
 ---
 <div class="bctl" data-bias-edit={k}>
   <div class="bh"><h3>{title}</h3><span class="num">{times(toF(def))}</span></div>
   <input type="range" min={MIN_I} max={MAX_I} step="10" value={def} aria-label={label} />
+  <div class="marks">{marks.map((m) => <button type="button" class={m.side} style={`--at:${at(m.i).toFixed(4)}`} data-to={m.i}>{m.text}</button>)}</div>
   <p><slot /></p>
 </div>

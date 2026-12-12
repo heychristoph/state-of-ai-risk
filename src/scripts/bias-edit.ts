@@ -1,7 +1,7 @@
 // The sliders that set a source's bias correction, on the Bias page. The same settings as the
 // "Correct for bias" switch: kept in this browser and in the link.
 import { pct } from '../engine/model';
-import { adj, factorOf, keep, pack, poolOf, settings, times, toF, unpack, weightOf } from '../lib/adjust';
+import { ONE, adj, factorOf, keep, pack, poolOf, settings, times, toF, unpack, weightOf } from '../lib/adjust';
 
 type Data = { sources: { who: string; id: string; raw: number; def: number; defAi: number; age: number }[]; halfLife: number };
 const data = JSON.parse(document.getElementById('bias-data')!.textContent!) as Data;
@@ -21,6 +21,8 @@ function render() {
   for (const el of document.querySelectorAll<HTMLElement>('[data-bias-fig]')) {
     const x = data.sources.find((k) => k.id === el.dataset.biasFig)!;
     el.textContent = pct(adj(x.raw, factorOf(x.id, s.f, defaults)));
+    const was = el.parentElement!.querySelector('s');
+    if (was) was.hidden = el.textContent === pct(x.raw);
     el.classList.toggle('mine', x.id in s.f || `${x.id}+ai` in s.f);
   }
   // On the charts, each hollow dot is its forecast times the factor for low forecasts.
@@ -28,6 +30,7 @@ function render() {
     const k = JSON.parse(fig.dataset.scale!) as { L: number; R: number; W: number; MIN: number; MAX: number }, f = fig.dataset.calib!.split(',').reduce((a, key) => a * toF(s.f[key] ?? defaults[key]), 1);
     const x = (p: number) => k.L + ((Math.log(Math.min(Math.max(p, k.MIN), k.MAX)) - Math.log(k.MIN)) / (Math.log(k.MAX) - Math.log(k.MIN))) * (k.W - k.L - k.R);
     for (const el of fig.querySelectorAll<SVGElement>('.to')) el.setAttribute(el instanceof SVGCircleElement ? 'cx' : 'x2', x(Number(el.dataset.p) * f).toFixed(1));
+    for (const el of fig.querySelectorAll<SVGElement>('.fo')) el.setAttribute(el instanceof SVGCircleElement ? 'cx' : 'x2', x(adj(Number(el.dataset.p), f)).toFixed(1));
   }
   const half = s.h ? s.h / 10 : data.halfLife;
   const mine = poolOf(data.sources.map((x) => adj(x.raw, factorOf(x.id, s.f, defaults))), data.sources.map((x) => weightOf(x.age, half))), changed = Object.keys(s.f).length > 0 || !!s.h;
@@ -40,10 +43,24 @@ function render() {
   for (const el of document.querySelectorAll<HTMLElement>('[data-bias-avg]')) { el.textContent = pct(mine); el.classList.toggle('mine', changed); }
   if (reset) reset.disabled = !changed;
 }
-for (const row of document.querySelectorAll<HTMLElement>('[data-bias-edit]')) {
-  const key = row.dataset.biasEdit!, slider = row.querySelector<HTMLInputElement>('input')!;
+// Near a mark, a dragged slider lands on it; a click on a mark goes there.
+const SNAP = 0.012;
+function wire(row: HTMLElement, marks: number[], set: (i: number) => void) {
+  const slider = row.querySelector<HTMLInputElement>('input')!, span = Number(slider.max) - Number(slider.min), step = Number(slider.step);
+  let dragging = false;
+  slider.addEventListener('pointerdown', () => (dragging = true));
+  addEventListener('pointerup', () => (dragging = false));
   slider.addEventListener('input', () => {
-    const i = Number(slider.value);
+    let i = Number(slider.value);
+    const near = marks.find((m) => Math.abs(m - i) <= (dragging ? SNAP * span : step / 2));
+    if (near !== undefined) { i = near; slider.value = String(i); }
+    set(i);
+  });
+  for (const b of row.querySelectorAll<HTMLButtonElement>('.marks button')) b.addEventListener('click', () => { slider.value = b.dataset.to!; set(Number(b.dataset.to)); });
+}
+for (const row of document.querySelectorAll<HTMLElement>('[data-bias-edit]')) {
+  const key = row.dataset.biasEdit!;
+  wire(row, [defaults[key], ONE], (i) => {
     s = settings();
     if (i === defaults[key]) delete s.f[key]; else s.f[key] = i;
     keep(s);
@@ -51,9 +68,7 @@ for (const row of document.querySelectorAll<HTMLElement>('[data-bias-edit]')) {
   });
 }
 for (const row of document.querySelectorAll<HTMLElement>('[data-half-life]')) {
-  const slider = row.querySelector<HTMLInputElement>('input')!;
-  slider.addEventListener('input', () => {
-    const i = Number(slider.value);
+  wire(row, [data.halfLife * 10], (i) => {
     s = settings();
     if (i === data.halfLife * 10) delete s.h; else s.h = i;
     keep(s);
