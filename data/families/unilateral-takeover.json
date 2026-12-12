@@ -48,7 +48,7 @@
       "name": "Not stopped early",
       "text": "Nobody stops it while stopping is still possible.",
       "value": 0.38,
-      "why": "This is where human response has its best chance. No developer has yet had to pull a deployed frontier model on misalignment evidence, so there is no record either way. Lowered slightly after California ordered an emergency shut-off procedure for rogue AI.",
+      "why": "This is where human response has its best chance. No developer has yet had to pull a deployed frontier model on misalignment evidence, so there is no record either way. Lowered slightly after California's governor ordered state agencies to prepare emergency shutdown rules for frontier AI models (11 December 2026). The rules are not yet in force.",
       "updated": "2026-12-12"
     },
     {

@@ -435,35 +435,35 @@
     "id": "xpt-experts-extinction-2100",
     "source": "panel",
     "who": "XPT domain experts",
-    "title": "AI catastrophic risk (>10% of humans die within 5 years) by 2100",
-    "url": "https://forum.effectivealtruism.org/posts/K2xQrrXn5ZSgtntuT/what-do-xpt-forecasts-tell-us-about-ai-risk-1",
+    "title": "AI extinction risk (human extinction or population below 5,000) by 2100",
+    "url": "https://forecastingresearch.org/pdf/existential-risk-persuasion-tournament.pdf",
     "value": 0.03,
-    "n": "89 experts",
+    "n": "27 AI experts",
     "read": "2022-10-31",
     "maps": [
       "headline"
     ],
     "trust": "context",
-    "note": "Extinction only. Narrower than this site's event on deaths, and silent on loss of control without deaths.",
+    "note": "Existential Risk Persuasion Tournament, Forecasting Research Institute, 2022. Stage 4 median, report p. 270. Extinction only. Narrower than this site's event on deaths, and silent on loss of control without deaths.",
     "by": 2100,
-    "event": "AI-caused catastrophe in which more than 10% of people die within 5 years"
+    "event": "AI causes human extinction or reduces the global population below 5,000"
   },
   {
     "id": "xpt-supers-extinction-2100",
     "source": "panel",
     "who": "XPT superforecasters",
-    "title": "AI catastrophic risk (>10% of humans die within 5 years) by 2100",
-    "url": "https://forum.effectivealtruism.org/posts/K2xQrrXn5ZSgtntuT/what-do-xpt-forecasts-tell-us-about-ai-risk-1",
+    "title": "AI extinction risk (human extinction or population below 5,000) by 2100",
+    "url": "https://forecastingresearch.org/pdf/existential-risk-persuasion-tournament.pdf",
     "value": 0.0038,
-    "n": "80 superforecasters",
+    "n": "88 superforecasters",
     "read": "2022-10-31",
     "maps": [
       "headline"
     ],
     "trust": "context",
-    "note": "Extinction only.",
+    "note": "Existential Risk Persuasion Tournament, Forecasting Research Institute, 2022. Stage 4 median, report p. 270. Extinction only.",
     "by": 2100,
-    "event": "AI-caused catastrophe in which more than 10% of people die within 5 years"
+    "event": "AI causes human extinction or reduces the global population below 5,000"
   },
   {
     "id": "manifold-extinct-2030",
