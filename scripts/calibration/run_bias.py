@@ -79,7 +79,7 @@ PLATFORMS = {
             "Play money. Holding a 1-2% market at its true value ties up mana for a small return, so a floor of "
             "roughly 1-3% on long-dated prices is expected for structural reasons.",
             "Creators resolve their own markets; joke, personal and self-referential markets are included. The only "
-            "quality filter is 15+ traders.",
+            "quality filter is 15+ traders. Sweepcash markets are left out, and so are markets that closed before day 7.",
             "Markets are treated as independent (no event grouping is available), so intervals are too narrow by an "
             "unknown factor.",
             "Only markets already resolved are in the sample; long-dated markets that are present tend to be ones "
@@ -144,8 +144,8 @@ PLATFORMS = {
         "horizons": ["btf"], "primary": "btf", "secondary": None,
         "fetch": ["fetch_futuresearch.py"], "lists": [],
         "primary_reason": (
-            "btf = FutureSearch's SOTA forecast on its BTF-3 past-casting benchmark, made 30-60 days before "
-            "resolution. One forecast per question; there is no other horizon."),
+            "btf = FutureSearch's SOTA forecast on its BTF-3 past-casting benchmark, made up to 54 days before the "
+            "expected resolution date, 31 at the median. One forecast per question; there is no other horizon."),
         "citations": [{"title": "BTF-3 dataset (per-question forecasts and resolutions)",
                        "url": "https://huggingface.co/datasets/futuresearch-ai/BTF-3"},
                       {"title": "FutureSearch evals", "url": "https://evals.futuresearch.ai/"}],
@@ -156,8 +156,8 @@ PLATFORMS = {
             "Self-reported: FutureSearch's own forecaster on FutureSearch's own question set.",
             "Past-casting: forecasts are made with a date cut-off on retrieved pages; leakage from later pages "
             "cannot be ruled out from the data.",
-            "Questions resolve 30-60 days after the forecast date.",
-            "The SOTA ensemble includes recalibration on FutureSearch's historic curves.",
+            "Expected resolution is 0 to 54 days after the forecast date, median 31.",
+            "Yes/no questions without a forecast from this system (89 of 1,471) are left out.",
         ]},
     "prophet-arena-ask": {
         "label": "Prophet Arena (Gemini 4 Argon)", "record": "Record: Gemini 4 Argon's forecasts on Prophet Arena's benchmark, the model our Ask run used. The Ask run itself is not scored.", "rows": "prophetarena-ask.jsonl",
@@ -175,8 +175,9 @@ PLATFORMS = {
         "caveats": [
             "Ask runs themselves are not scored. This is Gemini 4 Argon's record on the Prophet Arena benchmark "
             "(the fixed-pipeline entry, platform/gemini-4-argon), the same model our Ask run used, not the Ask run itself.",
-            "Outcomes of one event resolve together: intervals and fits "
-            "cluster on the event.",
+            "Each row is one outcome of an event, about nine per event. Outcomes of one event resolve together: "
+            "intervals and fits cluster on the event.",
+            "The agentic benchmark entry (platform/oc-gemini-4-argon) is not used, although the Ask run did searches.",
             "Events are Kalshi/Polymarket markets resolving in days to about 3 months; many are sports.",
         ]},
 }

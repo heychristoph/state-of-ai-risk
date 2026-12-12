@@ -52,7 +52,7 @@ python3 -I scripts/calibration/run_bias.py --fetch --refresh-lists  # also re-li
 python3 -I scripts/calibration/run_bias.py --sources manifold       # re-analyse one platform, keep the rest
 ```
 
-Python standard library only. PNGs need headless Chrome/Chromium (or `rsvg-convert`); without one, only SVGs are written.
+Python standard library, plus pandas and pyarrow for `fetch_futuresearch.py`. `--refresh-lists` does not re-list Prophet Arena events: run `fetch_prophetarena.py --refresh-events` for that. PNGs need headless Chrome/Chromium (or `rsvg-convert`); without one, only SVGs are written.
 
 ```
 data/calibration/bias.json        the one file the site reads: per source, calibration bins, the fitted correction and its held-out test
