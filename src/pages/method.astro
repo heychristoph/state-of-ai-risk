@@ -34,7 +34,7 @@ const linked = (t: string) => t.split(/(https?:\/\/\S+?)(?=[,.]?(?:\s|$))/).map(
   </ul>
 
   <h2 id="ten-years">From their dates to our {Y} years</h2>
-  <p>No source forecasts the next {Y} years. Each forecasts to fixed years: 2030, 2040, 2050, 2060 or 2100. Every {Y}-year figure on this site is our estimate, not the source's own number. The AI forecasters we ask will be the exception.</p>
+  <p>Only the AI forecasters we ask ourselves answer the {Y}-year question. Every other source forecasts to fixed years: 2030, 2040, 2050, 2060 or 2100. Their {Y}-year figures on this site are our estimates, not their own numbers.</p>
   <ul>
     <li><strong>Several end years.</strong> We turn each figure into cumulative risk, join neighbouring years with straight lines, and read the line at the end of our window. That assumes risk arrives at an even rate between two of their years. If it is back-loaded, our figure is too high.</li>
     <li><strong>Old forecasts.</strong> For a forecast made in the past, the risk the line places before today is left out. A 2022 panel is still treated as what its members would say now.</li>
@@ -60,7 +60,8 @@ const linked = (t: string) => t.split(/(https?:\/\/\S+?)(?=[,.]?(?:\s|$))/).map(
     <ul>
       {bots.map((f) => <li>{botOf(f.id) ? <a href={`/forecasters/${botOf(f.id)!.id}`}>{f.who}</a> : f.who}: {pct(f.value!)}, {longDate(f.read)}. The full write-up is on its page.</li>)}
     </ul>
-  ) : <p>Nobody yet. <a href="https://autocast.metaculus.com/">Metaculus Autocast</a>, <a href="https://futuresearch.ai/">FutureSearch</a> and <a href="https://www.prophetarena.co/ask">Prophet Arena</a> are next.</p>}
+  ) : <p>Nobody yet.</p>}
+  <p><a href="https://futuresearch.ai/">FutureSearch</a> and <a href="https://www.prophetarena.co/ask">Prophet Arena</a> are next.</p>
 
   <h3>How the question was written</h3>
   <ul>
@@ -85,7 +86,7 @@ const linked = (t: string) => t.split(/(https?:\/\/\S+?)(?=[,.]?(?:\s|$))/).map(
   {rebuilt > 0 && (
     <>
       <h2 id="past">The past trace</h2>
-      <p>Readings before {longDate(m.meta.firstReading)} are rebuilt, one per week. Each uses the outside forecasts as they stood that week. The line steps when a source starts: the LEAP panel in June, AIRO in September.</p>
+      <p>Readings before {longDate(m.meta.firstReading)} are rebuilt, one per week. Each uses the outside forecasts as they stood that week. The line steps when a source starts: the LEAP panel in June, AIRO in September, the first AI forecaster we asked in December.</p>
     </>
   )}
 
@@ -94,7 +95,7 @@ const linked = (t: string) => t.split(/(https?:\/\/\S+?)(?=[,.]?(?:\s|$))/).map(
     <li><strong>The sources disagree by a factor of {Math.round(votes[0].value / votes.at(-1)!.value)}.</strong> From {pct(votes.at(-1)!.value)} to {pct(votes[0].value)}. The average hides that.</li>
     <li><strong>Different events.</strong> Most sources do not forecast exactly our event. The average mixes deaths, extinction and loss of control.</li>
     <li><strong>Our conversions.</strong> Most {Y}-year figures are our reading of forecasts made for other dates.</li>
-    <li><strong>An AI is forecasting AI risk.</strong> Claude built this site and set the step defaults. AIRO, one of the {c.votes.length} votes, is a set of AI models. No person has reviewed the step defaults.</li>
+    <li><strong>An AI is forecasting AI risk.</strong> Claude built this site and set the step defaults. Two of the {c.votes.length} votes, AIRO and Autocast, are AI models. No person has reviewed the step defaults.</li>
     <li><strong>Chains mislead.</strong> In Your model, long chains multiply to small numbers whatever the truth.</li>
     <li><strong>The map is a map of what was written.</strong> 56 of the 95 scenarios are takeovers. Unwritten routes are not counted.</li>
   </ul>

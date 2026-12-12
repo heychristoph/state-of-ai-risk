@@ -1515,7 +1515,7 @@
   {
     "date": "2026-12-12",
     "combined": {
-      "value": 0.0121353,
+      "value": 0.0151096,
       "low": 0.00219545,
       "high": 0.0761339,
       "votes": [
@@ -1542,6 +1542,10 @@
         {
           "who": "Metaculus",
           "value": 0.00547241
+        },
+        {
+          "who": "Metaculus Autocast",
+          "value": 0.055
         }
       ]
     }

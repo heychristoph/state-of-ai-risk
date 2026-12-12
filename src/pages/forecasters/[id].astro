@@ -35,6 +35,7 @@ const mine = runs().filter((r) => r.bot === bot.id).sort((a, b) => b.date.locale
               {r.research && <><h4 class="part">Research</h4><Fragment set:html={md(r.research)} /></>}
               <h4 class="part">Forecast</h4>
               <Fragment set:html={md(r.answer)} />
+              {r.link && <a class="btn" href={r.link}>Record on {bot.link}</a>}
             </div>
           </Row>
         </li>

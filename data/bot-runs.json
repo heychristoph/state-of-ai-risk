@@ -1,1 +1,13 @@
-[]
+[
+  {
+    "id": "autocast-headline",
+    "bot": "autocast",
+    "date": "2026-12-12",
+    "model": "Claude Opus 5.5",
+    "value": 0.055,
+    "setup": "3 forecasters: 5%, 8% and 3.5%, averaged",
+    "link": "https://autocast.metaculus.com/questions/61550860-5f1a-4db7-966a-d1b6df4e718b",
+    "research": "",
+    "answer": "Key factors Autocast lists:\n\n- Forecaster consensus says the risk is low through 2036. Lowers it, high weight.\n- Capabilities are accelerating, with an AGI median around 2030. Raises it, high weight.\n- Only unrecoverable outcomes count. Lowers it, high weight."
+  }
+]

@@ -12,6 +12,7 @@ const SHORT: Record<string, string> = {
   'LEAP expert panel': 'LEAP experts',
   'XPT domain experts': 'XPT experts',
   'XPT superforecasters': 'Superforecasters',
+  'Metaculus Autocast': 'Autocast',
 };
 const short = (w: string) => SHORT[w] ?? w.replace(/ \(.*\)$/, '');
 const pts = history.map((h) => ({ date: h.date, v: h.combined.value, rebuilt: !!h.reconstructed, votes: h.combined.votes }));
