@@ -568,7 +568,7 @@ h1.with-logo img { flex: none; }
 .bctl.changed input[type='range'] { accent-color: var(--pen-2); }
 .prose .bctl p, .prose .bpair p { margin: 0; font-size: 15px; color: var(--ink-2); max-width: 60ch; }
 .prose .bpair .bctl + p { margin-top: var(--s3); }
-.prose .bpair + p.mono { margin-top: var(--s3); max-width: none; }
+.prose .bpair p.mono { margin-top: var(--s4); font-size: 12px; max-width: none; }
 @media (max-width: 900px) { .bpair { grid-template-columns: minmax(0, 1fr); gap: var(--s4); } }
 .prose .bctl p { margin: 0; font-size: 15px; color: var(--ink-2); max-width: none; }
 .bias-pending [data-headline], .bias-pending [data-headline-like], .bias-pending [data-bias-row] > .num, .bias-pending [data-bias-row] > .lane, .bias-pending figure.plot svg, .bias-pending .bias, .bias-pending [data-bias-fig], .bias-pending [data-bias-avg] { visibility: hidden; }
