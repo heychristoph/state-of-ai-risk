@@ -35,17 +35,23 @@ else {
     if (i % every === 0) xt.push(d);
   }
 }
-const sizes = [{ cls: 'wide', W: 720, H: 360, L: 40, R: 170, T: 14, B: 30, skip: 1 }, { cls: 'narrow', W: 400, H: 330, L: 42, R: 14, T: 14, B: 30, skip: 2 }];
+const sizes = [{ cls: 'wide', W: 720, H: 360, L: 40, R: 130, T: 14, B: 30, skip: 1 }, { cls: 'narrow', W: 400, H: 330, L: 56, R: 102, T: 14, B: 30, skip: 2 }];
+const NARROW: Record<string, string> = { 'AIRO, frontier AI models': 'AIRO' };
+const isOnce = (who: string) => once.some((k) => k.who === who);
 const firstReal = pts.findIndex((p) => !p.rebuilt);
 const realFrom = firstReal < 0 ? now.date : pts[firstReal].date;
-const draw = ({ W, H, L, R, T, B }: (typeof sizes)[number]) => {
+const draw = ({ cls, W, H, L, R, T, B }: (typeof sizes)[number]) => {
   const x = (d: string) => L + (daysBetween(first, d) / span) * (W - L - R);
-  const y = (p: number) => T + (1 - (Math.log(Math.max(p, yMin)) - Math.log(yMin)) / (Math.log(yMax) - Math.log(yMin))) * (H - T - B);
+  const y = (p: number) => T + (1 - (Math.log(Math.min(Math.max(p, yMin), yMax)) - Math.log(yMin)) / (Math.log(yMax) - Math.log(yMin))) * (H - T - B);
   const line = (ps: { date: string; v: number }[]) => ps.map((p, i) => `${i ? 'L' : 'M'}${x(p.date).toFixed(1)} ${y(p.v).toFixed(1)}`).join('');
-  // Labels at the right edge, pushed apart so none overlap.
-  const labels = [{ who: 'Combined', v: now.v, main: true }, ...series.filter((s) => s.pts.at(-1)!.date === now.date).map((s) => ({ who: short(s.who), v: s.pts.at(-1)!.v, main: false }))]
-    .map((l) => ({ ...l, y0: y(l.v), ly: y(l.v) })).sort((a, b) => a.y0 - b.y0);
-  const GAP = 15;
+  const name = (who: string) => (cls === 'narrow' ? NARROW[who] : undefined) ?? short(who);
+  // Every line is named at its right end. Names are pushed apart so none overlap.
+  const labels = [
+    { who: 'Combined', v: now.v, kind: 'main' },
+    ...(own === undefined ? [] : [{ who: 'Your model', v: own, kind: 'own' }]),
+    ...series.filter((s) => !isOnce(s.who) && s.pts.at(-1)!.date === now.date).map((s) => ({ who: name(s.who), v: s.pts.at(-1)!.v, kind: 'src' })),
+  ].map((l) => ({ ...l, ly: y(l.v) })).sort((a, b) => a.ly - b.ly);
+  const GAP = 14;
   for (let i = 1; i < labels.length; i++) labels[i].ly = Math.max(labels[i].ly, labels[i - 1].ly + GAP);
   const over = labels.at(-1)!.ly - (H - B);
   if (over > 0) { labels.at(-1)!.ly -= over; for (let i = labels.length - 2; i >= 0; i--) labels[i].ly = Math.min(labels[i].ly, labels[i + 1].ly - GAP); }
@@ -53,59 +59,109 @@ const draw = ({ W, H, L, R, T, B }: (typeof sizes)[number]) => {
 };
 const split = (ps: { date: string; v: number }[]) => ({ old: ps.filter((p) => p.date <= realFrom), cur: ps.filter((p) => p.date >= realFrom) });
 ---
-<figure class="plot" style="margin:0;position:relative">
+<figure class="plot" style="margin:0;position:relative" data-own={own}>
   {sizes.map((z) => {
     const { W, H, L, R, T, B } = z, { x, y, line, labels, nx } = draw(z);
     const main = split(pts);
-    const tip = (label: string, tx0: number, ty: number, right = false, fill = 'var(--ink)') => { const tw = label.length * 8.6 + 16, tx = right ? Math.max(tx0 - tw, 2) : Math.min(Math.max(tx0, 2), Math.max(W - tw - 2, 2)); return <g class="tip"><rect x={tx} y={ty} width={tw} height="24" fill={fill} /><text x={tx + 8} y={ty + 16}>{label}</text></g>; };
-    // Where each source is drawn. Published once: a dot at its own date; older than the chart: at the left edge, tagged with its year.
+    // Where each source is drawn. Published once: a dot at its own date; older than the chart: at the left edge, named with its year.
     const marks = series.map((s) => {
       const p = split(s.pts), last = s.pts.at(-1)!, o = once.find((k) => k.who === s.who);
-      if (!o) return { s, p, o: undefined, before: false, cx: 0, cy: 0, tip: tip(`${pct(last.v)} ${short(s.who)}`, z.cls === 'wide' ? nx + 8 : nx, z.cls === 'wide' ? y(last.v) - 12 : y(last.v) - 30, z.cls !== 'wide') };
+      if (!o) return { s, p, o: undefined, before: false, cx: 0, cy: 0 };
       const before = o.read < first, at = before ? s.pts[0] : s.pts.find((q) => q.date >= o.read) ?? last;
       // Drawn at the value counted today, so the dot agrees with its row.
-      const cx = before ? L + 5 : x(at.date), cy = y(last.v);
-      return { s, p, o, before, cx, cy, tip: tip(`${pct(last.v)} ${short(s.who)}${before ? `, ${o.read.slice(0, 4)}` : ''}`, cx + 10, cy - 30) };
+      return { s, p, o, before, cx: before ? L + 5 : x(at.date), cy: y(last.v) };
     });
+    // What the hover layer reads: every reading's position and every series' value there.
+    const hover = {
+      L, R: W - R, T, B: H - B, W,
+      xs: pts.map((p) => Number(x(p.date).toFixed(1))),
+      dates: pts.map((p) => shortDate(p.date, true)),
+      rows: [
+        { name: 'Combined', kind: 'main', line: true, vals: pts.map((p) => p.v), ys: pts.map((p) => Number(y(p.v).toFixed(1))) },
+        ...series.map((sr) => { const o = once.find((k) => k.who === sr.who); const vals = pts.map((p) => p.votes.find((v) => v.who === sr.who)?.value ?? null); return { name: short(sr.who) + (o && o.read < first ? `, ${o.read.slice(0, 4)}` : ''), kind: 'src', line: !o, vals, ys: vals.map((v) => (v === null ? null : Number(y(v).toFixed(1)))) }; }),
+      ],
+    };
     return (
-  <svg class={z.cls} viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`The headline and each of its sources over time. Latest ${pct(now.v)}.`}>
+  <svg class={z.cls} viewBox={`0 0 ${W} ${H}`} role="img" tabindex="0" aria-label={`The headline and each of its sources over time. Latest ${pct(now.v)}. Use the arrow keys to read each date.`} data-hover={JSON.stringify(hover)}>
     {yt.map((t) => <><line x1={L} x2={W - R} y1={y(t)} y2={y(t)} stroke="var(--grid-strong)" /><text x={L - 8} y={y(t) + 4} text-anchor="end">{Number((t * 100).toPrecision(1)).toLocaleString('en', { maximumFractionDigits: 4 })}%</text></>)}
     {xt.filter((_, i) => i % z.skip === 0).map((d) => <text x={x(d)} y={H - B + 18} text-anchor="middle">{days < 60 ? shortDate(d, d === first) : shortDate(d, d.slice(5, 7) === '01').replace(/^1 /, '')}</text>)}
-    {marks.map((k, i) => (
-      <g class="src" tabindex="0" data-s={i}>
+    <line class="cross" x1="0" x2="0" y1={T} y2={H - B} stroke="var(--ink-2)" stroke-width="1" visibility="hidden" />
+    {marks.map((k) => (
+      <g class="src">
         {k.o ? <>
           <circle cx={k.cx} cy={k.cy} r="3.5" />
-          {k.before && <text class="yr" x={k.cx + 8} y={k.cy + 4}>{k.o.read.slice(0, 4)}</text>}
-          <circle class="hit" cx={k.cx + (k.before ? 14 : 0)} cy={k.cy} r="16" fill="transparent" />
+          <text class="yr" x={k.before ? k.cx + 8 : k.cx} y={k.before ? k.cy + 4 : k.cy - 11} text-anchor={k.before ? 'start' : 'middle'}>{short(k.s.who)}{k.before && `, ${k.o.read.slice(0, 4)}`}</text>
         </> : <>
           {k.p.old.length > 1 && <path d={line(k.p.old)} fill="none" stroke-width="1.25" stroke-dasharray="2 3" />}
           {k.p.cur.length > 1 && <path d={line(k.p.cur)} fill="none" stroke-width="1.25" />}
           <circle cx={x(k.s.pts[0].date)} cy={y(k.s.pts[0].v)} r="2.5" />
-          <path class="hit" d={line(k.s.pts)} fill="none" stroke="transparent" stroke-width="14" />
         </>}
       </g>
     ))}
-    <g class="avg" tabindex="0" data-s="avg">
     {main.old.length > 1 && <path d={line(main.old)} fill="none" stroke="var(--pen)" stroke-width="3" stroke-dasharray="7 5" stroke-linejoin="round" />}
-    {main.cur.length > 1 && <path class="trace-line" d={line(main.cur)} fill="none" stroke="var(--pen)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />}
-    <path class="hit" d={line(pts)} fill="none" stroke="transparent" stroke-width="16" />
-    </g>
-    <circle class="pen-dot" cx={nx} cy={y(now.v)} r="5.5" fill="var(--pen)" stroke="var(--chart)" stroke-width="2" />
-    {z.cls === 'wide' && <text class="t-pen main" x={nx + 10} y={y(now.v) + 4}>Combined</text>}
-    {own !== undefined && (
-      <g class="src own" tabindex="0" data-s="own" data-own-dot data-top={T} data-span={H - T - B} data-at={y(own)}>
-        <circle cx={nx} cy={y(own)} r="5" stroke="var(--chart)" stroke-width="2" />
-        <circle class="hit" cx={nx} cy={y(own)} r="16" fill="transparent" />
-        {z.cls === 'wide' && <text class="t-own main" x={nx + 10} y={y(own) + 4}>Your model</text>}
-      </g>
-    )}
-    {/* Labels last, so they sit above every line and dot. */}
-    <g class="tips">
-      {marks.map((k, i) => <g data-t={i}>{k.tip}</g>)}
-      {own !== undefined && <g data-t="own" data-own-tip data-at={y(own)}>{tip(`${pct(own)} Your model`, z.cls === 'wide' ? nx + 8 : nx, z.cls === 'wide' ? y(own) - 12 : y(own) - 34, z.cls !== 'wide', 'var(--pen-2)')}</g>}
-      <g data-t="avg">{tip(`${pct(now.v)} Combined`, z.cls === 'wide' ? nx + 8 : nx, z.cls === 'wide' ? y(now.v) - 12 : y(now.v) - 34, z.cls !== 'wide', 'var(--pen)')}</g>
-    </g>
+    {main.cur.length > 1 && <path d={line(main.cur)} fill="none" stroke="var(--pen)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />}
+    <circle cx={nx} cy={y(now.v)} r="5.5" fill="var(--pen)" stroke="var(--chart)" stroke-width="2" />
+    {own !== undefined && <circle class="own-dot" cx={nx} cy={y(own)} r="5" fill="var(--pen-2)" stroke="var(--chart)" stroke-width="2" data-top={T} data-span={H - T - B} />}
+    {labels.map((l) => <text class:list={['end', l.kind]} x={nx + 10} y={l.ly + 4} data-end={l.kind}>{l.who}</text>)}
+    <g class="dots" visibility="hidden">{hover.rows.map((r) => r.line && <circle r="4" class={r.kind} stroke="var(--chart)" stroke-width="1.5" />)}</g>
   </svg>
     );
   })}
+  <figcaption class="tt" hidden></figcaption>
 </figure>
+<script>
+  // The hover layer: a crosshair that snaps to the nearest reading, a dot on every line there, and
+  // one readout of every series on that date. It sits over the chart, so nothing moves.
+  import { pct } from '../engine/model';
+  type Row = { name: string; kind: string; line: boolean; vals: (number | null)[]; ys: (number | null)[] };
+  type Hover = { L: number; R: number; T: number; B: number; W: number; xs: number[]; dates: string[]; rows: Row[] };
+  for (const fig of document.querySelectorAll<HTMLElement>('figure.plot')) {
+    const tt = fig.querySelector<HTMLElement>('.tt')!;
+    for (const svg of fig.querySelectorAll<SVGSVGElement>('svg[data-hover]')) {
+      const h = JSON.parse(svg.dataset.hover!) as Hover;
+      const cross = svg.querySelector<SVGLineElement>('.cross')!, dots = svg.querySelector<SVGGElement>('.dots')!;
+      const lines = h.rows.filter((r) => r.line), circles = [...dots.querySelectorAll('circle')];
+      let at = -1;
+      const hide = () => { at = -1; tt.hidden = true; cross.setAttribute('visibility', 'hidden'); dots.setAttribute('visibility', 'hidden'); };
+      const show = (i: number) => {
+        at = Math.min(h.xs.length - 1, Math.max(0, i));
+        const x = h.xs[at];
+        cross.setAttribute('x1', String(x)); cross.setAttribute('x2', String(x)); cross.setAttribute('visibility', 'visible');
+        dots.setAttribute('visibility', 'visible');
+        lines.forEach((r, k) => { const y = r.ys[at]; circles[k].setAttribute('visibility', y === null ? 'hidden' : 'inherit'); if (y !== null) { circles[k].setAttribute('cx', String(x)); circles[k].setAttribute('cy', String(y)); } });
+        // Your model exists only today: it joins the readout on the latest date.
+        const own = at === h.xs.length - 1 && fig.dataset.own ? [{ name: 'Your model', kind: 'own', v: Number(fig.dataset.own) }] : [];
+        const rows = [...h.rows.flatMap((r) => (r.vals[at] === null ? [] : [{ name: r.name, kind: r.kind, v: r.vals[at]! }])), ...own].sort((a, b) => b.v - a.v);
+        tt.replaceChildren();
+        const when = document.createElement('p'); when.className = 'when'; when.textContent = h.dates[at]; tt.append(when);
+        for (const r of rows) {
+          const p = document.createElement('p'); p.className = r.kind;
+          const key = document.createElement('i'), v = document.createElement('b'), n = document.createElement('span');
+          v.textContent = pct(r.v); n.textContent = r.name; p.append(key, v, n); tt.append(p);
+        }
+        tt.hidden = false;
+        // Beside the crosshair, on the side with room, kept inside the figure.
+        const F = fig.getBoundingClientRect(), S = svg.getBoundingClientRect(), k = S.width / h.W;
+        const cx = S.left - F.left + x * k, w = tt.offsetWidth, ht = tt.offsetHeight;
+        const left = cx + 12 + w <= F.width ? cx + 12 : Math.max(cx - 12 - w, 0);
+        tt.style.left = `${left}px`; tt.style.top = `${Math.max(0, Math.min(S.top - F.top + h.T * k, F.height - ht))}px`;
+      };
+      const nearest = (e: PointerEvent) => {
+        const S = svg.getBoundingClientRect(), x = ((e.clientX - S.left) / S.width) * h.W;
+        let best = 0;
+        for (let i = 1; i < h.xs.length; i++) if (Math.abs(h.xs[i] - x) < Math.abs(h.xs[best] - x)) best = i;
+        return best;
+      };
+      svg.addEventListener('pointermove', (e) => show(nearest(e)));
+      svg.addEventListener('pointerdown', (e) => show(nearest(e)));
+      svg.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') hide(); });
+      svg.addEventListener('focus', () => { if (at < 0 && svg.matches(':focus-visible')) show(h.xs.length - 1); });
+      svg.addEventListener('blur', hide);
+      svg.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); show((at < 0 ? h.xs.length - 1 : at) + (e.key === 'ArrowLeft' ? -1 : 1)); }
+        if (e.key === 'Escape') hide();
+      });
+      document.addEventListener('pointerdown', (e) => { if (!fig.contains(e.target as Node)) hide(); });
+    }
+  }
+</script>

@@ -100,7 +100,7 @@ const LOGO: Record<string, { src: string; alt: string; w: number; h: number }> =
                       <li>
                         <a class="row" href={`/families/${f.id}`}>
                           <div><h4>{f.name}</h4></div>
-                          <span></span>
+                          <span data-own-fam-lane={f.id}><Lane stat={{ mean: s, p5: s, p95: s }} mine /></span>
                           <div class="num"><b data-own-fam={f.id}>{pct(s)}</b></div>
                         </a>
                       </li>
@@ -130,20 +130,26 @@ const LOGO: Record<string, { src: string; alt: string; w: number; h: number }> =
     set('[data-own-total]', pct(res.total)); set('[data-own-low]', pct(res.low)); set('[data-own-high]', pct(res.high));
     for (const el of document.querySelectorAll<HTMLElement>('[data-own-fam]')) el.textContent = pct(res.families[el.dataset.ownFam!]);
     const x = (p: number) => `${(familyX(p) * 100).toFixed(2)}%`;
+    for (const el of document.querySelectorAll<HTMLElement>('[data-own-fam-lane]')) { const v = x(res.families[el.dataset.ownFamLane!]); el.querySelector<HTMLElement>('.at')!.style.left = v; el.querySelector<HTMLElement>('.r90')!.style.left = v; }
     const lane = document.querySelector<HTMLElement>('[data-own-lane]');
     if (lane) {
       lane.querySelector<HTMLElement>('.at')!.style.left = x(res.total);
       const r = lane.querySelector<HTMLElement>('.r90')!;
       r.style.left = x(res.low); r.style.width = `${((familyX(res.high) - familyX(res.low)) * 100).toFixed(2)}%`;
     }
-    // The chart's dot and its label move to the same value, on the chart's own scale.
+    // The chart's dot and its name move to the same value, on the chart's own scale.
     const frac = 1 - (Math.log(Math.min(Math.max(res.total, FAMILY_MIN), FAMILY_MAX)) - Math.log(FAMILY_MIN)) / (Math.log(FAMILY_MAX) - Math.log(FAMILY_MIN));
-    for (const g of document.querySelectorAll<SVGGElement>('[data-own-dot]')) {
-      const to = Number(g.dataset.top) + frac * Number(g.dataset.span);
-      g.setAttribute('transform', `translate(0 ${to - Number(g.dataset.at)})`);
-      const tip = g.ownerSVGElement!.querySelector<SVGGElement>('[data-own-tip]')!;
-      tip.setAttribute('transform', `translate(0 ${to - Number(tip.dataset.at)})`);
-      tip.querySelector('text')!.textContent = `${pct(res.total)} Your model`;
+    for (const dot of document.querySelectorAll<SVGCircleElement>('.own-dot')) {
+      const svg = dot.ownerSVGElement!, to = Number(dot.dataset.top) + frac * Number(dot.dataset.span);
+      dot.setAttribute('cy', String(to));
+      (svg.closest('figure') as HTMLElement).dataset.own = String(res.total);
+      // Its name takes the free place nearest the dot, clear of the other names.
+      const label = svg.querySelector<SVGTextElement>('[data-end="own"]')!;
+      const taken = [...svg.querySelectorAll<SVGTextElement>('text.end:not(.own)')].map((t) => Number(t.getAttribute('y')));
+      const free = (y: number) => taken.every((t) => Math.abs(t - y) >= 13);
+      let y = to + 4;
+      for (let d = 0; d < 80 && !free(y); d++) y = free(to + 4 - d) ? to + 4 - d : free(to + 4 + d) ? to + 4 + d : y;
+      label.setAttribute('y', String(y));
     }
   }
 </script>

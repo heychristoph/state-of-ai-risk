@@ -80,49 +80,26 @@ button, input { font: inherit; color: inherit; }
 .plot svg { display: block; width: 100%; height: auto; overflow: visible; }
 .plot .narrow { display: none; }
 .plot text { font: 400 12px/1 var(--mono); fill: var(--ink-2); }
-.plot .t-ink { fill: var(--ink); font-weight: 600; }
-.plot .t-pen { fill: var(--pen); font-weight: 600; }
-.plot .t-own { fill: var(--pen-2); font-weight: 600; }
-.plot .src.own circle:not(.hit), .plot .src.own:hover circle:not(.hit), .plot .src.own:focus circle:not(.hit) { fill: var(--pen-2); }
-.plot .t-mark { fill: var(--paper); font-weight: 600; font-size: 11px; }
-.plot .src { outline: none; cursor: default; }
-.plot .src path:not(.hit) { stroke: var(--ink-3); }
-.plot .src circle:not(.hit) { fill: var(--ink-3); }
-.plot .up { outline: none; cursor: pointer; }
-.plot .up:hover .dot, .plot .up.on .dot { r: 6px; }
-.plot .yr { font-size: 11px; fill: var(--ink-3); paint-order: stroke; stroke: var(--chart); stroke-width: 5px; stroke-linejoin: round; }
-.plot .card { position: absolute; z-index: 5; width: max-content; max-width: min(320px, calc(100% - 16px)); padding: 10px 12px; border: 1px solid var(--ink); background: var(--paper); box-shadow: 0 6px 18px rgb(0 0 0 / 0.12); font-size: 14px; line-height: 1.35; text-align: left; }
-.plot .card[hidden] { display: none; }
-.plot .card p { margin: 0; }
-.plot .card .when, .plot .card .step { font: 400 12px/1.6 var(--mono); color: var(--ink-2); }
-.plot .card .step + p { margin-top: 8px; }
-.plot .mk { outline: none; cursor: pointer; }
-.plot .mk:hover .tip, .plot .mk:focus .tip { opacity: 1; }
-.plot .tip { opacity: 0; pointer-events: none; }
-.plot .tip text { fill: var(--paper); }
-.plot .src:hover path:not(.hit), .plot .src:focus path:not(.hit) { stroke: var(--ink); stroke-width: 2; }
-.plot .src:hover circle:not(.hit), .plot .src:focus circle:not(.hit) { fill: var(--ink); }
-.plot svg:has([data-s="0"]:hover) [data-t="0"] .tip, .plot svg:has([data-s="0"]:focus) [data-t="0"] .tip,
-.plot svg:has([data-s="1"]:hover) [data-t="1"] .tip, .plot svg:has([data-s="1"]:focus) [data-t="1"] .tip,
-.plot svg:has([data-s="2"]:hover) [data-t="2"] .tip, .plot svg:has([data-s="2"]:focus) [data-t="2"] .tip,
-.plot svg:has([data-s="3"]:hover) [data-t="3"] .tip, .plot svg:has([data-s="3"]:focus) [data-t="3"] .tip,
-.plot svg:has([data-s="4"]:hover) [data-t="4"] .tip, .plot svg:has([data-s="4"]:focus) [data-t="4"] .tip,
-.plot svg:has([data-s="5"]:hover) [data-t="5"] .tip, .plot svg:has([data-s="5"]:focus) [data-t="5"] .tip,
-.plot svg:has([data-s="6"]:hover) [data-t="6"] .tip, .plot svg:has([data-s="6"]:focus) [data-t="6"] .tip,
-.plot svg:has([data-s="7"]:hover) [data-t="7"] .tip, .plot svg:has([data-s="7"]:focus) [data-t="7"] .tip,
-.plot svg:has([data-s="8"]:hover) [data-t="8"] .tip, .plot svg:has([data-s="8"]:focus) [data-t="8"] .tip,
-.plot svg:has([data-s="9"]:hover) [data-t="9"] .tip, .plot svg:has([data-s="9"]:focus) [data-t="9"] .tip,
-.plot svg:has([data-s="10"]:hover) [data-t="10"] .tip, .plot svg:has([data-s="10"]:focus) [data-t="10"] .tip,
-.plot svg:has([data-s="11"]:hover) [data-t="11"] .tip, .plot svg:has([data-s="11"]:focus) [data-t="11"] .tip,
-.plot svg:has([data-s="own"]:hover) [data-t="own"] .tip, .plot svg:has([data-s="own"]:focus) [data-t="own"] .tip,
-.plot svg:has([data-s="avg"]:hover) [data-t="avg"] .tip, .plot svg:has([data-s="avg"]:focus) [data-t="avg"] .tip { opacity: 1; }
-.plot .avg { outline: none; cursor: default; }
-.plot svg:has(.avg:hover) .main, .plot svg:has(.avg:focus) .main { opacity: 0; }
-.plot svg:has(.src:hover) .main, .plot svg:has(.src:focus) .main { opacity: 0; }
-.moves { list-style: none; margin: var(--s3) 0 0; padding: 0; font: 400 12px/1.5 var(--mono); color: var(--ink-2); display: grid; gap: 6px; max-width: 420px; }
-.moves li { display: grid; grid-template-columns: 20px 52px minmax(0, 1fr) auto; gap: var(--s2); align-items: baseline; }
-.moves b { display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: var(--pen); color: var(--paper); font-size: 11px; }
-.moves .d { color: var(--ink); font-weight: 600; }
+.plot svg { outline: none; touch-action: pan-y; cursor: crosshair; }
+.plot svg:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+.plot .src path { stroke: var(--ink-3); }
+.plot .src circle { fill: var(--ink-3); }
+.plot .yr { font-size: 11px; fill: var(--ink-2); paint-order: stroke; stroke: var(--chart); stroke-width: 5px; stroke-linejoin: round; }
+.plot .end { fill: var(--ink-2); paint-order: stroke; stroke: var(--chart); stroke-width: 4px; stroke-linejoin: round; }
+.plot .end.main { fill: var(--pen); font-weight: 600; }
+.plot .end.own { fill: var(--pen-2); font-weight: 600; }
+.plot .dots circle { fill: var(--ink-2); }
+.plot .dots .main { fill: var(--pen); }
+.plot .tt { position: absolute; z-index: 5; pointer-events: none; width: max-content; padding: 8px 10px; border: 1px solid var(--ink); background: var(--paper); box-shadow: 0 6px 18px rgb(0 0 0 / 0.12); font: 400 12px/1.5 var(--mono); color: var(--ink-2); text-align: left; }
+.plot .tt[hidden] { display: none; }
+.plot .tt p { margin: 0; max-width: none; display: grid; grid-template-columns: 12px 5.5ch auto; gap: 6px; align-items: center; white-space: nowrap; }
+.plot .tt .when { display: block; color: var(--ink); font-weight: 600; margin-bottom: 2px; }
+.plot .tt i { height: 2px; background: var(--ink-3); }
+.plot .tt b { color: var(--ink); font-weight: 600; text-align: right; }
+.plot .tt .main i { height: 3px; background: var(--pen); }
+.plot .tt .main span, .plot .tt .main b { color: var(--pen); font-weight: 700; }
+.plot .tt .own i { height: 8px; width: 8px; border-radius: 50%; background: var(--pen-2); justify-self: center; }
+.plot .tt .own span { color: var(--pen-2); font-weight: 600; }
 .plot .cap { margin-top: var(--s3); font: 400 12px/1.6 var(--mono); color: var(--ink-2); max-width: 64ch; }
 
 /* credits */
