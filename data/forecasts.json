@@ -166,9 +166,9 @@
     "title": "AI is the proximate cause of a catastrophe that kills at least 10% of people by 2028",
     "url": "https://airo.forecastingresearch.org/",
     "ref": "catastrophe:ai:2028",
-    "value": 0.00206,
+    "value": 0.00224,
     "n": "4 frontier AI models",
-    "read": "2026-12-11",
+    "read": "2026-12-15",
     "maps": [
       "headline"
     ],
@@ -176,8 +176,8 @@
     "note": "Median of four frontier AI models with web search, run by the Forecasting Research Institute.",
     "by": 2028,
     "event": "AI is the proximate cause of a catastrophe that kills at least 10% of people",
-    "low": 0.00055,
-    "high": 0.00419,
+    "low": 0.00056,
+    "high": 0.00401,
     "pool": [
       "headline"
     ]
@@ -189,9 +189,9 @@
     "title": "AI is the proximate cause of a catastrophe that kills at least 10% of people by 2030",
     "url": "https://airo.forecastingresearch.org/",
     "ref": "catastrophe:ai:2030",
-    "value": 0.00971,
+    "value": 0.01038,
     "n": "4 frontier AI models",
-    "read": "2026-12-11",
+    "read": "2026-12-15",
     "maps": [
       "headline"
     ],
@@ -199,8 +199,8 @@
     "note": "Median of four frontier AI models with web search, run by the Forecasting Research Institute.",
     "by": 2030,
     "event": "AI is the proximate cause of a catastrophe that kills at least 10% of people",
-    "low": 0.00382,
-    "high": 0.0173,
+    "low": 0.00206,
+    "high": 0.01751,
     "pool": [
       "headline"
     ]
@@ -212,9 +212,9 @@
     "title": "AI is the proximate cause of a catastrophe that kills at least 10% of people by 2050",
     "url": "https://airo.forecastingresearch.org/",
     "ref": "catastrophe:ai:2050",
-    "value": 0.06562,
+    "value": 0.06307,
     "n": "4 frontier AI models",
-    "read": "2026-12-11",
+    "read": "2026-12-15",
     "maps": [
       "headline"
     ],
@@ -222,8 +222,8 @@
     "note": "Median of four frontier AI models with web search, run by the Forecasting Research Institute.",
     "by": 2050,
     "event": "AI is the proximate cause of a catastrophe that kills at least 10% of people",
-    "low": 0.0398,
-    "high": 0.0906,
+    "low": 0.025,
+    "high": 0.09244,
     "pool": [
       "headline"
     ]
@@ -235,9 +235,9 @@
     "title": "AI is the proximate cause of a catastrophe that kills at least 10% of people by 2100",
     "url": "https://airo.forecastingresearch.org/",
     "ref": "catastrophe:ai:2100",
-    "value": 0.1035,
+    "value": 0.09875,
     "n": "4 frontier AI models",
-    "read": "2026-12-11",
+    "read": "2026-12-15",
     "maps": [
       "headline"
     ],
@@ -245,8 +245,8 @@
     "note": "Median of four frontier AI models with web search, run by the Forecasting Research Institute.",
     "by": 2100,
     "event": "AI is the proximate cause of a catastrophe that kills at least 10% of people",
-    "low": 0.0776,
-    "high": 0.14,
+    "low": 0.0706,
+    "high": 0.1413,
     "pool": [
       "headline"
     ]
@@ -472,9 +472,9 @@
     "title": "Will AI wipe out humanity before the year 2030?",
     "url": "https://manifold.markets/MartinRandall/will-ai-wipe-out-humanity-before-th-d8733b2114a8",
     "ref": "will-ai-wipe-out-humanity-before-th-d8733b2114a8",
-    "value": 0.06,
+    "value": 0.06822,
     "n": "1,133 traders",
-    "read": "2026-12-14",
+    "read": "2026-12-16",
     "maps": [
       "headline"
     ],
@@ -485,7 +485,7 @@
       "headline"
     ],
     "event": "AI wipes out humanity",
-    "volume": 7437741
+    "volume": 7438978
   },
   {
     "id": "manifold-extinct-2040",
@@ -496,7 +496,7 @@
     "ref": "will-ai-wipe-out-humanity-before-th-6d1e8126d974",
     "value": 0.07888,
     "n": "481 traders",
-    "read": "2026-12-14",
+    "read": "2026-12-16",
     "maps": [
       "headline"
     ],
@@ -518,7 +518,7 @@
     "ref": "2513",
     "value": 0.25,
     "n": "337 forecasters",
-    "read": "2026-12-14",
+    "read": "2026-12-16",
     "maps": [
       "headline"
     ],
@@ -534,7 +534,7 @@
     "ref": "1495",
     "value": 0.43,
     "n": "428 forecasters",
-    "read": "2026-12-14",
+    "read": "2026-12-16",
     "maps": [
       "headline"
     ],
@@ -550,7 +550,7 @@
     "ref": "will-ai-wipe-out-humanity-before-th-6e8e547afa66",
     "value": 0.1161,
     "n": "211 traders",
-    "read": "2026-12-14",
+    "read": "2026-12-16",
     "maps": [
       "headline"
     ],
@@ -572,7 +572,7 @@
     "ref": "will-ai-wipe-out-humanity-before-th",
     "value": 0.1398,
     "n": "818 traders",
-    "read": "2026-12-14",
+    "read": "2026-12-16",
     "maps": [
       "headline"
     ],
@@ -594,7 +594,7 @@
     "ref": "27035",
     "value": 0.028,
     "n": "85 forecasters",
-    "read": "2026-12-14",
+    "read": "2026-12-16",
     "maps": [
       "headline"
     ],
@@ -615,7 +615,7 @@
     "ref": "1493",
     "value": 0.4,
     "n": "385 forecasters",
-    "read": "2026-12-14",
+    "read": "2026-12-16",
     "maps": [
       "headline"
     ],
