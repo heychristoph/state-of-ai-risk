@@ -148,7 +148,7 @@
     "ref": "will-a-nuclear-war-wipe-out-humanit-80eb7515b74e",
     "value": 0.02688,
     "n": "73 traders",
-    "read": "2026-12-16",
+    "read": "2026-12-17",
     "maps": [
       "headline"
     ],
@@ -170,7 +170,7 @@
     "ref": "will-a-nuclear-war-wipe-out-humanit-f54807a23b0f",
     "value": 0.03063,
     "n": "7 traders",
-    "read": "2026-12-16",
+    "read": "2026-12-17",
     "maps": [
       "headline"
     ],
@@ -192,7 +192,7 @@
     "ref": "will-a-nuclear-war-wipe-out-humanit",
     "value": 0.04,
     "n": "24 traders",
-    "read": "2026-12-16",
+    "read": "2026-12-17",
     "maps": [
       "headline"
     ],
@@ -213,8 +213,8 @@
     "url": "https://www.metaculus.com/questions/1494/",
     "ref": "1493*1494",
     "value": 0.1168,
-    "n": "385 and 241 forecasters",
-    "read": "2026-12-16",
+    "n": "384 and 241 forecasters",
+    "read": "2026-12-17",
     "maps": [
       "headline"
     ],
@@ -231,7 +231,7 @@
         "url": "https://www.metaculus.com/questions/1493/",
         "text": "a fall of at least 10% in world population within 5 years",
         "value": 0.4,
-        "n": 385
+        "n": 384
       },
       {
         "ref": "1494",
