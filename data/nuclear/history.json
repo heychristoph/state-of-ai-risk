@@ -172,7 +172,7 @@
   {
     "date": "2026-02-06",
     "combined": {
-      "value": 0.016451,
+      "value": 0.0162775,
       "low": 0.000226225,
       "high": 0.0277343,
       "votes": [
@@ -197,7 +197,7 @@
         },
         {
           "who": "Metaculus",
-          "value": 0.0248828
+          "value": 0.0241678
         }
       ]
     },
@@ -308,9 +308,9 @@
   {
     "date": "2026-03-06",
     "combined": {
-      "value": 0.0179904,
+      "value": 0.0185534,
       "low": 0.00022801,
-      "high": 0.0303125,
+      "high": 0.0329574,
       "votes": [
         {
           "who": "XPT superforecasters",
@@ -333,7 +333,7 @@
         },
         {
           "who": "Metaculus",
-          "value": 0.0303125
+          "value": 0.0329574
         }
       ]
     },
@@ -342,9 +342,9 @@
   {
     "date": "2026-03-13",
     "combined": {
-      "value": 0.0186078,
+      "value": 0.0187911,
       "low": 0.000228119,
-      "high": 0.0329743,
+      "high": 0.0338607,
       "votes": [
         {
           "who": "XPT superforecasters",
@@ -367,7 +367,7 @@
         },
         {
           "who": "Metaculus",
-          "value": 0.0329743
+          "value": 0.0338607
         }
       ]
     },
@@ -784,9 +784,9 @@
   {
     "date": "2026-06-12",
     "combined": {
-      "value": 0.0186801,
+      "value": 0.019279,
       "low": 0.000228109,
-      "high": 0.030384,
+      "high": 0.0330349,
       "votes": [
         {
           "who": "XPT superforecasters",
@@ -809,7 +809,7 @@
         },
         {
           "who": "Metaculus",
-          "value": 0.030384
+          "value": 0.0330349
         }
       ]
     },
@@ -818,9 +818,9 @@
   {
     "date": "2026-06-19",
     "combined": {
-      "value": 0.0187322,
+      "value": 0.0193337,
       "low": 0.000228218,
-      "high": 0.0303995,
+      "high": 0.0330518,
       "votes": [
         {
           "who": "XPT superforecasters",
@@ -843,7 +843,7 @@
         },
         {
           "who": "Metaculus",
-          "value": 0.0303995
+          "value": 0.0330518
         }
       ]
     },
@@ -852,9 +852,9 @@
   {
     "date": "2026-06-26",
     "combined": {
-      "value": 0.0187843,
+      "value": 0.0193885,
       "low": 0.000228327,
-      "high": 0.030415,
+      "high": 0.0330686,
       "votes": [
         {
           "who": "XPT superforecasters",
@@ -877,7 +877,7 @@
         },
         {
           "who": "Metaculus",
-          "value": 0.030415
+          "value": 0.0330686
         }
       ]
     },
@@ -886,9 +886,9 @@
   {
     "date": "2026-07-03",
     "combined": {
-      "value": 0.0188364,
+      "value": 0.0194433,
       "low": 0.000228436,
-      "high": 0.0304305,
+      "high": 0.0330855,
       "votes": [
         {
           "who": "XPT superforecasters",
@@ -911,7 +911,7 @@
         },
         {
           "who": "Metaculus",
-          "value": 0.0304305
+          "value": 0.0330855
         }
       ]
     },
@@ -1294,9 +1294,9 @@
   {
     "date": "2026-09-25",
     "combined": {
-      "value": 0.0201486,
+      "value": 0.0199448,
       "low": 0.00022617,
-      "high": 0.0330073,
+      "high": 0.0321503,
       "votes": [
         {
           "who": "XPT superforecasters",
@@ -1319,7 +1319,7 @@
         },
         {
           "who": "Metaculus",
-          "value": 0.0330073
+          "value": 0.0321503
         }
       ]
     },
@@ -1328,9 +1328,9 @@
   {
     "date": "2026-10-02",
     "combined": {
-      "value": 0.0201985,
+      "value": 0.0199938,
       "low": 0.000226238,
-      "high": 0.0330185,
+      "high": 0.0321612,
       "votes": [
         {
           "who": "XPT superforecasters",
@@ -1353,7 +1353,7 @@
         },
         {
           "who": "Metaculus",
-          "value": 0.0330185
+          "value": 0.0321612
         }
       ]
     },
@@ -1362,9 +1362,9 @@
   {
     "date": "2026-10-09",
     "combined": {
-      "value": 0.0202484,
+      "value": 0.0200429,
       "low": 0.000226307,
-      "high": 0.0330296,
+      "high": 0.0321721,
       "votes": [
         {
           "who": "XPT superforecasters",
@@ -1387,7 +1387,7 @@
         },
         {
           "who": "Metaculus",
-          "value": 0.0330296
+          "value": 0.0321721
         }
       ]
     },
@@ -1396,9 +1396,9 @@
   {
     "date": "2026-10-16",
     "combined": {
-      "value": 0.0202982,
+      "value": 0.0200919,
       "low": 0.000226375,
-      "high": 0.0330408,
+      "high": 0.0321829,
       "votes": [
         {
           "who": "XPT superforecasters",
@@ -1421,7 +1421,7 @@
         },
         {
           "who": "Metaculus",
-          "value": 0.0330408
+          "value": 0.0321829
         }
       ]
     },
@@ -2028,6 +2028,54 @@
           "who": "Prophet Arena",
           "value": 0.001,
           "w": 0.9934
+        }
+      ]
+    }
+  },
+  {
+    "date": "2026-12-20",
+    "combined": {
+      "value": 0.00410322,
+      "low": 0.000226995,
+      "high": 0.0331425,
+      "votes": [
+        {
+          "who": "XPT superforecasters",
+          "value": 0.00646829,
+          "w": 0.2384
+        },
+        {
+          "who": "XPT nuclear experts",
+          "value": 0.012208,
+          "w": 0.2384
+        },
+        {
+          "who": "Toby Ord",
+          "value": 0.000226995,
+          "w": 0.095
+        },
+        {
+          "who": "Manifold",
+          "value": 0.0294942
+        },
+        {
+          "who": "Metaculus",
+          "value": 0.0331425
+        },
+        {
+          "who": "Metaculus Autocast",
+          "value": 0.001,
+          "w": 0.9924
+        },
+        {
+          "who": "FutureSearch",
+          "value": 0.001,
+          "w": 0.9924
+        },
+        {
+          "who": "Prophet Arena",
+          "value": 0.001,
+          "w": 0.9924
         }
       ]
     }

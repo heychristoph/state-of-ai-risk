@@ -1995,5 +1995,58 @@
         }
       ]
     }
+  },
+  {
+    "date": "2026-12-20",
+    "combined": {
+      "value": 0.0264354,
+      "low": 0.00220309,
+      "high": 0.15,
+      "votes": [
+        {
+          "who": "AIRO, frontier AI models",
+          "value": 0.0217377,
+          "w": 0.9981
+        },
+        {
+          "who": "LEAP expert panel",
+          "value": 0.00778923,
+          "w": 0.8485
+        },
+        {
+          "who": "XPT domain experts",
+          "value": 0.0158612,
+          "w": 0.2384
+        },
+        {
+          "who": "XPT superforecasters",
+          "value": 0.00220309,
+          "w": 0.2384
+        },
+        {
+          "who": "Manifold",
+          "value": 0.078498
+        },
+        {
+          "who": "Metaculus",
+          "value": 0.00547942
+        },
+        {
+          "who": "Metaculus Autocast",
+          "value": 0.055,
+          "w": 0.9924
+        },
+        {
+          "who": "FutureSearch",
+          "value": 0.15,
+          "w": 0.9924
+        },
+        {
+          "who": "Prophet Arena",
+          "value": 0.022,
+          "w": 0.9924
+        }
+      ]
+    }
   }
 ]
