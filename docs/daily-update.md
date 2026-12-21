@@ -82,7 +82,9 @@ Each outside AI forecaster is asked one question: will AI cause an existential c
 a rule for when an end state counts as reached. Each answer is one source in the headline average.
 No family or step questions. The wording lives in `scripts/bot-questions.ts`.
 
-- `npm run bot-questions` writes that question to `data/bot-questions.json`.
+- `npm run bot-questions` writes that question to `data/bot-questions.json`. Run it first each week: the
+  window is rolling, from the day of asking to 10 years later (`npm run bot-questions -- 2026-12-21` for
+  another start date). It moves the nuclear question's dates too. All three forecasters get the same dates.
 - `python3 scripts/ask-futuresearch.py` asks FutureSearch. Needs `FUTURESEARCH_API_KEY` and
   `pip install futuresearch pandas`.
 - It skips a question it has already answered, so it is not part of the daily run. Re-ask by

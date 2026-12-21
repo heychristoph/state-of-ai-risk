@@ -472,9 +472,9 @@
     "title": "Will AI wipe out humanity before the year 2030?",
     "url": "https://manifold.markets/MartinRandall/will-ai-wipe-out-humanity-before-th-d8733b2114a8",
     "ref": "will-ai-wipe-out-humanity-before-th-d8733b2114a8",
-    "value": 0.07762,
+    "value": 0.06501,
     "n": "1,134 traders",
-    "read": "2026-12-20",
+    "read": "2026-12-21",
     "maps": [
       "headline"
     ],
@@ -485,7 +485,7 @@
       "headline"
     ],
     "event": "AI wipes out humanity",
-    "volume": 7439078
+    "volume": 7439907
   },
   {
     "id": "manifold-extinct-2040",
@@ -496,7 +496,7 @@
     "ref": "will-ai-wipe-out-humanity-before-th-6d1e8126d974",
     "value": 0.07888,
     "n": "481 traders",
-    "read": "2026-12-20",
+    "read": "2026-12-21",
     "maps": [
       "headline"
     ],
@@ -518,7 +518,7 @@
     "ref": "2513",
     "value": 0.25,
     "n": "338 forecasters",
-    "read": "2026-12-20",
+    "read": "2026-12-21",
     "maps": [
       "headline"
     ],
@@ -534,7 +534,7 @@
     "ref": "1495",
     "value": 0.4,
     "n": "424 forecasters",
-    "read": "2026-12-20",
+    "read": "2026-12-21",
     "maps": [
       "headline"
     ],
@@ -550,7 +550,7 @@
     "ref": "will-ai-wipe-out-humanity-before-th-6e8e547afa66",
     "value": 0.1161,
     "n": "211 traders",
-    "read": "2026-12-20",
+    "read": "2026-12-21",
     "maps": [
       "headline"
     ],
@@ -572,7 +572,7 @@
     "ref": "will-ai-wipe-out-humanity-before-th",
     "value": 0.1398,
     "n": "818 traders",
-    "read": "2026-12-20",
+    "read": "2026-12-21",
     "maps": [
       "headline"
     ],
@@ -594,7 +594,7 @@
     "ref": "27035",
     "value": 0.028,
     "n": "85 forecasters",
-    "read": "2026-12-20",
+    "read": "2026-12-21",
     "maps": [
       "headline"
     ],
@@ -615,7 +615,7 @@
     "ref": "1493",
     "value": 0.4,
     "n": "384 forecasters",
-    "read": "2026-12-20",
+    "read": "2026-12-21",
     "maps": [
       "headline"
     ],
@@ -626,12 +626,12 @@
     "id": "autocast-headline",
     "source": "bot",
     "who": "Metaculus Autocast",
-    "title": "Will AI cause an existential catastrophe between 11 December 2026 and 11 December 2036?",
-    "url": "https://autocast.metaculus.com/questions/61550860-5f1a-4db7-966a-d1b6df4e718b",
+    "title": "Will AI cause an existential catastrophe from 21 December 2026 through 21 December 2036?",
+    "url": "https://autocast.metaculus.com/questions/cfa4626d-2bd7-48ed-ae43-d35d6cb4f5d1",
     "ref": "headline",
-    "value": 0.055,
-    "n": "Claude, GPT and Gemini, averaged · 144 sources",
-    "read": "2026-12-12",
+    "value": 0.038333,
+    "n": "Claude, GPT and Gemini, averaged · 134 sources",
+    "read": "2026-12-21",
     "maps": [
       "headline"
     ],
@@ -649,9 +649,9 @@
     "title": "Will AI cause an existential catastrophe between December 11, 2026 and December 11, 2036?",
     "url": "https://futuresearch.ai/",
     "ref": "headline",
-    "value": 0.15,
+    "value": 0.11,
     "n": "AI forecasting agents, 1 run at high effort",
-    "read": "2026-12-12",
+    "read": "2026-12-21",
     "maps": [
       "headline"
     ],
@@ -666,17 +666,17 @@
     "id": "prophet-arena-headline",
     "source": "bot",
     "who": "Prophet Arena",
-    "title": "Will AI cause an existential catastrophe between 11 December 2026 and 11 December 2036?",
-    "url": "https://www.prophetarena.co/f/jrlsqJM4oIwkZQ-QcxVbkQ",
+    "title": "Will AI cause an existential catastrophe between December 11, 2026 and December 11, 2036?",
+    "url": "https://www.prophetarena.co/f/7cEU5CeBATA3jhrxZ7rLAg",
     "ref": "headline",
-    "value": 0.022,
+    "value": 0.04,
     "n": "1 run, 8 sources kept",
-    "read": "2026-12-12",
+    "read": "2026-12-21",
     "maps": [
       "headline"
     ],
     "trust": "fair",
-    "note": "Asked the 10-year question directly, every week, in a shortened wording. The text it was given beyond the title is not in its record.",
+    "note": "Asked the 10-year question directly, every week. The text it was given beyond the title is not in its record.",
     "event": "AI causes an existential catastrophe",
     "pool": [
       "headline"
