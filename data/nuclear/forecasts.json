@@ -148,7 +148,7 @@
     "ref": "will-a-nuclear-war-wipe-out-humanit-80eb7515b74e",
     "value": 0.02688,
     "n": "73 traders",
-    "read": "2026-12-20",
+    "read": "2026-12-21",
     "maps": [
       "headline"
     ],
@@ -170,7 +170,7 @@
     "ref": "will-a-nuclear-war-wipe-out-humanit-f54807a23b0f",
     "value": 0.03063,
     "n": "7 traders",
-    "read": "2026-12-20",
+    "read": "2026-12-21",
     "maps": [
       "headline"
     ],
@@ -192,7 +192,7 @@
     "ref": "will-a-nuclear-war-wipe-out-humanit",
     "value": 0.04,
     "n": "24 traders",
-    "read": "2026-12-20",
+    "read": "2026-12-21",
     "maps": [
       "headline"
     ],
@@ -214,7 +214,7 @@
     "ref": "1493*1494",
     "value": 0.1168,
     "n": "384 and 241 forecasters",
-    "read": "2026-12-20",
+    "read": "2026-12-21",
     "maps": [
       "headline"
     ],
@@ -245,12 +245,12 @@
   {
     "id": "autocast-nuclear",
     "who": "Metaculus Autocast",
-    "url": "https://autocast.metaculus.com/questions/bdf1724f-7e20-43c7-a1ed-7733f78386a8",
+    "url": "https://autocast.metaculus.com/questions/a3052389-caa1-48a7-8809-0683b26bd993",
     "value": 0.001,
-    "n": "Claude, GPT and Gemini, averaged · 117 sources",
+    "n": "Claude, GPT and Gemini, averaged · 128 sources",
     "source": "bot",
-    "title": "Will nuclear war cause an existential catastrophe between December 11, 2026 and December 11, 2036?",
-    "read": "2026-12-12",
+    "title": "Will nuclear war cause an existential catastrophe between 21 December 2026 and 21 December 2036?",
+    "read": "2026-12-21",
     "maps": [
       "headline"
     ],
@@ -269,7 +269,7 @@
     "n": "AI forecasting agents, 1 run at high effort",
     "source": "bot",
     "title": "Will nuclear war cause an existential catastrophe between December 11, 2026 and December 11, 2036?",
-    "read": "2026-12-12",
+    "read": "2026-12-21",
     "maps": [
       "headline"
     ],
@@ -283,12 +283,12 @@
   {
     "id": "prophet-arena-nuclear",
     "who": "Prophet Arena",
-    "url": "https://www.prophetarena.co/f/0V1EC_d985_Px6IFrFmS7w",
-    "value": 0.001,
+    "url": "https://www.prophetarena.co/f/vQFFMu4ELn2g220gcpZW7g",
+    "value": 0.002,
     "n": "1 run, 7 sources kept",
     "source": "bot",
-    "title": "Will nuclear war cause an existential catastrophe between December 11, 2026, and December 11, 2036?",
-    "read": "2026-12-12",
+    "title": "Will nuclear war cause an existential catastrophe between December 21, 2026, and December 21, 2036?",
+    "read": "2026-12-21",
     "maps": [
       "headline"
     ],
