@@ -626,12 +626,12 @@
     "id": "autocast-headline",
     "source": "bot",
     "who": "Metaculus Autocast",
-    "title": "Will AI cause an existential catastrophe between 11 December 2026 and 11 December 2036?",
-    "url": "https://autocast.metaculus.com/questions/61550860-5f1a-4db7-966a-d1b6df4e718b",
+    "title": "Will AI cause an existential catastrophe from 21 December 2026 through 21 December 2036?",
+    "url": "https://autocast.metaculus.com/questions/cfa4626d-2bd7-48ed-ae43-d35d6cb4f5d1",
     "ref": "headline",
-    "value": 0.055,
-    "n": "Claude, GPT and Gemini, averaged · 144 sources",
-    "read": "2026-12-12",
+    "value": 0.038333,
+    "n": "Claude, GPT and Gemini, averaged · 134 sources",
+    "read": "2026-12-21",
     "maps": [
       "headline"
     ],
