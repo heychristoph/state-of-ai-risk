@@ -1,0 +1,22 @@
+# "AI review" status: runs the shared gate from donethatai/.github at main, so this repo keeps no
+# copy and picks up changes there at once. The file name matches the Actions policy that lets a
+# public repo use pull_request_target. Needs the repo secret OPENAI_API_KEY for the fallback
+# review; without it the gate only waits for Codex on the ChatGPT plan.
+name: AI review
+
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened, ready_for_review, edited]
+
+permissions: {}
+
+jobs:
+  ai-review:
+    uses: donethatai/.github/.github/workflows/ai-review.yml@main
+    permissions:
+      contents: read
+      issues: read
+      pull-requests: write
+      statuses: write
+    secrets:
+      OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
