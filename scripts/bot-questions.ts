@@ -1,6 +1,9 @@
 // Writes the one question outside AI forecasters are asked, the headline over our window, in the
 // parts forecasting platforms use: question, background, resolution criteria, fine print.
-// Output: data/bot-questions.json. Usage: npm run bot-questions
+// Output: data/bot-questions.json. Usage: npm run bot-questions [YYYY-MM-DD]
+//
+// The window is rolling: it starts on the day the forecasters are asked (default today, UTC) and
+// runs windowYears from there. Re-run this before each weekly round.
 //
 // The definition and the eight end states follow the Existential Risk Observatory review
 // (Section 4.2); quoted phrases are the review's own. The causal test is the but-for standard the
@@ -12,8 +15,10 @@ import { review } from '../src/lib/site';
 const meta = read<Meta>('data/meta.json');
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const us = (iso: string) => { const [y, m, d] = iso.split('-').map(Number); return `${MONTHS[m - 1]} ${d}, ${y}`; };
-const start = meta.firstReading;
-const end = `${Number(start.slice(0, 4)) + meta.windowYears}${start.slice(4)}`;
+const plusYears = (iso: string, n: number) => `${Number(iso.slice(0, 4)) + n}${iso.slice(4)}`;
+const start = process.argv[2] ?? new Date().toISOString().slice(0, 10);
+if (!/^\d{4}-\d{2}-\d{2}$/.test(start)) throw new Error(`bot-questions: start date must be YYYY-MM-DD, got ${start}`);
+const end = plusYears(start, meta.windowYears);
 const window = `between ${us(start)} and ${us(end)}`;
 
 const out = [{
@@ -45,7 +50,13 @@ const out = [{
   ].join('\n'),
   resolves: end,
 }];
-// Other questions in the file, such as the nuclear one for the Nuclear page, are written by hand and kept.
-const kept = read<{ key: string }[]>('data/bot-questions.json').filter((q) => q.key !== 'headline');
+// Other questions in the file, such as the nuclear one for the Nuclear page, are written by hand and kept,
+// with their window moved to the same dates.
+type Q = { key: string; resolves: string } & Record<string, string>;
+const kept = read<Q[]>('data/bot-questions.json').filter((q) => q.key !== 'headline').map((q) => {
+  const [oldStart, oldEnd] = [us(plusYears(q.resolves, -meta.windowYears)), us(q.resolves)];
+  const moved = Object.fromEntries(Object.entries(q).map(([k, v]) => [k, typeof v === 'string' ? v.split(oldStart).join(us(start)).split(oldEnd).join(us(end)) : v]));
+  return { ...moved, resolves: end };
+});
 writeFileSync('data/bot-questions.json', JSON.stringify([...out, ...kept], null, 2) + '\n');
-console.log(`bot questions: 1 headline question, ${kept.length} kept`);
+console.log(`bot questions: ${window}; 1 headline question, ${kept.length} kept`);
