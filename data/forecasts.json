@@ -96,7 +96,7 @@
     "note": "Median of four frontier AI models with web search, run by the Forecasting Research Institute.",
     "by": 2028,
     "event": "AI causes human extinction",
-    "low": 0.00001,
+    "low": 1e-05,
     "high": 0.00136
   },
   {
@@ -666,17 +666,17 @@
     "id": "prophet-arena-headline",
     "source": "bot",
     "who": "Prophet Arena",
-    "title": "Will AI cause an existential catastrophe between 11 December 2026 and 11 December 2036?",
-    "url": "https://www.prophetarena.co/f/jrlsqJM4oIwkZQ-QcxVbkQ",
+    "title": "Will AI cause an existential catastrophe between December 11, 2026 and December 11, 2036?",
+    "url": "https://www.prophetarena.co/f/7cEU5CeBATA3jhrxZ7rLAg",
     "ref": "headline",
-    "value": 0.022,
+    "value": 0.04,
     "n": "1 run, 8 sources kept",
-    "read": "2026-12-12",
+    "read": "2026-12-21",
     "maps": [
       "headline"
     ],
     "trust": "fair",
-    "note": "Asked the 10-year question directly, every week, in a shortened wording. The text it was given beyond the title is not in its record.",
+    "note": "Asked the 10-year question directly, every week. The text it was given beyond the title is not in its record.",
     "event": "AI causes an existential catastrophe",
     "pool": [
       "headline"
