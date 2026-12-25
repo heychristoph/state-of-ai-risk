@@ -2268,5 +2268,53 @@
         }
       ]
     }
+  },
+  {
+    "date": "2026-12-25",
+    "combined": {
+      "value": 0.00465543,
+      "low": 0.000227045,
+      "high": 0.0341026,
+      "votes": [
+        {
+          "who": "XPT superforecasters",
+          "value": 0.0064691,
+          "w": 0.2373
+        },
+        {
+          "who": "XPT nuclear experts",
+          "value": 0.012208,
+          "w": 0.2373
+        },
+        {
+          "who": "Toby Ord",
+          "value": 0.000227045,
+          "w": 0.0945
+        },
+        {
+          "who": "Manifold",
+          "value": 0.0294993
+        },
+        {
+          "who": "Metaculus",
+          "value": 0.0341026
+        },
+        {
+          "who": "Metaculus Autocast",
+          "value": 0.001,
+          "w": 0.9962
+        },
+        {
+          "who": "FutureSearch",
+          "value": 0.001,
+          "w": 0.9962
+        },
+        {
+          "who": "Prophet Arena",
+          "value": 0.002,
+          "w": 0.9962
+        }
+      ]
+    }
   }
 ]
