@@ -148,7 +148,7 @@
     "ref": "will-a-nuclear-war-wipe-out-humanit-80eb7515b74e",
     "value": 0.02688,
     "n": "73 traders",
-    "read": "2027-01-01",
+    "read": "2027-01-02",
     "maps": [
       "headline"
     ],
@@ -170,7 +170,7 @@
     "ref": "will-a-nuclear-war-wipe-out-humanit-f54807a23b0f",
     "value": 0.03063,
     "n": "7 traders",
-    "read": "2027-01-01",
+    "read": "2027-01-02",
     "maps": [
       "headline"
     ],
@@ -192,7 +192,7 @@
     "ref": "will-a-nuclear-war-wipe-out-humanit",
     "value": 0.04,
     "n": "24 traders",
-    "read": "2027-01-01",
+    "read": "2027-01-02",
     "maps": [
       "headline"
     ],
@@ -212,9 +212,9 @@
     "title": "By 2100, will the human population decrease by at least 10% during any period of 5 years? × If a global catastrophe occurs, will it be due to nuclear war?",
     "url": "https://www.metaculus.com/questions/1494/",
     "ref": "1493*1494",
-    "value": 0.12,
+    "value": 0.116,
     "n": "383 and 238 forecasters",
-    "read": "2027-01-01",
+    "read": "2027-01-02",
     "maps": [
       "headline"
     ],
@@ -237,7 +237,7 @@
         "ref": "1494",
         "url": "https://www.metaculus.com/questions/1494/",
         "text": "that nuclear war causes it, if it happens",
-        "value": 0.3,
+        "value": 0.29,
         "n": 238
       }
     ]
